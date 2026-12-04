@@ -55,6 +55,9 @@ design-of-experiments studies:
 | [Paired comparisons](api/paired.md) | `paired_difference`, `paired_rank` |
 | [Decision reports](api/decision.md) | `preference_sweep`, regret, practical equivalence |
 | [Proportion precision](api/proportions.md) | Wilson intervals and fixed-bank sizing |
+| [Event-driven trials](api/trials.md) | Exact event targets, group-sequential designs, accrual, person-time, test-negative designs |
+| [Rare-event planning](api/rates.md) | Poisson rate intervals, tests or person-time for a number of positives, expected precision |
+| [Imperfect tests](api/misclassification.md) | Corrected prevalence, repeated-test rules, efficacy dilution from false events |
 | [Result artifacts](api/artifacts.md) | Versioned bundles and guarded provenance |
 
 `run_sequential` and `ReplicationPolicy` supply fixed/adaptive replication with

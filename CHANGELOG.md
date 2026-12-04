@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Test-negative design calculations in `trade_study.trials`: exact conditional
+  efficacy intervals from the vaccination odds ratio among test-positive cases
+  and test-negative controls (`tnd_efficacy_interval`, `TNDInterval`), exact
+  power of the success rule (`tnd_power`) and the number of test-positive
+  cases for a target power (`tnd_cases_required`), which approaches the
+  case-split design of `events_required` as controls per case grow (#247).
+
+- Rare-event planning (`trade_study.rates`): exact Garwood intervals for
+  Poisson rates over person-time (`rate_interval`, `RateInterval`), the number
+  tested or person-time needed to observe a number of positives with a stated
+  assurance (`trials_for_positives`, `person_time_for_positives`), and the
+  expected relative interval half-width averaged over binomial outcomes
+  (`expected_relative_half_width`, `trials_for_relative_precision`).
+  `person_time_for_events` converts an event target into person-time under a
+  control rate, efficacy, allocation ratio and ascertainment (#248).
+
+- Imperfect-test helpers (`trade_study.misclassification`): Rogan-Gladen
+  corrected prevalence with mapped exact bounds (`corrected_prevalence`,
+  `CorrectedPrevalence`), combined accuracy of confirmation or any-positive
+  rules (`repeated_test_accuracy`), and the efficacy a cohort or test-negative
+  design should expect when false events dilute it (`observed_efficacy`,
+  `ObservedEfficacy`, `tnd_observed_efficacy`) (#249).
+
+- Guide: planning rare-event studies across the layers of a surveillance
+  pyramid, executed in the documentation tests.
+
 ## [0.7.0] - 2026-11-11
 
 ### Added
