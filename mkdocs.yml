@@ -74,6 +74,7 @@ nav:
       - Choosing Ensemble Weights: guide/stacking.md
       - Result Bundles: guide/result-bundles.md
       - Fixed-sample Proportions: guide/proportion-intervals.md
+      - Planning Rare-Event Studies: guide/rare-event-planning.md
       - Local Information Screens: guide/fisher.md
       - Conditional Table Sensitivity: guide/table-sensitivity.md
       - Frozen Slurm Launch Plans: guide/slurm.md
@@ -87,6 +88,8 @@ nav:
       - Proportion Intervals: api/proportions.md
       - Power Curves: api/power.md
       - Event-Driven Trials: api/trials.md
+      - Rare-Event Planning: api/rates.md
+      - Imperfect Tests: api/misclassification.md
       - Confusion Tables: api/confusion.md
       - Model Information: api/information.md
       - Local Information Screens: api/fisher.md

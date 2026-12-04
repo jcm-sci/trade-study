@@ -75,3 +75,21 @@ def test_frozen_normal_example_runs_actual_grid_ledgers(
     # The same complete example can reuse its guarded receipts.
     example["main"]()
     assert capsys.readouterr().out == table
+
+
+def test_rare_event_planning_guide_runs_and_matches_its_text():
+    """The guide's quoted event targets, case counts and dilution hold."""
+    blocks = re.findall(
+        r"```python\n(.*?)\n```",
+        (ROOT / "docs/guide/rare-event-planning.md").read_text(),
+        re.DOTALL,
+    )
+    namespace: dict[str, Any] = {}
+    for block in blocks:
+        exec(block, namespace)  # ruff: ignore[exec-builtin] -- repository guide
+    assert (namespace["disease_events"], namespace["infection_events"]) == (78, 99)
+    assert namespace["infection_time"] < namespace["disease_time"] / 5
+    assert (namespace["cases_half"], namespace["cases_fifth"]) == (29, 65)
+    assert namespace["single"].observed == pytest.approx(0.32, abs=0.005)
+    assert abs(namespace["confirmed"].observed - 0.5) < 0.01
+    assert namespace["baseline"].estimate == pytest.approx(0.0167, abs=5e-5)

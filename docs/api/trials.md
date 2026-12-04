@@ -41,6 +41,25 @@ not it is applied.
 staggered uniform enrolment, exponential dropout and a cosine seasonal
 hazard. `periods_to_events` reads off when an event target is expected.
 
+**Person-time.** `person_time_for_events` converts an event target into
+total person-time under a control-arm rate, efficacy, allocation ratio and
+ascertainment probability.
+
+**Test-negative designs.** A facility-based test-negative design compares the
+odds of vaccination among test-positive cases and test-negative controls who
+present with the same syndrome; efficacy is `1 - OR`. `tnd_efficacy_interval`
+gives the exact conditional interval, `tnd_power` the exact power of the
+success rule `lower > margin`, and `tnd_cases_required` the number of
+test-positive cases for a target power. The vaccinated share among controls,
+`c`, drives the requirement: precision is lowest when few presenters are
+vaccinated. As controls per case grow, the design approaches the case-split
+analysis of `events_required` with `rho = c / (1 - c)`; in a test-negative
+design nested in a 1:1 randomized trial `c` is near 0.5. The design assumes
+that vaccination does not change the risk of the test-negative illnesses or
+care-seeking for them, that cases and controls meet one case definition and
+receive one test, and that observations are independent. Imperfect tests bias
+the estimate toward zero; see [`tnd_observed_efficacy`](misclassification.md).
+
 All functions require SciPy (`trade-study[stats]`).
 
 ::: trade_study.efficacy_share
@@ -76,3 +95,13 @@ All functions require SciPy (`trade-study[stats]`).
 ::: trade_study.expected_events_by_period
 
 ::: trade_study.periods_to_events
+
+::: trade_study.person_time_for_events
+
+::: trade_study.TNDInterval
+
+::: trade_study.tnd_efficacy_interval
+
+::: trade_study.tnd_power
+
+::: trade_study.tnd_cases_required
