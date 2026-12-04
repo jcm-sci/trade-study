@@ -105,6 +105,13 @@ def test_cases_required_is_stable_and_approaches_the_case_split_design() -> None
     assert conditional_power(split, 0.8) >= 0.9
 
 
+def test_cases_required_searches_up_to_a_limit_that_is_not_a_power_of_two() -> None:
+    kwargs = {"control_coverage": 0.5, "controls_per_case": 2}
+    assert tnd_cases_required(0.9, max_cases=24, **kwargs) == 21
+    with pytest.raises(ValueError, match="No case count"):
+        tnd_cases_required(0.9, max_cases=20, **kwargs)
+
+
 def test_cases_required_validation() -> None:
     with pytest.raises(ValueError, match="controls_per_case"):
         tnd_cases_required(0.8, control_coverage=0.5, controls_per_case=0.0)

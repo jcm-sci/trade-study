@@ -1094,12 +1094,11 @@ def _stable_threshold(
         ValueError: If no count up to ``limit`` qualifies.
     """
     msg = f"No case count up to {limit} reaches the target power"
-    hi = 2
+    lo, hi = 0, min(2, limit)
     while not reaches(hi):
-        hi *= 2
-        if hi > limit:
+        if hi >= limit:
             raise ValueError(msg)
-    lo = hi // 2
+        lo, hi = hi, min(2 * hi, limit)
     while hi - lo > 1:
         mid = (lo + hi) // 2
         if reaches(mid):
@@ -1113,7 +1112,7 @@ def _stable_threshold(
         if failing is None:
             return candidate
         candidate = failing + 1
-        while not reaches(candidate):
+        while candidate <= limit and not reaches(candidate):
             candidate += 1
-            if candidate > limit:
-                raise ValueError(msg)
+        if candidate > limit:
+            raise ValueError(msg)
