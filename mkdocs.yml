@@ -68,6 +68,7 @@ nav:
       - Hyperparameter Sweep (sklearn): guide/sklearn.md
       - Assay Costs and Annotations: guide/assay.md
       - Serosurvey Design (IVAC Notebook): guide/serosurvey.md
+      - Evidence for a Trial Decision (Notebook): guide/trial-evidence.md
       - Monitoring Station Design: guide/monitoring.md
       - Coastal Observation Design (Hypothetical): guide/coastal-observation-design.md
       - Bayesian Model Criticism: guide/bayesian.md
