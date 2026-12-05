@@ -1333,11 +1333,11 @@
   "provenance": {
     "runtime": {
       "trade-study": "0.8.0.dev0",
-      "numpy": "2.5.3"
+      "numpy": "2.5.5"
     },
     "caller": {
       "model": "examples/trial_evidence.py EvidenceWorld and EvidenceScorer",
-      "source_sha256": "b4ecc7ba0b621520ab27d1736f348b61a9c350a75ea2ce374828592bf094984b",
+      "source_sha256": "9c60d3908a7353e2aeddc1bae8133bc45529228d3cdc14f8e22496f3cce85a12",
       "seed": 2031,
       "random_streams": "seed and replicate; nested designs share uniforms",
       "sites": [
