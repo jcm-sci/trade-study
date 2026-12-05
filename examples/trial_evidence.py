@@ -211,6 +211,7 @@ class Evidence:
             per site (zero without follow-up).
         fevers: Febrile presenters tested per site.
         positives: Positive tests per site.
+        followup: Whether the cohort had active fever follow-up.
     """
 
     cohort: int
@@ -218,6 +219,7 @@ class Evidence:
     symptomatic: NDArray[np.int64]
     fevers: int
     positives: NDArray[np.int64]
+    followup: bool = False
 
 
 @dataclass(frozen=True)
@@ -312,27 +314,46 @@ class EvidenceWorld:
             symptomatic=found.sum(axis=1).astype(np.int64),
             fevers=fevers,
             positives=positive.sum(axis=1).astype(np.int64),
+            followup=cohort > 0 and config["followup"] == "active",
         )
         return truth, evidence
 
 
 def _corrected_log(
-    k: NDArray[np.int64], n: int, se: float, sp: float
+    k: NDArray[np.int64], n: int, se: float, sp: float, expected: NDArray[np.float64]
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Log of a Rogan-Gladen proportion and its delta-method variance.
+    """Log Rogan-Gladen proportion and a count-independent log variance.
 
-    The corrected proportion is floored at half a true event, so a site
-    with no excess positives contributes an estimate near zero with a
-    large variance rather than minus infinity.
+    The corrected proportion is floored at half a true event, so a site with
+    no excess positives contributes an estimate near zero rather than minus
+    infinity. The variance is evaluated at the planners' expected
+    proportion, not at the observed one: the weight given to the data then
+    does not depend on the count, and the estimate cannot fall when more
+    positives are observed.
 
     Returns:
-        Log proportion and variance by site.
+        Log proportion and its variance by site.
     """
     scale = se + sp - 1.0
-    apparent = k / n
-    corrected = np.maximum((apparent - (1.0 - sp)) / scale, 0.5 / n)
-    variance = np.maximum(apparent * (1 - apparent), 0.25 / n) / n / scale**2
-    return np.log(corrected), variance / corrected**2
+    corrected = np.maximum((k / n - (1.0 - sp)) / scale, 0.5 / n)
+    apparent = se * expected + (1.0 - sp) * (1.0 - expected)
+    variance = apparent * (1.0 - apparent) / n / scale**2
+    return np.log(corrected), variance / expected**2
+
+
+def _pool(
+    log_a: NDArray[np.float64],
+    var_a: NDArray[np.float64],
+    log_b: NDArray[np.float64],
+    var_b: NDArray[np.float64],
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Precision-weighted average of two log-scale estimates.
+
+    Returns:
+        Pooled log estimate and its variance.
+    """
+    precision = 1.0 / var_a + 1.0 / var_b
+    return (log_a / var_a + log_b / var_b) / precision, 1.0 / precision
 
 
 def _cohort_estimates(
@@ -340,29 +361,48 @@ def _cohort_estimates(
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], float, float]:
     """Log infection hazard by site and log symptomatic share, with variances.
 
+    With active follow-up the symptomatic share is always updated, including
+    when no cases are found: the count gets a continuity correction of one
+    half and the precision of its expected value under the planning share.
+
     Returns:
         Log hazard, its variance, log symptomatic share and its variance.
     """
-    log_hazard = np.log(np.asarray(PRIOR_HAZARD))
+    prior = np.asarray(PRIOR_HAZARD)
+    log_hazard = np.log(prior)
     var_hazard = np.full(len(SITES), HAZARD_LOG_SD**2)
     log_share, var_share = float(np.log(SYMPTOMATIC_MEAN)), SYMPTOMATIC_LOG_VAR
     if not evidence.cohort:
         return log_hazard, var_hazard, log_share, var_share
     se, sp = SEROLOGY[serology]
-    log_risk, var_risk = _corrected_log(evidence.conversions, evidence.cohort, se, sp)
+    log_risk, var_risk = _corrected_log(
+        evidence.conversions, evidence.cohort, se, sp, -np.expm1(-prior)
+    )
     # One-year risk to hazard; for small risks the log variance carries over.
     log_data = np.log(-np.log1p(-np.exp(log_risk)))
-    weights = 1.0 / var_hazard, 1.0 / var_risk
-    log_hazard = (weights[0] * log_hazard + weights[1] * log_data) / sum(weights)
-    var_hazard = 1.0 / sum(weights)
-    cases = float(evidence.symptomatic.sum())
-    if cases:
+    log_hazard, var_hazard = _pool(log_hazard, var_hazard, log_data, var_risk)
+    if evidence.followup:
         infections = evidence.cohort * float((-np.expm1(-np.exp(log_hazard))).sum())
-        log_found = np.log(cases / (FOLLOWUP_ASCERTAINMENT * infections))
-        precision = 1.0 / var_share + cases
-        log_share = float((log_share / var_share + cases * log_found) / precision)
+        cases = float(evidence.symptomatic.sum()) + 0.5
+        log_found = float(np.log(cases / (FOLLOWUP_ASCERTAINMENT * infections)))
+        expected = FOLLOWUP_ASCERTAINMENT * SYMPTOMATIC_MEAN * infections
+        precision = 1.0 / var_share + expected
+        log_share = (log_share / var_share + expected * log_found) / precision
         var_share = 1.0 / precision
     return log_hazard, var_hazard, log_share, var_share
+
+
+def _planning_positivity() -> NDArray[np.float64]:
+    """Hospital positivity at the planners' median hazards and mean shares.
+
+    Returns:
+        Expected positivity by site.
+    """
+    return Truth(
+        hazard=np.asarray(PRIOR_HAZARD),
+        symptomatic=SYMPTOMATIC_MEAN,
+        attended=ATTENDED_MEAN,
+    ).positivity
 
 
 def _hospital_estimate(
@@ -373,7 +413,9 @@ def _hospital_estimate(
     Returns:
         Log incidence and its variance.
     """
-    log_pos, var_pos = _corrected_log(evidence.positives, evidence.fevers, *PCR)
+    log_pos, var_pos = _corrected_log(
+        evidence.positives, evidence.fevers, *PCR, _planning_positivity()
+    )
     positivity = np.exp(log_pos)
     log_attended = np.log(positivity * BACKGROUND_FEVERS / (1 - positivity))
     return log_attended - np.log(ATTENDED_MEAN), ATTENDED_LOG_VAR + var_pos
@@ -410,10 +452,7 @@ def estimate_disease(evidence: Evidence, serology: str) -> NDArray[np.float64]:
     var_disease = var_share + var_hazard
     if evidence.fevers:
         log_hospital, var_hospital = _hospital_estimate(evidence)
-        weights = 1.0 / var_disease, 1.0 / var_hospital
-        log_disease = (weights[0] * log_disease + weights[1] * log_hospital) / sum(
-            weights
-        )
+        log_disease, _ = _pool(log_disease, var_disease, log_hospital, var_hospital)
     return np.exp(log_disease)
 
 

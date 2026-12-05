@@ -84,6 +84,7 @@ def test_estimator_recovers_disease_incidence_with_large_exact_counts() -> None:
             fevers
             * (te.PCR[0] * truth.positivity + (1 - te.PCR[1]) * (1 - truth.positivity))
         ).astype(np.int64),
+        followup=True,
     )
     estimate = te.estimate_disease(evidence, "confirmed")
     # Both routes are exact here: the hospital route uses the planning
@@ -168,3 +169,67 @@ def test_guide_quotes_the_saved_run() -> None:
     tight = te.decision_rows(te.evidence_report(summary, budget=450_000))
     winners = {row["design"]: row["wins"] for row in tight if row["wins"]}
     assert winners["none/3000"] == "Right decision, Protect the trial"
+
+
+def _evidence(**counts: object) -> te.Evidence:
+    base: dict[str, object] = {
+        "cohort": 500,
+        "conversions": np.zeros(3, dtype=np.int64),
+        "symptomatic": np.zeros(3, dtype=np.int64),
+        "fevers": 1_000,
+        "positives": np.zeros(3, dtype=np.int64),
+        "followup": True,
+    }
+    return te.Evidence(**{**base, **counts})  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("serology", ["single", "confirmed"])
+def test_hazard_never_falls_with_more_conversions(serology: str) -> None:
+    hazards = [
+        te._cohort_estimates(  # ruff: ignore[private-member-access]
+            _evidence(conversions=np.full(3, k), followup=False), serology
+        )[0][0]
+        for k in range(60)
+    ]
+    assert np.all(np.diff(hazards) >= -1e-12)
+    assert hazards[-1] > hazards[0]
+
+
+def test_disease_never_falls_with_more_cases_or_positives() -> None:
+    by_cases = [
+        te.estimate_disease(_evidence(symptomatic=np.full(3, k)), "confirmed")[0]
+        for k in range(10)
+    ]
+    by_positives = [
+        te.estimate_disease(_evidence(positives=np.full(3, k)), "confirmed")[0]
+        for k in range(20)
+    ]
+    for values in (by_cases, by_positives):
+        assert np.all(np.diff(values) >= -1e-15)
+        assert values[-1] > values[0]
+
+
+def test_follow_up_with_no_cases_lowers_the_symptomatic_share() -> None:
+    with_followup = te._cohort_estimates(  # ruff: ignore[private-member-access]
+        _evidence(conversions=np.full(3, 15)), "confirmed"
+    )
+    without = te._cohort_estimates(  # ruff: ignore[private-member-access]
+        _evidence(conversions=np.full(3, 15), followup=False), "confirmed"
+    )
+    assert with_followup[2] < without[2]
+    np.testing.assert_allclose(with_followup[0], without[0])
+
+
+def test_endpoint_sizes_match_the_guide() -> None:
+    rows = {row["endpoint"]: row for row in te.endpoint_rows()}
+    expected = {
+        "Symptomatic disease (primary)": 14_000,
+        "Infection, confirmed serology": 2_800,
+        "Infection, single serology": 5_300,
+        "Hospital-attended disease": 49_000,
+    }
+    for name, value in expected.items():
+        assert rows[name]["participants"] == pytest.approx(value, rel=0.02)
+    assert rows["Infection, single serology"]["observed_efficacy"] == pytest.approx(
+        0.28, abs=0.005
+    )
