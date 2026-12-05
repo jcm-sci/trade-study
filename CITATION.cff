@@ -28,13 +28,10 @@ keywords:
   - sensitivity-analysis
   - multi-objective-optimization
 license: MIT
-version: "0.7.0"
-date-released: "2026-11-11"
-doi: "10.5281/zenodo.24143862"
+version: "0.8.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.19599838"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24143862"
-    description: "Zenodo archive for release 0.7.0"
   - type: doi
     value: "10.5281/zenodo.19599838"
     description: "Zenodo archive containing all versions"
