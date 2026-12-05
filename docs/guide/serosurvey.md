@@ -33,18 +33,17 @@ Without the development tools, clone the release and install the published
 package with its notebook extra:
 
 ```bash
-git clone --branch v0.7.0 https://github.com/jcm-sci/trade-study.git
+git clone --branch v0.8.0 https://github.com/jcm-sci/trade-study.git
 cd trade-study
 python -m venv .venv
 source .venv/bin/activate
-pip install "trade-study[notebook]==0.7.0"
-jupyter lab examples/serosurvey_study.ipynb
+pip install "trade-study[notebook]==0.8.0"
+jupyter lab examples/serosurvey_study.ipynb examples/trial_evidence_study.ipynb
 ```
 
-The notebook imports its companion modules from the checkout and the package
+The notebooks import their companion modules from the checkout and the package
 from the environment. The companion
-[trial-evidence notebook](trial-evidence.md) needs trade-study 0.8.0 or later;
-until that release, run it from a `main` checkout with `uv run`.
+[trial-evidence notebook](trial-evidence.md) needs trade-study 0.8.0 or later.
 
 Clean notebook executions took about 11 seconds on the development machine,
 including kernel startup and rendering; the live study cell took under three

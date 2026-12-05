@@ -253,10 +253,18 @@ existing results table through a validated surrogate.
 
 ## Release compatibility
 
-The latest stable PyPI release is 0.7.0. The `main` branch is the 0.8.0
-development line (`0.8.0.dev0`); its interfaces may change before the next release.
+The latest stable PyPI release is 0.8.0. Interfaces on `main` after the 0.8.0
+tag may change before the next release.
 
-Version 0.7.0 adds exact event-driven trial design (`trade_study.trials`,
+Version 0.8.0 adds test-negative design calculations (exact conditional
+efficacy intervals, power and case requirements), rare-event planning (exact
+Poisson rate intervals, person-time for an event target, tests or person-time
+for a number of positives, expected relative precision), imperfect-test helpers
+(corrected prevalence, repeated-test rules, efficacy dilution from false
+events), a guide to planning rare-event studies and an example notebook on
+which evidence to buy before an efficacy trial; see the changelog for details.
+
+Version 0.7.0 added exact event-driven trial design (`trade_study.trials`,
 including the public `critical_count`), confusion tables for replicated
 recovery and discrimination studies, Monte Carlo power curves, a held-out
 lower bound on the mutual information between the generating structure and the
@@ -322,13 +330,13 @@ If you use this package in your research, please cite:
   title = {{trade-study}: Multi-Objective Trade-Study Orchestration},
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
-  version = {0.7.0},
-  doi = {10.5281/zenodo.24143862},
+  version = {0.8.0},
+  doi = {10.5281/zenodo.19599838},
 }
 ```
 
-This DOI identifies release 0.7.0. The badge at the top of this page uses the
-concept DOI, which resolves to the archive containing all package releases.
+This is the concept DOI, which resolves to the archive containing all package
+releases; the version DOI for release 0.8.0 is added once Zenodo mints it.
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 
