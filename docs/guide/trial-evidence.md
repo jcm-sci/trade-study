@@ -77,20 +77,24 @@ In the saved run, with an illustrative \$700,000 budget:
 
 - Buying no evidence leaves the decision a coin toss: 51.6% of decisions are
   wrong.
-- Testing 1,000 febrile patients per site (\$195,000) halves that to 26.1%,
-  with 11.7% underpowered launches.
-- Serology alone costs more than that and launches more underpowered
-  trials, because it measures infection rather than the symptomatic share
-  that sizes the trial.
+- Testing 1,000 febrile patients per site (\$195,000) cuts that to 26.8%,
+  with 6.3% underpowered launches.
+- Serology alone costs more than that and launches about twice as many
+  underpowered trials (11.8% to 13.7%), because it measures infection rather
+  than the symptomatic share that sizes the trial.
 - A cohort of 1,500 per site with single serology and active follow-up
-  (\$660,000) gives the fewest wrong decisions within the budget, 17.3%, and
-  8.5% underpowered launches; it wins both accuracy priorities. Its
-  confirmed-serology version costs \$795,000, above the budget. Testing 3,000 febrile patients
-  per site (\$405,000) gives 8.2% underpowered launches for less.
+  (\$660,000) gives the fewest wrong decisions within the budget, 15.6%, and
+  wins the right-decision priority. Its confirmed-serology version costs
+  \$795,000, above the budget.
+- Combining streams with different blind spots protects the trial best: a
+  cohort of 500 per site with confirmed serology and active follow-up, plus
+  1,000 febrile patients per site (\$540,000), gives 18.3% wrong decisions and
+  4.8% underpowered launches, and wins the protect-the-trial priority.
 
-Lowering the budget to \$450,000 in the notebook's decision cell makes the
-hospital-only design win both accuracy priorities. No simulation rerun is
-needed.
+Lowering the budget to \$450,000 in the notebook's decision cell changes the
+choices: a followed cohort of 500 per site (\$345,000) wins the right-decision
+priority, and a cohort of 500 with 1,000 febrile patients per site
+(\$435,000) protects the trial best. No simulation rerun is needed.
 
 ## The planning estimator
 

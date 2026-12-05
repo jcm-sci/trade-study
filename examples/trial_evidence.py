@@ -1028,7 +1028,7 @@ def plot_evidence(rows: Sequence[dict[str, Any]], budget: float = BUDGET) -> Fig
         Line2D([], [], color="gray", marker="s", ls="", label="1,000 fevers"),
         Line2D([], [], color="gray", marker="^", ls="", label="3,000 fevers"),
     ]
-    axes[1].legend(handles=handles, frameon=False, fontsize=9, loc="upper right")
+    axes[1].legend(handles=handles, frameon=False, fontsize=9, loc="upper left")
     return fig
 
 

@@ -153,22 +153,33 @@ def test_guide_quotes_the_saved_run() -> None:
     summary = load_result_bundle(te.BUNDLE_DIR).results
     rows = {row["design"]: row for row in te.decision_rows(te.evidence_report(summary))}
     assert rows["none/0"]["wrong_decision"] == pytest.approx(0.516)
-    assert rows["none/1000"]["wrong_decision"] == pytest.approx(0.261)
-    assert rows["none/1000"]["underpowered"] == pytest.approx(0.117)
-    assert rows["1500S+F/0"]["wrong_decision"] == pytest.approx(0.173)
-    assert rows["1500S+F/0"]["underpowered"] == pytest.approx(0.085)
-    assert rows["1500S+F/0"]["wins"] == "Right decision, Protect the trial"
-    assert rows["none/3000"]["underpowered"] == pytest.approx(0.082)
+    assert rows["none/1000"]["wrong_decision"] == pytest.approx(0.268)
+    assert rows["none/1000"]["underpowered"] == pytest.approx(0.063)
+    assert rows["1500S+F/0"]["wrong_decision"] == pytest.approx(0.156)
+    assert rows["1500S+F/0"]["wrong_decision"] == min(
+        row["wrong_decision"] for row in rows.values()
+    )
+    assert rows["1500S+F/0"]["wins"] == "Right decision"
+    assert rows["500C+F/1000"]["wrong_decision"] == pytest.approx(0.183)
+    assert rows["500C+F/1000"]["underpowered"] == pytest.approx(0.048)
+    assert rows["500C+F/1000"]["wins"] == "Protect the trial"
     assert "1500C+F/0" not in rows
     serology_only = [rows[d] for d in ("500S/0", "500C/0", "1500S/0", "1500C/0")]
+    assert {round(r["underpowered"], 3) for r in serology_only} <= {
+        0.118,
+        0.131,
+        0.134,
+        0.137,
+    }
     assert all(
         r["cost_usd"] > rows["none/1000"]["cost_usd"]
-        and r["underpowered"] > rows["none/1000"]["underpowered"]
+        and r["underpowered"] > 1.8 * rows["none/1000"]["underpowered"]
         for r in serology_only
     )
     tight = te.decision_rows(te.evidence_report(summary, budget=450_000))
     winners = {row["design"]: row["wins"] for row in tight if row["wins"]}
-    assert winners["none/3000"] == "Right decision, Protect the trial"
+    assert winners["500C+F/0"] == "Right decision"
+    assert winners["500S/1000"] == "Protect the trial"
 
 
 def _evidence(**counts: object) -> te.Evidence:
