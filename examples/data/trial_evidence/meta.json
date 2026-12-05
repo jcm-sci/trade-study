@@ -1337,7 +1337,7 @@
     },
     "caller": {
       "model": "examples/trial_evidence.py EvidenceWorld and EvidenceScorer",
-      "source_sha256": "0a112131640d92bf7e13f6f8aca04e552ec3ec12a0f6a2996381961b1711a297",
+      "source_sha256": "4fba356f0bc8c5814afc6115e93bf1b5310046a66d3c0f0f24a49aa8a9ddf047",
       "seed": 2031,
       "random_streams": "seed and replicate; nested designs share uniforms",
       "sites": [
