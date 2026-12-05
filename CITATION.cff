@@ -29,7 +29,7 @@ keywords:
   - multi-objective-optimization
 license: MIT
 version: "0.8.0"
-date-released: "2026-12-04"
+date-released: "2026-12-05"
 doi: "10.5281/zenodo.19599838"
 identifiers:
   - type: doi
