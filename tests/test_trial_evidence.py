@@ -1,0 +1,170 @@
+"""Synthetic evidence-pyramid example for trial planning (#250)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from examples import trial_evidence as te
+from trade_study import (
+    events_required,
+    load_result_bundle,
+    run_grid,
+    unconditional_power,
+)
+
+
+def test_grid_has_unique_designs_and_labels() -> None:
+    grid = te.evidence_grid()
+    assert len(grid) == 27
+    labels = [te.label(config) for config in grid]
+    assert len(set(labels)) == len(labels)
+
+
+def test_costs_follow_the_listed_prices() -> None:
+    costs = te.EvidenceCosts()
+    assert (
+        costs.total({
+            "cohort": 0,
+            "serology": "confirmed",
+            "followup": "none",
+            "fevers": 0,
+        })
+        == 0
+    )
+    config = {
+        "cohort": 500,
+        "serology": "confirmed",
+        "followup": "active",
+        "fevers": 1_000,
+    }
+    per_site = 40_000 + 500 * (50 + 4 * 15) + 500 * 40 + 30_000 + 1_000 * 35
+    assert costs.total(config) == pytest.approx(3 * per_site)
+
+
+def test_designs_are_nested_under_common_random_numbers() -> None:
+    world = te.EvidenceWorld()
+    small = {
+        "cohort": 500,
+        "serology": "confirmed",
+        "followup": "active",
+        "fevers": 1_000,
+    }
+    large = {**small, "cohort": 1_500, "fevers": 3_000}
+    single = {**small, "serology": "single"}
+    for rep in range(5):
+        truth_small, a = world.generate(small, rep=rep)
+        truth_large, b = world.generate(large, rep=rep)
+        _, c = world.generate(single, rep=rep)
+        np.testing.assert_array_equal(truth_small.hazard, truth_large.hazard)
+        assert np.all(a.conversions <= b.conversions)
+        assert np.all(a.symptomatic <= b.symptomatic)
+        assert np.all(a.positives <= b.positives)
+        np.testing.assert_array_equal(a.symptomatic, c.symptomatic)
+        assert np.all(c.conversions >= a.conversions)
+
+
+def test_estimator_recovers_disease_incidence_with_large_exact_counts() -> None:
+    truth = te.Truth(
+        hazard=2.0 * np.asarray(te.PRIOR_HAZARD),
+        symptomatic=0.2,
+        attended=te.ATTENDED_MEAN,
+    )
+    n, fevers = 10**7, 10**8
+    se, sp = te.SEROLOGY["confirmed"]
+    risk = 1 - np.exp(-truth.hazard)
+    evidence = te.Evidence(
+        cohort=n,
+        conversions=np.round(n * (se * risk + (1 - sp) * (1 - risk))).astype(np.int64),
+        symptomatic=np.round(
+            n * risk * truth.symptomatic * te.FOLLOWUP_ASCERTAINMENT
+        ).astype(np.int64),
+        fevers=fevers,
+        positives=np.round(
+            fevers
+            * (te.PCR[0] * truth.positivity + (1 - te.PCR[1]) * (1 - truth.positivity))
+        ).astype(np.int64),
+    )
+    estimate = te.estimate_disease(evidence, "confirmed")
+    # Both routes are exact here: the hospital route uses the planning
+    # attended share, which equals the truth in this test.
+    np.testing.assert_allclose(estimate, truth.disease, rtol=0.01)
+
+
+def test_plan_meets_the_event_target_or_declines() -> None:
+    high = np.array([0.01, 0.005, 0.002])
+    allocation = te.plan_trial(high)
+    assert allocation is not None
+    expected = float(np.dot(allocation, te.events_per_participant(high)))
+    assert expected >= events_required(te.VE_DISEASE, margin=te.MARGIN) - 1e-9
+    assert np.all(allocation <= te.CAPACITY)
+    assert te.plan_trial(high / 50) is None
+
+
+def test_realized_power_matches_unconditional_power() -> None:
+    disease = np.array([0.004, 0.002, 0.001])
+    allocation = np.array([8_000, 8_000, 3_000])
+    mean = float(np.dot(allocation, te.events_per_participant(disease)))
+    control = mean / (2 - te.VE_DISEASE)
+    expected = unconditional_power(control, te.VE_DISEASE, margin=te.MARGIN)
+    assert te.realized_power(allocation, disease) == pytest.approx(expected, abs=1e-9)
+
+
+def test_scores_are_reproducible_by_replicate() -> None:
+    grid = te.evidence_grid()[-3:]
+    observables = te.evidence_observables() + te.diagnostic_observables()
+    first = run_grid(
+        te.EvidenceWorld(), te.EvidenceScorer(), grid, observables, n_reps=4
+    )
+    second = run_grid(
+        te.EvidenceWorld(), te.EvidenceScorer(), grid, observables, n_reps=4
+    )
+    np.testing.assert_array_equal(first.scores, second.scores)
+
+
+def test_saved_bundle_shows_evidence_improving_the_decision() -> None:
+    summary = load_result_bundle(te.BUNDLE_DIR).results
+    names = summary.observable_names
+    scores = {
+        te.label(config): row
+        for config, row in zip(summary.configs, summary.scores, strict=True)
+    }
+    wrong = names.index("wrong_decision")
+    assert scores["none/0"][wrong] > 0.4
+    assert scores["1500C+F/3000"][wrong] < scores["none/0"][wrong] - 0.2
+    report = te.evidence_report(summary)
+    assert report.feasible.sum() < len(summary.configs)
+
+
+def test_endpoint_rows_rank_the_endpoints() -> None:
+    rows = {row["endpoint"]: row for row in te.endpoint_rows()}
+    primary = rows["Symptomatic disease (primary)"]["participants"]
+    assert rows["Infection, confirmed serology"]["participants"] < primary
+    assert rows["Hospital-attended disease"]["participants"] > primary
+    single = rows["Infection, single serology"]
+    assert (
+        single["observed_efficacy"]
+        < rows["Infection, confirmed serology"]["observed_efficacy"]
+    )
+
+
+def test_guide_quotes_the_saved_run() -> None:
+    summary = load_result_bundle(te.BUNDLE_DIR).results
+    rows = {row["design"]: row for row in te.decision_rows(te.evidence_report(summary))}
+    assert rows["none/0"]["wrong_decision"] == pytest.approx(0.516)
+    assert rows["none/1000"]["wrong_decision"] == pytest.approx(0.261)
+    assert rows["none/1000"]["underpowered"] == pytest.approx(0.117)
+    assert rows["1500S+F/0"]["wrong_decision"] == pytest.approx(0.173)
+    assert rows["1500S+F/0"]["underpowered"] == pytest.approx(0.085)
+    assert rows["1500S+F/0"]["wins"] == "Right decision, Protect the trial"
+    assert rows["none/3000"]["underpowered"] == pytest.approx(0.082)
+    assert "1500C+F/0" not in rows
+    serology_only = [rows[d] for d in ("500S/0", "500C/0", "1500S/0", "1500C/0")]
+    assert all(
+        r["cost_usd"] > rows["none/1000"]["cost_usd"]
+        and r["underpowered"] > rows["none/1000"]["underpowered"]
+        for r in serology_only
+    )
+    tight = te.decision_rows(te.evidence_report(summary, budget=450_000))
+    winners = {row["design"]: row["wins"] for row in tight if row["wins"]}
+    assert winners["none/3000"] == "Right decision, Protect the trial"

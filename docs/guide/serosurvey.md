@@ -33,16 +33,18 @@ Without the development tools, clone the release and install the published
 package with its notebook extra:
 
 ```bash
-git clone --branch v0.4.0 https://github.com/jcm-sci/trade-study.git
+git clone --branch v0.7.0 https://github.com/jcm-sci/trade-study.git
 cd trade-study
 python -m venv .venv
 source .venv/bin/activate
-pip install "trade-study[notebook]==0.4.0"
+pip install "trade-study[notebook]==0.7.0"
 jupyter lab examples/serosurvey_study.ipynb
 ```
 
 The notebook imports its companion modules from the checkout and the package
-from the environment.
+from the environment. The companion
+[trial-evidence notebook](trial-evidence.md) needs trade-study 0.8.0 or later;
+until that release, run it from a `main` checkout with `uv run`.
 
 Clean notebook executions took about 11 seconds on the development machine,
 including kernel startup and rendering; the live study cell took under three
@@ -362,6 +364,20 @@ after the regret segment. The paired comparison of oversampling (section 8) can
 serve as a backup slide for questions about allocation, and the
 sampling-frame comparison (section 10) as a backup for questions about
 residual specimens.
+
+For a 30-minute session, continue with the
+[trial-evidence notebook](trial-evidence.md), which asks how much evidence is
+enough for a trial decision:
+
+| Minutes | Content |
+|---|---|
+| 0–10 | Serosurvey: the decision, designs, budget and Pareto plots, a live budget change |
+| 10–13 | Priorities, regret and practically equivalent designs |
+| 13–15 | Bridge: enough evidence for which decision? |
+| 15–19 | Trial evidence sections 1–2: the pyramid and two outcomes; change an assumption live |
+| 19–21 | Sections 3–4: test-negative case requirements and finding enough positives |
+| 21–26 | Section 5: evidence designs; change the budget live |
+| 26–30 | Section 6 and discussion |
 
 The notebook's setup cells are collapsed, and slideshow metadata identifies
 the main narrative and its figures. The model details and cost breakdown are

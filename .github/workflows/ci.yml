@@ -105,6 +105,15 @@ jobs:
           uv run --extra notebook jupyter nbconvert --execute --to notebook
           --ExecutePreprocessor.timeout=60 --output serosurvey_executed.ipynb
           --output-dir /tmp examples/serosurvey_study.ipynb
+      - name: Run trial-evidence designs
+        run: >-
+          uv run python -m examples.trial_evidence
+          --out /tmp/trial_evidence --figures /tmp
+      - name: Execute trial-evidence notebook
+        run: >-
+          uv run --extra notebook jupyter nbconvert --execute --to notebook
+          --ExecutePreprocessor.timeout=120 --output trial_evidence_executed.ipynb
+          --output-dir /tmp examples/trial_evidence_study.ipynb
 
   wheel:
     runs-on: ubuntu-latest

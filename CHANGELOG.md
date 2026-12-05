@@ -32,6 +32,14 @@ All notable changes to this project will be documented in this file.
 - Guide: planning rare-event studies across the layers of a surveillance
   pyramid, executed in the documentation tests.
 
+- Example notebook and module comparing evidence designs before an efficacy
+  trial (`examples/trial_evidence_study.ipynb`, `examples/trial_evidence.py`):
+  a synthetic surveillance pyramid observed by a seroconversion cohort,
+  active fever follow-up and hospital fever surveillance; endpoint-specific
+  trial sizes; test-negative case requirements; and 27 evidence designs scored
+  by cost, wrong go/no-go decisions and underpowered launches, saved as a
+  result bundle (#250).
+
 ## [0.7.0] - 2026-11-11
 
 ### Added
