@@ -92,3 +92,20 @@ second HPC scheduler: task/parent identities can accompany the existing frozen
 Slurm task and dependency records. OP solver/refinement consumers can use the same
 records after separately qualifying model, observation, objective and derivative
 contracts; OP packages are not core dependencies.
+
+## Read the adverse panel before accepting a result
+
+The same executable now retains three separate manufactured controls in
+`adverse-controls/`: an actual deliberate callback failure, a successful
+calculation with its cost deliberately marked unknown, and a requested 64-sample
+validation executed at four samples. All three planned tasks remain visible.
+The panel reports one failure, one unknown cost and one non-target validation;
+its budget is incomplete. A finite fallback result does not count as the
+requested final fidelity.
+
+This panel is separate from the nine-task screening/validation campaign and
+runs after that campaign's timing boundary. Its recorded callback durations
+exclude panel artifact writes and interpreter/import startup. It demonstrates
+accounting contracts, not a recommendation to hide costs or accept low fidelity.
+Unexpected exceptions propagate; only the explicitly manufactured refusal is
+handled. Keep experimental sample/assay costs separate from these compute costs.

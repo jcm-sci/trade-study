@@ -30,10 +30,17 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 
+class _ManufacturedError(RuntimeError):
+    """A deliberate callback refusal used only in the adverse teaching panel."""
+
+
 class _Mean:
     def generate(
         self, config: dict[str, Any], *, rep: int = 0
     ) -> tuple[float, NDArray[np.float64]]:
+        if config.get("deliberate_failure"):
+            msg = "Deliberate manufactured callback failure"
+            raise _ManufacturedError(msg)
         rng = np.random.default_rng(
             np.random.SeedSequence([2026, config["stream"], rep])
         )
@@ -230,6 +237,68 @@ def _finish(
     return asdict(report)
 
 
+def _adverse_controls(directory: Path, context: FidelityContext) -> None:
+    """Keep failure, unknown-cost and fallback records in a separate panel.
+
+    Raises:
+        RuntimeError: The manufactured accounting contract changes.
+    """
+    directory.mkdir()
+    tasks, attempts = [], []
+    for index, name in enumerate(("failed", "unknown-cost", "fallback")):
+        task = FidelityTask(
+            context,
+            name,
+            name,
+            "adverse-control",
+            None,
+            "n64-v1",
+            "adverse-control",
+            index,
+            "validation",
+        )
+        tasks.append(task)
+        configuration = {
+            "samples": 4 if name == "fallback" else 64,
+            "stream": 3,
+            "deliberate_failure": name == "failed",
+        }
+        started = time.perf_counter()
+        try:
+            truth, observed = _Mean().generate(configuration, rep=index)
+            raw = {"truth": truth, "observed": observed.tolist()}
+            status = "success"
+        except _ManufacturedError as error:
+            raw = {"failure": str(error)}
+            status = "failed"
+        elapsed = time.perf_counter() - started
+        reference = _write(
+            directory / f"{name}.json", {"configuration": configuration, **raw}
+        )
+        attempts.append(
+            FidelityAttempt(
+                task.task_id,
+                "n4-v1" if name == "fallback" else "n64-v1",
+                status,
+                None if name == "unknown-cost" else elapsed,
+                reference,
+            )
+        )
+    report = fidelity_budget(tasks, attempts, planned_cost_ids=())
+    # These are designed adverse facts, not accepted target-fidelity results.
+    if (
+        report.planned,
+        report.failed,
+        report.unknown_costs,
+        report.non_target_validation,
+    ) != (3, 1, 1, 1) or report.complete_budget:
+        msg = "Adverse control accounting changed"
+        raise RuntimeError(msg)
+    _write(directory / "tasks.json", [asdict(task) for task in tasks])
+    _write(directory / "attempts.json", [asdict(attempt) for attempt in attempts])
+    _write(directory / "budget.json", asdict(report))
+
+
 def run_example(directory: Path) -> dict[str, object]:
     """Select on development data and freeze before independent target evaluation.
 
@@ -248,13 +317,15 @@ def run_example(directory: Path) -> dict[str, object]:
     final, final_attempts, final_overhead = _validate_selected(
         directory, development, configurations, scores
     )
-    return _finish(
+    report = _finish(
         directory,
         started,
         (*development, *final),
         [*attempts, *final_attempts],
         (preparation, overhead, final_overhead),
     )
+    _adverse_controls(directory / "adverse-controls", development[0].context)
+    return report
 
 
 if __name__ == "__main__":

@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 - Correct the published-release banner and 0.9.0 archive citation; update the
   notebook installation recipe and expose fidelity records in task navigation.
 
+- Add an all-four-package observation-design control and retained fidelity
+  failure, unknown-cost and lower-fidelity fallback teaching panels.
+
 ## [0.9.0] - 2026-12-10
 
 - Add bounded fidelity task/context, frozen promotion/final-plan and complete
