@@ -1,0 +1,7 @@
+{
+  "source_commit": "5fb4034bc03e18dfb41fd2dfd14ab4cd319aefbf",
+  "tooling_commit": "cfe148fe2c3099c361cf8f57d1c8529c7bf5d199",
+  "mode": "release",
+  "version": "0.8.0",
+  "documentation_overlay": "0.8.0-stale-development-banner-v1"
+}

@@ -1,0 +1,2742 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/0.8.0/api/sensitivity/">
+      
+      
+        <link rel="prev" href="../decision/">
+      
+      
+        <link rel="next" href="../study/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Post-hoc Sensitivity - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#post-hoc-sensitivity" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Post-hoc Sensitivity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.TableSensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TableSensitivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.sensitivity_from_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sensitivity_from_table
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.TableSensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TableSensitivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.sensitivity_from_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sensitivity_from_table
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="post-hoc-sensitivity">Post-hoc sensitivity<a class="headerlink" href="#post-hoc-sensitivity" title="Permanent link">&para;</a></h1>
+<p><code>sensitivity_from_table()</code> fits a surrogate over completed experiments and
+estimates Morris or Sobol sensitivity cheaply through that model. Inspect its
+cross-validated accuracy before interpreting importance: this measures the
+surrogate's estimated response, not a new set of simulator evaluations.
+Use <code>sobol_indices()</code> when you need first-order and total-order indices together;
+<code>ST - S1</code> reveals effects attributable to interactions.</p>
+<p>See the complete <a href="../../guide/table-sensitivity/">conditional sensitivity and discrete contrasts workflow</a>
+for explicit fixed-stratum selection, refusal of varying omitted inputs and
+explicit configuration/dataset grouped validation and its one-partition boundary.</p>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.TableSensitivity" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">TableSensitivity</span><span class="p">(</span><span class="n">importance</span><span class="p">,</span> <span class="n">surrogate_cv_r2</span><span class="p">,</span> <span class="n">screened_factors</span><span class="o">=</span><span class="p">(),</span> <span class="n">fixed_factors</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">conditioning</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">omitted_config_keys</span><span class="o">=</span><span class="p">(),</span> <span class="n">metadata_keys</span><span class="o">=</span><span class="p">(),</span> <span class="n">source_rows</span><span class="o">=</span><span class="p">(),</span> <span class="n">sampling_factors</span><span class="o">=</span><span class="p">(),</span> <span class="n">surrogate_cv_rmse</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">surrogate_row_cv_r2</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">surrogate_row_cv_rmse</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">cv_group_by</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cv_group_source</span><span class="o">=</span><span class="s1">'rows'</span><span class="p">,</span> <span class="n">cv_group_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">validation_scheme</span><span class="o">=</span><span class="s1">'unreported'</span><span class="p">,</span> <span class="n">validation_groups</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">cv_folds_requested</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">support_ranges</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.TableSensitivity" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Post-hoc sensitivity indices computed via a table-fit surrogate.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.importance">importance</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.floating">floating</span>[<span title="typing.Any">Any</span>]]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from observable name to an array of factor
+importances (mu_star for Morris, S1 for Sobol), one value per
+varying continuous factor, in <code>screened_factors</code> order.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.surrogate_cv_r2">surrogate_cv_r2</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-observable cross-validated R^2 of the
+surrogate the indices were computed from. A low value
+means the sensitivity indices reflect a poorly learned
+response surface, not necessarily the true system -- treat
+such observables' indices as unreliable. Grouped results stay
+unavailable/NaN when fewer than two groups survive.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.screened_factors">screened_factors</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ordered varying continuous input names.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.fixed_factors">fixed_factors</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed constants bound during prediction, including
+continuous factors made constant by conditioning.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.conditioning">conditioning</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit requested discrete/categorical stratum.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.omitted_config_keys">omitted_config_keys</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Non-factor config fields excluded from the surface.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.metadata_keys">metadata_keys</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicitly declared non-factor bookkeeping fields.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.source_rows">source_rows</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="int">int</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Selected original row indices, aligned with validation_groups.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.sampling_factors">sampling_factors</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="trade_study.Factor(name, factor_type, levels=None, bounds=None, log_scale=False)
+
+  
+      dataclass
+   (trade_study.design.Factor)" href="../design/#trade_study.Factor">Factor</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Factor definitions carrying screened bounds/log scales.
+Sampling is independent uniform in each declared linear/log coordinate.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.surrogate_cv_rmse">surrogate_cv_rmse</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Actual held-out RMSE, in observable units.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.surrogate_row_cv_r2">surrogate_row_cv_r2</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Shuffled row R² retained alongside grouped metrics.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.surrogate_row_cv_rmse">surrogate_row_cv_rmse</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Shuffled row RMSE.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.cv_group_by">cv_group_by</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Factor grouping names, or None for rows/external groups.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.cv_group_source">cv_group_source</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"rows", "configuration" or caller-declared "external".</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.cv_group_labels">cv_group_labels</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="collections.abc.Hashable">Hashable</span>, ...] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Validated external labels aligned with selected rows.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.validation_scheme">validation_scheme</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Shuffled rows, held-out designs or named factor groups.
+External groups are one explicit partition, not automatic crossed CV.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.validation_groups">validation_groups</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Group ids aligned with source_rows, empty for row CV.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.cv_folds_requested">cv_folds_requested</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Requested maximum; effective folds depend on finite
+rows/groups for each observable and can be fewer or unavailable.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.TableSensitivity.support_ranges">support_ranges</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed marginal continuous ranges per fitted observable.
+This does not establish support for joint sampled configurations.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.sensitivity_from_table" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">sensitivity_from_table</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">factors</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'sobol'</span><span class="p">,</span> <span class="n">surrogate_method</span><span class="o">=</span><span class="s1">'rf'</span><span class="p">,</span> <span class="n">n_trajectories</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">warn_below_r2</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">condition_on</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">metadata_keys</span><span class="o">=</span><span class="p">(),</span> <span class="n">cv_group_by</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cv_groups</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cv_folds</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></code>
+
+<a href="#trade_study.sensitivity_from_table" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Compute post-hoc Sobol/Morris sensitivity from a collected table.</p>
+<p>Only varying continuous factors are screened. Discrete/categorical factors
+must be observed constants, optionally after explicit conditioning. All
+constants are bound in surrogate predictions. Varying unmodeled config keys
+are refused unless explicitly declared bookkeeping through metadata_keys.
+This is conditional surface sensitivity under independent uniform sampling
+in declared linear/log coordinates, not sensitivity to discrete factors.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>results</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="../protocols/#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A :class:<code>~trade_study.protocols.ResultsTable</code> from a
+previous <code>run_grid</code>/<code>Study</code>/etc. call.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>factors</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Factor(name, factor_type, levels=None, bounds=None, log_scale=False)
+
+  
+      dataclass
+   (trade_study.design.Factor)" href="../design/#trade_study.Factor">Factor</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>All model factor definitions. At least one continuous factor
+must vary in the selected rows; observed constants are held fixed.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"sobol"</code> or <code>"morris"</code>, forwarded to <code>screen()</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;sobol&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>surrogate_method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"rf"</code> or <code>"gp"</code>, forwarded to
+:func:<code>trade_study.fit_surrogate</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;rf&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_trajectories</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Forwarded to <code>screen()</code> (Morris trajectory
+count, or Sobol base sample size).</p>
+              </div>
+            </td>
+            <td>
+                  <code>100</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random seed for both the surrogate fit and <code>screen()</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>42</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_estimators</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Forwarded to :func:<code>trade_study.fit_surrogate</code>
+(<code>rf</code> only).</p>
+              </div>
+            </td>
+            <td>
+                  <code>200</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>warn_below_r2</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Forwarded to :func:<code>trade_study.fit_surrogate</code>;
+warns if any observable's cross-validated R^2 is too low to
+trust its sensitivity indices. Pass <code>None</code> to disable.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>condition_on</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Discrete/categorical values selecting an observed stratum.
+Remaining varying noncontinuous factors are refused.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>metadata_keys</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit non-factor config bookkeeping fields; excluded
+from prediction and reported in omitted_config_keys.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cv_group_by</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Forwarded configuration-factor grouping, including "design".</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cv_groups</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="object">object</span>] | <span title="numpy.typing.NDArray">NDArray</span>[<span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit dataset/replicate group labels aligned with every
+original results row, including rows excluded by conditioning.
+Mutually exclusive with cv_group_by. Values are validated before
+selection, then filtered by source_rows. No grouping is inferred.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cv_folds</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Requested CV maximum, forwarded to fit_surrogate. Must be &gt;=2.</p>
+              </div>
+            </td>
+            <td>
+                  <code>5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>A</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.TableSensitivity(importance, surrogate_cv_r2, screened_factors=(), fixed_factors=dict(), conditioning=dict(), omitted_config_keys=(), metadata_keys=(), source_rows=(), sampling_factors=(), surrogate_cv_rmse=dict(), surrogate_row_cv_r2=dict(), surrogate_row_cv_rmse=dict(), cv_group_by=None, cv_group_source='rows', cv_group_labels=None, validation_scheme='unreported', validation_groups=list(), cv_folds_requested=5, support_ranges=dict())
+
+  
+      dataclass
+   (trade_study.sensitivity.TableSensitivity)" href="#trade_study.TableSensitivity">TableSensitivity</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>class:<code>TableSensitivity</code> with importance indices and the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.TableSensitivity(importance, surrogate_cv_r2, screened_factors=(), fixed_factors=dict(), conditioning=dict(), omitted_config_keys=(), metadata_keys=(), source_rows=(), sampling_factors=(), surrogate_cv_rmse=dict(), surrogate_row_cv_r2=dict(), surrogate_row_cv_rmse=dict(), cv_group_by=None, cv_group_source='rows', cv_group_labels=None, validation_scheme='unreported', validation_groups=list(), cv_folds_requested=5, support_ranges=dict())
+
+  
+      dataclass
+   (trade_study.sensitivity.TableSensitivity)" href="#trade_study.TableSensitivity">TableSensitivity</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>surrogate validation, input scope, selected rows and marginal support.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Invalid scope/layout/conditioning, unmodeled variation or
+no varying continuous factor; also propagated from fit_surrogate.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/sensitivity.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-385">385</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-386">386</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-387">387</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-413">413</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-414">414</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-415">415</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-417">417</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-418">418</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-419">419</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-420">420</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-421">421</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-422">422</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-423">423</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-424">424</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-434">434</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-435">435</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-436">436</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#trade_study.sensitivity_from_table--source--__codelineno-0-443">443</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.sensitivity_from_table--source--__codelineno-0-297" name="trade_study.sensitivity_from_table--source--__codelineno-0-297"></a><span class="k">def</span><span class="w"> </span><span class="nf">sensitivity_from_table</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-298" name="trade_study.sensitivity_from_table--source--__codelineno-0-298"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-299" name="trade_study.sensitivity_from_table--source--__codelineno-0-299"></a>    <span class="n">factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Factor</span><span class="p">],</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-300" name="trade_study.sensitivity_from_table--source--__codelineno-0-300"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-301" name="trade_study.sensitivity_from_table--source--__codelineno-0-301"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"sobol"</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-302" name="trade_study.sensitivity_from_table--source--__codelineno-0-302"></a>    <span class="n">surrogate_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"rf"</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-303" name="trade_study.sensitivity_from_table--source--__codelineno-0-303"></a>    <span class="n">n_trajectories</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-304" name="trade_study.sensitivity_from_table--source--__codelineno-0-304"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-305" name="trade_study.sensitivity_from_table--source--__codelineno-0-305"></a>    <span class="n">n_estimators</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-306" name="trade_study.sensitivity_from_table--source--__codelineno-0-306"></a>    <span class="n">warn_below_r2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-307" name="trade_study.sensitivity_from_table--source--__codelineno-0-307"></a>    <span class="n">condition_on</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-308" name="trade_study.sensitivity_from_table--source--__codelineno-0-308"></a>    <span class="n">metadata_keys</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-309" name="trade_study.sensitivity_from_table--source--__codelineno-0-309"></a>    <span class="n">cv_group_by</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-310" name="trade_study.sensitivity_from_table--source--__codelineno-0-310"></a>    <span class="n">cv_groups</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-311" name="trade_study.sensitivity_from_table--source--__codelineno-0-311"></a>    <span class="n">cv_folds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-312" name="trade_study.sensitivity_from_table--source--__codelineno-0-312"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TableSensitivity</span><span class="p">:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-313" name="trade_study.sensitivity_from_table--source--__codelineno-0-313"></a><span class="w">    </span><span class="sd">"""Compute post-hoc Sobol/Morris sensitivity from a collected table.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-314" name="trade_study.sensitivity_from_table--source--__codelineno-0-314"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-315" name="trade_study.sensitivity_from_table--source--__codelineno-0-315"></a><span class="sd">    Only varying continuous factors are screened. Discrete/categorical factors</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-316" name="trade_study.sensitivity_from_table--source--__codelineno-0-316"></a><span class="sd">    must be observed constants, optionally after explicit conditioning. All</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-317" name="trade_study.sensitivity_from_table--source--__codelineno-0-317"></a><span class="sd">    constants are bound in surrogate predictions. Varying unmodeled config keys</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-318" name="trade_study.sensitivity_from_table--source--__codelineno-0-318"></a><span class="sd">    are refused unless explicitly declared bookkeeping through metadata_keys.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-319" name="trade_study.sensitivity_from_table--source--__codelineno-0-319"></a><span class="sd">    This is conditional surface sensitivity under independent uniform sampling</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-320" name="trade_study.sensitivity_from_table--source--__codelineno-0-320"></a><span class="sd">    in declared linear/log coordinates, not sensitivity to discrete factors.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-321" name="trade_study.sensitivity_from_table--source--__codelineno-0-321"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-322" name="trade_study.sensitivity_from_table--source--__codelineno-0-322"></a><span class="sd">    Args:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-323" name="trade_study.sensitivity_from_table--source--__codelineno-0-323"></a><span class="sd">        results: A :class:`~trade_study.protocols.ResultsTable` from a</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-324" name="trade_study.sensitivity_from_table--source--__codelineno-0-324"></a><span class="sd">            previous ``run_grid``/``Study``/etc. call.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-325" name="trade_study.sensitivity_from_table--source--__codelineno-0-325"></a><span class="sd">        factors: All model factor definitions. At least one continuous factor</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-326" name="trade_study.sensitivity_from_table--source--__codelineno-0-326"></a><span class="sd">            must vary in the selected rows; observed constants are held fixed.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-327" name="trade_study.sensitivity_from_table--source--__codelineno-0-327"></a><span class="sd">        method: ``"sobol"`` or ``"morris"``, forwarded to ``screen()``.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-328" name="trade_study.sensitivity_from_table--source--__codelineno-0-328"></a><span class="sd">        surrogate_method: ``"rf"`` or ``"gp"``, forwarded to</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-329" name="trade_study.sensitivity_from_table--source--__codelineno-0-329"></a><span class="sd">            :func:`trade_study.fit_surrogate`.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-330" name="trade_study.sensitivity_from_table--source--__codelineno-0-330"></a><span class="sd">        n_trajectories: Forwarded to ``screen()`` (Morris trajectory</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-331" name="trade_study.sensitivity_from_table--source--__codelineno-0-331"></a><span class="sd">            count, or Sobol base sample size).</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-332" name="trade_study.sensitivity_from_table--source--__codelineno-0-332"></a><span class="sd">        seed: Random seed for both the surrogate fit and ``screen()``.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-333" name="trade_study.sensitivity_from_table--source--__codelineno-0-333"></a><span class="sd">        n_estimators: Forwarded to :func:`trade_study.fit_surrogate`</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-334" name="trade_study.sensitivity_from_table--source--__codelineno-0-334"></a><span class="sd">            (``rf`` only).</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-335" name="trade_study.sensitivity_from_table--source--__codelineno-0-335"></a><span class="sd">        warn_below_r2: Forwarded to :func:`trade_study.fit_surrogate`;</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-336" name="trade_study.sensitivity_from_table--source--__codelineno-0-336"></a><span class="sd">            warns if any observable's cross-validated R^2 is too low to</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-337" name="trade_study.sensitivity_from_table--source--__codelineno-0-337"></a><span class="sd">            trust its sensitivity indices. Pass ``None`` to disable.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-338" name="trade_study.sensitivity_from_table--source--__codelineno-0-338"></a><span class="sd">        condition_on: Discrete/categorical values selecting an observed stratum.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-339" name="trade_study.sensitivity_from_table--source--__codelineno-0-339"></a><span class="sd">            Remaining varying noncontinuous factors are refused.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-340" name="trade_study.sensitivity_from_table--source--__codelineno-0-340"></a><span class="sd">        metadata_keys: Explicit non-factor config bookkeeping fields; excluded</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-341" name="trade_study.sensitivity_from_table--source--__codelineno-0-341"></a><span class="sd">            from prediction and reported in omitted_config_keys.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-342" name="trade_study.sensitivity_from_table--source--__codelineno-0-342"></a><span class="sd">        cv_group_by: Forwarded configuration-factor grouping, including "design".</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-343" name="trade_study.sensitivity_from_table--source--__codelineno-0-343"></a><span class="sd">        cv_groups: Explicit dataset/replicate group labels aligned with every</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-344" name="trade_study.sensitivity_from_table--source--__codelineno-0-344"></a><span class="sd">            original results row, including rows excluded by conditioning.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-345" name="trade_study.sensitivity_from_table--source--__codelineno-0-345"></a><span class="sd">            Mutually exclusive with cv_group_by. Values are validated before</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-346" name="trade_study.sensitivity_from_table--source--__codelineno-0-346"></a><span class="sd">            selection, then filtered by source_rows. No grouping is inferred.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-347" name="trade_study.sensitivity_from_table--source--__codelineno-0-347"></a><span class="sd">        cv_folds: Requested CV maximum, forwarded to fit_surrogate. Must be &gt;=2.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-348" name="trade_study.sensitivity_from_table--source--__codelineno-0-348"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-349" name="trade_study.sensitivity_from_table--source--__codelineno-0-349"></a><span class="sd">    Returns:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-350" name="trade_study.sensitivity_from_table--source--__codelineno-0-350"></a><span class="sd">        A :class:`TableSensitivity` with importance indices and the</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-351" name="trade_study.sensitivity_from_table--source--__codelineno-0-351"></a><span class="sd">        surrogate validation, input scope, selected rows and marginal support.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-352" name="trade_study.sensitivity_from_table--source--__codelineno-0-352"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-353" name="trade_study.sensitivity_from_table--source--__codelineno-0-353"></a><span class="sd">    Raises:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-354" name="trade_study.sensitivity_from_table--source--__codelineno-0-354"></a><span class="sd">        ValueError: Invalid scope/layout/conditioning, unmodeled variation or</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-355" name="trade_study.sensitivity_from_table--source--__codelineno-0-355"></a><span class="sd">            no varying continuous factor; also propagated from fit_surrogate.</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-356" name="trade_study.sensitivity_from_table--source--__codelineno-0-356"></a><span class="sd">    """</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-357" name="trade_study.sensitivity_from_table--source--__codelineno-0-357"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cv_folds</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cv_folds</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">cv_folds</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-358" name="trade_study.sensitivity_from_table--source--__codelineno-0-358"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"cv_folds must be an integer &gt;=2"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-359" name="trade_study.sensitivity_from_table--source--__codelineno-0-359"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-360" name="trade_study.sensitivity_from_table--source--__codelineno-0-360"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">factor_type</span> <span class="o">==</span> <span class="n">FactorType</span><span class="o">.</span><span class="n">CONTINUOUS</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">factors</span><span class="p">):</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-361" name="trade_study.sensitivity_from_table--source--__codelineno-0-361"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-362" name="trade_study.sensitivity_from_table--source--__codelineno-0-362"></a>            <span class="s2">"Screening requires at least one continuous factor; "</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-363" name="trade_study.sensitivity_from_table--source--__codelineno-0-363"></a>            <span class="s2">"use direct factorial or paired contrasts for discrete effects"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-364" name="trade_study.sensitivity_from_table--source--__codelineno-0-364"></a>        <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-365" name="trade_study.sensitivity_from_table--source--__codelineno-0-365"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-366" name="trade_study.sensitivity_from_table--source--__codelineno-0-366"></a>    <span class="k">if</span> <span class="n">cv_groups</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cv_group_by</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-367" name="trade_study.sensitivity_from_table--source--__codelineno-0-367"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"cv_groups and cv_group_by are mutually exclusive"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-368" name="trade_study.sensitivity_from_table--source--__codelineno-0-368"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-369" name="trade_study.sensitivity_from_table--source--__codelineno-0-369"></a>    <span class="n">external</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-370" name="trade_study.sensitivity_from_table--source--__codelineno-0-370"></a>        <span class="kc">None</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-371" name="trade_study.sensitivity_from_table--source--__codelineno-0-371"></a>        <span class="k">if</span> <span class="n">cv_groups</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-372" name="trade_study.sensitivity_from_table--source--__codelineno-0-372"></a>        <span class="k">else</span> <span class="n">_external_group_labels</span><span class="p">(</span><span class="n">cv_groups</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">configs</span><span class="p">))</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-373" name="trade_study.sensitivity_from_table--source--__codelineno-0-373"></a>    <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-374" name="trade_study.sensitivity_from_table--source--__codelineno-0-374"></a>    <span class="n">conditions</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">condition_on</span> <span class="ow">or</span> <span class="p">{})</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-375" name="trade_study.sensitivity_from_table--source--__codelineno-0-375"></a>    <span class="n">scope</span> <span class="o">=</span> <span class="n">_condition_table</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">factors</span><span class="p">,</span> <span class="n">conditions</span><span class="p">,</span> <span class="n">metadata_keys</span><span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-376" name="trade_study.sensitivity_from_table--source--__codelineno-0-376"></a>    <span class="n">surrogate</span> <span class="o">=</span> <span class="n">fit_surrogate</span><span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-377" name="trade_study.sensitivity_from_table--source--__codelineno-0-377"></a>        <span class="n">scope</span><span class="o">.</span><span class="n">table</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-378" name="trade_study.sensitivity_from_table--source--__codelineno-0-378"></a>        <span class="n">factors</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-379" name="trade_study.sensitivity_from_table--source--__codelineno-0-379"></a>        <span class="n">method</span><span class="o">=</span><span class="n">surrogate_method</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-380" name="trade_study.sensitivity_from_table--source--__codelineno-0-380"></a>        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-381" name="trade_study.sensitivity_from_table--source--__codelineno-0-381"></a>        <span class="n">n_estimators</span><span class="o">=</span><span class="n">n_estimators</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-382" name="trade_study.sensitivity_from_table--source--__codelineno-0-382"></a>        <span class="n">warn_below_r2</span><span class="o">=</span><span class="n">warn_below_r2</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-383" name="trade_study.sensitivity_from_table--source--__codelineno-0-383"></a>        <span class="n">cv_group_by</span><span class="o">=</span><span class="n">cv_group_by</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-384" name="trade_study.sensitivity_from_table--source--__codelineno-0-384"></a>        <span class="n">cv_folds</span><span class="o">=</span><span class="n">cv_folds</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-385" name="trade_study.sensitivity_from_table--source--__codelineno-0-385"></a>        <span class="n">cv_groups</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">external</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">external</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">scope</span><span class="o">.</span><span class="n">rows</span><span class="p">),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-386" name="trade_study.sensitivity_from_table--source--__codelineno-0-386"></a>    <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-387" name="trade_study.sensitivity_from_table--source--__codelineno-0-387"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-388" name="trade_study.sensitivity_from_table--source--__codelineno-0-388"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">ranges</span> <span class="ow">in</span> <span class="n">surrogate</span><span class="o">.</span><span class="n">support_ranges</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-389" name="trade_study.sensitivity_from_table--source--__codelineno-0-389"></a>        <span class="n">outside</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-390" name="trade_study.sensitivity_from_table--source--__codelineno-0-390"></a>            <span class="n">factor</span><span class="o">.</span><span class="n">name</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-391" name="trade_study.sensitivity_from_table--source--__codelineno-0-391"></a>            <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">scope</span><span class="o">.</span><span class="n">continuous</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-392" name="trade_study.sensitivity_from_table--source--__codelineno-0-392"></a>            <span class="k">if</span> <span class="n">factor</span><span class="o">.</span><span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-393" name="trade_study.sensitivity_from_table--source--__codelineno-0-393"></a>            <span class="ow">and</span> <span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-394" name="trade_study.sensitivity_from_table--source--__codelineno-0-394"></a>                <span class="n">factor</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">ranges</span><span class="p">[</span><span class="n">factor</span><span class="o">.</span><span class="n">name</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-395" name="trade_study.sensitivity_from_table--source--__codelineno-0-395"></a>                <span class="ow">or</span> <span class="n">factor</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">ranges</span><span class="p">[</span><span class="n">factor</span><span class="o">.</span><span class="n">name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-396" name="trade_study.sensitivity_from_table--source--__codelineno-0-396"></a>            <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-397" name="trade_study.sensitivity_from_table--source--__codelineno-0-397"></a>        <span class="p">]</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-398" name="trade_study.sensitivity_from_table--source--__codelineno-0-398"></a>        <span class="k">if</span> <span class="n">outside</span><span class="p">:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-399" name="trade_study.sensitivity_from_table--source--__codelineno-0-399"></a>            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-400" name="trade_study.sensitivity_from_table--source--__codelineno-0-400"></a>                <span class="sa">f</span><span class="s2">"Sensitivity sampling for </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> extends outside observed "</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-401" name="trade_study.sensitivity_from_table--source--__codelineno-0-401"></a>                <span class="sa">f</span><span class="s2">"marginal support for </span><span class="si">{</span><span class="n">outside</span><span class="si">}</span><span class="s2">; "</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-402" name="trade_study.sensitivity_from_table--source--__codelineno-0-402"></a>                <span class="s2">"inspect TableSensitivity.support_ranges"</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-403" name="trade_study.sensitivity_from_table--source--__codelineno-0-403"></a>                <span class="ne">UserWarning</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-404" name="trade_study.sensitivity_from_table--source--__codelineno-0-404"></a>                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-405" name="trade_study.sensitivity_from_table--source--__codelineno-0-405"></a>            <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-406" name="trade_study.sensitivity_from_table--source--__codelineno-0-406"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-407" name="trade_study.sensitivity_from_table--source--__codelineno-0-407"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">run_fn</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-408" name="trade_study.sensitivity_from_table--source--__codelineno-0-408"></a>        <span class="k">return</span> <span class="n">surrogate</span><span class="o">.</span><span class="n">predict</span><span class="p">({</span><span class="o">**</span><span class="n">cfg</span><span class="p">,</span> <span class="o">**</span><span class="n">scope</span><span class="o">.</span><span class="n">fixed</span><span class="p">},</span> <span class="n">warn_support</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-409" name="trade_study.sensitivity_from_table--source--__codelineno-0-409"></a>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-410" name="trade_study.sensitivity_from_table--source--__codelineno-0-410"></a>    <span class="n">importance</span> <span class="o">=</span> <span class="n">screen</span><span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-411" name="trade_study.sensitivity_from_table--source--__codelineno-0-411"></a>        <span class="n">run_fn</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-412" name="trade_study.sensitivity_from_table--source--__codelineno-0-412"></a>        <span class="n">scope</span><span class="o">.</span><span class="n">continuous</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-413" name="trade_study.sensitivity_from_table--source--__codelineno-0-413"></a>        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-414" name="trade_study.sensitivity_from_table--source--__codelineno-0-414"></a>        <span class="n">n_trajectories</span><span class="o">=</span><span class="n">n_trajectories</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-415" name="trade_study.sensitivity_from_table--source--__codelineno-0-415"></a>        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-416" name="trade_study.sensitivity_from_table--source--__codelineno-0-416"></a>    <span class="p">)</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-417" name="trade_study.sensitivity_from_table--source--__codelineno-0-417"></a>    <span class="k">return</span> <span class="n">TableSensitivity</span><span class="p">(</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-418" name="trade_study.sensitivity_from_table--source--__codelineno-0-418"></a>        <span class="n">importance</span><span class="o">=</span><span class="n">importance</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-419" name="trade_study.sensitivity_from_table--source--__codelineno-0-419"></a>        <span class="n">surrogate_cv_r2</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">cv_r2</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-420" name="trade_study.sensitivity_from_table--source--__codelineno-0-420"></a>        <span class="n">screened_factors</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">factor</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">scope</span><span class="o">.</span><span class="n">continuous</span><span class="p">),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-421" name="trade_study.sensitivity_from_table--source--__codelineno-0-421"></a>        <span class="n">fixed_factors</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">scope</span><span class="o">.</span><span class="n">fixed</span><span class="p">),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-422" name="trade_study.sensitivity_from_table--source--__codelineno-0-422"></a>        <span class="n">conditioning</span><span class="o">=</span><span class="n">conditions</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-423" name="trade_study.sensitivity_from_table--source--__codelineno-0-423"></a>        <span class="n">omitted_config_keys</span><span class="o">=</span><span class="n">scope</span><span class="o">.</span><span class="n">omitted</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-424" name="trade_study.sensitivity_from_table--source--__codelineno-0-424"></a>        <span class="n">metadata_keys</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">metadata_keys</span><span class="p">),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-425" name="trade_study.sensitivity_from_table--source--__codelineno-0-425"></a>        <span class="n">source_rows</span><span class="o">=</span><span class="n">scope</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-426" name="trade_study.sensitivity_from_table--source--__codelineno-0-426"></a>        <span class="n">sampling_factors</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">scope</span><span class="o">.</span><span class="n">continuous</span><span class="p">),</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-427" name="trade_study.sensitivity_from_table--source--__codelineno-0-427"></a>        <span class="n">surrogate_cv_rmse</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">cv_rmse</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-428" name="trade_study.sensitivity_from_table--source--__codelineno-0-428"></a>        <span class="n">surrogate_row_cv_r2</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">row_cv_r2</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-429" name="trade_study.sensitivity_from_table--source--__codelineno-0-429"></a>        <span class="n">surrogate_row_cv_rmse</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">row_cv_rmse</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-430" name="trade_study.sensitivity_from_table--source--__codelineno-0-430"></a>        <span class="n">cv_group_by</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">cv_group_by</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-431" name="trade_study.sensitivity_from_table--source--__codelineno-0-431"></a>        <span class="n">cv_group_source</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">cv_group_source</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-432" name="trade_study.sensitivity_from_table--source--__codelineno-0-432"></a>        <span class="n">cv_group_labels</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">cv_group_labels</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-433" name="trade_study.sensitivity_from_table--source--__codelineno-0-433"></a>        <span class="n">validation_scheme</span><span class="o">=</span><span class="s2">"shuffled-rows"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-434" name="trade_study.sensitivity_from_table--source--__codelineno-0-434"></a>        <span class="k">if</span> <span class="n">surrogate</span><span class="o">.</span><span class="n">cv_group_source</span> <span class="o">==</span> <span class="s2">"rows"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-435" name="trade_study.sensitivity_from_table--source--__codelineno-0-435"></a>        <span class="k">else</span> <span class="s2">"held-out-external-groups"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-436" name="trade_study.sensitivity_from_table--source--__codelineno-0-436"></a>        <span class="k">if</span> <span class="n">surrogate</span><span class="o">.</span><span class="n">cv_group_source</span> <span class="o">==</span> <span class="s2">"external"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-437" name="trade_study.sensitivity_from_table--source--__codelineno-0-437"></a>        <span class="k">else</span> <span class="s2">"held-out-designs"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-438" name="trade_study.sensitivity_from_table--source--__codelineno-0-438"></a>        <span class="k">if</span> <span class="n">cv_group_by</span> <span class="o">==</span> <span class="s2">"design"</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-439" name="trade_study.sensitivity_from_table--source--__codelineno-0-439"></a>        <span class="k">else</span> <span class="s2">"held-out-factor-groups"</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-440" name="trade_study.sensitivity_from_table--source--__codelineno-0-440"></a>        <span class="n">validation_groups</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">validation_groups</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-441" name="trade_study.sensitivity_from_table--source--__codelineno-0-441"></a>        <span class="n">cv_folds_requested</span><span class="o">=</span><span class="n">cv_folds</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-442" name="trade_study.sensitivity_from_table--source--__codelineno-0-442"></a>        <span class="n">support_ranges</span><span class="o">=</span><span class="n">surrogate</span><span class="o">.</span><span class="n">support_ranges</span><span class="p">,</span>
+<a id="trade_study.sensitivity_from_table--source--__codelineno-0-443" name="trade_study.sensitivity_from_table--source--__codelineno-0-443"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

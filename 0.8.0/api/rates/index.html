@@ -1,0 +1,3259 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/0.8.0/api/rates/">
+      
+      
+        <link rel="prev" href="../trials/">
+      
+      
+        <link rel="next" href="../misclassification/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Rare-Event Planning - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rare-event-planning" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rare-Event Planning
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.RateInterval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RateInterval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.rate_interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rate_interval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.trials_for_positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trials_for_positives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.person_time_for_positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        person_time_for_positives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.expected_relative_half_width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expected_relative_half_width
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.trials_for_relative_precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trials_for_relative_precision
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.RateInterval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RateInterval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.rate_interval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rate_interval
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.trials_for_positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trials_for_positives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.person_time_for_positives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        person_time_for_positives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.expected_relative_half_width" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        expected_relative_half_width
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.trials_for_relative_precision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trials_for_relative_precision
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rare-event-planning">Rare-Event Planning<a class="headerlink" href="#rare-event-planning" title="Permanent link">&para;</a></h1>
+<p>Rare outcomes are estimated from few events, so precision depends on how many
+events or positives are observed, not on how many people are enrolled or
+tested. These functions plan follow-up and testing effort: exact Poisson rate
+intervals over person-time, the number of tests or person-time needed to
+observe a number of positives with a stated assurance, and the expected
+relative precision of a proportion at a planned sample size. See the
+<a href="../../guide/rare-event-planning/">planning guide</a> for a worked example, and
+<a href="../trials/"><code>person_time_for_events</code></a> to convert a trial's event target into
+person-time.</p>
+<p>Intervals assume independent events at a common rate or probability.
+Clustering and heterogeneity between sites or participants widen the true
+uncertainty; assess them by simulation with <a href="../runner/"><code>run_grid</code></a>.</p>
+<p>All functions require SciPy (<code>trade-study[stats]</code>).</p>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.RateInterval" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">RateInterval</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="n">person_time</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">confidence</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.RateInterval" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Exact two-sided interval for a Poisson rate per unit of person-time.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.events">events</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed events.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.person_time">person_time</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Total person-time at risk.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.estimate">estimate</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>events / person_time</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.low">low</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lower bound (0 when no events were observed).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.high">high</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper bound.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.RateInterval.confidence">confidence</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nominal two-sided level.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.rate_interval" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">rate_interval</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="n">person_time</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span></code>
+
+<a href="#trade_study.rate_interval" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Estimate an event rate with the exact Garwood interval.</p>
+<p>The bounds are chi-square quantiles: <code>chi2(a/2, 2k) / 2T</code> and
+<code>chi2(1 - a/2, 2k + 2) / 2T</code>, computed through the inverse regularized
+incomplete gamma function. Events must follow a Poisson process with a
+common rate over the person-time; clustering or heterogeneity between
+participants widens the true uncertainty beyond this interval.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>events</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed event count.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>person_time</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Positive total person-time.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided level in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.RateInterval(events, person_time, estimate, low, high, confidence)
+
+  
+      dataclass
+   (trade_study.rates.RateInterval)" href="#trade_study.RateInterval">RateInterval</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Estimate and exact bounds.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the count, person-time or level is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">interval</span> <span class="o">=</span> <span class="n">rate_interval</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1000.0</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">interval</span><span class="o">.</span><span class="n">low</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">interval</span><span class="o">.</span><span class="n">high</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">(0.0, 3.689)</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/rates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#trade_study.rate_interval--source--__codelineno-0-146">146</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.rate_interval--source--__codelineno-0-105" name="trade_study.rate_interval--source--__codelineno-0-105"></a><span class="k">def</span><span class="w"> </span><span class="nf">rate_interval</span><span class="p">(</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-106" name="trade_study.rate_interval--source--__codelineno-0-106"></a>    <span class="n">events</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">person_time</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-107" name="trade_study.rate_interval--source--__codelineno-0-107"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RateInterval</span><span class="p">:</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-108" name="trade_study.rate_interval--source--__codelineno-0-108"></a><span class="w">    </span><span class="sd">"""Estimate an event rate with the exact Garwood interval.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-109" name="trade_study.rate_interval--source--__codelineno-0-109"></a>
+<a id="trade_study.rate_interval--source--__codelineno-0-110" name="trade_study.rate_interval--source--__codelineno-0-110"></a><span class="sd">    The bounds are chi-square quantiles: ``chi2(a/2, 2k) / 2T`` and</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-111" name="trade_study.rate_interval--source--__codelineno-0-111"></a><span class="sd">    ``chi2(1 - a/2, 2k + 2) / 2T``, computed through the inverse regularized</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-112" name="trade_study.rate_interval--source--__codelineno-0-112"></a><span class="sd">    incomplete gamma function. Events must follow a Poisson process with a</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-113" name="trade_study.rate_interval--source--__codelineno-0-113"></a><span class="sd">    common rate over the person-time; clustering or heterogeneity between</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-114" name="trade_study.rate_interval--source--__codelineno-0-114"></a><span class="sd">    participants widens the true uncertainty beyond this interval.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-115" name="trade_study.rate_interval--source--__codelineno-0-115"></a>
+<a id="trade_study.rate_interval--source--__codelineno-0-116" name="trade_study.rate_interval--source--__codelineno-0-116"></a><span class="sd">    Args:</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-117" name="trade_study.rate_interval--source--__codelineno-0-117"></a><span class="sd">        events: Observed event count.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-118" name="trade_study.rate_interval--source--__codelineno-0-118"></a><span class="sd">        person_time: Positive total person-time.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-119" name="trade_study.rate_interval--source--__codelineno-0-119"></a><span class="sd">        confidence: Two-sided level in (0, 1).</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-120" name="trade_study.rate_interval--source--__codelineno-0-120"></a>
+<a id="trade_study.rate_interval--source--__codelineno-0-121" name="trade_study.rate_interval--source--__codelineno-0-121"></a><span class="sd">    Returns:</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-122" name="trade_study.rate_interval--source--__codelineno-0-122"></a><span class="sd">        Estimate and exact bounds.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-123" name="trade_study.rate_interval--source--__codelineno-0-123"></a>
+<a id="trade_study.rate_interval--source--__codelineno-0-124" name="trade_study.rate_interval--source--__codelineno-0-124"></a><span class="sd">    Raises:</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-125" name="trade_study.rate_interval--source--__codelineno-0-125"></a><span class="sd">        ValueError: If the count, person-time or level is invalid.</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-126" name="trade_study.rate_interval--source--__codelineno-0-126"></a>
+<a id="trade_study.rate_interval--source--__codelineno-0-127" name="trade_study.rate_interval--source--__codelineno-0-127"></a><span class="sd">    Examples:</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-128" name="trade_study.rate_interval--source--__codelineno-0-128"></a><span class="sd">        &gt;&gt;&gt; interval = rate_interval(0, 1000.0)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-129" name="trade_study.rate_interval--source--__codelineno-0-129"></a><span class="sd">        &gt;&gt;&gt; interval.low, round(interval.high * 1000, 3)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-130" name="trade_study.rate_interval--source--__codelineno-0-130"></a><span class="sd">        (0.0, 3.689)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-131" name="trade_study.rate_interval--source--__codelineno-0-131"></a><span class="sd">    """</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-132" name="trade_study.rate_interval--source--__codelineno-0-132"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">_count</span><span class="p">(</span><span class="n">events</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-133" name="trade_study.rate_interval--source--__codelineno-0-133"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-134" name="trade_study.rate_interval--source--__codelineno-0-134"></a>        <span class="nb">isinstance</span><span class="p">(</span><span class="n">person_time</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-135" name="trade_study.rate_interval--source--__codelineno-0-135"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">person_time</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-136" name="trade_study.rate_interval--source--__codelineno-0-136"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">person_time</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-137" name="trade_study.rate_interval--source--__codelineno-0-137"></a>        <span class="ow">or</span> <span class="n">person_time</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-138" name="trade_study.rate_interval--source--__codelineno-0-138"></a>    <span class="p">):</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-139" name="trade_study.rate_interval--source--__codelineno-0-139"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"person_time must be positive and finite"</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-140" name="trade_study.rate_interval--source--__codelineno-0-140"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-141" name="trade_study.rate_interval--source--__codelineno-0-141"></a>    <span class="n">tail</span> <span class="o">=</span> <span class="n">_level</span><span class="p">(</span><span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-142" name="trade_study.rate_interval--source--__codelineno-0-142"></a>    <span class="n">special</span> <span class="o">=</span> <span class="n">_scipy_special</span><span class="p">()</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-143" name="trade_study.rate_interval--source--__codelineno-0-143"></a>    <span class="n">time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">person_time</span><span class="p">)</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-144" name="trade_study.rate_interval--source--__codelineno-0-144"></a>    <span class="n">low</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">special</span><span class="o">.</span><span class="n">gammaincinv</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">tail</span><span class="p">))</span> <span class="o">/</span> <span class="n">time</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-145" name="trade_study.rate_interval--source--__codelineno-0-145"></a>    <span class="n">high</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">special</span><span class="o">.</span><span class="n">gammainccinv</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tail</span><span class="p">))</span> <span class="o">/</span> <span class="n">time</span>
+<a id="trade_study.rate_interval--source--__codelineno-0-146" name="trade_study.rate_interval--source--__codelineno-0-146"></a>    <span class="k">return</span> <span class="n">RateInterval</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">k</span> <span class="o">/</span> <span class="n">time</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">confidence</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.trials_for_positives" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">trials_for_positives</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="n">positives</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">assurance</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span></code>
+
+<a href="#trade_study.trials_for_positives" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Smallest number tested with at least <code>positives</code> positives at <code>assurance</code>.</p>
+<p>The chance <code>P(Binomial(n, p) &gt;= k)</code> rises with <code>n</code>, so the boundary
+is found by doubling and bisection. Use this to plan surveillance that
+must observe enough positives to describe them (for example to sequence
+or to estimate a positivity), not to guarantee interval precision.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>probability</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Probability that one tested person is positive, in (0, 1].</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>positives</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required number of positives (0 needs no testing).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>assurance</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required probability in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.9</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of people to test.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an argument is invalid or more than 2**53 are needed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">trials_for_positives</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">assurance</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">2</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/rates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#trade_study.trials_for_positives--source--__codelineno-0-197">197</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.trials_for_positives--source--__codelineno-0-149" name="trade_study.trials_for_positives--source--__codelineno-0-149"></a><span class="k">def</span><span class="w"> </span><span class="nf">trials_for_positives</span><span class="p">(</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-150" name="trade_study.trials_for_positives--source--__codelineno-0-150"></a>    <span class="n">probability</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">positives</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">assurance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-151" name="trade_study.trials_for_positives--source--__codelineno-0-151"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-152" name="trade_study.trials_for_positives--source--__codelineno-0-152"></a><span class="w">    </span><span class="sd">"""Smallest number tested with at least ``positives`` positives at ``assurance``.</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-153" name="trade_study.trials_for_positives--source--__codelineno-0-153"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-154" name="trade_study.trials_for_positives--source--__codelineno-0-154"></a><span class="sd">    The chance ``P(Binomial(n, p) &gt;= k)`` rises with ``n``, so the boundary</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-155" name="trade_study.trials_for_positives--source--__codelineno-0-155"></a><span class="sd">    is found by doubling and bisection. Use this to plan surveillance that</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-156" name="trade_study.trials_for_positives--source--__codelineno-0-156"></a><span class="sd">    must observe enough positives to describe them (for example to sequence</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-157" name="trade_study.trials_for_positives--source--__codelineno-0-157"></a><span class="sd">    or to estimate a positivity), not to guarantee interval precision.</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-158" name="trade_study.trials_for_positives--source--__codelineno-0-158"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-159" name="trade_study.trials_for_positives--source--__codelineno-0-159"></a><span class="sd">    Args:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-160" name="trade_study.trials_for_positives--source--__codelineno-0-160"></a><span class="sd">        probability: Probability that one tested person is positive, in (0, 1].</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-161" name="trade_study.trials_for_positives--source--__codelineno-0-161"></a><span class="sd">        positives: Required number of positives (0 needs no testing).</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-162" name="trade_study.trials_for_positives--source--__codelineno-0-162"></a><span class="sd">        assurance: Required probability in (0, 1).</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-163" name="trade_study.trials_for_positives--source--__codelineno-0-163"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-164" name="trade_study.trials_for_positives--source--__codelineno-0-164"></a><span class="sd">    Returns:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-165" name="trade_study.trials_for_positives--source--__codelineno-0-165"></a><span class="sd">        Number of people to test.</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-166" name="trade_study.trials_for_positives--source--__codelineno-0-166"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-167" name="trade_study.trials_for_positives--source--__codelineno-0-167"></a><span class="sd">    Raises:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-168" name="trade_study.trials_for_positives--source--__codelineno-0-168"></a><span class="sd">        ValueError: If an argument is invalid or more than 2**53 are needed.</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-169" name="trade_study.trials_for_positives--source--__codelineno-0-169"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-170" name="trade_study.trials_for_positives--source--__codelineno-0-170"></a><span class="sd">    Examples:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-171" name="trade_study.trials_for_positives--source--__codelineno-0-171"></a><span class="sd">        &gt;&gt;&gt; trials_for_positives(0.5, 1, assurance=0.75)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-172" name="trade_study.trials_for_positives--source--__codelineno-0-172"></a><span class="sd">        2</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-173" name="trade_study.trials_for_positives--source--__codelineno-0-173"></a><span class="sd">    """</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-174" name="trade_study.trials_for_positives--source--__codelineno-0-174"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">_probability</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="s2">"probability"</span><span class="p">)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-175" name="trade_study.trials_for_positives--source--__codelineno-0-175"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">_count</span><span class="p">(</span><span class="n">positives</span><span class="p">,</span> <span class="s2">"positives"</span><span class="p">)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-176" name="trade_study.trials_for_positives--source--__codelineno-0-176"></a>    <span class="n">target</span> <span class="o">=</span> <span class="n">_probability</span><span class="p">(</span><span class="n">assurance</span><span class="p">,</span> <span class="s2">"assurance"</span><span class="p">,</span> <span class="n">open_upper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-177" name="trade_study.trials_for_positives--source--__codelineno-0-177"></a>    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-178" name="trade_study.trials_for_positives--source--__codelineno-0-178"></a>        <span class="k">return</span> <span class="mi">0</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-179" name="trade_study.trials_for_positives--source--__codelineno-0-179"></a>    <span class="n">binom</span> <span class="o">=</span> <span class="n">_scipy_stats</span><span class="p">()</span><span class="o">.</span><span class="n">binom</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-180" name="trade_study.trials_for_positives--source--__codelineno-0-180"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-181" name="trade_study.trials_for_positives--source--__codelineno-0-181"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">enough</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-182" name="trade_study.trials_for_positives--source--__codelineno-0-182"></a>        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">binom</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">target</span><span class="p">)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-183" name="trade_study.trials_for_positives--source--__codelineno-0-183"></a>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-184" name="trade_study.trials_for_positives--source--__codelineno-0-184"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="n">p</span><span class="p">))</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-185" name="trade_study.trials_for_positives--source--__codelineno-0-185"></a>    <span class="k">while</span> <span class="ow">not</span> <span class="n">enough</span><span class="p">(</span><span class="n">hi</span><span class="p">):</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-186" name="trade_study.trials_for_positives--source--__codelineno-0-186"></a>        <span class="n">hi</span> <span class="o">*=</span> <span class="mi">2</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-187" name="trade_study.trials_for_positives--source--__codelineno-0-187"></a>        <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="n">_MAX_TRIALS</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-188" name="trade_study.trials_for_positives--source--__codelineno-0-188"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"More than 2**53 trials would be needed"</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-189" name="trade_study.trials_for_positives--source--__codelineno-0-189"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-190" name="trade_study.trials_for_positives--source--__codelineno-0-190"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-191" name="trade_study.trials_for_positives--source--__codelineno-0-191"></a>    <span class="k">while</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-192" name="trade_study.trials_for_positives--source--__codelineno-0-192"></a>        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-193" name="trade_study.trials_for_positives--source--__codelineno-0-193"></a>        <span class="k">if</span> <span class="n">enough</span><span class="p">(</span><span class="n">mid</span><span class="p">):</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-194" name="trade_study.trials_for_positives--source--__codelineno-0-194"></a>            <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-195" name="trade_study.trials_for_positives--source--__codelineno-0-195"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-196" name="trade_study.trials_for_positives--source--__codelineno-0-196"></a>            <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span>
+<a id="trade_study.trials_for_positives--source--__codelineno-0-197" name="trade_study.trials_for_positives--source--__codelineno-0-197"></a>    <span class="k">return</span> <span class="n">hi</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.person_time_for_positives" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">person_time_for_positives</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">positives</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">assurance</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span></code>
+
+<a href="#trade_study.person_time_for_positives" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Person-time with at least <code>positives</code> Poisson events at <code>assurance</code>.</p>
+<p><code>P(Poisson(rate * T) &gt;= k)</code> equals the regularized lower incomplete
+gamma function <code>P(k, rate * T)</code>, so the person-time is exact:
+<code>T = gammaincinv(k, assurance) / rate</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>rate</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Positive event rate per unit of person-time.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>positives</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required number of events.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>assurance</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Required probability in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.9</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Person-time (0 when no events are required).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an argument is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">person_time_for_positives</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">assurance</span><span class="o">=</span><span class="mf">0.95</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">299.6</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/rates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#trade_study.person_time_for_positives--source--__codelineno-0-236">236</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.person_time_for_positives--source--__codelineno-0-200" name="trade_study.person_time_for_positives--source--__codelineno-0-200"></a><span class="k">def</span><span class="w"> </span><span class="nf">person_time_for_positives</span><span class="p">(</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-201" name="trade_study.person_time_for_positives--source--__codelineno-0-201"></a>    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">positives</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">assurance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.9</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-202" name="trade_study.person_time_for_positives--source--__codelineno-0-202"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-203" name="trade_study.person_time_for_positives--source--__codelineno-0-203"></a><span class="w">    </span><span class="sd">"""Person-time with at least ``positives`` Poisson events at ``assurance``.</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-204" name="trade_study.person_time_for_positives--source--__codelineno-0-204"></a>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-205" name="trade_study.person_time_for_positives--source--__codelineno-0-205"></a><span class="sd">    ``P(Poisson(rate * T) &gt;= k)`` equals the regularized lower incomplete</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-206" name="trade_study.person_time_for_positives--source--__codelineno-0-206"></a><span class="sd">    gamma function ``P(k, rate * T)``, so the person-time is exact:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-207" name="trade_study.person_time_for_positives--source--__codelineno-0-207"></a><span class="sd">    ``T = gammaincinv(k, assurance) / rate``.</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-208" name="trade_study.person_time_for_positives--source--__codelineno-0-208"></a>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-209" name="trade_study.person_time_for_positives--source--__codelineno-0-209"></a><span class="sd">    Args:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-210" name="trade_study.person_time_for_positives--source--__codelineno-0-210"></a><span class="sd">        rate: Positive event rate per unit of person-time.</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-211" name="trade_study.person_time_for_positives--source--__codelineno-0-211"></a><span class="sd">        positives: Required number of events.</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-212" name="trade_study.person_time_for_positives--source--__codelineno-0-212"></a><span class="sd">        assurance: Required probability in (0, 1).</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-213" name="trade_study.person_time_for_positives--source--__codelineno-0-213"></a>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-214" name="trade_study.person_time_for_positives--source--__codelineno-0-214"></a><span class="sd">    Returns:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-215" name="trade_study.person_time_for_positives--source--__codelineno-0-215"></a><span class="sd">        Person-time (0 when no events are required).</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-216" name="trade_study.person_time_for_positives--source--__codelineno-0-216"></a>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-217" name="trade_study.person_time_for_positives--source--__codelineno-0-217"></a><span class="sd">    Raises:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-218" name="trade_study.person_time_for_positives--source--__codelineno-0-218"></a><span class="sd">        ValueError: If an argument is invalid.</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-219" name="trade_study.person_time_for_positives--source--__codelineno-0-219"></a>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-220" name="trade_study.person_time_for_positives--source--__codelineno-0-220"></a><span class="sd">    Examples:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-221" name="trade_study.person_time_for_positives--source--__codelineno-0-221"></a><span class="sd">        &gt;&gt;&gt; round(person_time_for_positives(0.01, 1, assurance=0.95), 1)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-222" name="trade_study.person_time_for_positives--source--__codelineno-0-222"></a><span class="sd">        299.6</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-223" name="trade_study.person_time_for_positives--source--__codelineno-0-223"></a><span class="sd">    """</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-224" name="trade_study.person_time_for_positives--source--__codelineno-0-224"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-225" name="trade_study.person_time_for_positives--source--__codelineno-0-225"></a>        <span class="nb">isinstance</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-226" name="trade_study.person_time_for_positives--source--__codelineno-0-226"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-227" name="trade_study.person_time_for_positives--source--__codelineno-0-227"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rate</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-228" name="trade_study.person_time_for_positives--source--__codelineno-0-228"></a>        <span class="ow">or</span> <span class="n">rate</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-229" name="trade_study.person_time_for_positives--source--__codelineno-0-229"></a>    <span class="p">):</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-230" name="trade_study.person_time_for_positives--source--__codelineno-0-230"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"rate must be positive and finite"</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-231" name="trade_study.person_time_for_positives--source--__codelineno-0-231"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-232" name="trade_study.person_time_for_positives--source--__codelineno-0-232"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">_count</span><span class="p">(</span><span class="n">positives</span><span class="p">,</span> <span class="s2">"positives"</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-233" name="trade_study.person_time_for_positives--source--__codelineno-0-233"></a>    <span class="n">target</span> <span class="o">=</span> <span class="n">_probability</span><span class="p">(</span><span class="n">assurance</span><span class="p">,</span> <span class="s2">"assurance"</span><span class="p">,</span> <span class="n">open_upper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-234" name="trade_study.person_time_for_positives--source--__codelineno-0-234"></a>    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-235" name="trade_study.person_time_for_positives--source--__codelineno-0-235"></a>        <span class="k">return</span> <span class="mf">0.0</span>
+<a id="trade_study.person_time_for_positives--source--__codelineno-0-236" name="trade_study.person_time_for_positives--source--__codelineno-0-236"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">_scipy_special</span><span class="p">()</span><span class="o">.</span><span class="n">gammaincinv</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">target</span><span class="p">))</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">rate</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.expected_relative_half_width" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">expected_relative_half_width</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">probability</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'clopper-pearson'</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span></code>
+
+<a href="#trade_study.expected_relative_half_width" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Expected interval half-width relative to the true probability at <code>n</code>.</p>
+<p>The half-width <code>(high - low) / 2</code> is averaged over the binomial
+distribution of the number of positives, including outcomes with none,
+rather than evaluated at the expected count. Outcomes outside the central
+<code>1 - 1e-12</code> binomial mass are omitted and the remaining weights
+renormalized.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Planned number tested (positive).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>probability</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True probability in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"clopper-pearson"</code> (SciPy) or <code>"wilson"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;clopper-pearson&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided level in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Expected half-width divided by <code>probability</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an argument is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">wide</span> <span class="o">=</span> <span class="n">expected_relative_half_width</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">narrow</span> <span class="o">=</span> <span class="n">expected_relative_half_width</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">narrow</span> <span class="o">&lt;</span> <span class="n">wide</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">True</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/rates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#trade_study.expected_relative_half_width--source--__codelineno-0-312">312</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.expected_relative_half_width--source--__codelineno-0-264" name="trade_study.expected_relative_half_width--source--__codelineno-0-264"></a><span class="k">def</span><span class="w"> </span><span class="nf">expected_relative_half_width</span><span class="p">(</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-265" name="trade_study.expected_relative_half_width--source--__codelineno-0-265"></a>    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-266" name="trade_study.expected_relative_half_width--source--__codelineno-0-266"></a>    <span class="n">probability</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-267" name="trade_study.expected_relative_half_width--source--__codelineno-0-267"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-268" name="trade_study.expected_relative_half_width--source--__codelineno-0-268"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"clopper-pearson"</span><span class="p">,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-269" name="trade_study.expected_relative_half_width--source--__codelineno-0-269"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-270" name="trade_study.expected_relative_half_width--source--__codelineno-0-270"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-271" name="trade_study.expected_relative_half_width--source--__codelineno-0-271"></a><span class="w">    </span><span class="sd">"""Expected interval half-width relative to the true probability at ``n``.</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-272" name="trade_study.expected_relative_half_width--source--__codelineno-0-272"></a>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-273" name="trade_study.expected_relative_half_width--source--__codelineno-0-273"></a><span class="sd">    The half-width ``(high - low) / 2`` is averaged over the binomial</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-274" name="trade_study.expected_relative_half_width--source--__codelineno-0-274"></a><span class="sd">    distribution of the number of positives, including outcomes with none,</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-275" name="trade_study.expected_relative_half_width--source--__codelineno-0-275"></a><span class="sd">    rather than evaluated at the expected count. Outcomes outside the central</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-276" name="trade_study.expected_relative_half_width--source--__codelineno-0-276"></a><span class="sd">    ``1 - 1e-12`` binomial mass are omitted and the remaining weights</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-277" name="trade_study.expected_relative_half_width--source--__codelineno-0-277"></a><span class="sd">    renormalized.</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-278" name="trade_study.expected_relative_half_width--source--__codelineno-0-278"></a>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-279" name="trade_study.expected_relative_half_width--source--__codelineno-0-279"></a><span class="sd">    Args:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-280" name="trade_study.expected_relative_half_width--source--__codelineno-0-280"></a><span class="sd">        n: Planned number tested (positive).</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-281" name="trade_study.expected_relative_half_width--source--__codelineno-0-281"></a><span class="sd">        probability: True probability in (0, 1).</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-282" name="trade_study.expected_relative_half_width--source--__codelineno-0-282"></a><span class="sd">        method: ``"clopper-pearson"`` (SciPy) or ``"wilson"``.</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-283" name="trade_study.expected_relative_half_width--source--__codelineno-0-283"></a><span class="sd">        confidence: Two-sided level in (0, 1).</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-284" name="trade_study.expected_relative_half_width--source--__codelineno-0-284"></a>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-285" name="trade_study.expected_relative_half_width--source--__codelineno-0-285"></a><span class="sd">    Returns:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-286" name="trade_study.expected_relative_half_width--source--__codelineno-0-286"></a><span class="sd">        Expected half-width divided by ``probability``.</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-287" name="trade_study.expected_relative_half_width--source--__codelineno-0-287"></a>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-288" name="trade_study.expected_relative_half_width--source--__codelineno-0-288"></a><span class="sd">    Raises:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-289" name="trade_study.expected_relative_half_width--source--__codelineno-0-289"></a><span class="sd">        ValueError: If an argument is invalid.</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-290" name="trade_study.expected_relative_half_width--source--__codelineno-0-290"></a>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-291" name="trade_study.expected_relative_half_width--source--__codelineno-0-291"></a><span class="sd">    Examples:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-292" name="trade_study.expected_relative_half_width--source--__codelineno-0-292"></a><span class="sd">        &gt;&gt;&gt; wide = expected_relative_half_width(1000, 0.01)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-293" name="trade_study.expected_relative_half_width--source--__codelineno-0-293"></a><span class="sd">        &gt;&gt;&gt; narrow = expected_relative_half_width(10000, 0.01)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-294" name="trade_study.expected_relative_half_width--source--__codelineno-0-294"></a><span class="sd">        &gt;&gt;&gt; narrow &lt; wide</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-295" name="trade_study.expected_relative_half_width--source--__codelineno-0-295"></a><span class="sd">        True</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-296" name="trade_study.expected_relative_half_width--source--__codelineno-0-296"></a><span class="sd">    """</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-297" name="trade_study.expected_relative_half_width--source--__codelineno-0-297"></a>    <span class="n">trials</span> <span class="o">=</span> <span class="n">_count</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-298" name="trade_study.expected_relative_half_width--source--__codelineno-0-298"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">trials</span> <span class="o">&lt;=</span> <span class="n">_MAX_TRIALS</span><span class="p">:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-299" name="trade_study.expected_relative_half_width--source--__codelineno-0-299"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"n must be a positive integer at most 2**53"</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-300" name="trade_study.expected_relative_half_width--source--__codelineno-0-300"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-301" name="trade_study.expected_relative_half_width--source--__codelineno-0-301"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">_probability</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="s2">"probability"</span><span class="p">,</span> <span class="n">open_upper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-302" name="trade_study.expected_relative_half_width--source--__codelineno-0-302"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_METHODS</span><span class="p">:</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-303" name="trade_study.expected_relative_half_width--source--__codelineno-0-303"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">_METHODS</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-304" name="trade_study.expected_relative_half_width--source--__codelineno-0-304"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-305" name="trade_study.expected_relative_half_width--source--__codelineno-0-305"></a>    <span class="n">tail</span> <span class="o">=</span> <span class="n">_level</span><span class="p">(</span><span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-306" name="trade_study.expected_relative_half_width--source--__codelineno-0-306"></a>    <span class="n">binom</span> <span class="o">=</span> <span class="n">_scipy_stats</span><span class="p">()</span><span class="o">.</span><span class="n">binom</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-307" name="trade_study.expected_relative_half_width--source--__codelineno-0-307"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">binom</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.5e-12</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-308" name="trade_study.expected_relative_half_width--source--__codelineno-0-308"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">binom</span><span class="o">.</span><span class="n">isf</span><span class="p">(</span><span class="mf">0.5e-12</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-309" name="trade_study.expected_relative_half_width--source--__codelineno-0-309"></a>    <span class="n">support</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lo</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">trials</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-310" name="trade_study.expected_relative_half_width--source--__codelineno-0-310"></a>    <span class="n">weights</span> <span class="o">=</span> <span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="n">support</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-311" name="trade_study.expected_relative_half_width--source--__codelineno-0-311"></a>    <span class="n">widths</span> <span class="o">=</span> <span class="n">_half_widths</span><span class="p">(</span><span class="n">support</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+<a id="trade_study.expected_relative_half_width--source--__codelineno-0-312" name="trade_study.expected_relative_half_width--source--__codelineno-0-312"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">widths</span><span class="p">)</span> <span class="o">/</span> <span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">p</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.trials_for_relative_precision" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">trials_for_relative_precision</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="n">relative_half_width</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'clopper-pearson'</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span></code>
+
+<a href="#trade_study.trials_for_relative_precision" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Number tested whose expected relative half-width meets a target.</p>
+<p>The expectation of :func:<code>expected_relative_half_width</code> falls with <code>n</code>
+almost monotonically; the boundary is found by doubling and bisection,
+and the returned <code>n</code> satisfies the target. Because the expectation is
+not exactly monotone, an adjacent smaller <code>n</code> can also satisfy it.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>probability</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True probability in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>relative_half_width</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target half-width divided by the probability.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"clopper-pearson"</code> (SciPy) or <code>"wilson"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;clopper-pearson&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided level in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Planned number tested.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an argument is invalid or more than 2**53 are needed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">trials_for_relative_precision</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">expected_relative_half_width</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.5</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">True</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/rates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#trade_study.trials_for_relative_precision--source--__codelineno-0-373">373</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.trials_for_relative_precision--source--__codelineno-0-315" name="trade_study.trials_for_relative_precision--source--__codelineno-0-315"></a><span class="k">def</span><span class="w"> </span><span class="nf">trials_for_relative_precision</span><span class="p">(</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-316" name="trade_study.trials_for_relative_precision--source--__codelineno-0-316"></a>    <span class="n">probability</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-317" name="trade_study.trials_for_relative_precision--source--__codelineno-0-317"></a>    <span class="n">relative_half_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-318" name="trade_study.trials_for_relative_precision--source--__codelineno-0-318"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-319" name="trade_study.trials_for_relative_precision--source--__codelineno-0-319"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"clopper-pearson"</span><span class="p">,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-320" name="trade_study.trials_for_relative_precision--source--__codelineno-0-320"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-321" name="trade_study.trials_for_relative_precision--source--__codelineno-0-321"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-322" name="trade_study.trials_for_relative_precision--source--__codelineno-0-322"></a><span class="w">    </span><span class="sd">"""Number tested whose expected relative half-width meets a target.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-323" name="trade_study.trials_for_relative_precision--source--__codelineno-0-323"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-324" name="trade_study.trials_for_relative_precision--source--__codelineno-0-324"></a><span class="sd">    The expectation of :func:`expected_relative_half_width` falls with ``n``</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-325" name="trade_study.trials_for_relative_precision--source--__codelineno-0-325"></a><span class="sd">    almost monotonically; the boundary is found by doubling and bisection,</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-326" name="trade_study.trials_for_relative_precision--source--__codelineno-0-326"></a><span class="sd">    and the returned ``n`` satisfies the target. Because the expectation is</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-327" name="trade_study.trials_for_relative_precision--source--__codelineno-0-327"></a><span class="sd">    not exactly monotone, an adjacent smaller ``n`` can also satisfy it.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-328" name="trade_study.trials_for_relative_precision--source--__codelineno-0-328"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-329" name="trade_study.trials_for_relative_precision--source--__codelineno-0-329"></a><span class="sd">    Args:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-330" name="trade_study.trials_for_relative_precision--source--__codelineno-0-330"></a><span class="sd">        probability: True probability in (0, 1).</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-331" name="trade_study.trials_for_relative_precision--source--__codelineno-0-331"></a><span class="sd">        relative_half_width: Target half-width divided by the probability.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-332" name="trade_study.trials_for_relative_precision--source--__codelineno-0-332"></a><span class="sd">        method: ``"clopper-pearson"`` (SciPy) or ``"wilson"``.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-333" name="trade_study.trials_for_relative_precision--source--__codelineno-0-333"></a><span class="sd">        confidence: Two-sided level in (0, 1).</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-334" name="trade_study.trials_for_relative_precision--source--__codelineno-0-334"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-335" name="trade_study.trials_for_relative_precision--source--__codelineno-0-335"></a><span class="sd">    Returns:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-336" name="trade_study.trials_for_relative_precision--source--__codelineno-0-336"></a><span class="sd">        Planned number tested.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-337" name="trade_study.trials_for_relative_precision--source--__codelineno-0-337"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-338" name="trade_study.trials_for_relative_precision--source--__codelineno-0-338"></a><span class="sd">    Raises:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-339" name="trade_study.trials_for_relative_precision--source--__codelineno-0-339"></a><span class="sd">        ValueError: If an argument is invalid or more than 2**53 are needed.</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-340" name="trade_study.trials_for_relative_precision--source--__codelineno-0-340"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-341" name="trade_study.trials_for_relative_precision--source--__codelineno-0-341"></a><span class="sd">    Examples:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-342" name="trade_study.trials_for_relative_precision--source--__codelineno-0-342"></a><span class="sd">        &gt;&gt;&gt; n = trials_for_relative_precision(0.01, 0.5)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-343" name="trade_study.trials_for_relative_precision--source--__codelineno-0-343"></a><span class="sd">        &gt;&gt;&gt; expected_relative_half_width(n, 0.01) &lt;= 0.5</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-344" name="trade_study.trials_for_relative_precision--source--__codelineno-0-344"></a><span class="sd">        True</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-345" name="trade_study.trials_for_relative_precision--source--__codelineno-0-345"></a><span class="sd">    """</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-346" name="trade_study.trials_for_relative_precision--source--__codelineno-0-346"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">_probability</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="s2">"probability"</span><span class="p">,</span> <span class="n">open_upper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-347" name="trade_study.trials_for_relative_precision--source--__codelineno-0-347"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-348" name="trade_study.trials_for_relative_precision--source--__codelineno-0-348"></a>        <span class="nb">isinstance</span><span class="p">(</span><span class="n">relative_half_width</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-349" name="trade_study.trials_for_relative_precision--source--__codelineno-0-349"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">relative_half_width</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-350" name="trade_study.trials_for_relative_precision--source--__codelineno-0-350"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">relative_half_width</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-351" name="trade_study.trials_for_relative_precision--source--__codelineno-0-351"></a>        <span class="ow">or</span> <span class="n">relative_half_width</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-352" name="trade_study.trials_for_relative_precision--source--__codelineno-0-352"></a>    <span class="p">):</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-353" name="trade_study.trials_for_relative_precision--source--__codelineno-0-353"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"relative_half_width must be positive and finite"</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-354" name="trade_study.trials_for_relative_precision--source--__codelineno-0-354"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-355" name="trade_study.trials_for_relative_precision--source--__codelineno-0-355"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-356" name="trade_study.trials_for_relative_precision--source--__codelineno-0-356"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">meets</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-357" name="trade_study.trials_for_relative_precision--source--__codelineno-0-357"></a>        <span class="n">width</span> <span class="o">=</span> <span class="n">expected_relative_half_width</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-358" name="trade_study.trials_for_relative_precision--source--__codelineno-0-358"></a>        <span class="k">return</span> <span class="n">width</span> <span class="o">&lt;=</span> <span class="n">relative_half_width</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-359" name="trade_study.trials_for_relative_precision--source--__codelineno-0-359"></a>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-360" name="trade_study.trials_for_relative_precision--source--__codelineno-0-360"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-361" name="trade_study.trials_for_relative_precision--source--__codelineno-0-361"></a>    <span class="k">while</span> <span class="ow">not</span> <span class="n">meets</span><span class="p">(</span><span class="n">hi</span><span class="p">):</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-362" name="trade_study.trials_for_relative_precision--source--__codelineno-0-362"></a>        <span class="n">hi</span> <span class="o">*=</span> <span class="mi">2</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-363" name="trade_study.trials_for_relative_precision--source--__codelineno-0-363"></a>        <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="n">_MAX_TRIALS</span><span class="p">:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-364" name="trade_study.trials_for_relative_precision--source--__codelineno-0-364"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"More than 2**53 trials would be needed"</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-365" name="trade_study.trials_for_relative_precision--source--__codelineno-0-365"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-366" name="trade_study.trials_for_relative_precision--source--__codelineno-0-366"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="n">hi</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-367" name="trade_study.trials_for_relative_precision--source--__codelineno-0-367"></a>    <span class="k">while</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-368" name="trade_study.trials_for_relative_precision--source--__codelineno-0-368"></a>        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-369" name="trade_study.trials_for_relative_precision--source--__codelineno-0-369"></a>        <span class="k">if</span> <span class="n">meets</span><span class="p">(</span><span class="n">mid</span><span class="p">):</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-370" name="trade_study.trials_for_relative_precision--source--__codelineno-0-370"></a>            <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-371" name="trade_study.trials_for_relative_precision--source--__codelineno-0-371"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-372" name="trade_study.trials_for_relative_precision--source--__codelineno-0-372"></a>            <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span>
+<a id="trade_study.trials_for_relative_precision--source--__codelineno-0-373" name="trade_study.trials_for_relative_precision--source--__codelineno-0-373"></a>    <span class="k">return</span> <span class="n">hi</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
