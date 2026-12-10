@@ -63,7 +63,6 @@ nav:
   - Home: index.md
   - Capabilities and example checks: guide/capabilities.md
   - User Guide:
-      - Execution and Integration Plan: guide/execution-roadmap.md
       - Reactor Design (CSTR): guide/cstr.md
       - Hyperparameter Sweep (sklearn): guide/sklearn.md
       - Assay Costs and Annotations: guide/assay.md
@@ -107,4 +106,6 @@ nav:
       - Visualization: api/viz.md
       - I/O: api/io.md
       - Result Artifacts: api/artifacts.md
+  - Development:
+      - Execution and Integration Plan: guide/execution-roadmap.md
   - Citation: citation.md

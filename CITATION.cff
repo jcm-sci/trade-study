@@ -30,8 +30,11 @@ keywords:
 license: MIT
 version: "0.9.0"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.19599838"
+doi: "10.5281/zenodo.25059701"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25059701"
+    description: "Zenodo archive for release 0.9.0"
   - type: doi
     value: "10.5281/zenodo.24862220"
     description: "Zenodo archive for release 0.8.0"
