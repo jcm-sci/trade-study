@@ -1,12 +1,13 @@
 # trade-study
 
-!!! warning "Development documentation"
+!!! note "Documentation source"
 
-    This site is built from `main`, currently the unreleased 0.9.0 development
-    line (`0.9.0.dev0`). Public interfaces may change before release. The latest stable package is
-    [0.8.0 on PyPI](https://pypi.org/project/trade-study/0.8.0/); its source and
-    README are preserved at the
-    [v0.8.0 tag](https://github.com/jcm-sci/trade-study/tree/v0.8.0).
+    This page follows `main`. The latest published package is
+    [0.9.0 on PyPI](https://pypi.org/project/trade-study/0.9.0/).
+    For an exact release source, use the
+    [v0.9.0 tag](https://github.com/jcm-sci/trade-study/tree/v0.9.0).
+    Development changes are listed in the changelog; a matching package version
+    alone does not identify a development checkout.
 
 `trade-study` runs replicated simulation studies and compares configurations
 against multiple objectives. It supports design grids, multi-fidelity phases,
