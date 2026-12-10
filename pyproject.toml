@@ -107,7 +107,7 @@ docs = [
 ]
 dev = [
   "mypy>=1.18",
-  "ruff>=0.13",
+  "ruff==0.17.6",
   "trade-study[test,docs]",
 ]
 
