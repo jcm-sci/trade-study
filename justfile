@@ -55,7 +55,7 @@ build-test:
 	uv venv "$CLEANROOM/venv"
 	uv build --wheel --out-dir "$CLEANROOM/dist"
 	uv pip install --python "$CLEANROOM/venv/bin/python" --no-cache "$CLEANROOM/dist/$(ls "$CLEANROOM/dist/" | grep '\.whl$')[test]"
-	cp -R tests examples "$CLEANROOM/"
+	cp -R tests examples scripts "$CLEANROOM/"
 	cp README.md "$CLEANROOM/README.md"
 	mkdir -p "$CLEANROOM/docs/guide"
 	cp docs/guide/fisher.md "$CLEANROOM/docs/guide/"

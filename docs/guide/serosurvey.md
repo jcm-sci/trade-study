@@ -33,11 +33,11 @@ Without the development tools, clone the release and install the published
 package with its notebook extra:
 
 ```bash
-git clone --branch v0.8.0 https://github.com/jcm-sci/trade-study.git
+git clone --branch v0.9.0 https://github.com/jcm-sci/trade-study.git
 cd trade-study
 python -m venv .venv
 source .venv/bin/activate
-pip install "trade-study[notebook]==0.8.0"
+pip install "trade-study[notebook]==0.9.0"
 jupyter lab examples/serosurvey_study.ipynb examples/trial_evidence_study.ipynb
 ```
 
@@ -414,3 +414,7 @@ To regenerate documentation figures:
 ```bash
 uv run --extra notebook python examples/serosurvey_study.py
 ```
+
+The original presentation recipe remains reproducible with the `v0.8.0` source
+and `trade-study[notebook]==0.8.0`. Keep source and installed package versions
+paired when reproducing that historical notebook.

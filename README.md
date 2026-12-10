@@ -333,12 +333,12 @@ If you use this package in your research, please cite:
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
   version = {0.9.0},
-  doi = {10.5281/zenodo.19599838},
+  doi = {10.5281/zenodo.25059701},
 }
 ```
 
-The citation uses the concept DOI until Zenodo assigns the 0.9.0 archive its
-version DOI. The badge resolves to the archive containing all package releases.
+The citation identifies the 0.9.0 archive. The badge uses the concept DOI,
+which resolves to the archive containing all package releases.
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 
