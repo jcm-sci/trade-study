@@ -28,7 +28,7 @@ jobs:
           examples/serosurvey_contexts.py examples/serosurvey_frames.py
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
-          examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py
+          examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
       - name: Lint
         run: >-
           uv run ruff check --preview src tests scripts
@@ -36,7 +36,7 @@ jobs:
           examples/serosurvey_contexts.py examples/serosurvey_frames.py
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
-          examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py
+          examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
       - name: Type check (strict)
         run: uv run mypy --strict src
       - name: Build documentation (strict)
@@ -192,12 +192,43 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: uv run --no-sync python examples/fisher_op_stack.py
+        run: |
+          uv run --no-sync python examples/fisher_op_stack.py
+          uv run --no-sync python examples/model_to_decision.py model-to-decision
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-to-decision-historical
+          path: model-to-decision/
+
+  model-to-decision-current:
+    name: Model to decision (released cores, NumPy CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: '3.12'
+      - name: Install released cores and reviewed public inference source
+        run: |
+          uv venv
+          uv pip install -e . 'op-system==0.12.0' 'op-engine==0.10.1' \
+            'op-infer @ git+https://github.com/ACCIDDA/op_infer@8a6518a5a5be6e7e1616e22fa139924ea7986ae6'
+      - name: Check the fixed independent observation-design bank
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: uv run --no-sync python examples/model_to_decision.py model-to-decision-current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-to-decision-current
+          path: model-to-decision-current/
 
   ci:
     name: ci
     if: always()
-    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older]
+    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older, model-to-decision-current]
     runs-on: ubuntu-latest
     steps:
       - name: Require every validation job to succeed
@@ -208,6 +239,7 @@ jobs:
           WHEEL_RESULT: ${{ needs.wheel.result }}
           FISHER_RESULT: ${{ needs.fisher-op-stack.result }}
           FISHER_MINIMUM_RESULT: ${{ needs.fisher-numpy-minimum.result }}
+          MODEL_DECISION_RESULT: ${{ needs.model-to-decision-current.result }}
           SENSITIVITY_OLDER_RESULT: ${{ needs.sensitivity-older.result }}
         run: |
           test "$LINT_RESULT" = success
@@ -217,3 +249,4 @@ jobs:
           test "$FISHER_RESULT" = success
           test "$FISHER_MINIMUM_RESULT" = success
           test "$SENSITIVITY_OLDER_RESULT" = success
+          test "$MODEL_DECISION_RESULT" = success

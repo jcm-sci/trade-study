@@ -63,6 +63,7 @@ nav:
   - Home: index.md
   - Capabilities and example checks: guide/capabilities.md
   - User Guide:
+      - From Model to Observation Design: guide/model-to-decision.md
       - Reactor Design (CSTR): guide/cstr.md
       - Hyperparameter Sweep (sklearn): guide/sklearn.md
       - Assay Costs and Annotations: guide/assay.md
