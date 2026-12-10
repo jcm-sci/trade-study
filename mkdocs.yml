@@ -65,9 +65,12 @@ plugins:
 nav:
 - Home: index.md
 - Start here:
+  - Worked vignettes: guide/worked-vignettes.md
   - Capabilities and example checks: guide/capabilities.md
   - From Model to Observation Design: guide/model-to-decision.md
 - Worked studies:
+  - Replicated Sample Means: guide/replicated-comparison.md
+  - Complete Proposal Policies: guide/proposal-policy.md
   - Serosurvey Design (IVAC Notebook): guide/serosurvey.md
   - Evidence for a Trial Decision (Notebook): guide/trial-evidence.md
   - Reactor Design (CSTR): guide/cstr.md

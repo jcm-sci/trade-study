@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add a complete optional proposal-policy comparison under declared resource
+  caps, with independent construction/evaluation banks and retained costs,
+  reservations and failures; present it and the replicated comparison as
+  prominent illustrated on-site vignettes.
+
 - Refresh README status, CI/docs/release links and task routes; organize the
   documentation navigation without changing existing page URLs; use the source
   dependency manifest for documentation-workflow caching.

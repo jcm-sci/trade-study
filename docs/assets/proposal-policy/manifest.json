@@ -1,0 +1,22 @@
+{
+  "source_sha256": "1337523ea8e7d7fff3b0a83a397ad992c4e7fbb5624552e761f71f37b5ed1f7e",
+  "data_sha256": "9105d54870c20df2b688c3e85441b3b3409ec163909f171647eb9020593aa91a",
+  "sources": [
+    "illustrate_proposal_policy.py",
+    "proposal_policy.py",
+    "banks.npz",
+    "laws.json",
+    "native-attempts.json",
+    "native-plan.json",
+    "native-result.json"
+  ],
+  "rendered_with": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "exports": {
+    "figure.svg": "13d1f1ead2914e29945da7c79c0cd20a2744054844b287f6f6883af576debd9f",
+    "figure.pdf": "dd5e520d936e1381f8bc2506c5f11c0ef9cf33d0d93b3fc95486318779e41e64",
+    "data.json": "9105d54870c20df2b688c3e85441b3b3409ec163909f171647eb9020593aa91a"
+  }
+}

@@ -6,16 +6,16 @@ default: lint test
 
 # Auto-format all Python sources.
 format:
-	uv run ruff format --preview src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py
+	uv run ruff format --preview src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py examples/proposal_policy.py examples/illustrate_proposal_policy.py
 
 # Lint-fix all Python sources.
 check:
-	uv run ruff check --preview --fix src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py
+	uv run ruff check --preview --fix src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py examples/proposal_policy.py examples/illustrate_proposal_policy.py
 
 # Check formatting + lint without modifying files (matches CI).
 lint:
-	uv run ruff format --preview --check src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py
-	uv run ruff check --preview src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py
+	uv run ruff format --preview --check src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py examples/proposal_policy.py examples/illustrate_proposal_policy.py
+	uv run ruff check --preview src tests scripts examples/cstr_study.py examples/monitoring_study.py examples/replicated_study.py examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py examples/fidelity_records.py examples/proposal_policy.py examples/illustrate_proposal_policy.py
 
 # ── Tests ────────────────────────────────────────────────────────────
 
@@ -57,6 +57,8 @@ build-test:
 	uv pip install --python "$CLEANROOM/venv/bin/python" --no-cache "$CLEANROOM/dist/$(ls "$CLEANROOM/dist/" | grep '\.whl$')[test]"
 	cp -R tests examples scripts "$CLEANROOM/"
 	cp README.md "$CLEANROOM/README.md"
+	mkdir -p "$CLEANROOM/docs/assets"
+	cp -R docs/assets/proposal-policy "$CLEANROOM/docs/assets/"
 	mkdir -p "$CLEANROOM/docs/guide"
 	cp docs/guide/fisher.md "$CLEANROOM/docs/guide/"
 	cp docs/guide/table-sensitivity.md "$CLEANROOM/docs/guide/"
@@ -87,3 +89,4 @@ example-replicates:
 # Requires the Pareto extra; checking needs no plotting dependency.
 figures-check:
 	uv run python examples/illustrate_replicated_study.py --check
+	uv run python examples/illustrate_proposal_policy.py --check
