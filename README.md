@@ -253,8 +253,10 @@ existing results table through a validated surrogate.
 
 ## Release compatibility
 
-The latest stable PyPI release is 0.8.0. The `main` branch is the 0.9.0
-development line (`0.9.0.dev0`); its interfaces may change before the next release.
+Version 0.9.0 adds explicit fidelity tasks, frozen promotion and final-validation
+plans, and complete declared-cost records around existing execution and cache
+mechanisms. Missing costs and failed attempts remain visible; see the
+[static fidelity guide](docs/guide/fidelity.md) for the bounded contract.
 
 Version 0.8.0 adds test-negative design calculations (exact conditional
 efficacy intervals, power and case requirements), rare-event planning (exact
@@ -330,13 +332,13 @@ If you use this package in your research, please cite:
   title = {{trade-study}: Multi-Objective Trade-Study Orchestration},
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
-  version = {0.8.0},
-  doi = {10.5281/zenodo.24862220},
+  version = {0.9.0},
+  doi = {10.5281/zenodo.19599838},
 }
 ```
 
-This DOI identifies release 0.8.0. The badge at the top of this page uses the
-concept DOI, which resolves to the archive containing all package releases.
+The citation uses the concept DOI until Zenodo assigns the 0.9.0 archive its
+version DOI. The badge resolves to the archive containing all package releases.
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 
