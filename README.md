@@ -1,6 +1,8 @@
 # trade-study
 
-[![CI](https://github.com/jcm-sci/trade-study/actions/workflows/ci.yml/badge.svg)](https://github.com/jcm-sci/trade-study/actions/workflows/ci.yml)
+[![CI](https://github.com/jcm-sci/trade-study/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jcm-sci/trade-study/actions/workflows/ci.yml)
+[![Docs](https://github.com/jcm-sci/trade-study/actions/workflows/docs.yml/badge.svg?branch=main)](https://jcm-sci.github.io/trade-study/latest/)
+[![GitHub release](https://img.shields.io/github/v/release/jcm-sci/trade-study)](https://github.com/jcm-sci/trade-study/releases)
 [![PyPI](https://img.shields.io/pypi/v/trade-study)](https://pypi.org/project/trade-study/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19599838.svg)](https://doi.org/10.5281/zenodo.19599838)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -12,7 +14,28 @@
 Define factors, build parameter grids, run replicated study phases, and
 extract Pareto fronts using a simulator and scorer supplied by the caller.
 
-The experimental [Slurm launch layer](docs/guide/slurm.md) runs explicit Python
+Published version `0.9.0` includes the bounded fidelity and complete-cost
+interfaces. [Release documentation](https://jcm-sci.github.io/trade-study/latest/)
+tracks the published package; [development documentation](https://jcm-sci.github.io/trade-study/dev/)
+follows public `main`, including newer teaching examples. Use the version
+selector for an immutable numeric release and record a commit for source runs.
+
+## Start with a study question
+
+| Task | Guide |
+| --- | --- |
+| Compare observation designs across the OP packages | [Model to observation design](https://jcm-sci.github.io/trade-study/dev/guide/model-to-decision/) |
+| Plan a serosurvey or trial evidence purchase | [Serosurvey notebook](https://jcm-sci.github.io/trade-study/dev/guide/serosurvey/) and [trial-evidence notebook](https://jcm-sci.github.io/trade-study/dev/guide/trial-evidence/) |
+| Plan precision and compare paired replicates | [Proportion intervals](https://jcm-sci.github.io/trade-study/dev/guide/proportion-intervals/) and [paired comparisons](https://jcm-sci.github.io/trade-study/dev/api/paired/) |
+| Screen fidelities and retain complete costs | [Fidelity workflow](https://jcm-sci.github.io/trade-study/dev/guide/fidelity/) |
+| Save reproducible results or launch frozen tasks | [Result bundles](https://jcm-sci.github.io/trade-study/dev/guide/result-bundles/) and [Slurm plans](https://jcm-sci.github.io/trade-study/dev/guide/slurm/) |
+
+The [capability index](https://jcm-sci.github.io/trade-study/dev/guide/capabilities/)
+maps public interfaces, extras, executable controls and limits. The connected
+OP example and adverse-fidelity panels are development-source additions; they
+do not rewrite the 0.9.0 archive or establish application calibration.
+
+The experimental [Slurm launch layer](https://jcm-sci.github.io/trade-study/dev/guide/slurm/) runs explicit Python
 tasks from a frozen commit, with checked imports, task logs and guarded resume.
 
 ## Statement of need
@@ -93,12 +116,12 @@ must define its failure policy before interpreting a success-only comparison.
 Positive objective scaling preserves Pareto membership; use decision preferences
 when choosing among nondominated designs.
 
-The typed standalone version is [replicated_study.py](examples/replicated_study.py).
-The [capabilities and example checks](docs/guide/capabilities.md) map additional
+The typed standalone version is [replicated_study.py](https://github.com/jcm-sci/trade-study/blob/main/examples/replicated_study.py).
+The [capabilities and example checks](https://jcm-sci.github.io/trade-study/dev/guide/capabilities/) map additional
 APIs, optional dependencies, and executable examples.
 
 For a complete 15-minute demonstration with live code and saved figures, see
-the [serosurvey design notebook](examples/serosurvey_study.ipynb) and
+the [serosurvey design notebook](https://github.com/jcm-sci/trade-study/blob/main/examples/serosurvey_study.ipynb) and
 [presentation guide](https://jcm-sci.github.io/trade-study/guide/serosurvey/).
 From a repository checkout, launch it with
 `uv run --extra notebook jupyter lab examples/serosurvey_study.ipynb`.
@@ -130,13 +153,13 @@ class MyScorer:
 ## Installation
 
 ```bash
-pip install trade-study[all]
+pip install "trade-study[all]"
 ```
 
 Or install only the extras you need:
 
 ```bash
-pip install trade-study[design,pareto]
+pip install "trade-study[design,pareto]"
 ```
 
 | Extra      | Packages                                                                                                       | Purpose                                     |
@@ -211,7 +234,7 @@ combined = ensemble_predict(predictions, weights)
 `stack_scores` solves the supplied linear-score objective directly using NumPy;
 positive changes of score units preserve its optimum. `ensemble_predict`
 normalizes a copy of the weights and accepts read-only arrays and views.
-See [choosing ensemble weights](docs/guide/stacking.md) for examples and the
+See [choosing ensemble weights](https://jcm-sci.github.io/trade-study/dev/guide/stacking/) for examples and the
 distinction between input scores and the score of a combined prediction.
 
 ### I/O
@@ -256,7 +279,7 @@ existing results table through a validated surrogate.
 Version 0.9.0 adds explicit fidelity tasks, frozen promotion and final-validation
 plans, and complete declared-cost records around existing execution and cache
 mechanisms. Missing costs and failed attempts remain visible; see the
-[static fidelity guide](docs/guide/fidelity.md) for the bounded contract.
+[static fidelity guide](https://jcm-sci.github.io/trade-study/dev/guide/fidelity/) for the bounded contract.
 
 Version 0.8.0 adds test-negative design calculations (exact conditional
 efficacy intervals, power and case requirements), rare-event planning (exact
@@ -313,7 +336,7 @@ directions; set its temperature in score units to control concentration.
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, code standards, and the PR workflow.
+See [CONTRIBUTING.md](https://github.com/jcm-sci/trade-study/blob/main/CONTRIBUTING.md) for setup, code standards, and the PR workflow.
 
 ```bash
 uv sync --extra dev
@@ -340,10 +363,10 @@ If you use this package in your research, please cite:
 The citation identifies the 0.9.0 archive. The badge uses the concept DOI,
 which resolves to the archive containing all package releases.
 
-See [CITATION.cff](CITATION.cff) for machine-readable metadata.
+See [CITATION.cff](https://github.com/jcm-sci/trade-study/blob/main/CITATION.cff) for machine-readable metadata.
 
 Security issues should be reported through the private process in
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](https://github.com/jcm-sci/trade-study/blob/main/SECURITY.md).
 
 ## License
 

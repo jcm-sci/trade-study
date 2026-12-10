@@ -57,6 +57,7 @@ jobs:
       - uses: astral-sh/setup-uv@v4
         with:
           enable-cache: true
+          cache-dependency-glob: 'source/pyproject.toml'
           python-version: '3.12'
       - name: Check source and publication
         working-directory: source
