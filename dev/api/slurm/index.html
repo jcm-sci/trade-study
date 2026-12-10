@@ -1,0 +1,3802 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/api/slurm/">
+      
+      
+        <link rel="prev" href="../runner/">
+      
+      
+        <link rel="next" href="../session/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Frozen Slurm Launch Plans - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frozen-slurm-launch-plans" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frozen Slurm Launch Plans
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/model-to-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Worked studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision comparison and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision comparison and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.slurm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        slurm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="slurm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.FrozenCheckout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrozenCheckout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FrozenCheckout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.FrozenCheckout.verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmResources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmResources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmResources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmResources.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmTask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmTask
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmTask">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmTask.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmPlan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmPlan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan.run_local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan.submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        submit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.freeze_checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        freeze_checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.prepare_slurm_plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare_slurm_plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.slurm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        slurm
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="slurm">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.FrozenCheckout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrozenCheckout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FrozenCheckout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.FrozenCheckout.verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmResources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmResources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmResources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmResources.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmTask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmTask
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmTask">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmTask.__post_init__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __post_init__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SlurmPlan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SlurmPlan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan.run_local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_local
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.SlurmPlan.submit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        submit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.freeze_checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        freeze_checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.slurm.prepare_slurm_plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare_slurm_plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="frozen-slurm-launch-plans">Frozen Slurm launch plans<a class="headerlink" href="#frozen-slurm-launch-plans" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="trade_study.slurm" class="doc doc-heading">
+            <code>trade_study.slurm</code>
+
+
+<a href="#trade_study.slurm" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Frozen Python task submission and node packing for existing study runners.</p>
+<p>Adapted from the FLU_USA, denv-ade-v2 and mcvf frozen-worktree/packing scripts.
+Tasks are explicit Python argv lists; no live evaluators are pickled. Existing
+grid ledgers and adaptive journals remain responsible for within-task recovery.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="trade_study.slurm.FrozenCheckout" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">FrozenCheckout</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">commit</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.slurm.FrozenCheckout" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A detached checkout's location and full commit identity.</p>
+<p>Construction alone does not verify files. <code>verify</code> checks the current
+commit and tracked worktree/index before submission and each task boundary.
+Keep data, logs, virtual environments and outputs outside the tracked tree.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="trade_study.slurm.FrozenCheckout.verify" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">verify</span><span class="p">()</span></code>
+
+<a href="#trade_study.slurm.FrozenCheckout.verify" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Refuse a moved commit or modified tracked source/index.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The current commit or tracked source differs.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-94">94</a></span>
+<span class="normal"><a href="#trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-95">95</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-79" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-79"></a><span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-80" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-80"></a><span class="w">    </span><span class="sd">"""Refuse a moved commit or modified tracked source/index.</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-81" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-81"></a>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-82" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-82"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-83" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-83"></a><span class="sd">        ValueError: The current commit or tracked source differs.</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-84" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-84"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-85" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-85"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[0-9a-f]</span><span class="si">{40}</span><span class="s2">|[0-9a-f]</span><span class="si">{64}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">commit</span><span class="p">):</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-86" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-86"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"A frozen checkout requires a full commit hash"</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-87" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-87"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-88" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-88"></a>    <span class="k">if</span> <span class="n">_git</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rev-parse"</span><span class="p">,</span> <span class="s2">"--abbrev-ref"</span><span class="p">,</span> <span class="s2">"HEAD"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"HEAD"</span><span class="p">:</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-89" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-89"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Frozen execution requires a detached worktree"</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-90" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-90"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-91" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-91"></a>    <span class="k">if</span> <span class="n">_git</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rev-parse"</span><span class="p">,</span> <span class="s2">"HEAD"</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">commit</span> <span class="ow">or</span> <span class="n">_git</span><span class="p">(</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-92" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-92"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"--porcelain"</span><span class="p">,</span> <span class="s2">"--untracked-files=no"</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-93" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-93"></a>    <span class="p">):</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-94" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-94"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Frozen checkout commit or tracked source/index mismatch"</span>
+<a id="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-95" name="trade_study.slurm.FrozenCheckout.verify--source--__codelineno-0-95"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="trade_study.slurm.SlurmResources" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">SlurmResources</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cpus_per_task</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">time_limit</span><span class="o">=</span><span class="s1">'01:00:00'</span><span class="p">,</span> <span class="n">memory</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">partition</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">account</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.slurm.SlurmResources" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One node's CPU packing and site-specific submission choices.</p>
+<p><code>width * cpus_per_task</code> CPUs are requested in one allocation. Child tasks
+share that allocation's CPU set; no per-child CPU affinity is imposed.
+Memory and wall time apply to the whole allocation, rather than each child.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resource</span> <span class="o">=</span> <span class="n">SlurmResources</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">cpus_per_task</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">resource</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="n">resource</span><span class="o">.</span><span class="n">cpus_per_task</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">8</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="trade_study.slurm.SlurmResources.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
+
+<a href="#trade_study.slurm.SlurmResources.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Reject invalid packing sizes and malformed resource tokens.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Counts are not positive integers or a token is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163">163</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148"></a><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149"></a><span class="w">    </span><span class="sd">"""Reject invalid packing sizes and malformed resource tokens.</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150"></a>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152"></a><span class="sd">        ValueError: Counts are not positive integers or a token is invalid.</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155"></a>        <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">1</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156"></a>        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpus_per_task</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157"></a>    <span class="p">):</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm width and CPUs per task must be positive integers"</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160"></a>    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_limit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">partition</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">account</span><span class="p">):</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9_.:+/-]+"</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm resource values must be nonempty single tokens"</span>
+<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="trade_study.slurm.SlurmTask" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">SlurmTask</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="p">())</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.slurm.SlurmTask" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One Python argv vector and optional declared output files.</p>
+<p>Output paths are absolute and outside the frozen checkout. Completion
+receipts hash these files. Missing files cause reevaluation; changed content
+is refused. Without declared outputs, a receipt attests successful exit only.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="trade_study.slurm.SlurmTask.__post_init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
+
+<a href="#trade_study.slurm.SlurmTask.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Validate immutable task arguments and explicit output locations.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Arguments or output paths do not meet the task contract.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217">217</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198"></a><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199"></a><span class="w">    </span><span class="sd">"""Validate immutable task arguments and explicit output locations.</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200"></a>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202"></a><span class="sd">        ValueError: Arguments or output paths do not meet the task contract.</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205"></a>        <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outputs</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208"></a>        <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209"></a>            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">arg</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\0</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">arg</span> <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210"></a>        <span class="p">)</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211"></a>        <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212"></a>            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213"></a>            <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">outputs</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214"></a>        <span class="p">)</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215"></a>    <span class="p">):</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Use immutable Python argv and absolute declared output paths"</span>
+<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="trade_study.slurm.SlurmPlan" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">SlurmPlan</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">identity</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.slurm.SlurmPlan" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A reviewed launch manifest and its independently retained content identity.</p>
+<p><code>submit</code> explicitly launches a batch job. <code>run_local</code> exercises packing
+without a scheduler. Both refuse changed source/runtime and reuse only task
+completions matching this exact plan. Keep the output directory unchanged.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="trade_study.slurm.SlurmPlan.run_local" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run_local</span><span class="p">()</span></code>
+
+<a href="#trade_study.slurm.SlurmPlan.run_local" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run the same guarded pack locally, propagating any child failure.</p>
+<p>Native child failures raise <code>subprocess.CalledProcessError</code>.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Plan, launcher, source or runtime differs.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-468">468</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-455" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-455"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_local</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-456" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-456"></a><span class="w">    </span><span class="sd">"""Run the same guarded pack locally, propagating any child failure.</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-457" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-457"></a>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-458" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-458"></a><span class="sd">    Native child failures raise ``subprocess.CalledProcessError``.</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-459" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-459"></a>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-460" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-460"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-461" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-461"></a><span class="sd">        ValueError: Plan, launcher, source or runtime differs.</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-462" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-462"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-463" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-463"></a>    <span class="n">plan</span> <span class="o">=</span> <span class="n">_read_plan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">identity</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-464" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-464"></a>    <span class="n">launcher</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"launcher.py"</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-465" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-465"></a>    <span class="k">if</span> <span class="n">_hash</span><span class="p">(</span><span class="n">launcher</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span> <span class="o">!=</span> <span class="n">plan</span><span class="p">[</span><span class="s2">"launcher_digest"</span><span class="p">]:</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-466" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-466"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm launcher integrity mismatch"</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-467" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-467"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-468" name="trade_study.slurm.SlurmPlan.run_local--source--__codelineno-0-468"></a>    <span class="n">_capture</span><span class="p">([</span><span class="n">plan</span><span class="p">[</span><span class="s2">"python"</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">launcher</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">identity</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="trade_study.slurm.SlurmPlan.submit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">submit</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="p">())</span></code>
+
+<a href="#trade_study.slurm.SlurmPlan.submit" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Submit one packed job, checking finished dependencies before afterok.</p>
+<p>Scheduler errors propagate as <code>subprocess.CalledProcessError</code>; failed
+submission commands are not silently retried.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>after</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Numeric job IDs on the connected Slurm cluster. Active jobs
+become afterok dependencies; confirmed successful jobs are omitted.</p>
+              </div>
+            </td>
+            <td>
+                  <code>()</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Native parsable sbatch job reference, retaining any cluster suffix.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Plan/source/runtime or dependency status is incompatible.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-471">471</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-472">472</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-473">473</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-479">479</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-480">480</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-481">481</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-482">482</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-483">483</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-484">484</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-485">485</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-486">486</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-487">487</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-491">491</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-492">492</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-493">493</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-494">494</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-495">495</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-496">496</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-497">497</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-498">498</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-499">499</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-500">500</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-501">501</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-502">502</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-503">503</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-504">504</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-505">505</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-506">506</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-507">507</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-508">508</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-509">509</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-510">510</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-511">511</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-516">516</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-517">517</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-518">518</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-530">530</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-531">531</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-532">532</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-533">533</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-534">534</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-535">535</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-536">536</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-537">537</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-538">538</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-539">539</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-540">540</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-541">541</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-542">542</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-543">543</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-544">544</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-545">545</a></span>
+<span class="normal"><a href="#trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-546">546</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-470" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-470"></a><span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">after</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">())</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-471" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-471"></a><span class="w">    </span><span class="sd">"""Submit one packed job, checking finished dependencies before afterok.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-472" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-472"></a>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-473" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-473"></a><span class="sd">    Scheduler errors propagate as ``subprocess.CalledProcessError``; failed</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-474" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-474"></a><span class="sd">    submission commands are not silently retried.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-475" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-475"></a>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-476" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-476"></a><span class="sd">    Args:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-477" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-477"></a><span class="sd">        after: Numeric job IDs on the connected Slurm cluster. Active jobs</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-478" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-478"></a><span class="sd">            become afterok dependencies; confirmed successful jobs are omitted.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-479" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-479"></a>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-480" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-480"></a><span class="sd">    Returns:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-481" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-481"></a><span class="sd">        Native parsable sbatch job reference, retaining any cluster suffix.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-482" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-482"></a>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-483" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-483"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-484" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-484"></a><span class="sd">        ValueError: Plan/source/runtime or dependency status is incompatible.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-485" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-485"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-486" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-486"></a>    <span class="n">plan</span> <span class="o">=</span> <span class="n">_read_plan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">identity</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-487" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-487"></a>    <span class="n">checkout</span> <span class="o">=</span> <span class="n">_verify_plan</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-488" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-488"></a>    <span class="n">launcher</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"launcher.py"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-489" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-489"></a>    <span class="k">if</span> <span class="n">_hash</span><span class="p">(</span><span class="n">launcher</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span> <span class="o">!=</span> <span class="n">plan</span><span class="p">[</span><span class="s2">"launcher_digest"</span><span class="p">]:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-490" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-490"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm launcher integrity mismatch"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-491" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-491"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-492" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-492"></a>    <span class="c1"># The fixed bootstrap checks copied code before executing it. Job args</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-493" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-493"></a>    <span class="c1"># are shell-quoted only here; all task commands themselves use argv.</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-494" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-494"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">shlex</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-495" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-495"></a>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-496" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-496"></a>    <span class="n">bootstrap</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-497" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-497"></a>        <span class="s2">"import hashlib,pathlib,runpy,sys; "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-498" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-498"></a>        <span class="s2">"source=pathlib.Path(sys.argv.pop(1)); expected=sys.argv.pop(1); "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-499" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-499"></a>        <span class="s2">"actual=hashlib.sha256(source.read_bytes()).hexdigest(); "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-500" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-500"></a>        <span class="s2">"sys.exit('Slurm launcher integrity mismatch') "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-501" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-501"></a>        <span class="s2">"if actual!=expected else None; "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-502" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-502"></a>        <span class="s2">"sys.argv[0]=str(source); runpy.run_path(str(source),run_name='__main__')"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-503" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-503"></a>    <span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-504" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-504"></a>    <span class="n">script</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-505" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-505"></a>        <span class="s2">"#!/bin/bash</span><span class="se">\n</span><span class="s2">set -euo pipefail</span><span class="se">\n</span><span class="s2">exec "</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-506" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-506"></a>        <span class="o">+</span> <span class="n">shlex</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-507" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-507"></a>            <span class="n">plan</span><span class="p">[</span><span class="s2">"python"</span><span class="p">],</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-508" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-508"></a>            <span class="s2">"-c"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-509" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-509"></a>            <span class="n">bootstrap</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-510" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-510"></a>            <span class="nb">str</span><span class="p">(</span><span class="n">launcher</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-511" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-511"></a>            <span class="n">plan</span><span class="p">[</span><span class="s2">"launcher_digest"</span><span class="p">],</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-512" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-512"></a>            <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-513" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-513"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">identity</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-514" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-514"></a>        <span class="p">])</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-515" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-515"></a>        <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-516" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-516"></a>    <span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-517" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-517"></a>    <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"batch.sh"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-518" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-518"></a>    <span class="n">_write_once</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">script</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-519" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-519"></a>    <span class="n">resource</span> <span class="o">=</span> <span class="n">SlurmResources</span><span class="p">(</span><span class="o">**</span><span class="n">plan</span><span class="p">[</span><span class="s2">"resources"</span><span class="p">])</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-520" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-520"></a>    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-521" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-521"></a>        <span class="n">_program</span><span class="p">(</span><span class="s2">"sbatch"</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-522" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-522"></a>        <span class="s2">"--parsable"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-523" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-523"></a>        <span class="s2">"--nodes=1"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-524" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-524"></a>        <span class="s2">"--ntasks=1"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-525" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-525"></a>        <span class="sa">f</span><span class="s2">"--cpus-per-task=</span><span class="si">{</span><span class="n">resource</span><span class="o">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">resource</span><span class="o">.</span><span class="n">cpus_per_task</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-526" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-526"></a>        <span class="sa">f</span><span class="s2">"--time=</span><span class="si">{</span><span class="n">resource</span><span class="o">.</span><span class="n">time_limit</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-527" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-527"></a>        <span class="sa">f</span><span class="s2">"--chdir=</span><span class="si">{</span><span class="n">checkout</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-528" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-528"></a>        <span class="sa">f</span><span class="s2">"--output=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s1">'slurm-%j.log'</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-529" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-529"></a>    <span class="p">]</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-530" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-530"></a>    <span class="k">for</span> <span class="n">flag</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-531" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-531"></a>        <span class="p">(</span><span class="s2">"mem"</span><span class="p">,</span> <span class="n">resource</span><span class="o">.</span><span class="n">memory</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-532" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-532"></a>        <span class="p">(</span><span class="s2">"partition"</span><span class="p">,</span> <span class="n">resource</span><span class="o">.</span><span class="n">partition</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-533" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-533"></a>        <span class="p">(</span><span class="s2">"account"</span><span class="p">,</span> <span class="n">resource</span><span class="o">.</span><span class="n">account</span><span class="p">),</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-534" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-534"></a>    <span class="p">):</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-535" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-535"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-536" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-536"></a>            <span class="n">args</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--</span><span class="si">{</span><span class="n">flag</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-537" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-537"></a>    <span class="n">pending</span> <span class="o">=</span> <span class="n">_dependencies</span><span class="p">(</span><span class="n">after</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-538" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-538"></a>    <span class="k">if</span> <span class="n">pending</span><span class="p">:</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-539" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-539"></a>        <span class="n">args</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"--dependency=afterok:"</span> <span class="o">+</span> <span class="s2">":"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pending</span><span class="p">))</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-540" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-540"></a>    <span class="n">submitted</span> <span class="o">=</span> <span class="n">_capture</span><span class="p">([</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">batch</span><span class="p">)])</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-541" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-541"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[0-9]+(?:;[A-Za-z0-9_.-]+)?"</span><span class="p">,</span> <span class="n">submitted</span><span class="p">):</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-542" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-542"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-543" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-543"></a>            <span class="s2">"Unexpected sbatch job reference; inspect the scheduler before retrying"</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-544" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-544"></a>        <span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-545" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-545"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-546" name="trade_study.slurm.SlurmPlan.submit--source--__codelineno-0-546"></a>    <span class="k">return</span> <span class="n">submitted</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.slurm.freeze_checkout" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">freeze_checkout</span><span class="p">(</span><span class="n">repository</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ref</span><span class="o">=</span><span class="s1">'HEAD'</span><span class="p">)</span></code>
+
+<a href="#trade_study.slurm.freeze_checkout" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create or reuse a detached worktree at an explicitly resolved commit.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>repository</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Existing local Git repository; no fetch or branch change occurs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>destination</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>New worktree location, or the same previously frozen checkout.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ref</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Commit or ref resolved once, before any job is submitted.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;HEAD&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FrozenCheckout(path, commit)
+
+  
+      dataclass
+   (trade_study.slurm.FrozenCheckout)" href="#trade_study.slurm.FrozenCheckout">FrozenCheckout</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Verified full-commit checkout. Queued jobs do not read the submitter's tree.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>Git errors propagate as <code>subprocess.CalledProcessError</code>; verification
+raises <code>ValueError</code> for a moved commit or changed tracked source.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#trade_study.slurm.freeze_checkout--source--__codelineno-0-124">124</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-98" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-98"></a><span class="k">def</span><span class="w"> </span><span class="nf">freeze_checkout</span><span class="p">(</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-99" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-99"></a>    <span class="n">repository</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">destination</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">ref</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"HEAD"</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-100" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-100"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FrozenCheckout</span><span class="p">:</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-101" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-101"></a><span class="w">    </span><span class="sd">"""Create or reuse a detached worktree at an explicitly resolved commit.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-102" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-102"></a>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-103" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-103"></a><span class="sd">    Args:</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-104" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-104"></a><span class="sd">        repository: Existing local Git repository; no fetch or branch change occurs.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-105" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-105"></a><span class="sd">        destination: New worktree location, or the same previously frozen checkout.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-106" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-106"></a><span class="sd">        ref: Commit or ref resolved once, before any job is submitted.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-107" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-107"></a>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-108" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-108"></a><span class="sd">    Returns:</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-109" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-109"></a><span class="sd">        Verified full-commit checkout. Queued jobs do not read the submitter's tree.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-110" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-110"></a>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-111" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-111"></a><span class="sd">    Git errors propagate as ``subprocess.CalledProcessError``; verification</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-112" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-112"></a><span class="sd">    raises ``ValueError`` for a moved commit or changed tracked source.</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-113" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-113"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-114" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-114"></a>    <span class="n">repository</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">repository</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-115" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-115"></a>    <span class="n">destination</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-116" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-116"></a>    <span class="n">commit</span> <span class="o">=</span> <span class="n">_git</span><span class="p">(</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-117" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-117"></a>        <span class="n">repository</span><span class="p">,</span> <span class="s2">"rev-parse"</span><span class="p">,</span> <span class="s2">"--verify"</span><span class="p">,</span> <span class="s2">"--end-of-options"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ref</span><span class="si">}</span><span class="s2">^</span><span class="se">{{</span><span class="s2">commit</span><span class="se">}}</span><span class="s2">"</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-118" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-118"></a>    <span class="p">)</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-119" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-119"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">destination</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-120" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-120"></a>        <span class="n">destination</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-121" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-121"></a>        <span class="n">_git</span><span class="p">(</span><span class="n">repository</span><span class="p">,</span> <span class="s2">"worktree"</span><span class="p">,</span> <span class="s2">"add"</span><span class="p">,</span> <span class="s2">"--detach"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">destination</span><span class="p">),</span> <span class="n">commit</span><span class="p">)</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-122" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-122"></a>    <span class="n">frozen</span> <span class="o">=</span> <span class="n">FrozenCheckout</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">commit</span><span class="p">)</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-123" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-123"></a>    <span class="n">frozen</span><span class="o">.</span><span class="n">verify</span><span class="p">()</span>
+<a id="trade_study.slurm.freeze_checkout--source--__codelineno-0-124" name="trade_study.slurm.freeze_checkout--source--__codelineno-0-124"></a>    <span class="k">return</span> <span class="n">frozen</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.slurm.prepare_slurm_plan" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">prepare_slurm_plan</span><span class="p">(</span><span class="n">checkout</span><span class="p">,</span> <span class="n">tasks</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">directory</span><span class="p">,</span> <span class="n">revision</span><span class="p">,</span> <span class="n">imports</span><span class="p">,</span> <span class="n">python</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#trade_study.slurm.prepare_slurm_plan" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Freeze explicit Python task argv, runtime, code and external-data revision.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>checkout</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FrozenCheckout(path, commit)
+
+  
+      dataclass
+   (trade_study.slurm.FrozenCheckout)" href="#trade_study.slurm.FrozenCheckout">FrozenCheckout</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Detached worktree created by <code>freeze_checkout</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>tasks</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="SlurmTask(args, outputs=())
+
+  
+      dataclass
+   (trade_study.slurm.SlurmTask)" href="#trade_study.slurm.SlurmTask">SlurmTask</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ordered tasks, e.g. <code>SlurmTask(('-m', 'project.run', '0'))</code>.
+The selected interpreter is prepended; strings are not shell programs.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>directory</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Plan/log/completion directory outside the frozen source tree.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>revision</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nonempty caller-managed identity for external data, configuration
+and environment behavior not captured by commits/package versions.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>imports</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Project modules whose tracked import origins must be in the frozen
+checkout; at least one guard is required.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>python</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="pathlib.Path">Path</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Exact shared interpreter path, preserving virtualenv symlinks.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="sys.executable">executable</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>resources</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SlurmResources(width=1, cpus_per_task=1, time_limit='01:00:00', memory=None, partition=None, account=None)
+
+  
+      dataclass
+   (trade_study.slurm.SlurmResources)" href="#trade_study.slurm.SlurmResources">SlurmResources</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Single-node CPU packing and site-specific Slurm choices.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SlurmPlan(path, identity)
+
+  
+      dataclass
+   (trade_study.slurm.SlurmPlan)" href="#trade_study.slurm.SlurmPlan">SlurmPlan</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Immutable plan that can be reviewed, run locally, or explicitly submitted.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Commands, revision, imports, source, runtime or reuse are invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-363">363</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-292" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-292"></a><span class="k">def</span><span class="w"> </span><span class="nf">prepare_slurm_plan</span><span class="p">(</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-293" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-293"></a>    <span class="n">checkout</span><span class="p">:</span> <span class="n">FrozenCheckout</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-294" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-294"></a>    <span class="n">tasks</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">SlurmTask</span><span class="p">],</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-295" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-295"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-296" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-296"></a>    <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-297" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-297"></a>    <span class="n">revision</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-298" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-298"></a>    <span class="n">imports</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-299" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-299"></a>    <span class="n">python</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-300" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-300"></a>    <span class="n">resources</span><span class="p">:</span> <span class="n">SlurmResources</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-301" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-301"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SlurmPlan</span><span class="p">:</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-302" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-302"></a><span class="w">    </span><span class="sd">"""Freeze explicit Python task argv, runtime, code and external-data revision.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-303" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-303"></a>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-304" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-304"></a><span class="sd">    Args:</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-305" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-305"></a><span class="sd">        checkout: Detached worktree created by ``freeze_checkout``.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-306" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-306"></a><span class="sd">        tasks: Ordered tasks, e.g. ``SlurmTask(('-m', 'project.run', '0'))``.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-307" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-307"></a><span class="sd">            The selected interpreter is prepended; strings are not shell programs.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-308" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-308"></a><span class="sd">        directory: Plan/log/completion directory outside the frozen source tree.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-309" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-309"></a><span class="sd">        revision: Nonempty caller-managed identity for external data, configuration</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-310" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-310"></a><span class="sd">            and environment behavior not captured by commits/package versions.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-311" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-311"></a><span class="sd">        imports: Project modules whose tracked import origins must be in the frozen</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-312" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-312"></a><span class="sd">            checkout; at least one guard is required.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-313" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-313"></a><span class="sd">        python: Exact shared interpreter path, preserving virtualenv symlinks.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-314" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-314"></a><span class="sd">        resources: Single-node CPU packing and site-specific Slurm choices.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-315" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-315"></a>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-316" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-316"></a><span class="sd">    Returns:</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-317" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-317"></a><span class="sd">        Immutable plan that can be reviewed, run locally, or explicitly submitted.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-318" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-318"></a>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-319" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-319"></a><span class="sd">    Raises:</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-320" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-320"></a><span class="sd">        ValueError: Commands, revision, imports, source, runtime or reuse are invalid.</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-321" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-321"></a><span class="sd">    """</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-322" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-322"></a>    <span class="n">checkout</span> <span class="o">=</span> <span class="n">FrozenCheckout</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">resolve</span><span class="p">(),</span> <span class="n">checkout</span><span class="o">.</span><span class="n">commit</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-323" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-323"></a>    <span class="n">checkout</span><span class="o">.</span><span class="n">verify</span><span class="p">()</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-324" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-324"></a>    <span class="n">directory</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-325" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-325"></a>    <span class="n">python</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">python</span><span class="p">)</span><span class="o">.</span><span class="n">absolute</span><span class="p">())</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-326" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-326"></a>    <span class="k">if</span> <span class="n">directory</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">revision</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">imports</span><span class="p">:</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-327" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-327"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Use external outputs, a nonempty revision and project import guards"</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-328" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-328"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-329" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-329"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">tasks</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">SlurmTask</span><span class="p">)</span> <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">):</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-330" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-330"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Tasks require explicit SlurmTask Python argv records"</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-331" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-331"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-332" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-332"></a>    <span class="n">outputs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span> <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">outputs</span><span class="p">]</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-333" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-333"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">outputs</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-334" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-334"></a>        <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">is_relative_to</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-335" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-335"></a>        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">outputs</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-336" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-336"></a>    <span class="p">):</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-337" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-337"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Declared outputs must be distinct files outside source and plan"</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-338" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-338"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-339" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-339"></a>    <span class="n">imports</span> <span class="o">=</span> <span class="n">_task_sources</span><span class="p">(</span><span class="n">checkout</span><span class="p">,</span> <span class="n">tasks</span><span class="p">,</span> <span class="n">imports</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-340" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-340"></a>    <span class="n">runtime</span> <span class="o">=</span> <span class="n">_runtime</span><span class="p">(</span><span class="n">python</span><span class="p">,</span> <span class="n">checkout</span><span class="p">,</span> <span class="n">imports</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-341" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-341"></a>    <span class="n">launcher</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-342" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-342"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-343" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-343"></a>        <span class="s2">"schema"</span><span class="p">:</span> <span class="s2">"trade-study-slurm-v1"</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-344" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-344"></a>        <span class="s2">"checkout"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">path</span><span class="p">),</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-345" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-345"></a>        <span class="s2">"commit"</span><span class="p">:</span> <span class="n">checkout</span><span class="o">.</span><span class="n">commit</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-346" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-346"></a>        <span class="s2">"python"</span><span class="p">:</span> <span class="n">python</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-347" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-347"></a>        <span class="s2">"tasks"</span><span class="p">:</span> <span class="p">[</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-348" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-348"></a>            <span class="p">{</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-349" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-349"></a>                <span class="s2">"args"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">args</span><span class="p">),</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-350" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-350"></a>                <span class="s2">"outputs"</span><span class="p">:</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">outputs</span><span class="p">],</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-351" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-351"></a>            <span class="p">}</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-352" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-352"></a>            <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">tasks</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-353" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-353"></a>        <span class="p">],</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-354" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-354"></a>        <span class="s2">"imports"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">imports</span><span class="p">),</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-355" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-355"></a>        <span class="s2">"revision"</span><span class="p">:</span> <span class="n">revision</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-356" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-356"></a>        <span class="s2">"resources"</span><span class="p">:</span> <span class="n">asdict</span><span class="p">(</span><span class="n">resources</span> <span class="ow">or</span> <span class="n">SlurmResources</span><span class="p">()),</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-357" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-357"></a>        <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">runtime</span><span class="p">,</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-358" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-358"></a>        <span class="s2">"launcher_digest"</span><span class="p">:</span> <span class="n">_hash</span><span class="p">(</span><span class="n">launcher</span><span class="p">),</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-359" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-359"></a>    <span class="p">}</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-360" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-360"></a>    <span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-361" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-361"></a>    <span class="n">_write_once</span><span class="p">(</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"launcher.py"</span><span class="p">,</span> <span class="n">launcher</span><span class="p">)</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-362" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-362"></a>    <span class="n">_write_once</span><span class="p">(</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"plan.json"</span><span class="p">,</span> <span class="n">_json</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+<a id="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-363" name="trade_study.slurm.prepare_slurm_plan--source--__codelineno-0-363"></a>    <span class="k">return</span> <span class="n">SlurmPlan</span><span class="p">(</span><span class="n">directory</span> <span class="o">/</span> <span class="s2">"plan.json"</span><span class="p">,</span> <span class="n">_hash</span><span class="p">(</span><span class="n">_json</span><span class="p">(</span><span class="n">payload</span><span class="p">)))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

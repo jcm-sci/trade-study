@@ -1,0 +1,2972 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/api/confusion/">
+      
+      
+        <link rel="prev" href="../misclassification/">
+      
+      
+        <link rel="next" href="../information/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Confusion Tables - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#confusion-tables" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Confusion Tables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/model-to-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Worked studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision comparison and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision comparison and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConfusionTable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ConfusionTable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable.cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable.row_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        row_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.confusion_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confusion_table
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConfusionTable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ConfusionTable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable.cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cell
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ConfusionTable.row_total" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        row_total
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.confusion_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confusion_table
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="confusion-tables">Confusion Tables<a class="headerlink" href="#confusion-tables" title="Permanent link">&para;</a></h1>
+<p>A replicated recovery or discrimination study generates independent cohorts
+from each candidate structure and reads every cohort with a prespecified rule,
+for example "favour A", "favour B", "indistinguishable" or "failed".
+<code>confusion_table</code> tabulates the verdicts by generating structure and gives a
+fixed-sample <a href="../proportions/">proportion interval</a> for every cell, so the
+probability of the right verdict is reported beside the wrong-structure and
+no-verdict rates.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">table</span> <span class="o">=</span> <span class="n">confusion_table</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"failed"</span><span class="p">],</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                        <span class="n">adjustment</span><span class="o">=</span><span class="s2">"bonferroni"</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">table</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)</span>   <span class="c1"># probability of favouring A when A generated the cohort</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">table</span><span class="o">.</span><span class="n">row_total</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span>   <span class="c1"># cohorts generated from A, failed trials included</span>
+</code></pre></div>
+<p>Every cohort is in a declared row and column: undeclared labels raise, a
+declared row without a cohort raises, and a failed trial is a column of its
+own, never a dropped cohort. The intervals assume independent cohorts and a
+prespecified number per row; the caller establishes both. Without
+<code>adjustment</code> each interval is marginal; <code>adjustment="bonferroni"</code> uses level
+<code>1 - (1 - confidence) / len(columns)</code> so that the statements about the columns of
+one row hold simultaneously at approximately the nominal level (Wilson coverage is
+approximate, and different rows are separate statements that are not adjusted).
+Labels that compare equal (<code>1</code>, <code>True</code>, <code>1.0</code>) are one label. <code>power_curve</code> reads one 0/1 indicator per
+design; the confusion table reports all verdicts of a design together.</p>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.ConfusionTable" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">ConfusionTable</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">family_confidence</span><span class="p">,</span> <span class="n">adjustment</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.ConfusionTable" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Counts and row-wise proportion intervals of verdicts by truth.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.rows">rows</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="collections.abc.Hashable">Hashable</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Row labels (the truth), in the order declared by the caller.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.columns">columns</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="collections.abc.Hashable">Hashable</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Column labels (the verdicts), in declared order.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.counts">counts</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="tuple">tuple</span>[<span title="int">int</span>, ...], ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>counts[i][j]</code> is the number of cohorts of row <code>i</code> with
+verdict <code>j</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.intervals">intervals</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="trade_study.ProportionInterval(k, n, estimate, low, high, confidence, method)
+
+  
+      dataclass
+   (trade_study.proportions.ProportionInterval)" href="../proportions/#trade_study.ProportionInterval">ProportionInterval</a>, ...], ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>intervals[i][j]</code> is the fixed-sample interval for the
+probability of verdict <code>j</code> given row <code>i</code>; its <code>n</code> is the
+row total.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.confidence">confidence</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided level of each reported interval (after any
+adjustment).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.family_confidence">family_confidence</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nominal simultaneous level across the columns of a
+row (approximate for Wilson intervals); equals <code>confidence</code>
+when <code>adjustment</code> is <code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.adjustment">adjustment</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>None</code> (marginal intervals) or <code>"bonferroni"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ConfusionTable.method">method</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Interval method passed to <code>proportion_interval</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.ConfusionTable.cell" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">cell</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span></code>
+
+<a href="#trade_study.ConfusionTable.cell" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Interval for the probability of <code>column</code> given <code>row</code>.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ProportionInterval(k, n, estimate, low, high, confidence, method)
+
+  
+      dataclass
+   (trade_study.proportions.ProportionInterval)" href="../proportions/#trade_study.ProportionInterval">ProportionInterval</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The fixed-sample interval of that cell.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/confusion.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.cell--source--__codelineno-0-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.ConfusionTable.cell--source--__codelineno-0-55" name="trade_study.ConfusionTable.cell--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">cell</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">:</span> <span class="n">Hashable</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="n">Hashable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProportionInterval</span><span class="p">:</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-56" name="trade_study.ConfusionTable.cell--source--__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""Interval for the probability of ``column`` given ``row``.</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-57" name="trade_study.ConfusionTable.cell--source--__codelineno-0-57"></a>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-58" name="trade_study.ConfusionTable.cell--source--__codelineno-0-58"></a><span class="sd">    Returns:</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-59" name="trade_study.ConfusionTable.cell--source--__codelineno-0-59"></a><span class="sd">        The fixed-sample interval of that cell.</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-60" name="trade_study.ConfusionTable.cell--source--__codelineno-0-60"></a><span class="sd">    """</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-61" name="trade_study.ConfusionTable.cell--source--__codelineno-0-61"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">intervals</span><span class="p">[</span><span class="n">_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="s2">"row"</span><span class="p">)][</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-62" name="trade_study.ConfusionTable.cell--source--__codelineno-0-62"></a>        <span class="n">_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="s2">"column"</span><span class="p">)</span>
+<a id="trade_study.ConfusionTable.cell--source--__codelineno-0-63" name="trade_study.ConfusionTable.cell--source--__codelineno-0-63"></a>    <span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.ConfusionTable.row_total" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">row_total</span><span class="p">(</span><span class="n">row</span><span class="p">)</span></code>
+
+<a href="#trade_study.ConfusionTable.row_total" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Number of cohorts of <code>row</code>, including failed trials.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The row total.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/confusion.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#trade_study.ConfusionTable.row_total--source--__codelineno-0-71">71</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-65" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-65"></a><span class="k">def</span><span class="w"> </span><span class="nf">row_total</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">:</span> <span class="n">Hashable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-66" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-66"></a><span class="w">    </span><span class="sd">"""Number of cohorts of ``row``, including failed trials.</span>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-67" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-67"></a>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-68" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-68"></a><span class="sd">    Returns:</span>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-69" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-69"></a><span class="sd">        The row total.</span>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-70" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-70"></a><span class="sd">    """</span>
+<a id="trade_study.ConfusionTable.row_total--source--__codelineno-0-71" name="trade_study.ConfusionTable.row_total--source--__codelineno-0-71"></a>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="p">[</span><span class="n">_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="s2">"row"</span><span class="p">)])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.confusion_table" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">confusion_table</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'wilson'</span><span class="p">,</span> <span class="n">adjustment</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#trade_study.confusion_table" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Tabulate one verdict per independent cohort against its truth.</p>
+<p>Each position of <code>truth</code> and <code>verdict</code> is one independent cohort.
+Every label must be declared in <code>rows</code> or <code>columns</code> and every declared
+row must have at least one cohort, so no cohort is dropped and a failed
+trial is a column of its own. Each cell interval is a fixed-sample
+interval for independent cohorts of a prespecified number per row; the
+caller establishes the independence and the number (see
+<code>proportion_interval</code>). With <code>adjustment="bonferroni"</code> the intervals of
+a row use level <code>1 - (1 - confidence) / len(columns)</code>, so that the
+statements about the columns of one row hold simultaneously at
+approximately the nominal level (Wilson coverage is approximate; the
+rows are separate statements and are not adjusted). Labels that compare
+equal (<code>1</code>, <code>True</code> and <code>1.0</code>) are the same label.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>truth</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Hashable">Hashable</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Generating label of each cohort.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>verdict</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Hashable">Hashable</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Verdict label of each cohort, aligned with <code>truth</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>rows</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Hashable">Hashable</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Declared truth labels.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>columns</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Hashable">Hashable</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Declared verdict labels, including a failure label if the
+study can fail.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided family level in (0, 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"wilson"</code> or <code>"clopper-pearson"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;wilson&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>adjustment</code>
+            </td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;bonferroni&#39;] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>None</code> for marginal intervals or <code>"bonferroni"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ConfusionTable(rows, columns, counts, intervals, confidence, family_confidence, adjustment, method)
+
+  
+      dataclass
+   (trade_study.confusion.ConfusionTable)" href="#trade_study.ConfusionTable">ConfusionTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The counts and the interval of every cell.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If lengths differ, labels are repeated or undeclared, a
+declared row has no cohort, or <code>adjustment</code> is unsupported.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="n">confusion_table</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>    <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span><span class="o">.</span><span class="n">counts</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">((2, 0, 1), (0, 1, 0))</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">estimate</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="go">0.6666666666666666</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/confusion.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#trade_study.confusion_table--source--__codelineno-0-205">205</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.confusion_table--source--__codelineno-0-101" name="trade_study.confusion_table--source--__codelineno-0-101"></a><span class="k">def</span><span class="w"> </span><span class="nf">confusion_table</span><span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-102" name="trade_study.confusion_table--source--__codelineno-0-102"></a>    <span class="n">truth</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-103" name="trade_study.confusion_table--source--__codelineno-0-103"></a>    <span class="n">verdict</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-104" name="trade_study.confusion_table--source--__codelineno-0-104"></a>    <span class="n">rows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-105" name="trade_study.confusion_table--source--__codelineno-0-105"></a>    <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Hashable</span><span class="p">],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-106" name="trade_study.confusion_table--source--__codelineno-0-106"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-107" name="trade_study.confusion_table--source--__codelineno-0-107"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-108" name="trade_study.confusion_table--source--__codelineno-0-108"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"wilson"</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-109" name="trade_study.confusion_table--source--__codelineno-0-109"></a>    <span class="n">adjustment</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"bonferroni"</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-110" name="trade_study.confusion_table--source--__codelineno-0-110"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfusionTable</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-111" name="trade_study.confusion_table--source--__codelineno-0-111"></a><span class="w">    </span><span class="sd">"""Tabulate one verdict per independent cohort against its truth.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-112" name="trade_study.confusion_table--source--__codelineno-0-112"></a>
+<a id="trade_study.confusion_table--source--__codelineno-0-113" name="trade_study.confusion_table--source--__codelineno-0-113"></a><span class="sd">    Each position of ``truth`` and ``verdict`` is one independent cohort.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-114" name="trade_study.confusion_table--source--__codelineno-0-114"></a><span class="sd">    Every label must be declared in ``rows`` or ``columns`` and every declared</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-115" name="trade_study.confusion_table--source--__codelineno-0-115"></a><span class="sd">    row must have at least one cohort, so no cohort is dropped and a failed</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-116" name="trade_study.confusion_table--source--__codelineno-0-116"></a><span class="sd">    trial is a column of its own. Each cell interval is a fixed-sample</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-117" name="trade_study.confusion_table--source--__codelineno-0-117"></a><span class="sd">    interval for independent cohorts of a prespecified number per row; the</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-118" name="trade_study.confusion_table--source--__codelineno-0-118"></a><span class="sd">    caller establishes the independence and the number (see</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-119" name="trade_study.confusion_table--source--__codelineno-0-119"></a><span class="sd">    ``proportion_interval``). With ``adjustment="bonferroni"`` the intervals of</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-120" name="trade_study.confusion_table--source--__codelineno-0-120"></a><span class="sd">    a row use level ``1 - (1 - confidence) / len(columns)``, so that the</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-121" name="trade_study.confusion_table--source--__codelineno-0-121"></a><span class="sd">    statements about the columns of one row hold simultaneously at</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-122" name="trade_study.confusion_table--source--__codelineno-0-122"></a><span class="sd">    approximately the nominal level (Wilson coverage is approximate; the</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-123" name="trade_study.confusion_table--source--__codelineno-0-123"></a><span class="sd">    rows are separate statements and are not adjusted). Labels that compare</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-124" name="trade_study.confusion_table--source--__codelineno-0-124"></a><span class="sd">    equal (``1``, ``True`` and ``1.0``) are the same label.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-125" name="trade_study.confusion_table--source--__codelineno-0-125"></a>
+<a id="trade_study.confusion_table--source--__codelineno-0-126" name="trade_study.confusion_table--source--__codelineno-0-126"></a><span class="sd">    Args:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-127" name="trade_study.confusion_table--source--__codelineno-0-127"></a><span class="sd">        truth: Generating label of each cohort.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-128" name="trade_study.confusion_table--source--__codelineno-0-128"></a><span class="sd">        verdict: Verdict label of each cohort, aligned with ``truth``.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-129" name="trade_study.confusion_table--source--__codelineno-0-129"></a><span class="sd">        rows: Declared truth labels.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-130" name="trade_study.confusion_table--source--__codelineno-0-130"></a><span class="sd">        columns: Declared verdict labels, including a failure label if the</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-131" name="trade_study.confusion_table--source--__codelineno-0-131"></a><span class="sd">            study can fail.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-132" name="trade_study.confusion_table--source--__codelineno-0-132"></a><span class="sd">        confidence: Two-sided family level in (0, 1).</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-133" name="trade_study.confusion_table--source--__codelineno-0-133"></a><span class="sd">        method: ``"wilson"`` or ``"clopper-pearson"``.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-134" name="trade_study.confusion_table--source--__codelineno-0-134"></a><span class="sd">        adjustment: ``None`` for marginal intervals or ``"bonferroni"``.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-135" name="trade_study.confusion_table--source--__codelineno-0-135"></a>
+<a id="trade_study.confusion_table--source--__codelineno-0-136" name="trade_study.confusion_table--source--__codelineno-0-136"></a><span class="sd">    Returns:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-137" name="trade_study.confusion_table--source--__codelineno-0-137"></a><span class="sd">        The counts and the interval of every cell.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-138" name="trade_study.confusion_table--source--__codelineno-0-138"></a>
+<a id="trade_study.confusion_table--source--__codelineno-0-139" name="trade_study.confusion_table--source--__codelineno-0-139"></a><span class="sd">    Raises:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-140" name="trade_study.confusion_table--source--__codelineno-0-140"></a><span class="sd">        ValueError: If lengths differ, labels are repeated or undeclared, a</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-141" name="trade_study.confusion_table--source--__codelineno-0-141"></a><span class="sd">            declared row has no cohort, or ``adjustment`` is unsupported.</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-142" name="trade_study.confusion_table--source--__codelineno-0-142"></a>
+<a id="trade_study.confusion_table--source--__codelineno-0-143" name="trade_study.confusion_table--source--__codelineno-0-143"></a><span class="sd">    Examples:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-144" name="trade_study.confusion_table--source--__codelineno-0-144"></a><span class="sd">        &gt;&gt;&gt; table = confusion_table(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-145" name="trade_study.confusion_table--source--__codelineno-0-145"></a><span class="sd">        ...     ["A", "A", "A", "B"],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-146" name="trade_study.confusion_table--source--__codelineno-0-146"></a><span class="sd">        ...     ["A", "A", "none", "B"],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-147" name="trade_study.confusion_table--source--__codelineno-0-147"></a><span class="sd">        ...     rows=["A", "B"],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-148" name="trade_study.confusion_table--source--__codelineno-0-148"></a><span class="sd">        ...     columns=["A", "B", "none"],</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-149" name="trade_study.confusion_table--source--__codelineno-0-149"></a><span class="sd">        ... )</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-150" name="trade_study.confusion_table--source--__codelineno-0-150"></a><span class="sd">        &gt;&gt;&gt; table.counts</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-151" name="trade_study.confusion_table--source--__codelineno-0-151"></a><span class="sd">        ((2, 0, 1), (0, 1, 0))</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-152" name="trade_study.confusion_table--source--__codelineno-0-152"></a><span class="sd">        &gt;&gt;&gt; table.cell("A", "A").estimate</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-153" name="trade_study.confusion_table--source--__codelineno-0-153"></a><span class="sd">        0.6666666666666666</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-154" name="trade_study.confusion_table--source--__codelineno-0-154"></a><span class="sd">    """</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-155" name="trade_study.confusion_table--source--__codelineno-0-155"></a>    <span class="k">if</span> <span class="n">adjustment</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ADJUSTMENTS</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-156" name="trade_study.confusion_table--source--__codelineno-0-156"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"adjustment must be one of </span><span class="si">{</span><span class="n">_ADJUSTMENTS</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-157" name="trade_study.confusion_table--source--__codelineno-0-157"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-158" name="trade_study.confusion_table--source--__codelineno-0-158"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">truth</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">verdict</span><span class="p">):</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-159" name="trade_study.confusion_table--source--__codelineno-0-159"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"truth and verdict must have the same length"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-160" name="trade_study.confusion_table--source--__codelineno-0-160"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-161" name="trade_study.confusion_table--source--__codelineno-0-161"></a>    <span class="n">row_labels</span> <span class="o">=</span> <span class="n">_unique</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-162" name="trade_study.confusion_table--source--__codelineno-0-162"></a>    <span class="n">column_labels</span> <span class="o">=</span> <span class="n">_unique</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="s2">"columns"</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-163" name="trade_study.confusion_table--source--__codelineno-0-163"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-164" name="trade_study.confusion_table--source--__codelineno-0-164"></a>        <span class="n">undeclared</span> <span class="o">=</span> <span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">truth</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">row_labels</span><span class="p">))</span> <span class="o">|</span> <span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-165" name="trade_study.confusion_table--source--__codelineno-0-165"></a>            <span class="nb">set</span><span class="p">(</span><span class="n">verdict</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">column_labels</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-166" name="trade_study.confusion_table--source--__codelineno-0-166"></a>        <span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-167" name="trade_study.confusion_table--source--__codelineno-0-167"></a>    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-168" name="trade_study.confusion_table--source--__codelineno-0-168"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"truth and verdict must contain hashable labels"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-169" name="trade_study.confusion_table--source--__codelineno-0-169"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-170" name="trade_study.confusion_table--source--__codelineno-0-170"></a>    <span class="k">if</span> <span class="n">undeclared</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-171" name="trade_study.confusion_table--source--__codelineno-0-171"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"labels not declared in rows or columns: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">undeclared</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-172" name="trade_study.confusion_table--source--__codelineno-0-172"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-173" name="trade_study.confusion_table--source--__codelineno-0-173"></a>    <span class="n">row_at</span> <span class="o">=</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">row_labels</span><span class="p">)}</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-174" name="trade_study.confusion_table--source--__codelineno-0-174"></a>    <span class="n">column_at</span> <span class="o">=</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">column_labels</span><span class="p">)}</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-175" name="trade_study.confusion_table--source--__codelineno-0-175"></a>    <span class="n">tally</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">column_labels</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">row_labels</span><span class="p">]</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-176" name="trade_study.confusion_table--source--__codelineno-0-176"></a>    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">verdict</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-177" name="trade_study.confusion_table--source--__codelineno-0-177"></a>        <span class="n">tally</span><span class="p">[</span><span class="n">row_at</span><span class="p">[</span><span class="n">t</span><span class="p">]][</span><span class="n">column_at</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-178" name="trade_study.confusion_table--source--__codelineno-0-178"></a>    <span class="n">empty</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-179" name="trade_study.confusion_table--source--__codelineno-0-179"></a>        <span class="n">row</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">counts</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row_labels</span><span class="p">,</span> <span class="n">tally</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-180" name="trade_study.confusion_table--source--__codelineno-0-180"></a>    <span class="p">]</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-181" name="trade_study.confusion_table--source--__codelineno-0-181"></a>    <span class="k">if</span> <span class="n">empty</span><span class="p">:</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-182" name="trade_study.confusion_table--source--__codelineno-0-182"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"declared rows without a cohort: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">empty</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-183" name="trade_study.confusion_table--source--__codelineno-0-183"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-184" name="trade_study.confusion_table--source--__codelineno-0-184"></a>    <span class="n">level</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-185" name="trade_study.confusion_table--source--__codelineno-0-185"></a>        <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">confidence</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">column_labels</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-186" name="trade_study.confusion_table--source--__codelineno-0-186"></a>        <span class="k">if</span> <span class="n">adjustment</span> <span class="o">==</span> <span class="s2">"bonferroni"</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-187" name="trade_study.confusion_table--source--__codelineno-0-187"></a>        <span class="k">else</span> <span class="n">confidence</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-188" name="trade_study.confusion_table--source--__codelineno-0-188"></a>    <span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-189" name="trade_study.confusion_table--source--__codelineno-0-189"></a>    <span class="n">intervals</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-190" name="trade_study.confusion_table--source--__codelineno-0-190"></a>        <span class="nb">tuple</span><span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-191" name="trade_study.confusion_table--source--__codelineno-0-191"></a>            <span class="n">proportion_interval</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="p">),</span> <span class="n">confidence</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-192" name="trade_study.confusion_table--source--__codelineno-0-192"></a>            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">counts</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-193" name="trade_study.confusion_table--source--__codelineno-0-193"></a>        <span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-194" name="trade_study.confusion_table--source--__codelineno-0-194"></a>        <span class="k">for</span> <span class="n">counts</span> <span class="ow">in</span> <span class="n">tally</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-195" name="trade_study.confusion_table--source--__codelineno-0-195"></a>    <span class="p">)</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-196" name="trade_study.confusion_table--source--__codelineno-0-196"></a>    <span class="k">return</span> <span class="n">ConfusionTable</span><span class="p">(</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-197" name="trade_study.confusion_table--source--__codelineno-0-197"></a>        <span class="n">rows</span><span class="o">=</span><span class="n">row_labels</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-198" name="trade_study.confusion_table--source--__codelineno-0-198"></a>        <span class="n">columns</span><span class="o">=</span><span class="n">column_labels</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-199" name="trade_study.confusion_table--source--__codelineno-0-199"></a>        <span class="n">counts</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span> <span class="k">for</span> <span class="n">counts</span> <span class="ow">in</span> <span class="n">tally</span><span class="p">),</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-200" name="trade_study.confusion_table--source--__codelineno-0-200"></a>        <span class="n">intervals</span><span class="o">=</span><span class="n">intervals</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-201" name="trade_study.confusion_table--source--__codelineno-0-201"></a>        <span class="n">confidence</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">level</span><span class="p">),</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-202" name="trade_study.confusion_table--source--__codelineno-0-202"></a>        <span class="n">family_confidence</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">confidence</span><span class="p">),</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-203" name="trade_study.confusion_table--source--__codelineno-0-203"></a>        <span class="n">adjustment</span><span class="o">=</span><span class="n">adjustment</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-204" name="trade_study.confusion_table--source--__codelineno-0-204"></a>        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<a id="trade_study.confusion_table--source--__codelineno-0-205" name="trade_study.confusion_table--source--__codelineno-0-205"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

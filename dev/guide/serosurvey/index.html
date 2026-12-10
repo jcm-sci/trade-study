@@ -1,0 +1,2820 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/guide/serosurvey/">
+      
+      
+        <link rel="prev" href="../model-to-decision/">
+      
+      
+        <link rel="next" href="../trial-evidence/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Serosurvey Design (IVAC Notebook) - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-much-survey-is-enoughand-whose-uncertainty-matters" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Serosurvey Design (IVAC Notebook)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model-to-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Worked studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-or-present-the-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run or present the notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-aggregate-and-refine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run, aggregate and refine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-feasible-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect feasible alternatives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-priorities-without-rerunning-simulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change priorities without rerunning simulations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-whether-a-choice-holds-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether a choice holds up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-often-is-an-estimate-close-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How often is an estimate close enough?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-oversampling-worth-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is oversampling worth it?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#does-the-context-change-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does the context change the answer?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residual-specimens-or-a-community-survey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residual specimens or a community survey?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-15-minute-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A 15-minute presentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-real-project-would-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a real project would replace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export the results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision comparison and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision comparison and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#run-or-present-the-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run or present the notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The decision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-aggregate-and-refine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run, aggregate and refine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-feasible-alternatives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect feasible alternatives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-priorities-without-rerunning-simulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change priorities without rerunning simulations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-whether-a-choice-holds-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check whether a choice holds up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-often-is-an-estimate-close-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How often is an estimate close enough?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-oversampling-worth-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is oversampling worth it?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#does-the-context-change-the-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does the context change the answer?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residual-specimens-or-a-community-survey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residual specimens or a community survey?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-15-minute-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A 15-minute presentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-real-project-would-replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a real project would replace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export the results
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="how-much-survey-is-enoughand-whose-uncertainty-matters">How much survey is enough—and whose uncertainty matters?<a class="headerlink" href="#how-much-survey-is-enoughand-whose-uncertainty-matters" title="Permanent link">&para;</a></h1>
+<p>This notebook is a 15-minute demonstration for a mixed audience at the
+Johns Hopkins International Vaccine Access Center (IVAC). It compares
+serosurvey designs using financial cost, overall estimation accuracy and
+accuracy for an underserved group. All populations, prevalences, prices
+and preference weights are hypothetical.</p>
+<p>Open the executed
+<a href="https://github.com/jcm-sci/trade-study/blob/main/examples/serosurvey_study.ipynb">Jupyter notebook</a>
+to read the narrative, code, tables and saved figures. The accompanying
+<a href="https://github.com/jcm-sci/trade-study/blob/main/examples/serosurvey_study.py">Python script</a>
+contains the simulator and plotting helpers and regenerates these figures.
+Use both files from a checkout; the notebook imports the companion module.
+The notebook addresses the presentation audience directly. Setup commands,
+export instructions and the suggested running order are collected in this guide.</p>
+<h2 id="run-or-present-the-notebook">Run or present the notebook<a class="headerlink" href="#run-or-present-the-notebook" title="Permanent link">&para;</a></h2>
+<p>From the repository root:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>jupyter<span class="w"> </span>lab<span class="w"> </span>examples/serosurvey_study.ipynb
+</code></pre></div>
+<p>Choose the environment's Python kernel, then restart it and run all cells.
+The <code>notebook</code> extra supplies JupyterLab, nbconvert, pandas, matplotlib
+and Pareto analysis without requiring the other optional modeling backends.
+Installation needs network access; the executed example uses only local
+code and synthetic data. The notebook needs trade-study 0.4.0 or later.</p>
+<p>Without the development tools, clone the release and install the published
+package with its notebook extra:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>v0.9.0<span class="w"> </span>https://github.com/jcm-sci/trade-study.git
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>trade-study
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"trade-study[notebook]==0.9.0"</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>jupyter<span class="w"> </span>lab<span class="w"> </span>examples/serosurvey_study.ipynb<span class="w"> </span>examples/trial_evidence_study.ipynb
+</code></pre></div>
+<p>The notebooks import their companion modules from the checkout and the package
+from the environment. The companion
+<a href="../trial-evidence/">trial-evidence notebook</a> needs trade-study 0.8.0 or later.</p>
+<p>Clean notebook executions took about 11 seconds on the development machine,
+including kernel startup and rendering; the live study cell took under three
+seconds. The companion script took about seven seconds for 19,800 evaluations,
+the paired comparisons and seven figures. These measurements exclude dependency
+installation; check your presentation machine before the talk.</p>
+<p>Saved notebook outputs provide a fallback without running code. Export them
+to HTML for an additional presentation copy:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--to<span class="w"> </span>html<span class="w"> </span>examples/serosurvey_study.ipynb
+</code></pre></div>
+<p>To omit the collapsed setup code from a presentation copy while keeping the
+analysis code visible:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--to<span class="w"> </span>html<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--TagRemovePreprocessor.enabled<span class="o">=</span>True<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--TagRemovePreprocessor.remove_input_tags<span class="o">=</span><span class="s1">'["hide-input"]'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>examples/serosurvey_study.ipynb
+</code></pre></div>
+<p>To verify execution in a fresh kernel without modifying the saved notebook:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>jupyter<span class="w"> </span>nbconvert<span class="w"> </span>--execute<span class="w"> </span>--to<span class="w"> </span>notebook<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--ExecutePreprocessor.timeout<span class="o">=</span><span class="m">60</span><span class="w"> </span>--output<span class="w"> </span>serosurvey_executed.ipynb<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--output-dir<span class="w"> </span>/tmp<span class="w"> </span>examples/serosurvey_study.ipynb
+</code></pre></div>
+<h2 id="the-decision">The decision<a class="headerlink" href="#the-decision" title="Permanent link">&para;</a></h2>
+<p>IVAC's <a href="https://publichealth.jhu.edu/ivac/our-work/strengthening-immunization-systems-through-serosurveillance-siss">SISS project</a>
+examined the design and use of serological surveillance. The
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7561102/">serosurvey costing study by Carcelen, Patenaude, Moss and colleagues</a>
+provides a concrete link between epidemiology and economic evaluation.
+Its study-, cluster- and participant-level cost structure motivates this
+example; we do not reproduce its study or use its historical prices.</p>
+<p>The fictional population consists of an 80% group and a 20% underserved
+group, with antibody-status prevalences of 90% and 65% respectively.
+These are assumed model inputs, not measured data or protection thresholds.</p>
+<p><img alt="Hypothetical population assumptions" src="../../assets/serosurvey_population.png" /></p>
+<p>Compare 18 designs:</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Levels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participants</td>
+<td>300, 600, 1,200</td>
+</tr>
+<tr>
+<td>Communities</td>
+<td>10, 20, 40</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td>Proportional 80:20, or oversampling 50:50</td>
+</tr>
+</tbody>
+</table>
+<p>Allocation applies to both participants and communities. Within each group,
+participants are distributed as evenly as possible, keeping exact totals.</p>
+<p>Each simulated replicate draws one fictional population: 320 communities in
+the larger group and 80 in the underserved group, whose prevalences follow a
+Beta distribution centered on the group mean with illustrative
+within-community correlation 0.06. Every design surveys that same population.
+It visits the first communities in each group's list, which is a random
+sample because the list is in random order, and tests the first participants
+in each; a participant has antibodies with the community's probability. Each
+participant and community keeps the same random draw in every design, so
+smaller designs are nested in larger ones and differences between designs are
+estimated replicate by replicate (common random numbers). Replicates are
+independent of one another, and each design's estimates have the same
+distribution as under independent sampling. Communities are treated as large
+relative to the sample, with no finite-population correction within them.
+The estimand is the realized prevalence of each group in the replicate's
+population (the mean over all its communities), as in a survey of a real
+population; <code>SurveyWorld(estimand="fixed")</code> targets the fixed group means
+instead.</p>
+<p>The overall prevalence estimator uses population weights of 80:20 for both
+allocation strategies. Oversampling does not change the population composition.
+Financial cost is fixed setup plus community visit costs plus participant costs.
+Average per-community and per-participant costs are not added together as if
+they were independent marginal costs.</p>
+<h2 id="run-aggregate-and-refine">Run, aggregate and refine<a class="headerlink" href="#run-aggregate-and-refine" title="Permanent link">&para;</a></h2>
+<p>The notebook visibly constructs a <code>Study</code> with two grid <code>Phase</code>s: 100 simulated
+surveys per design, followed by 1,000 per design with an independent phase seed.
+Both phases evaluate all 18 designs. Refinement increases simulation replication,
+not the number of participants per survey. The refined estimates replace the
+screening estimates; the two phases are not pooled.</p>
+<p>The refinement count is fixed before running. <code>replicates_for_half_width(0.035)</code>
+gives 781 surveys per design for a worst-case 95% Wilson half-width of 3.5
+points on the precision-target share below; the notebook checks that the 1,000
+used are enough.</p>
+<p>Each scorer call returns financial cost and absolute prevalence errors in
+percentage points, and a 0/1 indicator that the underserved-group estimate is
+within ±5 points of its target. <code>aggregate_replicates()</code> averages those errors, producing
+mean absolute error (MAE), and retains their Monte Carlo variation. Averaging
+signed errors before taking their absolute value would measure something different.</p>
+<h2 id="inspect-feasible-alternatives">Inspect feasible alternatives<a class="headerlink" href="#inspect-feasible-alternatives" title="Permanent link">&para;</a></h2>
+<p>A <code>Constraint</code> imposes an illustrative $40,000 financial budget. The Pareto
+set minimizes cost, overall MAE and underserved-group MAE simultaneously.
+Subgroup error is a narrow measure of information equity, not a comprehensive
+measure of equity in health outcomes.</p>
+<p><img alt="Cost, overall accuracy and subgroup accuracy" src="../../assets/serosurvey_tradeoffs.png" /></p>
+<p>Gray designs exceed the budget. Outlines show the feasible Pareto set computed
+using all three objectives; the two panels are projections, not independently
+computed two-objective fronts. Design labels identify the preference winners.
+Vertical bars are approximately two Monte Carlo standard errors of estimated
+MAE. They express simulation precision under this model, not uncertainty in a
+real survey's prevalence or the model assumptions. They are marginal bars,
+not simultaneous post-selection confidence guarantees.</p>
+<h2 id="change-priorities-without-rerunning-simulations">Change priorities without rerunning simulations<a class="headerlink" href="#change-priorities-without-rerunning-simulations" title="Permanent link">&para;</a></h2>
+<p>The notebook passes the raw results to <code>preference_sweep()</code> with three explicit
+preference vectors and <code>normalization="reference"</code>. Fixed reference ranges are
+$0–70,000, 0–4 percentage points overall MAE, and 0–10 percentage points subgroup
+MAE. These anchors scale preferences; they are not feasibility thresholds and
+do not clip values. Scenario weights are hypothetical, not elicited stakeholder values.</p>
+<p><img alt="Ranks under three preference scenarios" src="../../assets/serosurvey_priorities.png" /></p>
+<p>Rank 1 wins within a scenario. The displayed rows are feasible Pareto designs,
+but ranks include all feasible designs. Choices depend on point estimates and
+can change with further simulation or different assumptions. Any reported
+selection fraction describes the supplied preference scenarios, not a probability
+that a design is best.</p>
+<p>For a short live interaction, change the budget to $30,000 in the decision
+cell and rerun that cell and the figures below it. Restore the budget and edit
+the subgroup-priority weights to compare another preference. No simulation
+rerun is needed. If the budget admits no alternative, the example reports no choice.</p>
+<h2 id="check-whether-a-choice-holds-up">Check whether a choice holds up<a class="headerlink" href="#check-whether-a-choice-holds-up" title="Permanent link">&para;</a></h2>
+<p>Priorities are rarely settled when a survey is planned. The same sweep reports,
+for each design, the scenarios it wins, its rank range and its regret: how much
+worse it is than the best design under each priority, in the weighted,
+reference-scaled units used for ranking. The policy also declares practical
+equivalence tolerances in raw units ($2,500 in cost, 0.25 percentage points of
+overall MAE and 0.5 points of subgroup MAE). Designs within all three tolerances
+of a scenario's winner form that scenario's acceptable set, and logistics or
+field capacity can decide among them.</p>
+<p><img alt="Largest regret across priorities" src="../../assets/serosurvey_robustness.png" /></p>
+<p>In the saved run, the subgroup-accuracy winner (300 people in 40 communities,
+oversampled) has a practically equivalent alternative with twice the
+participants and half the communities (outlined in the priority figure). The design with the
+smallest largest regret (300 people in 20 communities, oversampled) wins no
+scenario. The tolerances are judgments to agree with stakeholders; regret and
+selection fractions describe only the supplied scenarios and are not
+probabilities that a design is best.</p>
+<h2 id="how-often-is-an-estimate-close-enough">How often is an estimate close enough?<a class="headerlink" href="#how-often-is-an-estimate-close-enough" title="Permanent link">&para;</a></h2>
+<p>Mean absolute error is hard to act on. A planner may ask instead how often a
+design estimates the underserved group within ±5 percentage points of its
+target. Each simulated survey is one success or failure against the same fixed
+target as the error objectives. <code>aggregate_replicates(proportion_observables=
+["underserved_within_5pp"])</code> records the counts and a 95% Wilson interval for
+each design; the indicator is reported and does not enter the priority weights.</p>
+<p><img alt="Share of surveys within the precision target" src="../../assets/serosurvey_precision.png" /></p>
+<p>In the saved run, the cost-first design meets the target in 34% of simulated
+surveys, while the subgroup-accuracy winner and its practically equivalent
+alternative meet it in 75% and 73%. The intervals are fixed-sample marginal
+intervals for the simulation under this model. They are not the uncertainty of
+a real survey's estimate, they carry no guarantee under optional stopping, and
+two marginal intervals do not give an interval for the difference between two
+designs, which needs the paired analysis below.</p>
+<p>The optional cost breakdown in the appendix supports an economics discussion:</p>
+<p><img alt="Cost components for the selected designs" src="../../assets/serosurvey_costs.png" /></p>
+<h2 id="is-oversampling-worth-it">Is oversampling worth it?<a class="headerlink" href="#is-oversampling-worth-it" title="Permanent link">&para;</a></h2>
+<p>Because every design surveys the same simulated population in each replicate,
+two designs can be compared survey by survey. <code>paired_difference()</code> averages
+the per-replicate differences and gives a paired bootstrap interval. Before
+running, the example fixes one comparison (<code>PAIRED_SIZE</code>): oversampling
+against proportional allocation with 600 participants in 20 communities.</p>
+<p>In the saved run, oversampling at that size costs $4,500 more, lowers
+subgroup MAE by 2.3 percentage points (95% paired interval 2.1 to 2.6), raises
+overall MAE by 0.1 points (0.003 to 0.19) and raises the share of surveys
+within the ±5-point target by 25 points (21 to 29). Pairing reduces the
+Monte Carlo variance of these differences to between 60% and 89% of what
+independent runs with the same per-design distributions would give.</p>
+<p><img alt="Paired effect of oversampling at each size" src="../../assets/serosurvey_allocation.png" /></p>
+<p>The figure repeats the comparison at every size. Those intervals are per
+comparison and not adjusted for multiplicity; sizes where oversampling exceeds
+the budget are faded. <code>preference_sweep(paired_reference=...)</code> also compares
+every feasible design with a reference fixed in advance (<code>REFERENCE_DESIGN</code>,
+the proportional design at the same size), with intervals that hold jointly
+across designs and objectives (Bonferroni). Against that reference, the two
+subgroup-accuracy choices (300 people in 40 communities and 600 in 20, both
+oversampled) lower subgroup MAE by 2.5 and 2.3 points. The notebook requests
+the reference comparison only when the reference is within the budget. Like
+the other intervals in the example, paired intervals describe simulation
+precision under this model.</p>
+<h2 id="does-the-context-change-the-answer">Does the context change the answer?<a class="headerlink" href="#does-the-context-change-the-answer" title="Permanent link">&para;</a></h2>
+<p>Clustering within communities and the gap between groups are properties of the
+setting, not design choices. <code>examples/serosurvey_contexts.py</code> runs the 18
+designs in nine contexts (intracluster correlation 0.02, 0.06 or 0.12;
+underserved-group prevalence 55%, 65% or 75%) with 1,000 simulated surveys each.
+Context and design keys stay separate in every configuration, and the
+recommendations are computed within each context with the same budget,
+priorities and tolerances. The per-design summaries, including the indicator
+intervals, are saved as a version-1 result bundle in
+<code>examples/data/serosurvey_contexts/</code> with provenance: SHA-256 of the model and
+script, the contexts, seed, replicate count, objectives and decision settings.
+The notebook loads and validates the bundle instead of rerunning. To regenerate
+it and the figure (about 20 seconds):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>examples.serosurvey_contexts<span class="w"> </span>--overwrite
+</code></pre></div>
+<p><img alt="Winning design by context" src="../../assets/serosurvey_contexts.png" /></p>
+<p>In the saved run, the cost-first and overall-accuracy winners are the same in
+all nine contexts. Under the subgroup-accuracy priority, the winner changes
+only with clustering: at intracluster correlation 0.02, 600 people in 20
+communities wins, and at 0.06 and 0.12, 300 people in 40 communities wins, at
+every underserved prevalence. The baseline context reproduces the main
+notebook's results exactly, because it uses the same seed and replicate
+populations. Random streams depend only on the seed and replicate, so every
+design in every context uses the same participant draws; community prevalences
+come from the same stream under each context's values. The grid has nine
+points; interpolating between them (for example with <code>fit_regime_surrogate</code>
+and its support warnings) is a possible extension.</p>
+<h2 id="residual-specimens-or-a-community-survey">Residual specimens or a community survey?<a class="headerlink" href="#residual-specimens-or-a-community-survey" title="Permanent link">&para;</a></h2>
+<p>Residual blood specimens collected at health facilities and laboratories can
+cost less than a household survey. In parallel facility and household
+serosurveys in India, Prosperi and colleagues found
+<a href="https://doi.org/10.1017/S0950268824001389">similar age-specific measles and rubella seroprevalence in adults</a>;
+in children, rubella seroprevalence rose similarly in both sources after a
+vaccination campaign, but
+<a href="https://doi.org/10.1017/S0950268824001353">measles trends were inconsistent between them</a>.
+Residual specimens can be biased when the people who provide them differ in
+antibody status from their community, for example when facility use is linked
+to vaccination. Community surveys can also miss people
+(<a href="https://doi.org/10.1371/journal.pgph.0003072">Kostandova and colleagues</a>).</p>
+<p><code>examples/serosurvey_frames.py</code> adds a <code>frame</code> design factor (<code>community</code> or
+<code>residual</code>) to the 18 designs. A residual design collects specimens from
+facilities serving the same sampled communities, with the same clustering and
+allocation. It has the same setup cost, a facility coordination cost in place
+of community visits and a lower cost per specimen, all invented. Selection is
+described by one number per group, the selection odds ψ: among residual
+specimens from a community with prevalence π, the odds of antibody positivity
+are ψ times the community odds, so the prevalence among specimens is
+ψπ / (ψπ + 1 − π). Equivalently, antibody-positive people are ψ times as
+likely to contribute a specimen. Specimens use the same random draws as a
+community survey of the same communities, so with ψ = 1 the residual frame
+reproduces the community survey's estimates exactly, at a lower cost. The
+estimand is still the population's realized prevalence.</p>
+<p>The script runs the 36 designs at ψ = 1, 1.1, 1.25 and 1.5 in both groups,
+with 1,000 simulated surveys each, and saves a result bundle with the selection
+model, costs and seed in its provenance (<code>examples/data/serosurvey_frames/</code>).
+To regenerate it and the figure (about 20 seconds):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>examples.serosurvey_frames<span class="w"> </span>--overwrite
+</code></pre></div>
+<p><img alt="Residual specimens or a community survey" src="../../assets/serosurvey_frames.png" /></p>
+<p>In the saved run, residual specimens overstate the underserved group's
+prevalence by about 2.0, 4.6 and 8.1 points at ψ = 1.1, 1.25 and 1.5. Without
+selection bias, and at ψ = 1.1, residual specimens win all three priorities:
+the budget buys 1,200 specimens from 40 facilities, and the smallest subgroup
+MAE within the budget is 2.4 and 2.9 points, against 3.45 for the best
+community survey (300 people in 40 communities, oversampled). At ψ = 1.25 and
+1.5 community surveys win both accuracy priorities, because testing more
+specimens does not remove the bias; mean absolute error cannot fall below the
+absolute bias. The cost-first priority picks the cheapest residual design at
+every ψ, so a cost-first choice accepts the bias.</p>
+<p>The model is deliberately simple: one multiplicative selection on antibody
+status, applied equally to both groups, with no structure by age, sex or
+care-seeking, and a complete community frame. Selection cannot be estimated
+from residual specimens alone; a real comparison would estimate it from paired
+facility and community data, as in the studies above.</p>
+<h2 id="a-15-minute-presentation">A 15-minute presentation<a class="headerlink" href="#a-15-minute-presentation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2</td>
+<td>The decision and the two population groups</td>
+</tr>
+<tr>
+<td>2–4</td>
+<td>Design factors and competing objectives</td>
+</tr>
+<tr>
+<td>4–6</td>
+<td>One visible <code>Study</code> definition and a live run</td>
+</tr>
+<tr>
+<td>6–10</td>
+<td>Budget and Pareto plots</td>
+</tr>
+<tr>
+<td>10–11</td>
+<td>Priorities and an optional budget change</td>
+</tr>
+<tr>
+<td>11–13</td>
+<td>Regret and practically equivalent designs</td>
+</tr>
+<tr>
+<td>13–14</td>
+<td>Assumptions a real project would replace</td>
+</tr>
+<tr>
+<td>14–15</td>
+<td>Discussion</td>
+</tr>
+</tbody>
+</table>
+<p>For a 20-minute version, add the precision target (section 7 of the notebook)
+after the regret segment. The paired comparison of oversampling (section 8) can
+serve as a backup slide for questions about allocation, and the
+sampling-frame comparison (section 10) as a backup for questions about
+residual specimens.</p>
+<p>For a 30-minute session, continue with the
+<a href="../trial-evidence/">trial-evidence notebook</a>, which asks how much evidence is
+enough for a trial decision:</p>
+<table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Serosurvey: the decision, designs, budget and Pareto plots, a live budget change</td>
+</tr>
+<tr>
+<td>10–13</td>
+<td>Priorities, regret and practically equivalent designs</td>
+</tr>
+<tr>
+<td>13–15</td>
+<td>Bridge: enough evidence for which decision?</td>
+</tr>
+<tr>
+<td>15–19</td>
+<td>Trial evidence sections 1–2: the pyramid and two outcomes; change an assumption live</td>
+</tr>
+<tr>
+<td>19–21</td>
+<td>Sections 3–4: test-negative case requirements and finding enough positives</td>
+</tr>
+<tr>
+<td>21–26</td>
+<td>Section 5: evidence designs; change the budget live</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>Section 6 and discussion</td>
+</tr>
+</tbody>
+</table>
+<p>The notebook's setup cells are collapsed, and slideshow metadata identifies
+the main narrative and its figures. The model details and cost breakdown are
+technical appendices. Use this guide's running order and budget/priority changes
+to prepare the presentation; saved notebook outputs and HTML support a version
+without live execution.</p>
+<h2 id="what-a-real-project-would-replace">What a real project would replace<a class="headerlink" href="#what-a-real-project-would-replace" title="Permanent link">&para;</a></h2>
+<p>Replace the synthetic population with context-specific prevalence, clustering,
+nonresponse and sampling-frame assumptions; add validated assay characteristics
+and uncertainty; use local financial and economic costs; and define objectives
+and practical constraints with stakeholders. The example holds assay effects
+fixed and does not equate antibody-status prevalence with complete protection.
+Community surveys are sampled without selection bias by construction, and
+residual-specimen selection is one assumed number. Real selection
+and nonresponse can introduce bias that more simulation cannot remove.</p>
+<p>The notebook's references link to related serosurveillance work and its costing
+literature. They provide context for the scientific question; the numerical
+assumptions are illustrative.</p>
+<h2 id="export-the-results">Export the results<a class="headerlink" href="#export-the-results" title="Permanent link">&para;</a></h2>
+<p>From a notebook code cell, export the per-design scores and decision metadata:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">report</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">to_dataframe</span><span class="p">(</span><span class="n">include_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="s2">"serosurvey_designs.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>To regenerate documentation figures:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--extra<span class="w"> </span>notebook<span class="w"> </span>python<span class="w"> </span>examples/serosurvey_study.py
+</code></pre></div>
+<p>The original presentation recipe remains reproducible with the <code>v0.8.0</code> source
+and <code>trade-study[notebook]==0.8.0</code>. Keep source and installed package versions
+paired when reproducing that historical notebook.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
