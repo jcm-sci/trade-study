@@ -77,6 +77,7 @@ nav:
       - Fixed-sample Proportions: guide/proportion-intervals.md
       - Planning Rare-Event Studies: guide/rare-event-planning.md
       - Local Information Screens: guide/fisher.md
+      - Fidelity and Complete Costs: guide/fidelity.md
       - Conditional Table Sensitivity: guide/table-sensitivity.md
       - Frozen Slurm Launch Plans: guide/slurm.md
   - API Reference:
@@ -94,6 +95,7 @@ nav:
       - Confusion Tables: api/confusion.md
       - Model Information: api/information.md
       - Local Information Screens: api/fisher.md
+      - Fidelity Records: api/fidelity.md
       - Decision Summaries: api/decision.md
       - Post-hoc Sensitivity: api/sensitivity.md
       - Study: api/study.md
