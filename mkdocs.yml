@@ -63,53 +63,57 @@ plugins:
             merge_init_into_class: true
 
 nav:
-  - Home: index.md
+- Home: index.md
+- Start here:
   - Capabilities and example checks: guide/capabilities.md
-  - User Guide:
-      - Reactor Design (CSTR): guide/cstr.md
-      - Hyperparameter Sweep (sklearn): guide/sklearn.md
-      - Assay Costs and Annotations: guide/assay.md
-      - Serosurvey Design (IVAC Notebook): guide/serosurvey.md
-      - Evidence for a Trial Decision (Notebook): guide/trial-evidence.md
-      - Monitoring Station Design: guide/monitoring.md
-      - Coastal Observation Design (Hypothetical): guide/coastal-observation-design.md
-      - Bayesian Model Criticism: guide/bayesian.md
-      - Choosing Ensemble Weights: guide/stacking.md
-      - Result Bundles: guide/result-bundles.md
-      - Fixed-sample Proportions: guide/proportion-intervals.md
-      - Planning Rare-Event Studies: guide/rare-event-planning.md
-      - Local Information Screens: guide/fisher.md
-      - Fidelity and Complete Costs: guide/fidelity.md
-      - Conditional Table Sensitivity: guide/table-sensitivity.md
-      - Frozen Slurm Launch Plans: guide/slurm.md
-  - API Reference:
-      - Protocols: api/protocols.md
-      - Design: api/design.md
-      - Runner: api/runner.md
-      - Frozen Slurm Launch Plans: api/slurm.md
-      - Adaptive Sessions: api/session.md
-      - Paired Comparisons: api/paired.md
-      - Proportion Intervals: api/proportions.md
-      - Power Curves: api/power.md
-      - Event-Driven Trials: api/trials.md
-      - Rare-Event Planning: api/rates.md
-      - Imperfect Tests: api/misclassification.md
-      - Confusion Tables: api/confusion.md
-      - Model Information: api/information.md
-      - Local Information Screens: api/fisher.md
-      - Fidelity Records: api/fidelity.md
-      - Decision Summaries: api/decision.md
-      - Post-hoc Sensitivity: api/sensitivity.md
-      - Study: api/study.md
-      - Scoring: api/scoring.md
-      - Pareto: api/pareto.md
-      - Stacking: api/stacking.md
-      - Surrogate: api/surrogate.md
-      - Regime Surrogate: api/regime.md
-      - Visualization: api/viz.md
-      - I/O: api/io.md
-      - Result Artifacts: api/artifacts.md
-  - Development:
-      - Execution and Integration Plan: guide/execution-roadmap.md
-  - Documentation versions: guide/documentation-versions.md
-  - Citation: citation.md
+  - From Model to Observation Design: guide/model-to-decision.md
+- Worked studies:
+  - Serosurvey Design (IVAC Notebook): guide/serosurvey.md
+  - Evidence for a Trial Decision (Notebook): guide/trial-evidence.md
+  - Reactor Design (CSTR): guide/cstr.md
+  - Hyperparameter Sweep (sklearn): guide/sklearn.md
+  - Assay Costs and Annotations: guide/assay.md
+  - Monitoring Station Design: guide/monitoring.md
+  - Coastal Observation Design (Hypothetical): guide/coastal-observation-design.md
+  - Bayesian Model Criticism: guide/bayesian.md
+- Precision comparison and costs:
+  - Fixed-sample Proportions: guide/proportion-intervals.md
+  - Planning Rare-Event Studies: guide/rare-event-planning.md
+  - Local Information Screens: guide/fisher.md
+  - Fidelity and Complete Costs: guide/fidelity.md
+  - Conditional Table Sensitivity: guide/table-sensitivity.md
+  - Choosing Ensemble Weights: guide/stacking.md
+- Execution and artifacts:
+  - Result Bundles: guide/result-bundles.md
+  - Frozen Slurm Launch Plans: guide/slurm.md
+- API Reference:
+  - Protocols: api/protocols.md
+  - Design: api/design.md
+  - Runner: api/runner.md
+  - Frozen Slurm Launch Plans: api/slurm.md
+  - Adaptive Sessions: api/session.md
+  - Paired Comparisons: api/paired.md
+  - Proportion Intervals: api/proportions.md
+  - Power Curves: api/power.md
+  - Event-Driven Trials: api/trials.md
+  - Rare-Event Planning: api/rates.md
+  - Imperfect Tests: api/misclassification.md
+  - Confusion Tables: api/confusion.md
+  - Model Information: api/information.md
+  - Local Information Screens: api/fisher.md
+  - Fidelity Records: api/fidelity.md
+  - Decision Summaries: api/decision.md
+  - Post-hoc Sensitivity: api/sensitivity.md
+  - Study: api/study.md
+  - Scoring: api/scoring.md
+  - Pareto: api/pareto.md
+  - Stacking: api/stacking.md
+  - Surrogate: api/surrogate.md
+  - Regime Surrogate: api/regime.md
+  - Visualization: api/viz.md
+  - I/O: api/io.md
+  - Result Artifacts: api/artifacts.md
+- Development:
+  - Execution and Integration Plan: guide/execution-roadmap.md
+- Documentation versions: guide/documentation-versions.md
+- Citation: citation.md

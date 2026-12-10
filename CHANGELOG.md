@@ -4,11 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Refresh README status, CI/docs/release links and task routes; organize the
+  documentation navigation without changing existing page URLs; use the source
+  dependency manifest for documentation-workflow caching.
+
 - Retain immutable release documentation beside development docs, promote the
   latest alias only after publication, and preserve unversioned page links.
 
 - Correct the published-release banner and 0.9.0 archive citation; update the
   notebook installation recipe and expose fidelity records in task navigation.
+
+- Add an all-four-package observation-design control and retained fidelity
+  failure, unknown-cost and lower-fidelity fallback teaching panels.
 
 ## [0.9.0] - 2026-12-10
 
