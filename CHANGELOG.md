@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-10
+
 - Add bounded fidelity task/context, frozen promotion/final-plan and complete
   declared-cost records around existing runner/cache mechanisms, with explicit
   missing costs, failed attempts and actual-fidelity diagnostics.
