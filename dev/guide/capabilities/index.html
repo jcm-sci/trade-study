@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/guide/capabilities/">
       
       
-        <link rel="prev" href="../..">
+        <link rel="prev" href="../worked-vignettes/">
       
       
         <link rel="next" href="../model-to-decision/">
@@ -346,6 +346,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../worked-vignettes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked vignettes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -420,10 +448,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-complete-replicated-study" class="md-nav__link">
+  <a href="#worked-comparisons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A complete replicated study
+        Worked comparisons
       
     </span>
   </a>
@@ -538,6 +566,62 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../replicated-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replicated Sample Means
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complete Proposal Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -2086,10 +2170,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-complete-replicated-study" class="md-nav__link">
+  <a href="#worked-comparisons" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A complete replicated study
+        Worked comparisons
       
     </span>
   </a>
@@ -2272,67 +2356,11 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 runners with calibration and inference callbacks; trade-study supplies no
 posterior sampler or model likelihood. Slurm remains the external scheduler;
 the optional launch layer runs explicitly declared Python tasks.</p>
-<h2 id="a-complete-replicated-study">A complete replicated study<a class="headerlink" href="#a-complete-replicated-study" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/jcm-sci/trade-study#quick-start">README quickstart</a> and
-<a href="https://github.com/jcm-sci/trade-study/blob/main/examples/replicated_study.py"><code>examples/replicated_study.py</code></a>
-compare sample means using 8 versus 32 observations. A fixed bank of 64 independent
-replicates shares nested sample banks across designs. Costs are exactly 8 and 32;
-errors are compared by replicate before aggregation and Pareto extraction.</p>
-<p><img alt="Empirical mean squared error at costs 8 and 32, with one Monte Carlo standard error, compared with the analytic 1/n reference." src="../../assets/replicated-study/figure.svg" /></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Samples / cost</th>
-<th style="text-align: right;">Replicates</th>
-<th style="text-align: right;">Mean squared error</th>
-<th style="text-align: right;">Monte Carlo SE</th>
-<th style="text-align: right;">Analytic mean (1 / n)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">0.09685</td>
-<td style="text-align: right;">0.01636</td>
-<td style="text-align: right;">0.12500</td>
-</tr>
-<tr>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">0.03229</td>
-<td style="text-align: right;">0.00602</td>
-<td style="text-align: right;">0.03125</td>
-</tr>
-</tbody>
-</table>
-<p>Paired mean difference (32 minus 8): <strong>-0.06456</strong>, using <strong>64</strong> finite pairs. Analytic expected difference: <strong>-0.09375</strong>.</p>
-<p>For independent standard-normal observations, the sample mean's expected
-squared error is <code>1 / n</code>. The finite bank's empirical mean varies around this
-reference. The error bars show one estimated Monte Carlo standard error of
-each mean, rather than a confidence level or a calibration verdict. Both
-sampled designs are nondominated for the observed error and exact cost; the
-paired contrast retains the 64 shared replicate identities.</p>
-<p><a href="../../assets/replicated-study/figure.pdf">Download the vector PDF</a>.
-The checked table is included directly from the generated artifact:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--with<span class="w"> </span><span class="nv">matplotlib</span><span class="o">==</span><span class="m">3</span>.11.2<span class="w"> </span>python<span class="w"> </span>examples/illustrate_replicated_study.py
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>just<span class="w"> </span>figures-check
-</code></pre></div>
-<p>The check reruns the actual study, compares the complete plotted data and table,
-and validates source/export fingerprints. It needs the Pareto extra but no
-plotting dependency. Regeneration also saves the
-<a href="../../assets/replicated-study/data.json">plotted data</a>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>dev
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>just<span class="w"> </span>example-replicates
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>just<span class="w"> </span>doctest
-</code></pre></div>
-<p>The example is a precision/error-cost demonstration. It supplies no calibration
-or power certification. Declare failure handling before choosing a success-only
-paired comparison; bootstrap resamples are not additional independent cohorts.</p>
-<p>For larger workflows use the <a href="../cstr/">CSTR</a>, <a href="../sklearn/">sklearn</a>,
-<a href="../assay/">assay</a>, <a href="../serosurvey/">serosurvey</a>, <a href="../monitoring/">monitoring</a> and
-<a href="../bayesian/">Bayesian criticism</a> guides. The serosurvey notebook combines
-context grids, sampling frames, paired comparisons, decisions and result bundles.</p>
+<h2 id="worked-comparisons">Worked comparisons<a class="headerlink" href="#worked-comparisons" title="Permanent link">&para;</a></h2>
+<p>Read the <a href="../replicated-comparison/">replicated sample-mean vignette</a> for the
+actual figure, generated results table, paired contrast and analytic MSE.
+The <a href="../worked-vignettes/">worked-vignette guide</a> also connects complete proposal
+policies, model-to-observation design and fidelity/promotion records.</p>
 <h2 id="what-runs-automatically">What runs automatically<a class="headerlink" href="#what-runs-automatically" title="Permanent link">&para;</a></h2>
 <p>Default pytest and CI now collect source docstrings as well as tests. Public
 examples cover grids/constraints, aggregation, Wilson precision, Pareto sorting,

@@ -161,7 +161,15 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://jcm-sci.github.io/trade-study/dev/guide/proposal-policy/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://jcm-sci.github.io/trade-study/dev/guide/rare-event-planning/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://jcm-sci.github.io/trade-study/dev/guide/replicated-comparison/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -190,6 +198,10 @@
     </url>
     <url>
          <loc>https://jcm-sci.github.io/trade-study/dev/guide/trial-evidence/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://jcm-sci.github.io/trade-study/dev/guide/worked-vignettes/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>

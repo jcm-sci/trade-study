@@ -1,0 +1,2026 @@
+{
+  "0": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "1": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "2": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "3": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "4": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "5": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "6": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "7": {
+    "means": [
+      -1.0,
+      1.0,
+      0.0
+    ],
+    "scales": [
+      1.4,
+      1.4,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "initial-0",
+        "initial-1",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "8": {
+    "means": [
+      -1.9999177646579849,
+      1.999999999999873,
+      0.0
+    ],
+    "scales": [
+      0.5001130737855397,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:d7eda84b165d2b04a3210009c8f3d74b7888a79b474d12a52652d892bd326384",
+        "sha256:eed7cfe50d7d90025b8aec1e7664bd678058ca4680a1a0323e9b604dc47c3cfd",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:49f7ba4b697544d9e3b5483c8dad8fd1877da860bec676114b044e798c4f5d6a:0",
+          "proposal_identity": "sha256:d7eda84b165d2b04a3210009c8f3d74b7888a79b474d12a52652d892bd326384",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:49f7ba4b697544d9e3b5483c8dad8fd1877da860bec676114b044e798c4f5d6a:1",
+          "proposal_identity": "sha256:eed7cfe50d7d90025b8aec1e7664bd678058ca4680a1a0323e9b604dc47c3cfd",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:49f7ba4b697544d9e3b5483c8dad8fd1877da860bec676114b044e798c4f5d6a:2",
+          "proposal_identity": "sha256:1b06a23cb73ece04a705b4af81b56b79923c9bb6442dddea3acd566b6c543f94",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "9": {
+    "means": [
+      -1.9999177649902258,
+      1.9999999999998308,
+      0.0
+    ],
+    "scales": [
+      0.5001130737853163,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:74d4c17dc65ce1456e2e2d940a737ba91a3009fc46684957b3f8ee1ff518c95c",
+        "sha256:b27e07b6b6e2fefd1eef74bf7985fb5f059e3973fb02f83305741cd352a4905f",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:9fdd3a04704ef918d186eacb1abb79e9e39266603a2bfa79b8444ad62a637d90:0",
+          "proposal_identity": "sha256:74d4c17dc65ce1456e2e2d940a737ba91a3009fc46684957b3f8ee1ff518c95c",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:9fdd3a04704ef918d186eacb1abb79e9e39266603a2bfa79b8444ad62a637d90:1",
+          "proposal_identity": "sha256:b27e07b6b6e2fefd1eef74bf7985fb5f059e3973fb02f83305741cd352a4905f",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:9fdd3a04704ef918d186eacb1abb79e9e39266603a2bfa79b8444ad62a637d90:2",
+          "proposal_identity": "sha256:59adea6e7d36525de1711526070c67c7a7def4f9445d17d3d5140617e452686c",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "10": {
+    "means": [
+      -1.9999178819350814,
+      1.9999999999998466,
+      0.0
+    ],
+    "scales": [
+      0.500113073706693,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:478aee8537ef68141a711719438a2a9ca4884cac7b437c2b39fd59b00ee17cd3",
+        "sha256:2091e613096285d1b8278aa92c3bb3642dddf958c5cf3ddc1d640db8a879486f",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:da629953ac92718d0d66d27eb9d16e6b4cb89a9a2219dbbf7ce391e002181ae0:0",
+          "proposal_identity": "sha256:478aee8537ef68141a711719438a2a9ca4884cac7b437c2b39fd59b00ee17cd3",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:da629953ac92718d0d66d27eb9d16e6b4cb89a9a2219dbbf7ce391e002181ae0:1",
+          "proposal_identity": "sha256:2091e613096285d1b8278aa92c3bb3642dddf958c5cf3ddc1d640db8a879486f",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:da629953ac92718d0d66d27eb9d16e6b4cb89a9a2219dbbf7ce391e002181ae0:2",
+          "proposal_identity": "sha256:8d3b73e8a1f766dc4678c61602f665aab332c7984b453cd211fd2f79fa4748d3",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "11": {
+    "means": [
+      -1.9999178457109046,
+      1.9999999999998304,
+      0.0
+    ],
+    "scales": [
+      0.5001130737310469,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:aeae1d41871b2aca1659bd5535c436abaecf7f9d93933c73715f7fbe20c1ac8d",
+        "sha256:8b733b2aaa4822262697e507c57403359d578bbbc1820d57f7afa57a07c9c8c7",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:518fc0b43532eb783ddf78c197aa7af42a25b0f60b9bc7289d0d2de16038b39c:0",
+          "proposal_identity": "sha256:aeae1d41871b2aca1659bd5535c436abaecf7f9d93933c73715f7fbe20c1ac8d",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:518fc0b43532eb783ddf78c197aa7af42a25b0f60b9bc7289d0d2de16038b39c:1",
+          "proposal_identity": "sha256:8b733b2aaa4822262697e507c57403359d578bbbc1820d57f7afa57a07c9c8c7",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:518fc0b43532eb783ddf78c197aa7af42a25b0f60b9bc7289d0d2de16038b39c:2",
+          "proposal_identity": "sha256:c1f2d06e39d28704ee65db892d7a56888de3e5e3eb9ff046999e20b6494738b7",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "12": {
+    "means": [
+      -1.999916709145375,
+      1.9999999999998705,
+      0.0
+    ],
+    "scales": [
+      0.5001130744951751,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:feb491031c80ec16818f113f54f3c39d8f782861a515efbd74539ac433117781",
+        "sha256:100ccf2eeb82df7262055be703216ee20fcbb9d80e6e33f948dca4f53a448574",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:b517ae41a2416a03f8924f7d027faaf274e56fdda194af69d53913966ea4b210:0",
+          "proposal_identity": "sha256:feb491031c80ec16818f113f54f3c39d8f782861a515efbd74539ac433117781",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:b517ae41a2416a03f8924f7d027faaf274e56fdda194af69d53913966ea4b210:1",
+          "proposal_identity": "sha256:100ccf2eeb82df7262055be703216ee20fcbb9d80e6e33f948dca4f53a448574",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:b517ae41a2416a03f8924f7d027faaf274e56fdda194af69d53913966ea4b210:2",
+          "proposal_identity": "sha256:166608015058958b104e637a0deccd6da9ad0e257447ae2fcdbef06d60325258",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "13": {
+    "means": [
+      -1.9999178287592185,
+      1.9999999999998688,
+      0.0
+    ],
+    "scales": [
+      0.5001130737424436,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:79072fc79b5243d80d49793e32413905b108d111b654af9a534c00b3d2373f2a",
+        "sha256:3b04e3f20ebca221bb166024a0a4007b5cb9474aee7c4e848b2511da995286d3",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:f6ee340e764c9d67347c3ad7ea82d775fe568ffd772c4eece184d3ef0237d160:0",
+          "proposal_identity": "sha256:79072fc79b5243d80d49793e32413905b108d111b654af9a534c00b3d2373f2a",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:f6ee340e764c9d67347c3ad7ea82d775fe568ffd772c4eece184d3ef0237d160:1",
+          "proposal_identity": "sha256:3b04e3f20ebca221bb166024a0a4007b5cb9474aee7c4e848b2511da995286d3",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:f6ee340e764c9d67347c3ad7ea82d775fe568ffd772c4eece184d3ef0237d160:2",
+          "proposal_identity": "sha256:59ecbdd01e4877cff2ee57cdf632f03722fbcce4fbcb156363deb9bea6634c6f",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "14": {
+    "means": [
+      -1.9999179670740022,
+      1.9999999999998341,
+      0.0
+    ],
+    "scales": [
+      0.5001130736494532,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:c834c63a42e576e9845981881fab58fd6e9121dabe5804026269291073115efb",
+        "sha256:5705be6e635ed2747a0f2309ab8d8339793fac23470aa410dd23a527da6aa03a",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:c0764b84371e32b73bac0220f1ebb101c483c981d41fc8f4c7f4ed516032a046:0",
+          "proposal_identity": "sha256:c834c63a42e576e9845981881fab58fd6e9121dabe5804026269291073115efb",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:c0764b84371e32b73bac0220f1ebb101c483c981d41fc8f4c7f4ed516032a046:1",
+          "proposal_identity": "sha256:5705be6e635ed2747a0f2309ab8d8339793fac23470aa410dd23a527da6aa03a",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:c0764b84371e32b73bac0220f1ebb101c483c981d41fc8f4c7f4ed516032a046:2",
+          "proposal_identity": "sha256:251597a0dcd4fc5861ff9b0f44ee36fa97b8b1176bb63622ed7f7b63b38256da",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "15": {
+    "means": [
+      -1.9999165713098666,
+      1.9999999999998666,
+      0.0
+    ],
+    "scales": [
+      0.5001130745878442,
+      0.9000000000009017,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:f3057aee3df5793609b43edf354d56238579d3c64713a562240512ff77482629",
+        "sha256:76967cce322e516afeed5edfaa53c087a391e3b6631d5b93c7dabe756a0aab73",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.375,
+        0.375,
+        0.25
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "sha256:dff395ce4b6fb48fcfdb9ec36bf3ac1e20b69d7b904b4147829b90863a3f1111:0",
+          "proposal_identity": "sha256:f3057aee3df5793609b43edf354d56238579d3c64713a562240512ff77482629",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:dff395ce4b6fb48fcfdb9ec36bf3ac1e20b69d7b904b4147829b90863a3f1111:1",
+          "proposal_identity": "sha256:76967cce322e516afeed5edfaa53c087a391e3b6631d5b93c7dabe756a0aab73",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native full-space Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "sha256:dff395ce4b6fb48fcfdb9ec36bf3ac1e20b69d7b904b4147829b90863a3f1111:2",
+          "proposal_identity": "sha256:6bda93dba8489cee0abf953941818d1b1a97ef6ad167e5512876eb97eabeac3e",
+          "status": "excluded",
+          "reason": "Within separation of retained component 1",
+          "normalization": null,
+          "support": null
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        }
+      ],
+      "development": null
+    }
+  },
+  "16": {
+    "means": [
+      -1.9911645319294768,
+      1.8879808668942242,
+      0.0
+    ],
+    "scales": [
+      0.49280622968116233,
+      0.9902393440849304,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:d00fb823e3dfae11cf7edc6651a4ab5686b5d2d6861b3866388582632499c691",
+        "sha256:723feb2f9bddbefdf9d5ff67a621bab0ffa3025403ce2f8a1faee45d457a854f",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.28469132235233346,
+        0.6528086776476667,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-0/component-0",
+          "proposal_identity": "sha256:d00fb823e3dfae11cf7edc6651a4ab5686b5d2d6861b3866388582632499c691",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-0/component-1",
+          "proposal_identity": "sha256:723feb2f9bddbefdf9d5ff67a621bab0ffa3025403ce2f8a1faee45d457a854f",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-0",
+        "fitting_identity": "geometry-0",
+        "receipt_identity": "receipt-0",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-0",
+        "draw_digest": "85971ee3b2e8d651db2e6a27d53d7ce8445eae3a38b67f879c3a009abdaa54fe",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-0",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "17": {
+    "means": [
+      -1.9170089232564478,
+      1.9351014469191212,
+      0.0
+    ],
+    "scales": [
+      0.504852459328651,
+      0.8337164478219785,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:c12cbd060ea584e797764e523059de1b4731d4163f81ebd5c3d7d9743a33cb3d",
+        "sha256:4aedd2b1339548df246d5649801bf020eeca504fe0aede621a1bdaded748c9e4",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.22023063244909258,
+        0.7172693675509074,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-1/component-0",
+          "proposal_identity": "sha256:c12cbd060ea584e797764e523059de1b4731d4163f81ebd5c3d7d9743a33cb3d",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-1/component-1",
+          "proposal_identity": "sha256:4aedd2b1339548df246d5649801bf020eeca504fe0aede621a1bdaded748c9e4",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-1",
+        "fitting_identity": "geometry-1",
+        "receipt_identity": "receipt-1",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-1",
+        "draw_digest": "da395909aa62e6e8e0709b7a41dded06eb765f43df0cf9cfbe8d91a7fe55c1b5",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-1",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "18": {
+    "means": [
+      -2.0110231258879154,
+      1.8520919448159003,
+      0.0
+    ],
+    "scales": [
+      0.4950768775153927,
+      0.8403396756852177,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:83248a3237699d281d9b61d35d0df5a9b02aecdff18d9390043b138ede3fc2c7",
+        "sha256:5415c384f8f2d2a383cdcc60e71f7d77b6c77ebe621b5143256cff4306fc2f7e",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.23263211124960534,
+        0.7048678887503949,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-2/component-0",
+          "proposal_identity": "sha256:83248a3237699d281d9b61d35d0df5a9b02aecdff18d9390043b138ede3fc2c7",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-2/component-1",
+          "proposal_identity": "sha256:5415c384f8f2d2a383cdcc60e71f7d77b6c77ebe621b5143256cff4306fc2f7e",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-2",
+        "fitting_identity": "geometry-2",
+        "receipt_identity": "receipt-2",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-2",
+        "draw_digest": "88404daa5110b0fbf51ddf7ec2217af91d487490885f5b49a50cb567f5ae15ce",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-2",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "19": {
+    "means": [
+      -2.078403496242792,
+      1.9991498310132634,
+      0.0
+    ],
+    "scales": [
+      0.51660539423429,
+      0.8096334154871268,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:bc853e76441429cf0fa7beecb4b465d4ea2b1d56292e0c404cadbcedfdd87b8f",
+        "sha256:cdc1437929bc8aa9cc7577bd98e48f766a6bb843ad0ad476c278aa5e5c28eb40",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.31511375768104505,
+        0.6223862423189553,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-3/component-0",
+          "proposal_identity": "sha256:bc853e76441429cf0fa7beecb4b465d4ea2b1d56292e0c404cadbcedfdd87b8f",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-3/component-1",
+          "proposal_identity": "sha256:cdc1437929bc8aa9cc7577bd98e48f766a6bb843ad0ad476c278aa5e5c28eb40",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-3",
+        "fitting_identity": "geometry-3",
+        "receipt_identity": "receipt-3",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-3",
+        "draw_digest": "0828c7137a355daa058af96df93caf4c65e7f81ce3a31ebcdd44fd156b38202d",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-3",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "20": {
+    "means": [
+      -2.0071265137331085,
+      1.870242341493632,
+      0.0
+    ],
+    "scales": [
+      0.47683940823237586,
+      0.7821925982342728,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:4674666eb78967a73824a8e8d5d65926859209decff0d1be17c76c3e6da16bf1",
+        "sha256:4016dd2d57029362c0e1bf46264319b74e8929b79beebb40aa7ecc57e514dc39",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.30713825535165473,
+        0.6303617446483454,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-4/component-0",
+          "proposal_identity": "sha256:4674666eb78967a73824a8e8d5d65926859209decff0d1be17c76c3e6da16bf1",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-4/component-1",
+          "proposal_identity": "sha256:4016dd2d57029362c0e1bf46264319b74e8929b79beebb40aa7ecc57e514dc39",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-4",
+        "fitting_identity": "geometry-4",
+        "receipt_identity": "receipt-4",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-4",
+        "draw_digest": "e62e97af4546ec22c23f4d864d629e6c9bdef5175dc8950a53ec70ed0db70ffe",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-4",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "21": {
+    "means": [
+      -1.9489560472445078,
+      1.9462670832057871,
+      0.0
+    ],
+    "scales": [
+      0.4295468129842945,
+      0.8511302693383697,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:21e22192f43afca12841cb0ea485d29b3188b9d950aaeeb29bfba160a633b90b",
+        "sha256:ca372aced99d6123849e7996dfbd2f0d6b7de8ccab6c65ed9c616ca3a4437d67",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.32715249446067707,
+        0.6103475055393229,
+        0.06250000000000008
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-5/component-0",
+          "proposal_identity": "sha256:21e22192f43afca12841cb0ea485d29b3188b9d950aaeeb29bfba160a633b90b",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-5/component-1",
+          "proposal_identity": "sha256:ca372aced99d6123849e7996dfbd2f0d6b7de8ccab6c65ed9c616ca3a4437d67",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-5",
+        "fitting_identity": "geometry-5",
+        "receipt_identity": "receipt-5",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-5",
+        "draw_digest": "ba435bdd3a85567032d954cfe127a398ac2923ccfcab01478c595a8b939e129c",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-5",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "22": {
+    "means": [
+      -2.1068487147116803,
+      2.057821046072678,
+      0.0
+    ],
+    "scales": [
+      0.47614975393292414,
+      0.8748538235485673,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:96e327c2f7a816c6d92988e3199e951a9baa4fb6331694cc3cea12ea2e0e2aea",
+        "sha256:2d4a16bc06e6c4253bb944a9552ca549975c04475e071a8d7fcb97270d808759",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.2792798285887701,
+        0.6582201714112299,
+        0.0625
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-6/component-0",
+          "proposal_identity": "sha256:96e327c2f7a816c6d92988e3199e951a9baa4fb6331694cc3cea12ea2e0e2aea",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-6/component-1",
+          "proposal_identity": "sha256:2d4a16bc06e6c4253bb944a9552ca549975c04475e071a8d7fcb97270d808759",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-6",
+        "fitting_identity": "geometry-6",
+        "receipt_identity": "receipt-6",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-6",
+        "draw_digest": "ab863a15b87b7e82dbc9806966425d3d8a6358220782e167b165ecc09d6d4e2f",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-6",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  },
+  "23": {
+    "means": [
+      -1.913787313806483,
+      2.2520369502027244,
+      0.0
+    ],
+    "scales": [
+      0.40081804710421864,
+      0.8677889648591947,
+      4.0
+    ],
+    "mixture": {
+      "components": [
+        "sha256:c016f4e496afc03ac427e6b5817790e8fd8448da8181abd42293bd1a341e9c80",
+        "sha256:23d28482bcb18c3fed12b54475e80da9fa5323b838ab30a677c69fdb390a6b79",
+        "normal-defense"
+      ],
+      "mode_identities": [
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.23033436209377056,
+        0.7071656379062294,
+        0.06250000000000003
+      ],
+      "floors": [
+        0.0009765625,
+        0.0009765625,
+        0.0625
+      ],
+      "defensive_component": "normal-defense",
+      "dimension": 1,
+      "measure_identity": "Lebesgue-dx",
+      "constructions": [
+        {
+          "identity": "fixed-0",
+          "proposal_identity": "initial-0",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "fixed-1",
+          "proposal_identity": "initial-1",
+          "status": "excluded",
+          "reason": "Replaced by development-only geometry fit",
+          "normalization": "native normalized Normal",
+          "support": "R"
+        },
+        {
+          "identity": "defense",
+          "proposal_identity": "normal-defense",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native Normal(0,4)",
+          "support": "R"
+        },
+        {
+          "identity": "geometry-7/component-0",
+          "proposal_identity": "sha256:c016f4e496afc03ac427e6b5817790e8fd8448da8181abd42293bd1a341e9c80",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        },
+        {
+          "identity": "geometry-7/component-1",
+          "proposal_identity": "sha256:23d28482bcb18c3fed12b54475e80da9fa5323b838ab30a677c69fdb390a6b79",
+          "status": "retained",
+          "reason": null,
+          "normalization": "native normalized diagonal Gaussian",
+          "support": "R^1"
+        }
+      ],
+      "development": {
+        "identity": "development-7",
+        "fitting_identity": "geometry-7",
+        "receipt_identity": "receipt-7",
+        "target_identity": "normal-mixture-.3-.7",
+        "original_proposal_identity": "3394ea9d6319a869a57e3cfd4a523550703d7f22e53c1eeb807127db7ac90ce1",
+        "draw_identity": "development-7",
+        "draw_digest": "0fdb64aac0036bc5ed5e63a810cbc49a4b8f1171d72dc757c66a435e095a09be",
+        "sampling_scheme": "iid",
+        "replicate_identity": "development-7",
+        "draw_count": 256,
+        "runtime": [
+          [
+            "module_sha256",
+            "f7f048dadd5b22de1867ad548a855807acc202fa6c6d2ac041ac357f9e82d624"
+          ],
+          [
+            "python",
+            "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+          ],
+          [
+            "op-infer",
+            "0.0.1"
+          ],
+          [
+            "numpy",
+            "2.5.5"
+          ],
+          [
+            "scipy",
+            "1.18.1"
+          ],
+          [
+            "geometry_module_sha256",
+            "fe652efcd2557a3711f76bd789fd91fdc6da76a5693913a0f6a2e6e724eafc39"
+          ]
+        ]
+      }
+    }
+  }
+}
