@@ -371,3 +371,6 @@ Security issues should be reported through the private process in
 ## License
 
 MIT
+
+Read the [worked vignettes](https://jcm-sci.github.io/trade-study/dev/guide/worked-vignettes/)
+for replicated comparisons, complete proposal-policy costs and model-to-design walkthroughs.

@@ -29,6 +29,7 @@ jobs:
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
           examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
+          examples/proposal_policy.py examples/illustrate_proposal_policy.py
       - name: Lint
         run: >-
           uv run ruff check --preview src tests scripts
@@ -37,6 +38,7 @@ jobs:
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
           examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
+          examples/proposal_policy.py examples/illustrate_proposal_policy.py
       - name: Type check (strict)
         run: uv run mypy --strict src
       - name: Build documentation (strict)
@@ -72,7 +74,9 @@ jobs:
       - name: Run replicated quickstart
         run: uv run python examples/replicated_study.py
       - name: Check illustrated quickstart data and exports
-        run: uv run python examples/illustrate_replicated_study.py --check
+        run: |
+          uv run python examples/illustrate_replicated_study.py --check
+          uv run python examples/illustrate_proposal_policy.py --check
       - name: Run frozen task example locally
         run: uv run python examples/frozen_slurm.py "$RUNNER_TEMP/frozen-study"
       - name: Run CSTR example
@@ -225,10 +229,47 @@ jobs:
           name: model-to-decision-current
           path: model-to-decision-current/
 
+  proposal-policy:
+    name: Complete proposal policies (${{ matrix.runtime }}, NumPy CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [current, minimum]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: '3.12'
+      - name: Install reviewed optional producer and explicit native runtime
+        env:
+          POLICY_RUNTIME: ${{ matrix.runtime }}
+        run: |
+          uv venv
+          uv pip install -e . pytest \
+            'op-infer[study] @ git+https://github.com/ACCIDDA/op_infer@fa52f8d5eedd43a4f1da21c80afcf6f42f113f03'
+          if [ "$POLICY_RUNTIME" = minimum ]; then
+            uv pip install 'numpy==2.0.0' 'scipy==1.13.0'
+          fi
+      - name: Execute complete native controls and independent figure checks
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          uv run --no-sync python -m pytest tests/test_proposal_policy_optional.py tests/test_proposal_policy_figure.py
+          timeout 600 uv run --no-sync python examples/proposal_policy.py proposal-policy-native
+          uv run --no-sync python examples/illustrate_proposal_policy.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proposal-policy-${{ matrix.runtime }}
+          path: proposal-policy-native/
+
   ci:
     name: ci
     if: always()
-    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older, model-to-decision-current]
+    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older, model-to-decision-current, proposal-policy]
     runs-on: ubuntu-latest
     steps:
       - name: Require every validation job to succeed
@@ -240,6 +281,7 @@ jobs:
           FISHER_RESULT: ${{ needs.fisher-op-stack.result }}
           FISHER_MINIMUM_RESULT: ${{ needs.fisher-numpy-minimum.result }}
           MODEL_DECISION_RESULT: ${{ needs.model-to-decision-current.result }}
+          PROPOSAL_POLICY_RESULT: ${{ needs.proposal-policy.result }}
           SENSITIVITY_OLDER_RESULT: ${{ needs.sensitivity-older.result }}
         run: |
           test "$LINT_RESULT" = success
@@ -250,3 +292,4 @@ jobs:
           test "$FISHER_MINIMUM_RESULT" = success
           test "$SENSITIVITY_OLDER_RESULT" = success
           test "$MODEL_DECISION_RESULT" = success
+          test "$PROPOSAL_POLICY_RESULT" = success

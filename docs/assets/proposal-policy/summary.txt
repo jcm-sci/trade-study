@@ -1,0 +1,6 @@
+| Policy | Outer usable/planned | Inner usable/planned | Mean within-fit variance / 4 | Variance of outer means | Raw residual | Mean total cost (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| fixed | 8/8 | 32/32 | 0.00032357 | 0.00033865 | 1.5073e-05 | 0.1075 |
+| multistart | 8/8 | 32/32 | 6.6027e-05 | 8.001e-05 | 1.3983e-05 | 0.2670 |
+| fitted | 8/8 | 32/32 | 1.0021e-05 | 5.4264e-06 | -4.595e-06 | 0.6003 |
+| Refusal control | 0/8 | 0/32 (blocked) | — | — | — | 0.0110 |

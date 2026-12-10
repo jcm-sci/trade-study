@@ -84,3 +84,6 @@ checkpoints support revision-aware reuse and resume.
 
 See [capabilities and executable examples](guide/capabilities.md) for current interfaces,
 optional dependencies, limitations and the checks that run in CI.
+
+Read the [worked vignettes](guide/worked-vignettes.md) for on-site models,
+figures, interpreted results, complete denominators and reproduction commands.
