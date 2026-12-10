@@ -1,0 +1,4117 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/0.9.0/api/protocols/">
+      
+      
+        <link rel="prev" href="../../guide/slurm/">
+      
+      
+        <link rel="next" href="../design/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Protocols - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protocols" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protocols
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Annotation.resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Scorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Scorer.score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        score
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Simulator.generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.PartialEvaluator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartialEvaluator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PartialEvaluator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.PartialEvaluator.evaluate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.TrialResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrialResult
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResultsTable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResultsTable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.to_dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dataframe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.feasible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feasible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.aggregate_replicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aggregate_replicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataframe-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataFrame export
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Observable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annotation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Annotation.resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Scorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scorer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scorer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Scorer.score" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        score
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Simulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simulator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Simulator.generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.PartialEvaluator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PartialEvaluator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PartialEvaluator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.PartialEvaluator.evaluate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.TrialResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TrialResult
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResultsTable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResultsTable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.to_dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        to_dataframe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.feasible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        feasible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.ResultsTable.aggregate_replicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aggregate_replicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dataframe-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DataFrame export
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="protocols">Protocols<a class="headerlink" href="#protocols" title="Permanent link">&para;</a></h1>
+<p>Core types and interfaces for trade-study workflows.</p>
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Direction" class="doc doc-heading">
+            <code>trade_study.Direction</code>
+
+
+<a href="#trade_study.Direction" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="enum.Enum">Enum</span></code></p>
+
+
+
+        <p>Optimization direction for an observable.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Observable" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">Observable</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.Observable" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>A structured observable evaluated against known truth.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Observable.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identifier (e.g. "coverage_95", "relWIS", "wall_seconds").</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Observable.direction">direction</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.Direction (trade_study.protocols.Direction)" href="#trade_study.Direction">Direction</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether lower or higher values are better.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Observable.weight">weight</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Objective scaling used by weighted analysis. Strictly positive
+scaling preserves Pareto membership. Default is <code>1.0</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Annotation" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">Annotation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">lookup</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.Annotation" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>External information attached to configurations.</p>
+<p>Used for costs, constraints, or metadata not computed by the simulator
+(e.g. dollar costs from a surveillance costing sheet).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Annotation.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Column name in the results table.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Annotation.lookup">lookup</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>] | <span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dictionary mapping config key → value, or a callable.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Annotation.key">key</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Which config field to use for lookup.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.Annotation.resolve" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">resolve</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
+
+<a href="#trade_study.Annotation.resolve" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Resolve the annotation value for a given config.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The resolved annotation value as a float.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#trade_study.Annotation.resolve--source--__codelineno-0-278">278</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Annotation.resolve--source--__codelineno-0-269" name="trade_study.Annotation.resolve--source--__codelineno-0-269"></a><span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-270" name="trade_study.Annotation.resolve--source--__codelineno-0-270"></a><span class="w">    </span><span class="sd">"""Resolve the annotation value for a given config.</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-271" name="trade_study.Annotation.resolve--source--__codelineno-0-271"></a>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-272" name="trade_study.Annotation.resolve--source--__codelineno-0-272"></a><span class="sd">    Returns:</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-273" name="trade_study.Annotation.resolve--source--__codelineno-0-273"></a><span class="sd">        The resolved annotation value as a float.</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-274" name="trade_study.Annotation.resolve--source--__codelineno-0-274"></a><span class="sd">    """</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-275" name="trade_study.Annotation.resolve--source--__codelineno-0-275"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">]</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-276" name="trade_study.Annotation.resolve--source--__codelineno-0-276"></a>    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lookup</span><span class="p">):</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-277" name="trade_study.Annotation.resolve--source--__codelineno-0-277"></a>        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+<a id="trade_study.Annotation.resolve--source--__codelineno-0-278" name="trade_study.Annotation.resolve--source--__codelineno-0-278"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lookup</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Scorer" class="doc doc-heading">
+            <code>trade_study.Scorer</code>
+
+
+<a href="#trade_study.Scorer" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>Protocol for scoring model output against truth.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.Scorer.score" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">score</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="n">observations</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span></code>
+
+<a href="#trade_study.Scorer.score" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Score a single trial, returning values for each observable.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>truth</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Known latent state from the simulator.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observations</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed data from the simulator.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The configuration that produced this trial.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dictionary mapping observable names to scalar scores.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#trade_study.Scorer.score--source--__codelineno-0-239">239</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Scorer.score--source--__codelineno-0-223" name="trade_study.Scorer.score--source--__codelineno-0-223"></a><span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-224" name="trade_study.Scorer.score--source--__codelineno-0-224"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-225" name="trade_study.Scorer.score--source--__codelineno-0-225"></a>    <span class="n">truth</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-226" name="trade_study.Scorer.score--source--__codelineno-0-226"></a>    <span class="n">observations</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-227" name="trade_study.Scorer.score--source--__codelineno-0-227"></a>    <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-228" name="trade_study.Scorer.score--source--__codelineno-0-228"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-229" name="trade_study.Scorer.score--source--__codelineno-0-229"></a><span class="w">    </span><span class="sd">"""Score a single trial, returning values for each observable.</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-230" name="trade_study.Scorer.score--source--__codelineno-0-230"></a>
+<a id="trade_study.Scorer.score--source--__codelineno-0-231" name="trade_study.Scorer.score--source--__codelineno-0-231"></a><span class="sd">    Args:</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-232" name="trade_study.Scorer.score--source--__codelineno-0-232"></a><span class="sd">        truth: Known latent state from the simulator.</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-233" name="trade_study.Scorer.score--source--__codelineno-0-233"></a><span class="sd">        observations: Observed data from the simulator.</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-234" name="trade_study.Scorer.score--source--__codelineno-0-234"></a><span class="sd">        config: The configuration that produced this trial.</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-235" name="trade_study.Scorer.score--source--__codelineno-0-235"></a>
+<a id="trade_study.Scorer.score--source--__codelineno-0-236" name="trade_study.Scorer.score--source--__codelineno-0-236"></a><span class="sd">    Returns:</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-237" name="trade_study.Scorer.score--source--__codelineno-0-237"></a><span class="sd">        Dictionary mapping observable names to scalar scores.</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-238" name="trade_study.Scorer.score--source--__codelineno-0-238"></a><span class="sd">    """</span>
+<a id="trade_study.Scorer.score--source--__codelineno-0-239" name="trade_study.Scorer.score--source--__codelineno-0-239"></a>    <span class="o">...</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Simulator" class="doc doc-heading">
+            <code>trade_study.Simulator</code>
+
+
+<a href="#trade_study.Simulator" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>Protocol for generating ground truth and observations.</p>
+<p>A simulator produces (truth, observations) pairs where truth is the
+known latent state and observations are what a real system would see.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.Simulator.generate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">generate</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></code>
+
+<a href="#trade_study.Simulator.generate" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a (truth, observations) pair for a given configuration.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dictionary of factor values defining this trial.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A tuple of (truth, observations) where truth is the known latent</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>state and observations are the (possibly noisy/masked) data.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Note</summary>
+  <p>Implementations that want independent draws per replicate under
+<code>run_grid(..., n_reps&gt;1)</code> may additionally accept an
+optional keyword-only <code>rep: int</code> parameter (e.g.
+<code>def generate(self, config, *, rep=0)</code>) and vary their own
+randomness by it (a seed derived from <code>rep</code>, a per-rep RNG,
+etc.). :func:<code>~trade_study.runner.run_grid</code> detects this via
+introspection and passes the current 0-indexed replicate;
+simulators without a <code>rep</code> parameter are called unchanged and
+produce identical replicates when their own random state is unchanged.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#trade_study.Simulator.generate--source--__codelineno-0-181">181</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Simulator.generate--source--__codelineno-0-160" name="trade_study.Simulator.generate--source--__codelineno-0-160"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-161" name="trade_study.Simulator.generate--source--__codelineno-0-161"></a><span class="w">    </span><span class="sd">"""Generate a (truth, observations) pair for a given configuration.</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-162" name="trade_study.Simulator.generate--source--__codelineno-0-162"></a>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-163" name="trade_study.Simulator.generate--source--__codelineno-0-163"></a><span class="sd">    Args:</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-164" name="trade_study.Simulator.generate--source--__codelineno-0-164"></a><span class="sd">        config: Dictionary of factor values defining this trial.</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-165" name="trade_study.Simulator.generate--source--__codelineno-0-165"></a>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-166" name="trade_study.Simulator.generate--source--__codelineno-0-166"></a><span class="sd">    Returns:</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-167" name="trade_study.Simulator.generate--source--__codelineno-0-167"></a><span class="sd">        A tuple of (truth, observations) where truth is the known latent</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-168" name="trade_study.Simulator.generate--source--__codelineno-0-168"></a><span class="sd">        state and observations are the (possibly noisy/masked) data.</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-169" name="trade_study.Simulator.generate--source--__codelineno-0-169"></a>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-170" name="trade_study.Simulator.generate--source--__codelineno-0-170"></a><span class="sd">    Note:</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-171" name="trade_study.Simulator.generate--source--__codelineno-0-171"></a><span class="sd">        Implementations that want independent draws per replicate under</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-172" name="trade_study.Simulator.generate--source--__codelineno-0-172"></a><span class="sd">        ``run_grid(..., n_reps&gt;1)`` may additionally accept an</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-173" name="trade_study.Simulator.generate--source--__codelineno-0-173"></a><span class="sd">        optional keyword-only ``rep: int`` parameter (e.g.</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-174" name="trade_study.Simulator.generate--source--__codelineno-0-174"></a><span class="sd">        ``def generate(self, config, *, rep=0)``) and vary their own</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-175" name="trade_study.Simulator.generate--source--__codelineno-0-175"></a><span class="sd">        randomness by it (a seed derived from ``rep``, a per-rep RNG,</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-176" name="trade_study.Simulator.generate--source--__codelineno-0-176"></a><span class="sd">        etc.). :func:`~trade_study.runner.run_grid` detects this via</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-177" name="trade_study.Simulator.generate--source--__codelineno-0-177"></a><span class="sd">        introspection and passes the current 0-indexed replicate;</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-178" name="trade_study.Simulator.generate--source--__codelineno-0-178"></a><span class="sd">        simulators without a ``rep`` parameter are called unchanged and</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-179" name="trade_study.Simulator.generate--source--__codelineno-0-179"></a><span class="sd">        produce identical replicates when their own random state is unchanged.</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-180" name="trade_study.Simulator.generate--source--__codelineno-0-180"></a><span class="sd">    """</span>
+<a id="trade_study.Simulator.generate--source--__codelineno-0-181" name="trade_study.Simulator.generate--source--__codelineno-0-181"></a>    <span class="o">...</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.PartialEvaluator" class="doc doc-heading">
+            <code>trade_study.PartialEvaluator</code>
+
+
+<a href="#trade_study.PartialEvaluator" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.Protocol">Protocol</span></code></p>
+
+
+
+        <p>Protocol for incrementally-evaluable trials.</p>
+<p>Used by successive-halving / Hyperband to discard unpromising
+configurations after a small fraction of their full budget. The budget
+is opaque to the runner — it may be epochs, MCMC iterations, dataset
+fractions, mesh resolutions, or seconds. Implementations should
+interpret <code>budget</code> as "run from scratch up to this much work" so a
+trial promoted from rung <em>r</em> to rung <em>r+1</em> is re-trained at the larger
+budget rather than continuing from the smaller one (this matches the
+canonical Hyperband formulation; implementations are free to cache
+intermediate state internally as an optimization).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.PartialEvaluator.evaluate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">evaluate</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">budget</span><span class="p">)</span></code>
+
+<a href="#trade_study.PartialEvaluator.evaluate" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Evaluate <code>config</code> at the given <code>budget</code> and return observables.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dictionary of factor values defining this trial.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>budget</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Resource budget (epochs, iterations, dataset fraction,
+wall seconds, ...). Larger means a higher-fidelity
+evaluation.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from observable name to scalar value, including the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>metric used for early-stopping.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#trade_study.PartialEvaluator.evaluate--source--__codelineno-0-216">216</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-199" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-199"></a><span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-200" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-200"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-201" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-201"></a>    <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-202" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-202"></a>    <span class="n">budget</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-203" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-203"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-204" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-204"></a><span class="w">    </span><span class="sd">"""Evaluate ``config`` at the given ``budget`` and return observables.</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-205" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-205"></a>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-206" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-206"></a><span class="sd">    Args:</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-207" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-207"></a><span class="sd">        config: Dictionary of factor values defining this trial.</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-208" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-208"></a><span class="sd">        budget: Resource budget (epochs, iterations, dataset fraction,</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-209" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-209"></a><span class="sd">            wall seconds, ...). Larger means a higher-fidelity</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-210" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-210"></a><span class="sd">            evaluation.</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-211" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-211"></a>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-212" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-212"></a><span class="sd">    Returns:</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-213" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-213"></a><span class="sd">        Mapping from observable name to scalar value, including the</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-214" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-214"></a><span class="sd">        metric used for early-stopping.</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-215" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-215"></a><span class="sd">    """</span>
+<a id="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-216" name="trade_study.PartialEvaluator.evaluate--source--__codelineno-0-216"></a>    <span class="o">...</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.TrialResult" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">TrialResult</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">wall_seconds</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.TrialResult" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Result of a single simulation trial.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.ResultsTable" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">ResultsTable</span><span class="p">(</span><span class="n">configs</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">observable_names</span><span class="p">,</span> <span class="n">annotations</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">annotation_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">list</span><span class="p">())</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.ResultsTable" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Scored results from a study phase.</p>
+<p>Stores configs, observable scores, annotations, and metadata
+as parallel arrays backed by numpy.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.ResultsTable.to_dataframe" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">to_dataframe</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">include_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+
+<a href="#trade_study.ResultsTable.to_dataframe" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Export one row per trial to a pandas DataFrame.</p>
+<p>Factor columns appear in config insertion order, followed by
+observables and annotations. Missing config keys become missing
+values; categorical values retain their original values. Metadata
+is flattened under <code>meta.</code> (for example <code>meta.rep</code> and
+<code>meta.standard_error.loss</code>), retaining raw adaptive means and
+replicate uncertainty. This method does not aggregate replicates.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>include_metadata</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Include trial metadata, default True.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new DataFrame independent of the score and annotation arrays.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ImportError">ImportError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If pandas is unavailable; install the dataframe extra.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If column names collide or metadata row counts differ.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.to_dataframe--source--__codelineno-0-347">347</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-296" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-296"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_dataframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">include_metadata</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-297" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-297"></a><span class="w">    </span><span class="sd">"""Export one row per trial to a pandas DataFrame.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-298" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-298"></a>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-299" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-299"></a><span class="sd">    Factor columns appear in config insertion order, followed by</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-300" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-300"></a><span class="sd">    observables and annotations. Missing config keys become missing</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-301" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-301"></a><span class="sd">    values; categorical values retain their original values. Metadata</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-302" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-302"></a><span class="sd">    is flattened under ``meta.`` (for example ``meta.rep`` and</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-303" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-303"></a><span class="sd">    ``meta.standard_error.loss``), retaining raw adaptive means and</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-304" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-304"></a><span class="sd">    replicate uncertainty. This method does not aggregate replicates.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-305" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-305"></a>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-306" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-306"></a><span class="sd">    Args:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-307" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-307"></a><span class="sd">        include_metadata: Include trial metadata, default True.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-308" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-308"></a>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-309" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-309"></a><span class="sd">    Returns:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-310" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-310"></a><span class="sd">        A new DataFrame independent of the score and annotation arrays.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-311" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-311"></a>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-312" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-312"></a><span class="sd">    Raises:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-313" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-313"></a><span class="sd">        ImportError: If pandas is unavailable; install the dataframe extra.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-314" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-314"></a><span class="sd">        ValueError: If column names collide or metadata row counts differ.</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-315" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-315"></a><span class="sd">    """</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-316" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-316"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-317" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-317"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-318" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-318"></a>    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-319" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-319"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"DataFrame export requires pandas; install trade-study[dataframe]"</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-320" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-320"></a>        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-321" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-321"></a>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-322" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-322"></a>    <span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">))</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-323" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-323"></a>    <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-324" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-324"></a>        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">),</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-325" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-325"></a>        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-326" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-326"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">scores</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">observable_names</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-327" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-327"></a>        <span class="p">),</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-328" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-328"></a>    <span class="p">]</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-329" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-329"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-330" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-330"></a>        <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-331" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-331"></a>            <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-332" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-332"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">annotation_names</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-333" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-333"></a>            <span class="p">)</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-334" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-334"></a>        <span class="p">)</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-335" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-335"></a>    <span class="k">if</span> <span class="n">include_metadata</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-336" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-336"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">):</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-337" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-337"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"metadata must have one entry per trial"</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-338" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-338"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-339" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-339"></a>        <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">json_normalize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span><span class="o">.</span><span class="n">add_prefix</span><span class="p">(</span><span class="s2">"meta."</span><span class="p">))</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-340" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-340"></a>    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">column</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-341" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-341"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">columns</span><span class="p">)):</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-342" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-342"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-343" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-343"></a>            <span class="s2">"DataFrame column names collide; rename conflicting factors, "</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-344" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-344"></a>            <span class="s2">"observables or annotations"</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-345" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-345"></a>        <span class="p">)</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-346" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-346"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-347" name="trade_study.ResultsTable.to_dataframe--source--__codelineno-0-347"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.ResultsTable.feasible" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">feasible</span><span class="p">(</span><span class="n">constraints</span><span class="p">)</span></code>
+
+<a href="#trade_study.ResultsTable.feasible" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a boolean mask indicating which rows satisfy all constraints.</p>
+<p>Each constraint references an observable or annotation column by
+name. Adaptive results retain weighted scores for compatibility;
+their raw means in <code>metadata["scores"]</code> are used here so thresholds
+and standard errors remain in the observable's original units.
+A row is feasible only when <strong>every</strong> constraint evaluates to <code>True</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>constraints</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="trade_study.protocols.Constraint">Constraint</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Constraint objects to evaluate.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.bool_">bool_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Boolean array of shape <code>(n_trials,)</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a constraint references a column not found in
+either <code>observable_names</code> or <code>annotation_names</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+        <p>A constraint with <code>confidence</code> needs per-row standard errors (see
+:meth:<code>_standard_errors</code>), which raise <code>ValueError</code> when absent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-385">385</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-386">386</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-387">387</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.feasible--source--__codelineno-0-404">404</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.ResultsTable.feasible--source--__codelineno-0-349" name="trade_study.ResultsTable.feasible--source--__codelineno-0-349"></a><span class="k">def</span><span class="w"> </span><span class="nf">feasible</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">constraints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Constraint</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-350" name="trade_study.ResultsTable.feasible--source--__codelineno-0-350"></a><span class="w">    </span><span class="sd">"""Return a boolean mask indicating which rows satisfy all constraints.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-351" name="trade_study.ResultsTable.feasible--source--__codelineno-0-351"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-352" name="trade_study.ResultsTable.feasible--source--__codelineno-0-352"></a><span class="sd">    Each constraint references an observable or annotation column by</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-353" name="trade_study.ResultsTable.feasible--source--__codelineno-0-353"></a><span class="sd">    name. Adaptive results retain weighted scores for compatibility;</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-354" name="trade_study.ResultsTable.feasible--source--__codelineno-0-354"></a><span class="sd">    their raw means in ``metadata["scores"]`` are used here so thresholds</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-355" name="trade_study.ResultsTable.feasible--source--__codelineno-0-355"></a><span class="sd">    and standard errors remain in the observable's original units.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-356" name="trade_study.ResultsTable.feasible--source--__codelineno-0-356"></a><span class="sd">    A row is feasible only when **every** constraint evaluates to ``True``.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-357" name="trade_study.ResultsTable.feasible--source--__codelineno-0-357"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-358" name="trade_study.ResultsTable.feasible--source--__codelineno-0-358"></a><span class="sd">    Args:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-359" name="trade_study.ResultsTable.feasible--source--__codelineno-0-359"></a><span class="sd">        constraints: Constraint objects to evaluate.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-360" name="trade_study.ResultsTable.feasible--source--__codelineno-0-360"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-361" name="trade_study.ResultsTable.feasible--source--__codelineno-0-361"></a><span class="sd">    Returns:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-362" name="trade_study.ResultsTable.feasible--source--__codelineno-0-362"></a><span class="sd">        Boolean array of shape ``(n_trials,)``.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-363" name="trade_study.ResultsTable.feasible--source--__codelineno-0-363"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-364" name="trade_study.ResultsTable.feasible--source--__codelineno-0-364"></a><span class="sd">    Raises:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-365" name="trade_study.ResultsTable.feasible--source--__codelineno-0-365"></a><span class="sd">        KeyError: If a constraint references a column not found in</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-366" name="trade_study.ResultsTable.feasible--source--__codelineno-0-366"></a><span class="sd">            either ``observable_names`` or ``annotation_names``.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-367" name="trade_study.ResultsTable.feasible--source--__codelineno-0-367"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-368" name="trade_study.ResultsTable.feasible--source--__codelineno-0-368"></a><span class="sd">    A constraint with ``confidence`` needs per-row standard errors (see</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-369" name="trade_study.ResultsTable.feasible--source--__codelineno-0-369"></a><span class="sd">    :meth:`_standard_errors`), which raise ``ValueError`` when absent.</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-370" name="trade_study.ResultsTable.feasible--source--__codelineno-0-370"></a><span class="sd">    """</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-371" name="trade_study.ResultsTable.feasible--source--__codelineno-0-371"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-372" name="trade_study.ResultsTable.feasible--source--__codelineno-0-372"></a>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-373" name="trade_study.ResultsTable.feasible--source--__codelineno-0-373"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-374" name="trade_study.ResultsTable.feasible--source--__codelineno-0-374"></a>    <span class="k">for</span> <span class="n">con</span> <span class="ow">in</span> <span class="n">constraints</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-375" name="trade_study.ResultsTable.feasible--source--__codelineno-0-375"></a>        <span class="k">if</span> <span class="n">con</span><span class="o">.</span><span class="n">observable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">observable_names</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-376" name="trade_study.ResultsTable.feasible--source--__codelineno-0-376"></a>            <span class="n">col_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">observable_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">observable</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-377" name="trade_study.ResultsTable.feasible--source--__codelineno-0-377"></a>            <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scores</span><span class="p">[:,</span> <span class="n">col_idx</span><span class="p">]</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-378" name="trade_study.ResultsTable.feasible--source--__codelineno-0-378"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-379" name="trade_study.ResultsTable.feasible--source--__codelineno-0-379"></a>                <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-380" name="trade_study.ResultsTable.feasible--source--__codelineno-0-380"></a>                    <span class="p">[</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-381" name="trade_study.ResultsTable.feasible--source--__codelineno-0-381"></a>                        <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scores"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">observable</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-382" name="trade_study.ResultsTable.feasible--source--__codelineno-0-382"></a>                        <span class="k">for</span> <span class="n">meta</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-383" name="trade_study.ResultsTable.feasible--source--__codelineno-0-383"></a>                    <span class="p">],</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-384" name="trade_study.ResultsTable.feasible--source--__codelineno-0-384"></a>                    <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-385" name="trade_study.ResultsTable.feasible--source--__codelineno-0-385"></a>                <span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-386" name="trade_study.ResultsTable.feasible--source--__codelineno-0-386"></a>        <span class="k">elif</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-387" name="trade_study.ResultsTable.feasible--source--__codelineno-0-387"></a>            <span class="n">con</span><span class="o">.</span><span class="n">observable</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotation_names</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-388" name="trade_study.ResultsTable.feasible--source--__codelineno-0-388"></a>        <span class="p">):</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-389" name="trade_study.ResultsTable.feasible--source--__codelineno-0-389"></a>            <span class="n">col_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotation_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">observable</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-390" name="trade_study.ResultsTable.feasible--source--__codelineno-0-390"></a>            <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="p">[:,</span> <span class="n">col_idx</span><span class="p">]</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-391" name="trade_study.ResultsTable.feasible--source--__codelineno-0-391"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-392" name="trade_study.ResultsTable.feasible--source--__codelineno-0-392"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-393" name="trade_study.ResultsTable.feasible--source--__codelineno-0-393"></a>                <span class="sa">f</span><span class="s2">"Constraint </span><span class="si">{</span><span class="n">con</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: column </span><span class="si">{</span><span class="n">con</span><span class="o">.</span><span class="n">observable</span><span class="si">!r}</span><span class="s2"> "</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-394" name="trade_study.ResultsTable.feasible--source--__codelineno-0-394"></a>                <span class="sa">f</span><span class="s2">"not found in observables or annotations"</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-395" name="trade_study.ResultsTable.feasible--source--__codelineno-0-395"></a>            <span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-396" name="trade_study.ResultsTable.feasible--source--__codelineno-0-396"></a>            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-397" name="trade_study.ResultsTable.feasible--source--__codelineno-0-397"></a>        <span class="k">if</span> <span class="n">con</span><span class="o">.</span><span class="n">confidence</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-398" name="trade_study.ResultsTable.feasible--source--__codelineno-0-398"></a>            <span class="n">errors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_standard_errors</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">observable</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-399" name="trade_study.ResultsTable.feasible--source--__codelineno-0-399"></a>            <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-400" name="trade_study.ResultsTable.feasible--source--__codelineno-0-400"></a>                <span class="n">itertools</span><span class="o">.</span><span class="n">starmap</span><span class="p">(</span><span class="n">con</span><span class="o">.</span><span class="n">bound</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-401" name="trade_study.ResultsTable.feasible--source--__codelineno-0-401"></a>                <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-402" name="trade_study.ResultsTable.feasible--source--__codelineno-0-402"></a>            <span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-403" name="trade_study.ResultsTable.feasible--source--__codelineno-0-403"></a>        <span class="n">mask</span> <span class="o">&amp;=</span> <span class="n">_OP_MAP</span><span class="p">[</span><span class="n">con</span><span class="o">.</span><span class="n">op</span><span class="p">](</span><span class="n">values</span><span class="p">,</span> <span class="n">con</span><span class="o">.</span><span class="n">threshold</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.feasible--source--__codelineno-0-404" name="trade_study.ResultsTable.feasible--source--__codelineno-0-404"></a>    <span class="k">return</span> <span class="n">mask</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.ResultsTable.aggregate_replicates" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">aggregate_replicates</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">proportion_observables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">proportion_method</span><span class="o">=</span><span class="s1">'wilson'</span><span class="p">)</span></code>
+
+<a href="#trade_study.ResultsTable.aggregate_replicates" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Collapse replicate rows into one row per design point.</p>
+<p>Groups rows by their <code>metadata["design_point"]</code> key (set by
+:func:<code>~trade_study.runner.run_grid</code> when called with
+<code>n_reps&gt;1</code>) and averages scores within each group. Each
+aggregated row's metadata records <code>design_point</code>, <code>n_reps</code>
+(replicate count for that point), and <code>score_std</code> (per-observable
+standard deviation across replicates, keyed by observable name).
+Annotations, if present, are taken from the first replicate of each
+group (annotations are resolved from the config, which is identical
+across replicates of the same design point).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>proportion_observables</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit raw 0/1 observable names for optional
+fixed-sample marginal intervals. Each row must have a unique
+non-negative integer <code>rep</code> within its design. Non-finite and
+fractional values are rejected, never dropped. The caller
+establishes independent, identically distributed trials and
+a prespecified sample size; metadata cannot verify them.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Two-sided nominal level for requested intervals.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>proportion_method</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>"wilson" (default) or "clopper-pearson"
+(raises ImportError without the optional stats extra).</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;wilson&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A new ResultsTable with one row per unique design point. Requested</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>intervals appear under <code>metadata["proportion_intervals"][name]</code>;</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>DataFrame export flattens their counts, bounds and method.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="KeyError">KeyError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If any row's metadata lacks a <code>design_point</code> key,
+i.e. this table wasn't produced by <code>run_grid(n_reps&gt;1)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If requested indicator intervals have invalid inputs.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="n">ResultsTable</span><span class="p">(</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="p">[{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span> <span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}],</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]]),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>    <span class="p">[</span><span class="s2">"loss"</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span>    <span class="n">metadata</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">... </span>        <span class="p">{</span><span class="s2">"design_point"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rep"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span>        <span class="p">{</span><span class="s2">"design_point"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rep"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">... </span>    <span class="p">],</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">... </span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">summary</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">aggregate_replicates</span><span class="p">()</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">summary</span><span class="o">.</span><span class="n">scores</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="go">[[2.0]]</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-451">451</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-452">452</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-453">453</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-471">471</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-472">472</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-473">473</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-479">479</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-480">480</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-481">481</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-482">482</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-483">483</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-484">484</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-485">485</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-486">486</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-487">487</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-491">491</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-492">492</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-493">493</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-494">494</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-495">495</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-496">496</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-497">497</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-498">498</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-499">499</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-500">500</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-501">501</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-502">502</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-503">503</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-504">504</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-505">505</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-506">506</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-507">507</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-508">508</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-509">509</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-510">510</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-511">511</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-516">516</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-517">517</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-518">518</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-530">530</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-531">531</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-532">532</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-533">533</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-534">534</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-535">535</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-536">536</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-537">537</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-538">538</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-539">539</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-540">540</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-541">541</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-542">542</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-543">543</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-544">544</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-545">545</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-546">546</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-547">547</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-548">548</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-549">549</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-550">550</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-551">551</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-552">552</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-553">553</a></span>
+<span class="normal"><a href="#trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-554">554</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-437" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-437"></a><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_replicates</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-438" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-438"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-439" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-439"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-440" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-440"></a>    <span class="n">proportion_observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-441" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-441"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-442" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-442"></a>    <span class="n">proportion_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"wilson"</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-443" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-443"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResultsTable</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-444" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-444"></a><span class="w">    </span><span class="sd">"""Collapse replicate rows into one row per design point.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-445" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-445"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-446" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-446"></a><span class="sd">    Groups rows by their ``metadata["design_point"]`` key (set by</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-447" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-447"></a><span class="sd">    :func:`~trade_study.runner.run_grid` when called with</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-448" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-448"></a><span class="sd">    ``n_reps&gt;1``) and averages scores within each group. Each</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-449" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-449"></a><span class="sd">    aggregated row's metadata records ``design_point``, ``n_reps``</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-450" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-450"></a><span class="sd">    (replicate count for that point), and ``score_std`` (per-observable</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-451" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-451"></a><span class="sd">    standard deviation across replicates, keyed by observable name).</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-452" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-452"></a><span class="sd">    Annotations, if present, are taken from the first replicate of each</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-453" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-453"></a><span class="sd">    group (annotations are resolved from the config, which is identical</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-454" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-454"></a><span class="sd">    across replicates of the same design point).</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-455" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-455"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-456" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-456"></a><span class="sd">    Args:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-457" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-457"></a><span class="sd">        proportion_observables: Explicit raw 0/1 observable names for optional</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-458" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-458"></a><span class="sd">            fixed-sample marginal intervals. Each row must have a unique</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-459" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-459"></a><span class="sd">            non-negative integer ``rep`` within its design. Non-finite and</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-460" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-460"></a><span class="sd">            fractional values are rejected, never dropped. The caller</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-461" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-461"></a><span class="sd">            establishes independent, identically distributed trials and</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-462" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-462"></a><span class="sd">            a prespecified sample size; metadata cannot verify them.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-463" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-463"></a><span class="sd">        confidence: Two-sided nominal level for requested intervals.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-464" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-464"></a><span class="sd">        proportion_method: "wilson" (default) or "clopper-pearson"</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-465" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-465"></a><span class="sd">            (raises ImportError without the optional stats extra).</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-466" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-466"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-467" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-467"></a><span class="sd">    Returns:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-468" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-468"></a><span class="sd">        A new ResultsTable with one row per unique design point. Requested</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-469" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-469"></a><span class="sd">        intervals appear under ``metadata["proportion_intervals"][name]``;</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-470" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-470"></a><span class="sd">        DataFrame export flattens their counts, bounds and method.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-471" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-471"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-472" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-472"></a><span class="sd">    Raises:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-473" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-473"></a><span class="sd">        KeyError: If any row's metadata lacks a ``design_point`` key,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-474" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-474"></a><span class="sd">            i.e. this table wasn't produced by ``run_grid(n_reps&gt;1)``.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-475" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-475"></a><span class="sd">        ValueError: If requested indicator intervals have invalid inputs.</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-476" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-476"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-477" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-477"></a><span class="sd">    Examples:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-478" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-478"></a><span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-479" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-479"></a><span class="sd">        &gt;&gt;&gt; table = ResultsTable(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-480" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-480"></a><span class="sd">        ...     [{"size": 10}, {"size": 10}],</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-481" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-481"></a><span class="sd">        ...     np.array([[1.0], [3.0]]),</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-482" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-482"></a><span class="sd">        ...     ["loss"],</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-483" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-483"></a><span class="sd">        ...     metadata=[</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-484" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-484"></a><span class="sd">        ...         {"design_point": 0, "rep": 0},</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-485" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-485"></a><span class="sd">        ...         {"design_point": 0, "rep": 1},</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-486" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-486"></a><span class="sd">        ...     ],</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-487" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-487"></a><span class="sd">        ... )</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-488" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-488"></a><span class="sd">        &gt;&gt;&gt; summary = table.aggregate_replicates()</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-489" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-489"></a><span class="sd">        &gt;&gt;&gt; summary.scores.tolist()</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-490" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-490"></a><span class="sd">        [[2.0]]</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-491" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-491"></a><span class="sd">    """</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-492" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-492"></a>    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-493" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-493"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-494" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-494"></a>    <span class="k">if</span> <span class="n">proportion_observables</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-495" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-495"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">configs</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-496" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-496"></a>    <span class="p">):</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-497" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-497"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Indicator summaries require matching score/config/metadata rows"</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-498" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-498"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-499" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-499"></a>    <span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-500" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-500"></a>    <span class="k">for</span> <span class="n">row_idx</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metadata</span><span class="p">):</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-501" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-501"></a>        <span class="k">if</span> <span class="s2">"design_point"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-502" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-502"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-503" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-503"></a>                <span class="s2">"aggregate_replicates: row metadata is missing a "</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-504" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-504"></a>                <span class="s2">"'design_point' key; only ResultsTables produced by "</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-505" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-505"></a>                <span class="s2">"run_grid(..., n_reps&gt;1) support this."</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-506" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-506"></a>            <span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-507" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-507"></a>            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-508" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-508"></a>        <span class="n">groups</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s2">"design_point"</span><span class="p">],</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row_idx</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-509" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-509"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-510" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-510"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">.proportions</span><span class="w"> </span><span class="kn">import</span> <span class="n">_proportion_summaries</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-511" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-511"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-512" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-512"></a>    <span class="n">proportions</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-513" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-513"></a>        <span class="p">{}</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-514" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-514"></a>        <span class="k">if</span> <span class="n">proportion_observables</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-515" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-515"></a>        <span class="k">else</span> <span class="n">_proportion_summaries</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-516" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-516"></a>            <span class="bp">self</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-517" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-517"></a>            <span class="n">groups</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-518" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-518"></a>            <span class="n">proportion_observables</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-519" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-519"></a>            <span class="n">confidence</span><span class="o">=</span><span class="n">confidence</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-520" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-520"></a>            <span class="n">method</span><span class="o">=</span><span class="n">proportion_method</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-521" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-521"></a>        <span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-522" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-522"></a>    <span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-523" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-523"></a>    <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-524" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-524"></a>    <span class="n">configs</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">groups</span><span class="p">[</span><span class="n">dp</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">order</span><span class="p">]</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-525" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-525"></a>    <span class="n">means</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">scores</span><span class="p">[</span><span class="n">groups</span><span class="p">[</span><span class="n">dp</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">order</span><span class="p">])</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-526" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-526"></a>    <span class="n">stds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">scores</span><span class="p">[</span><span class="n">groups</span><span class="p">[</span><span class="n">dp</span><span class="p">]]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">order</span><span class="p">])</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-527" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-527"></a>    <span class="n">metadata</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-528" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-528"></a>        <span class="p">{</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-529" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-529"></a>            <span class="s2">"design_point"</span><span class="p">:</span> <span class="n">dp</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-530" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-530"></a>            <span class="s2">"n_reps"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">[</span><span class="n">dp</span><span class="p">]),</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-531" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-531"></a>            <span class="s2">"score_std"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-532" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-532"></a>                <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observable_names</span><span class="p">,</span> <span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">stds</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-533" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-533"></a>            <span class="p">),</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-534" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-534"></a>        <span class="p">}</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-535" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-535"></a>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dp</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-536" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-536"></a>    <span class="p">]</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-537" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-537"></a>    <span class="k">if</span> <span class="n">proportion_observables</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-538" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-538"></a>        <span class="k">for</span> <span class="n">dp</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">order</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-539" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-539"></a>            <span class="n">meta</span><span class="p">[</span><span class="s2">"proportion_intervals"</span><span class="p">]</span> <span class="o">=</span> <span class="n">proportions</span><span class="p">[</span><span class="n">dp</span><span class="p">]</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-540" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-540"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-541" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-541"></a>    <span class="n">annotations</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-542" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-542"></a>        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">annotations</span><span class="p">[</span><span class="n">groups</span><span class="p">[</span><span class="n">dp</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="n">order</span><span class="p">])</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-543" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-543"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">annotations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-544" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-544"></a>        <span class="k">else</span> <span class="kc">None</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-545" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-545"></a>    <span class="p">)</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-546" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-546"></a>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-547" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-547"></a>    <span class="k">return</span> <span class="n">ResultsTable</span><span class="p">(</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-548" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-548"></a>        <span class="n">configs</span><span class="o">=</span><span class="n">configs</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-549" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-549"></a>        <span class="n">scores</span><span class="o">=</span><span class="n">means</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-550" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-550"></a>        <span class="n">observable_names</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">observable_names</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-551" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-551"></a>        <span class="n">annotations</span><span class="o">=</span><span class="n">annotations</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-552" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-552"></a>        <span class="n">annotation_names</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">annotation_names</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-553" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-553"></a>        <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span>
+<a id="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-554" name="trade_study.ResultsTable.aggregate_replicates--source--__codelineno-0-554"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="dataframe-export">DataFrame export<a class="headerlink" href="#dataframe-export" title="Permanent link">&para;</a></h2>
+<p>Install <code>trade-study[dataframe]</code> and call <code>results.to_dataframe()</code> to get one
+row per trial with factor, observable, annotation, and metadata columns.
+Metadata is flattened under <code>meta.</code> so replicate counts and uncertainty remain
+available, including <code>meta.standard_error.&lt;observable&gt;</code> and raw adaptive means
+in <code>meta.scores.&lt;observable&gt;</code>. Use <code>include_metadata=False</code> for only factors,
+scores, and annotations. Conflicting column names raise an error instead of
+silently overwriting values. Use pandas <code>frame.to_csv(path, index=False)</code> to
+export CSV. Call <code>aggregate_replicates()</code> explicitly first if you want grid
+results collapsed to design points.</p>
+<p>For raw 0/1 outcomes, opt in to fixed-sample interval records with
+<code>aggregate_replicates(proportion_observables=["recovered"])</code>. DataFrame
+export includes <code>meta.proportion_intervals.recovered.low</code>, <code>.high</code>, <code>.k</code>,
+<code>.n</code>, <code>.method</code>, <code>.confidence</code> and <code>.scope</code>. See the
+<a href="../../guide/proportion-intervals/">proportion interval guide</a> for sampling
+assumptions and the distinction from sequential or paired inference.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>

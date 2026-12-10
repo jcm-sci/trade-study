@@ -1,0 +1,7 @@
+{
+  "source_commit": "798b78e6fe3976dbae864564b8fda024c628a8cb",
+  "tooling_commit": "cfe148fe2c3099c361cf8f57d1c8529c7bf5d199",
+  "mode": "release",
+  "version": "0.9.0",
+  "documentation_overlay": "0.9.0-stale-development-banner-v1+minted-version-citation-v1"
+}
