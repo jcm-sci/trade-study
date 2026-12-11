@@ -1899,6 +1899,89 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#record-field-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record field contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Record field contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fidelitycontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityContext
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitytask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityTask
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelityattempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityAttempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitycost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitypromotion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityPromotion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitybudget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityBudget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2648,6 +2731,89 @@
     <span class="md-ellipsis">
       
         fidelity_budget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-field-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record field contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Record field contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fidelitycontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityContext
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitytask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityTask
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelityattempt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityAttempt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitycost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitypromotion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityPromotion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fidelitybudget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FidelityBudget
       
     </span>
   </a>
@@ -4098,7 +4264,256 @@ observation, data, scoring, replication and intended target must agree.</p>
 
     </div>
 
-</div>
+</div><h2 id="record-field-contracts">Record field contracts<a class="headerlink" href="#record-field-contracts" title="Permanent link">&para;</a></h2>
+<p>These frozen records retain declared strings, counts and scalar costs, not model
+arrays or numerical error estimates. The library validates their bookkeeping;
+it cannot authenticate referenced artifacts, random independence or scientific
+equivalence. The <a href="../../guide/fidelity/">worked fidelity guide</a> executes the existing
+runner and preserves both successful and adverse accounting controls.</p>
+<h3 id="fidelitycontext">FidelityContext<a class="headerlink" href="#fidelitycontext" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_revision</code></td>
+<td>Caller-retained implementation/behavior reference; include every behavior-changing input.</td>
+</tr>
+<tr>
+<td><code>data_revision</code></td>
+<td>Reference identifying the data used by the declared task.</td>
+</tr>
+<tr>
+<td><code>score_revision</code></td>
+<td>Reference identifying the score implementation and settings.</td>
+</tr>
+<tr>
+<td><code>observation_definition</code></td>
+<td>Declared scientific observation meaning shared across compared stages.</td>
+</tr>
+<tr>
+<td><code>objective_definition</code></td>
+<td>Declared objective meaning shared across compared stages.</td>
+</tr>
+<tr>
+<td><code>replication_policy</code></td>
+<td>Declared definition of a statistical replicate and its replication policy.</td>
+</tr>
+<tr>
+<td><code>target_fidelity</code></td>
+<td>Label for the intended final-validation fidelity; labels are not an accuracy ordering.</td>
+</tr>
+</tbody>
+</table>
+<p><code>revision</code> hashes the complete declared context. <code>require_compatible_fidelity</code>
+compares the scientific meanings above while allowing different model
+implementation revisions; the caller must qualify that relationship.</p>
+<h3 id="fidelitytask">FidelityTask<a class="headerlink" href="#fidelitytask" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context</code></td>
+<td>FidelityContext binding the shared scientific meaning and implementation declarations.</td>
+</tr>
+<tr>
+<td><code>task_id</code></td>
+<td>Nonempty task label used by attempt records and lineage; a new label does not make an evaluation independent.</td>
+</tr>
+<tr>
+<td><code>configuration</code></td>
+<td>Reference to retained configuration bytes. The existing runner still receives and keys the actual configuration.</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>Caller-declared campaign phase, such as development or final evaluation.</td>
+</tr>
+<tr>
+<td><code>parent_task</code></td>
+<td>Parent task label, or None for no parent; promotion validates the full registry and lineage.</td>
+</tr>
+<tr>
+<td><code>requested_fidelity</code></td>
+<td>Fidelity requested for this evaluation; preserve the actual executed fidelity separately in its attempt.</td>
+</tr>
+<tr>
+<td><code>stream_namespace</code></td>
+<td>Declared random experiment namespace, which the simulator must actually implement.</td>
+</tr>
+<tr>
+<td><code>replicate_id</code></td>
+<td>Nonnegative integer replicate address, without any automatic independence guarantee.</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>Screening, tuning or validation; the actual string values are "screening", "tuning" and "validation".</td>
+</tr>
+</tbody>
+</table>
+<p><code>identity</code> hashes the whole task. <code>evaluation_address</code> is the tuple of context
+revision, configuration, requested fidelity, stream namespace and replicate ID,
+independent of task labels or parents. <code>execution_revision</code> binds context,
+requested fidelity and stream namespace for checkpoint/cache use; existing
+runners additionally bind actual configurations and replicate numbers.</p>
+<h3 id="fidelityattempt">FidelityAttempt<a class="headerlink" href="#fidelityattempt" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_id</code></td>
+<td>Label of the planned task whose outcome is retained.</td>
+</tr>
+<tr>
+<td><code>actual_fidelity</code></td>
+<td>Fidelity actually executed, including any fallback; a finite fallback is not automatically target validation.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>"success", "failed" or "timeout". Success is an execution outcome, not an accuracy or adequacy certificate.</td>
+</tr>
+<tr>
+<td><code>wall_seconds</code></td>
+<td>Finite nonnegative attempt cost in seconds, or None for unknown cost. Include applicable compilation, execution and fitting; do not double-charge separate shared costs.</td>
+</tr>
+<tr>
+<td><code>artifact_reference</code></td>
+<td>Caller-retained raw outcome reference, including failed or timed-out attempts.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fidelitycost">FidelityCost<a class="headerlink" href="#fidelitycost" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost_id</code></td>
+<td>Unique identity of one separately planned charge, counted once.</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>Caller-declared setup, training, calibration or other cost phase.</td>
+</tr>
+<tr>
+<td><code>wall_seconds</code></td>
+<td>Finite nonnegative cost in seconds, or None when unknown. Failed preparation still needs a row.</td>
+</tr>
+<tr>
+<td><code>artifact_reference</code></td>
+<td>Retained evidence explaining the separately charged preparation and its outcome.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fidelitypromotion">FidelityPromotion<a class="headerlink" href="#fidelitypromotion" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>development</code></td>
+<td>Detached tuple of development tasks, excluding validation roles.</td>
+</tr>
+<tr>
+<td><code>selected_configurations</code></td>
+<td>Detached nonempty tuple of unique retained configuration references selected from development. This record does not choose them.</td>
+</tr>
+<tr>
+<td><code>criterion_reference</code></td>
+<td>Reference to the caller's prespecified selection criterion; its validity and prior use are not authenticated.</td>
+</tr>
+<tr>
+<td><code>final_stream_namespace</code></td>
+<td>Declared final random experiment, different from all development namespaces.</td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td>Detached tuple of the complete planned final tasks; compatibility, target fidelity, stream and lineage are validated.</td>
+</tr>
+</tbody>
+</table>
+<p>Freeze this record to a new path before final callbacks, then call
+<code>validate_final</code> against those bytes before invoking the existing runner.
+The record cannot prevent evaluation outside that boundary or certify that no
+final outcomes were inspected during construction.</p>
+<h3 id="fidelitybudget">FidelityBudget<a class="headerlink" href="#fidelitybudget" title="Permanent link">&para;</a></h3>
+<p>The following fields describe the result of <code>fidelity_budget</code>, which rejects
+duplicate or unplanned task/attempt/cost identities.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning and contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>planned</code></td>
+<td>Number of declared planned tasks, including tasks without an attempt.</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>Number of retained successful attempts, including successful fallbacks.</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Number of retained failed attempts.</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>Number of retained timed-out attempts.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>Number of planned tasks with no retained attempt.</td>
+</tr>
+<tr>
+<td><code>unknown_costs</code></td>
+<td>Number of recorded attempt or separate-cost rows whose wall_seconds is None; absent rows are counted separately.</td>
+</tr>
+<tr>
+<td><code>planned_costs</code></td>
+<td>Number of separately declared planned cost identities.</td>
+</tr>
+<tr>
+<td><code>missing_costs</code></td>
+<td>Number of those planned separate charges without a retained cost row.</td>
+</tr>
+<tr>
+<td><code>non_target_validation</code></td>
+<td>Number of successful validation attempts whose actual fidelity differs from the context's target fidelity.</td>
+</tr>
+<tr>
+<td><code>observed_seconds</code></td>
+<td>Sum of known attempt and separate costs in seconds. It is only a lower bound when rows or costs are missing; zero does not imply an unknown charge was free.</td>
+</tr>
+<tr>
+<td><code>complete_budget</code></td>
+<td>True exactly when no task attempts or separate charges are missing and no recorded cost is unknown. It can remain true with failures, timeouts or non-target validation; it does not certify success, accuracy or adequacy.</td>
+</tr>
+</tbody>
+</table>
 
 
 
