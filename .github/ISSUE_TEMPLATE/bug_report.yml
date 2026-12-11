@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a reproducible study, runner, simulator or scoring problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first and read [contributor guidance](https://github.com/jcm-sci/trade-study/blob/main/CONTRIBUTING.md).
+        Use a small synthetic example. Do not upload confidential data, credentials or private configurations. No large or expensive run is required.
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and execution context
+      description: Include Python, trade-study, OS and relevant optional-library versions (for example Optuna or joblib). Unknown or not applicable is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Study, replication and resume context
+      description: Identify declared factors and observables, replication policy, seed, planned and attempted counts, failures, and resume/cache settings when relevant. Unknown or not applicable is fine; do not run additional computations to fill this field.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal synthetic reproducer
+      description: Include a minimal simulator/scorer and commands or Python code, with small synthetic inputs. Explain if you cannot yet isolate the problem. Remove private identifiers and configurations.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Give the expected result or error and any independent reference or tolerance, if known. State unknown when you do not have a reference.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and traceback
+      description: Include the result or complete traceback, removing private paths and secrets. Include whether the failure occurred during construction, evaluation, scoring or resume when known.
+      render: text
+    validations:
+      required: true
