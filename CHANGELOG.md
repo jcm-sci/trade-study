@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Document every fidelity record field, including unknown costs, requested versus
+  actual fidelity and the accounting-only meaning of a complete budget.
+
 - Add a complete optional proposal-policy comparison under declared resource
   caps, with independent construction/evaluation banks and retained costs,
   reservations and failures; present it and the replicated comparison as
