@@ -23,6 +23,10 @@ the same declared task; the caller must qualify that relationship. Different
 fidelity labels are neither an accuracy ordering nor permission to compare
 different observation laws.
 
+The [record field reference](../api/fidelity.md#record-field-contracts) lists
+every retained field, including requested versus actual fidelity and the exact
+meaning of complete-budget accounting.
+
 ## Freeze selection and final evaluation
 
 Create a `FidelityPromotion` containing all development tasks, selected

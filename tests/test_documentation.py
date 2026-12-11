@@ -5,11 +5,14 @@ from __future__ import annotations
 import re
 import runpy
 import sys
+from dataclasses import fields
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
+
+from trade_study import fidelity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,3 +96,22 @@ def test_rare_event_planning_guide_runs_and_matches_its_text():
     assert namespace["single"].observed == pytest.approx(0.32, abs=0.005)
     assert abs(namespace["confirmed"].observed - 0.5) < 0.01
     assert namespace["baseline"].estimate == pytest.approx(0.0167, abs=5e-5)
+
+
+@pytest.mark.parametrize(
+    "record_name",
+    [
+        "FidelityContext",
+        "FidelityTask",
+        "FidelityAttempt",
+        "FidelityCost",
+        "FidelityPromotion",
+        "FidelityBudget",
+    ],
+)
+def test_fidelity_reference_covers_retained_record_fields(record_name: str) -> None:
+    """A new retained field needs an entry in the public reference table."""
+    reference = (ROOT / "docs/api/fidelity.md").read_text()
+    section = reference.split(f"### {record_name}\n", 1)[1].split("\n### ", 1)[0]
+    documented = re.findall(r"^\| `([^`]+)` \|", section, re.MULTILINE)
+    assert documented == [item.name for item in fields(getattr(fidelity, record_name))]
