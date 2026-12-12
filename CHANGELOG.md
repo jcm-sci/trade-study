@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-12
+
 - Complete the public API documentation audit with checked import/method/field
   contracts, explicit optional boundaries, source-bound tutorial classifications
   and executed proportion, stacking, bundle and trial guide examples.

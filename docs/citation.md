@@ -8,13 +8,15 @@ If you use this package in your research, please cite:
   title = {{trade-study}: Multi-Objective Trade-Study Orchestration},
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
-  version = {0.9.0},
-  doi = {10.5281/zenodo.25059701},
+  version = {0.9.1},
+  doi = {10.5281/zenodo.19599838},
 }
 ```
 
-The citation identifies the [0.9.0 archive](https://doi.org/10.5281/zenodo.25059701).
-The [concept DOI](https://doi.org/10.5281/zenodo.19599838) identifies all versions.
+The citation uses the [concept DOI](https://doi.org/10.5281/zenodo.19599838)
+with version 0.9.1 until Zenodo mints its version DOI after publication. Cite
+the version DOI once available. The historical
+[0.9.0 archive](https://doi.org/10.5281/zenodo.25059701) remains separate.
 
 Machine-readable citation metadata is available in
 [CITATION.cff](https://github.com/jcm-sci/trade-study/blob/main/CITATION.cff).
