@@ -130,6 +130,9 @@ From a repository checkout, launch it with
 
 Users implement two protocols to plug in their domain:
 
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
+
 ```python
 from trade_study import Scorer, Simulator
 
@@ -186,6 +189,9 @@ quickstart above or a worked guide to run a study.
 
 ### Design
 
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
+
 ```python
 from trade_study import Factor, FactorType, build_grid, screen
 
@@ -200,6 +206,9 @@ si = screen(run_fn, factors, method="morris", n_trajectories=3000)
 
 ### Execution
 
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
+
 ```python
 from trade_study import run_grid, run_adaptive
 
@@ -212,6 +221,9 @@ results = run_adaptive(world, scorer, factors, observables, n_trials=600)
 
 ### Pareto analysis
 
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
+
 ```python
 from trade_study import extract_front, hypervolume, pareto_rank
 
@@ -221,6 +233,9 @@ hv = hypervolume(results.scores[front_idx], ref_point, directions)
 ```
 
 ### Stacking
+
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
 
 ```python
 from trade_study import stack_scores, stack_bayesian, stack_proportional, ensemble_predict
@@ -249,6 +264,9 @@ frame.to_csv("study_results.csv", index=False)
 ```
 
 ### Multi-fidelity search and surrogates
+
+Contextual API sketch: supply the named callbacks, arrays and model objects
+from your own workflow. This block is not a standalone simulation.
 
 ```python
 from trade_study import run_successive_halving, run_hyperband, fit_surrogate, fit_regime_surrogate

@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "scope": "Python fences in API and guide pages; included source executes through existing examples/test jobs; contextual fragments are not counted as complete executed blocks. Scheduler submission remains external.",
+  "blocks": [
+    {
+      "path": "docs/api/confusion.md",
+      "block": 0,
+      "sha256": "926031350c4c13a57f4bc7479c1d2d6df501e2b9adbfbac62efe9621e50a1a76",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_confusion.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/constants.md",
+      "block": 0,
+      "sha256": "bf21aa5ac92440514f1f67e6c5edcfaf498ecc590423f1523421671853ab5462",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/api/decision.md",
+      "block": 0,
+      "sha256": "c46ea1072a38108681571c10f3c46873a3ff401d50cfe764a99f7c960b00688b",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_decision.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/information.md",
+      "block": 0,
+      "sha256": "9c49dbf04f5d3530aaebc52deb82ba74d4d652e600ec82efb16c2a708f829283",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/information.md",
+      "block": 1,
+      "sha256": "743fa7da24857e4c4719ea0189c0d2d34b2a089dbf584e1e77eb41244a5ffe4b",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/power.md",
+      "block": 0,
+      "sha256": "8835c5db40a518173def1718c49ebed4d90c7b66fcce05cf3a13eb2d7e5ebaba",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_power.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/runner.md",
+      "block": 0,
+      "sha256": "309701ebc1751d48359e2caa2588d5fb8010b9b5bc133978681a474c6f329883",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_cache.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/runner.md",
+      "block": 1,
+      "sha256": "a6b3331142f93a0b1d2f382295563faf01fc3f11253f90bb6253bf64f2fe9ce0",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_cache.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/session.md",
+      "block": 0,
+      "sha256": "1dd48f3a1701c5a49376aff33fcc7a25b7cfd51799c31c2bfbb5027879eefba3",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/session.md",
+      "block": 1,
+      "sha256": "b5708b95ae33f1f02d0a834034b8637817d2d3cea34fb0c69b2a642adc3d7654",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/trials.md",
+      "block": 0,
+      "sha256": "3385f363267dc50181568062e1f27fc138dc78649bb445504c03177c23954ac0",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/assay.md",
+      "block": 0,
+      "sha256": "4616f333173d8b0769c0106ca1bbc32cfa5c5e553e303e196334de09d30f288b",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "examples/assay_study.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/assay.md",
+      "block": 1,
+      "sha256": "4563ff32da2181a2691abd08bcee98c06e7991a06cfb4efacd60c706ba8c0532",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "examples/assay_study.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/assay.md",
+      "block": 2,
+      "sha256": "c8955cb00167296dd625760e4b9cd37c9fd77e451ef717d72c356598755e33dc",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "examples/assay_study.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/assay.md",
+      "block": 3,
+      "sha256": "cc61dc58b47e887b9a2d3576a3874fffda59abc21d9a3779adcc85f4b77b5a97",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "examples/assay_study.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/assay.md",
+      "block": 4,
+      "sha256": "25d4e3b9db08873dc0a487316d8c7053aefb2182ff08258efadb05c7aff791a1",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/assay_study.py"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 0,
+      "sha256": "7e165ae93e45920880ad6323bdcb34d646287f07a1eec286e3faec43499bc5b2",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:model"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 1,
+      "sha256": "b2a5e2c351dfd54c978f32f8b77b7c78d525d11168217ad33893d6102b79262a",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:posterior"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 2,
+      "sha256": "0cb74b883353cf8f655607a3d724609f94a5c5fa1fc1dbe7fafa084d4e1adf34",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:world"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 3,
+      "sha256": "33938f85dbf06e5731570fc2d8ae53b73785e9d4981243d02b6f80cde148b76b",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:observables"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 4,
+      "sha256": "48b833d19c9a15fbe7f9122576d283cb1bfcd1986d81b4836f45a4b55a1bba5c",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:factors"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 5,
+      "sha256": "5eda1cdfbeb0966e39f7d7001d479ab4bf264bb743784d90c7424d4eae1e9b59",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:annotation"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 6,
+      "sha256": "6b19abfafd1877e315125aaf4f228301129d1ab310b9e13555506d04eb1f5e76",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:constraint"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 7,
+      "sha256": "04dff362c4c888ce3bd32bd8fcd87048c9bbe1b2cc895d58c8f31ee8529c061c",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:screening"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 8,
+      "sha256": "dc9cb667e86e12be09c534fc42457a8689cf5f6d111c72412e56d763b91223e8",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:run"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 9,
+      "sha256": "365d9852f8705765210ffacc293eeec45801ebd2ead145b69fdcf09ccfef5498",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:results"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 10,
+      "sha256": "69cf7aefc090f26848246384e321143ba78d5ef35aa157d57b43ef3112e9224e",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:igd_plus"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 11,
+      "sha256": "a8efbc647fd704ad43d84cd390b24672de89db28563aa325acea30ada24981ce",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:feasibility"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 12,
+      "sha256": "629790a948a84643f1be2810be0cba858ec829e7603058a69b7b287f6fc89796",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:weighted_sum"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 13,
+      "sha256": "e73a2bea36387e1d539697fb211289d03d595e8ba6a38e9967b67f13b00e5703",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:sobol"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 14,
+      "sha256": "3b12a66a1abd83bf90777ee641903a7bae43a6d4a9ef63e2eec17098b922a6b6",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:study_workflow"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 15,
+      "sha256": "e9aaa4cd80341d10022398feb0807f4d1dedb29fb69d21a9c17172da3f07cc20",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:stacking"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 16,
+      "sha256": "b485113a144bb2e6b8b61e26e1c2921b4dd5d587365bef291911e076d0c36f9f",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:calibration"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 17,
+      "sha256": "17474d50a13b26ace37a0ac40c50cc6d0235b8dcbe21ca1e984fc1e060fe3b35",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:persistence"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/bayesian.md",
+      "block": 18,
+      "sha256": "0c147b9e5485341e1400ade6d762f77adec2f42257fe5506129da2427816a042",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/bayesian_study.py:multifidelity"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/coastal-observation-design.md",
+      "block": 0,
+      "sha256": "e9516cf8fb796a4aa77ce934f7f381a62c4506d6e7efd2900a031aae55cc280a",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/coastal_observation_design.py:design"
+      ],
+      "consumers": [
+        "tests/test_coastal_observation_design.py"
+      ]
+    },
+    {
+      "path": "docs/guide/coastal-observation-design.md",
+      "block": 1,
+      "sha256": "da0d6c3928f3592ef428cef9a0f7506c426e01eda77c32577ae6e97e19d4a34e",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/coastal_observation_design.py:scenario-banks"
+      ],
+      "consumers": [
+        "tests/test_coastal_observation_design.py"
+      ]
+    },
+    {
+      "path": "docs/guide/coastal-observation-design.md",
+      "block": 2,
+      "sha256": "66f1e5c65d47ed84e0fd9f769d4df1bfd8082aedc3c28722f8dc09b74585b8ef",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/coastal_observation_design.py:world"
+      ],
+      "consumers": [
+        "tests/test_coastal_observation_design.py"
+      ]
+    },
+    {
+      "path": "docs/guide/coastal-observation-design.md",
+      "block": 3,
+      "sha256": "43bdf666dbfc788c292da4d247b93e273085058a7e56735ee5e814a4d5585259",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/coastal_observation_design.py:run"
+      ],
+      "consumers": [
+        "tests/test_coastal_observation_design.py"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 0,
+      "sha256": "de66cc827897cfe4f03631d22b8424c8737b4f297bd03e6fdecf287f26d070da",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:kinetics"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 1,
+      "sha256": "b083ac865f20d8ed53d75e9f62131c15e8166ae06213da1ac8742adc11d2a8c8",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:world"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 2,
+      "sha256": "2d2805e71b0f712068551dfe719d9d64125e73e21f6d9e650718811213c1a8da",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:observables"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 3,
+      "sha256": "70934b17c0389606de195cd710df40cbd52899fdd09ba848fcf3c8c0a77d3358",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:factors"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 4,
+      "sha256": "c36a07ff04ecc22b14239f2604dfd2e7ca834303dc8f22dd028a7ca025f9e9a2",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:constraint"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 5,
+      "sha256": "8f36c84afe20eaf9899dea1224f221d57457656af93a48bb1b63697318866ea0",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:screening"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 6,
+      "sha256": "416e2405c421c15be0c75f72926e07919867f56b7b22eb2a9ba0c3011e708702",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:phases"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 7,
+      "sha256": "b414c7d64e89f854534069ec4c3a3cfefb07c7a68aade44f4dbb187587dfcf51",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:run"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 8,
+      "sha256": "a46410f44aad021eb8a5a62806ce3bda771ef2d7e5efa87c9c96ae5955625b8f",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:results"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 9,
+      "sha256": "e695e29596330f2650b505944bddffc138becbe5fe285159bfad2bc481a52413",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:callback"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 10,
+      "sha256": "f1625ece1024e7fb321c91b462a0f59c304207aba5403a56454cc864b5385ea4",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:adaptive"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/cstr.md",
+      "block": 11,
+      "sha256": "89c42441cd3c5715622dfb62c508923e4c693bf1fe268724561cb1f38da1643f",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/cstr_study.py:feasibility"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/fisher.md",
+      "block": 0,
+      "sha256": "112c1cdb28acbf6812769620510409d050cd5293ab39c7f1aa9a0041ade0f339",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 0,
+      "sha256": "d9a0d116e85649d219b1b7408ec2a2369c52baa907a68df56dc375623d5b4cf2",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:signal"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 1,
+      "sha256": "82275c006c4a48e935d13354534803a14b81e3a6166f9b97958f515be8439727",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:observation"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 2,
+      "sha256": "f15d4d1825becee62874ab135a2ab06d6b695fdfb0a48582cd7e2d124f62f4b3",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:world"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 3,
+      "sha256": "09b9e861576fce99dd46faaaed9b23920f3072df03f990570e0824a1b9f15397",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:observables"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 4,
+      "sha256": "820eea617f977e8c98e12b64180f9b83cf85d92b598b872b995fa7bab74fe9a7",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:factors"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 5,
+      "sha256": "ce5261182fa616f98c7b17d96563f0c0c2e8b057f6e8647f9d11ee8f5f59353c",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:run"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/monitoring.md",
+      "block": 6,
+      "sha256": "415c5f21d393573d0e9dd5131bd42ec886244efe33883676eeffc1276c948bf2",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/monitoring_study.py:results"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/proportion-intervals.md",
+      "block": 0,
+      "sha256": "191b0316f2c9ce2a58025b99f62632356f023773d5f232303888fa2bf35503cb",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/proportion-intervals.md",
+      "block": 1,
+      "sha256": "32ad7f3d5e5d7d2353c8545eeaaa4d39cbf5dabeac883fdc34597a3e85a4f782",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/proportion-intervals.md",
+      "block": 2,
+      "sha256": "7b3db8fc3b15f202027dc821e7b484dfa2ba65593259bb3e91749251c1a6acac",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/rare-event-planning.md",
+      "block": 0,
+      "sha256": "7ddf2bf8d18b09cad3fdfe7d35c0e8d26a4c52a86ef99927f7481627398495b4",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/rare-event-planning.md",
+      "block": 1,
+      "sha256": "2f989412e81c2aec0c463f97d83198e505a8ac339a85c4c2d702cc92048b2bc4",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/rare-event-planning.md",
+      "block": 2,
+      "sha256": "ad17c45c39263a8d5a581040fbe2ab8e43ddc9c81f9736cb88cf4e080ed91548",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/rare-event-planning.md",
+      "block": 3,
+      "sha256": "42e4a0f7a74aca0924856d2f422b8be3793b9e0d5150628d98a4f18c82930015",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/rare-event-planning.md",
+      "block": 4,
+      "sha256": "9f99add60c406f5b434bf83c9e099a9f8af74d9777fb65405fb235b4850d9dd1",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ]
+    },
+    {
+      "path": "docs/guide/result-bundles.md",
+      "block": 0,
+      "sha256": "726b4d0f85cc685b5a28dcc7a36226bf14b8b5eafdceff11d65d049d5ec01824",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/result-bundles.md",
+      "block": 1,
+      "sha256": "e570cd55cda086176aa2b218d4b0d6171294d3b8fd507c373605cf018ff75cb0",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/serosurvey.md",
+      "block": 0,
+      "sha256": "84e966ca88cd959d7ed0522202f0d9dc4e59903c6ca78c707699b211612f380c",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "examples/serosurvey_study.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 0,
+      "sha256": "81de221220ab09e62951a37b5e286a823908dc899e3110bbd89e669971d7428a",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:dataset"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 1,
+      "sha256": "e6850c7322fd1782cfadab906583a72e3ce3e6c70f5cbcb46529ef3e79518e50",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:world"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 2,
+      "sha256": "1204af84b1e5d0731762d623d5d4957adb1ac19d843d9856491fc872f9480237",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:observables"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 3,
+      "sha256": "cc6a20d0d1aa14f23a305f542d91eb41de128195ddcb0d2c6526aebe3ea6a909",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:factors"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 4,
+      "sha256": "c70b2ddd661b890ccf3e8b77e726dfa56147b4013dee30cfe97eaab95a0558f5",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:run"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/sklearn.md",
+      "block": 5,
+      "sha256": "4e574c47cd3420b45e2ed235b2953745dfe30374dc19088eadbe62e94121701d",
+      "classification": "actual_source_include",
+      "sources": [
+        "examples/sklearn_study.py:results"
+      ],
+      "consumers": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "path": "docs/guide/slurm.md",
+      "block": 0,
+      "sha256": "9748406eb435ce4488ed1a53f9936994aef3812b10eb07a53cb58016e73d55ba",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_slurm.py",
+        "examples/frozen_slurm.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/slurm.md",
+      "block": 1,
+      "sha256": "58cec4b9e8201adbc004e4fe58652ba408a9debc37605396fdf0f1acfed946a8",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_slurm.py",
+        "examples/frozen_slurm.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/stacking.md",
+      "block": 0,
+      "sha256": "7c20cb392686a2fe1120b3ebea65f7bff90b850fb66ca60ecb44f949494b9616",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/stacking.md",
+      "block": 1,
+      "sha256": "13bfcb41d4a8495fd4aa5beba6e5fde3196bef989f3fcf7d9c45c24a1362219b",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ]
+    },
+    {
+      "path": "docs/guide/table-sensitivity.md",
+      "block": 0,
+      "sha256": "28160137a657df4736b2cdc4931a52aacf2dd02f55b03d264a2a02a293861ae4",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_sensitivity_scope.py"
+      ]
+    },
+    {
+      "path": "docs/guide/table-sensitivity.md",
+      "block": 1,
+      "sha256": "0f28652e7f299e8d73530579bd71f30b7c2bab441a23affb5cfae01520fbb57d",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_sensitivity_scope.py"
+      ]
+    },
+    {
+      "path": "README.md",
+      "block": 0,
+      "sha256": "5585b4e0dec94c8cfc1de37c4fa6db4888d0d4d6c0dfafc55a4f716654056acd",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_documentation.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 1,
+      "sha256": "eda68aafaaa3f38eb40229a5e281f34072969d8fc1f26ae69c7bfc0613797655",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 2,
+      "sha256": "a4f3f1ae7702e91136de1f03ae420798fd3b4221bfab9b9f084c673ea899b531",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_design.py",
+        "tests/test_sensitivity.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 3,
+      "sha256": "312507ae1bae1aeca6b6a3eb2b30d0822236a69dbf2a7e2e75961bc216b025da",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_runner.py",
+        "tests/test_adaptive_replication.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 4,
+      "sha256": "df3e49c1531326666ded54a394d81e8981eabdba1ab1fbbe1edc96187e1df8df",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_pareto.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 5,
+      "sha256": "beb65039567b9d2719577eaac1e8a85c33da311d90e9c253af686c89d97a4d35",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 6,
+      "sha256": "9a8c3650c6dce39fd58f57585f7ad17ba1c1d957157dc0522f6203a366d67e3c",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_api_audit.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "README.md",
+      "block": 7,
+      "sha256": "0506b8f541cfeca5fdbcc8045740ea145e6012e112acc4dc8007ddd57c3d8c81",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_runner.py",
+        "tests/test_surrogate.py",
+        "tests/test_regime.py"
+      ],
+      "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    }
+  ]
+}

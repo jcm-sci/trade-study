@@ -25,3 +25,9 @@ outside observed marginal support. `warn_support=False` disables that warning;
 `warn_below_r2=None` independently disables accuracy warnings.
 
 ::: trade_study.RegimeSurrogate
+
+::: trade_study.aggregate_bucketed_config
+
+::: trade_study.recommend_bucketed_config
+
+::: trade_study.recommend_per_regime

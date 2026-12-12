@@ -1,0 +1,5473 @@
+{
+  "schema_version": 1,
+  "surface_rule": "Explicit __all__; otherwise owned public module definitions. Track owned public methods/properties and fields. Generated/upstream/private methods excluded; TYPE_CHECKING aliases explicitly annotation-only. Semantic consumers reviewed independently.",
+  "entries": [
+    {
+      "import": "trade_study.AccrualPlan",
+      "definition": "trade_study.trials.AccrualPlan",
+      "fields": [
+        "dropout_per_period",
+        "enrolled",
+        "peak_period",
+        "ramp_periods",
+        "season_length",
+        "seasonal_amplitude"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.AccrualPlan",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.AdaptiveSession",
+      "definition": "trade_study.session.AdaptiveSession",
+      "fields": [
+        "constraints",
+        "factors",
+        "observables",
+        "revision"
+      ],
+      "owned_methods": [
+        "ask",
+        "enqueue",
+        "fail",
+        "results",
+        "retry",
+        "tell",
+        "trials",
+        "warm_start"
+      ],
+      "reference": "api/session/index.html#trade_study.AdaptiveSession",
+      "workflows": [
+        "docs/api/session.md"
+      ],
+      "executed_by": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "adaptive",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.AdequateDesign",
+      "definition": "trade_study.power.AdequateDesign",
+      "fields": [
+        "along",
+        "interval",
+        "monotone_above",
+        "rule",
+        "stratum",
+        "target",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.AdequateDesign",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.AdequateInformation",
+      "definition": "trade_study.information.AdequateInformation",
+      "fields": [
+        "along",
+        "fraction",
+        "monotone_above",
+        "point",
+        "rule",
+        "stratum",
+        "target",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.AdequateInformation",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Annotation",
+      "definition": "trade_study.protocols.Annotation",
+      "fields": [
+        "key",
+        "lookup",
+        "name"
+      ],
+      "owned_methods": [
+        "resolve"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Annotation",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ConfusionTable",
+      "definition": "trade_study.confusion.ConfusionTable",
+      "fields": [
+        "adjustment",
+        "columns",
+        "confidence",
+        "counts",
+        "family_confidence",
+        "intervals",
+        "method",
+        "rows"
+      ],
+      "owned_methods": [
+        "cell",
+        "row_total"
+      ],
+      "reference": "api/confusion/index.html#trade_study.ConfusionTable",
+      "workflows": [
+        "docs/api/confusion.md"
+      ],
+      "executed_by": [
+        "tests/test_confusion.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Constraint",
+      "definition": "trade_study.protocols.Constraint",
+      "fields": [
+        "confidence",
+        "name",
+        "observable",
+        "op",
+        "threshold"
+      ],
+      "owned_methods": [
+        "bound",
+        "check"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Constraint",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.CorrectedPrevalence",
+      "definition": "trade_study.misclassification.CorrectedPrevalence",
+      "fields": [
+        "apparent",
+        "confidence",
+        "estimate",
+        "high",
+        "k",
+        "low",
+        "method",
+        "n",
+        "sensitivity",
+        "specificity",
+        "truncated"
+      ],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.CorrectedPrevalence",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Direction",
+      "definition": "trade_study.protocols.Direction",
+      "fields": [
+        "MAXIMIZE",
+        "MINIMIZE"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.Direction",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "enumeration, not a fitted record"
+    },
+    {
+      "import": "trade_study.EfficacyInterval",
+      "definition": "trade_study.trials.EfficacyInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "lower",
+        "margin",
+        "success",
+        "total_events",
+        "treatment_events",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.EfficacyInterval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.EvaluationCache",
+      "definition": "trade_study.cache.EvaluationCache",
+      "fields": [
+        "fidelity",
+        "path",
+        "replicate_namespace",
+        "revision"
+      ],
+      "owned_methods": [
+        "clear"
+      ],
+      "reference": "api/runner/index.html#trade_study.EvaluationCache",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_cache.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Factor",
+      "definition": "trade_study.design.Factor",
+      "fields": [
+        "bounds",
+        "factor_type",
+        "levels",
+        "log_scale",
+        "name"
+      ],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.Factor",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FactorConstraint",
+      "definition": "trade_study.design.FactorConstraint",
+      "fields": [
+        "name",
+        "predicate"
+      ],
+      "owned_methods": [
+        "is_feasible"
+      ],
+      "reference": "api/design/index.html#trade_study.FactorConstraint",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FactorType",
+      "definition": "trade_study.design.FactorType",
+      "fields": [
+        "CATEGORICAL",
+        "CONTINUOUS",
+        "DISCRETE"
+      ],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.FactorType",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "enumeration, not a fitted record"
+    },
+    {
+      "import": "trade_study.FidelityAttempt",
+      "definition": "trade_study.fidelity.FidelityAttempt",
+      "fields": [
+        "actual_fidelity",
+        "artifact_reference",
+        "status",
+        "task_id",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityAttempt",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelityattempt",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FidelityBudget",
+      "definition": "trade_study.fidelity.FidelityBudget",
+      "fields": [
+        "complete_budget",
+        "failed",
+        "missing",
+        "missing_costs",
+        "non_target_validation",
+        "observed_seconds",
+        "planned",
+        "planned_costs",
+        "success",
+        "timeout",
+        "unknown_costs"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityBudget",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitybudget",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FidelityContext",
+      "definition": "trade_study.fidelity.FidelityContext",
+      "fields": [
+        "data_revision",
+        "model_revision",
+        "objective_definition",
+        "observation_definition",
+        "replication_policy",
+        "score_revision",
+        "target_fidelity"
+      ],
+      "owned_methods": [
+        "revision"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityContext",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitycontext",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FidelityCost",
+      "definition": "trade_study.fidelity.FidelityCost",
+      "fields": [
+        "artifact_reference",
+        "cost_id",
+        "phase",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityCost",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitycost",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FidelityPromotion",
+      "definition": "trade_study.fidelity.FidelityPromotion",
+      "fields": [
+        "criterion_reference",
+        "development",
+        "final_stream_namespace",
+        "selected_configurations",
+        "validation"
+      ],
+      "owned_methods": [
+        "freeze",
+        "validate_final"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityPromotion",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitypromotion",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FidelityTask",
+      "definition": "trade_study.fidelity.FidelityTask",
+      "fields": [
+        "configuration",
+        "context",
+        "parent_task",
+        "phase",
+        "replicate_id",
+        "requested_fidelity",
+        "role",
+        "stream_namespace",
+        "task_id"
+      ],
+      "owned_methods": [
+        "cache",
+        "evaluation_address",
+        "execution_revision",
+        "identity"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityTask",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitytask",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FisherContext",
+      "definition": "trade_study.fisher.FisherContext",
+      "fields": [
+        "design",
+        "information_reference",
+        "nuisance_treatment",
+        "numerical_reference",
+        "observation_model",
+        "parameter_coordinates",
+        "parameter_names",
+        "parameter_scales",
+        "qualification_reference",
+        "reference_regime",
+        "sensitivity_reference"
+      ],
+      "owned_methods": [
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherContext",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FisherScreenPolicy",
+      "definition": "trade_study.fisher.FisherScreenPolicy",
+      "fields": [
+        "atol",
+        "directions",
+        "max_parameters",
+        "rtol",
+        "threshold"
+      ],
+      "owned_methods": [
+        "constraint",
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherScreenPolicy",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FisherScreenResult",
+      "definition": "trade_study.fisher.FisherScreenResult",
+      "fields": [
+        "context",
+        "eigenvalues",
+        "matrix_digest",
+        "policy",
+        "reason",
+        "status"
+      ],
+      "owned_methods": [
+        "as_scores",
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherScreenResult",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.FrozenCheckout",
+      "definition": "trade_study.slurm.FrozenCheckout",
+      "fields": [
+        "commit",
+        "path"
+      ],
+      "owned_methods": [
+        "verify"
+      ],
+      "reference": "api/slurm/index.html#trade_study.slurm.FrozenCheckout",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#frozencheckout",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.GroupSequentialDesign",
+      "definition": "trade_study.trials.GroupSequentialDesign",
+      "fields": [
+        "alpha",
+        "alpha_spent",
+        "critical",
+        "looks",
+        "margin",
+        "rho",
+        "spending"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.GroupSequentialDesign",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.InformationCurve",
+      "definition": "trade_study.information.InformationCurve",
+      "fields": [
+        "adjustment",
+        "along",
+        "confidence",
+        "family_confidence",
+        "labels",
+        "log_score",
+        "points",
+        "prior",
+        "prior_entropy",
+        "stratum",
+        "truth",
+        "values"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.InformationCurve",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.InformationPoint",
+      "definition": "trade_study.information.InformationPoint",
+      "fields": [
+        "bound",
+        "by_truth",
+        "fraction_resolved",
+        "high",
+        "low",
+        "n",
+        "standard_error",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.InformationPoint",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ModelInformation",
+      "definition": "trade_study.information.ModelInformation",
+      "fields": [
+        "bound",
+        "by_truth",
+        "confidence",
+        "floor",
+        "fraction_resolved",
+        "high",
+        "labels",
+        "low",
+        "n",
+        "n_failed",
+        "n_floored",
+        "prior",
+        "prior_entropy",
+        "standard_error"
+      ],
+      "owned_methods": [
+        "bound_bits"
+      ],
+      "reference": "api/information/index.html#trade_study.ModelInformation",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Observable",
+      "definition": "trade_study.protocols.Observable",
+      "fields": [
+        "direction",
+        "name",
+        "weight"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.Observable",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ObservedEfficacy",
+      "definition": "trade_study.misclassification.ObservedEfficacy",
+      "fields": [
+        "control_positive",
+        "efficacy",
+        "false_share",
+        "observed",
+        "treatment_positive"
+      ],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.ObservedEfficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.OperatingCharacteristics",
+      "definition": "trade_study.trials.OperatingCharacteristics",
+      "fields": [
+        "efficacy",
+        "efficacy_stop",
+        "expected_events",
+        "futility_stop",
+        "futility_threshold",
+        "power"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.OperatingCharacteristics",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PairedDifference",
+      "definition": "trade_study.paired.PairedDifference",
+      "fields": [
+        "confidence",
+        "design_a",
+        "design_b",
+        "lower",
+        "mean",
+        "method",
+        "n_pairs",
+        "observable",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.PairedDifference",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PartialEvaluator",
+      "definition": "trade_study.protocols.PartialEvaluator",
+      "fields": [],
+      "owned_methods": [
+        "evaluate"
+      ],
+      "reference": "api/protocols/index.html#trade_study.PartialEvaluator",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Phase",
+      "definition": "trade_study.study.Phase",
+      "fields": [
+        "filter_fn",
+        "grid",
+        "n_reps",
+        "n_trials",
+        "name",
+        "scorer",
+        "world"
+      ],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.Phase",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PowerCurve",
+      "definition": "trade_study.power.PowerCurve",
+      "fields": [
+        "adjustment",
+        "along",
+        "confidence",
+        "family_confidence",
+        "indicator",
+        "intervals",
+        "stratum",
+        "values"
+      ],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.PowerCurve",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PredictionSupport",
+      "definition": "trade_study.surrogate.PredictionSupport",
+      "fields": [
+        "config_index",
+        "observable",
+        "outside_ranges",
+        "unseen_levels"
+      ],
+      "owned_methods": [
+        "supported"
+      ],
+      "reference": "api/surrogate/index.html#trade_study.PredictionSupport",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "field_contract": "api/record-fields/index.html#predictionsupport",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PreferencePolicy",
+      "definition": "trade_study.decision.PreferencePolicy",
+      "fields": [
+        "equivalence",
+        "n_boot",
+        "normalization",
+        "paired_confidence",
+        "paired_method",
+        "reference_bounds",
+        "seed",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.PreferencePolicy",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PreferenceSweep",
+      "definition": "trade_study.decision.PreferenceSweep",
+      "fields": [
+        "equivalent",
+        "feasible",
+        "normalization_bounds",
+        "paired",
+        "pareto",
+        "policy",
+        "ranks",
+        "summary",
+        "utilities",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.PreferenceSweep",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ProportionInterval",
+      "definition": "trade_study.proportions.ProportionInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "high",
+        "k",
+        "low",
+        "method",
+        "n"
+      ],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.ProportionInterval",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.RateInterval",
+      "definition": "trade_study.rates.RateInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "events",
+        "high",
+        "low",
+        "person_time"
+      ],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.RateInterval",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.RegimeSurrogate",
+      "definition": "trade_study.regime.RegimeSurrogate",
+      "fields": [
+        "factors",
+        "inner",
+        "regime_factors"
+      ],
+      "owned_methods": [
+        "cv_r2",
+        "cv_rmse",
+        "predict",
+        "predict_batch",
+        "recommend",
+        "row_cv_r2",
+        "row_cv_rmse",
+        "support",
+        "uncertainty"
+      ],
+      "reference": "api/regime/index.html#trade_study.RegimeSurrogate",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ReplicationPolicy",
+      "definition": "trade_study.sequential.ReplicationPolicy",
+      "fields": [
+        "allocation",
+        "confidence",
+        "equivalence",
+        "max_evaluations",
+        "max_reps",
+        "min_reps",
+        "replicate_unit",
+        "score_bounds"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.ReplicationPolicy",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ResultsBundle",
+      "definition": "trade_study.artifacts.ResultsBundle",
+      "fields": [
+        "generation",
+        "observables",
+        "provenance",
+        "results",
+        "schema_version"
+      ],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.ResultsBundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.ResultsTable",
+      "definition": "trade_study.protocols.ResultsTable",
+      "fields": [
+        "annotation_names",
+        "annotations",
+        "configs",
+        "metadata",
+        "observable_names",
+        "scores"
+      ],
+      "owned_methods": [
+        "aggregate_replicates",
+        "feasible",
+        "to_dataframe"
+      ],
+      "reference": "api/protocols/index.html#trade_study.ResultsTable",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "field_contract": "api/record-fields/index.html#resultstable",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Scorer",
+      "definition": "trade_study.protocols.Scorer",
+      "fields": [],
+      "owned_methods": [
+        "score"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Scorer",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SequentialEvaluationError",
+      "definition": "trade_study.sequential.SequentialEvaluationError",
+      "fields": [
+        "failure"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.SequentialEvaluationError",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SequentialFailure",
+      "definition": "trade_study.sequential.SequentialFailure",
+      "fields": [
+        "completed_reps",
+        "constraints",
+        "exception_message",
+        "exception_type",
+        "failed_design",
+        "failed_rep",
+        "grid",
+        "observables",
+        "policy",
+        "results",
+        "stage"
+      ],
+      "owned_methods": [
+        "to_metadata"
+      ],
+      "reference": "api/runner/index.html#trade_study.SequentialFailure",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SequentialResult",
+      "definition": "trade_study.sequential.SequentialResult",
+      "fields": [
+        "allocations",
+        "feasibility",
+        "intervals",
+        "policy",
+        "results",
+        "stopping_reasons",
+        "summary"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.SequentialResult",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/record-fields/index.html#sequentialresult",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SessionTrial",
+      "definition": "trade_study.session.SessionTrial",
+      "fields": [
+        "config",
+        "metadata",
+        "state",
+        "trial_id"
+      ],
+      "owned_methods": [],
+      "reference": "api/session/index.html#trade_study.SessionTrial",
+      "workflows": [
+        "docs/api/session.md"
+      ],
+      "executed_by": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "adaptive",
+      "field_contract": "api/record-fields/index.html#sessiontrial",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Simulator",
+      "definition": "trade_study.protocols.Simulator",
+      "fields": [],
+      "owned_methods": [
+        "generate"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Simulator",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SlurmPlan",
+      "definition": "trade_study.slurm.SlurmPlan",
+      "fields": [
+        "identity",
+        "path"
+      ],
+      "owned_methods": [
+        "run_local",
+        "submit"
+      ],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmPlan",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmplan",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SlurmResources",
+      "definition": "trade_study.slurm.SlurmResources",
+      "fields": [
+        "account",
+        "cpus_per_task",
+        "memory",
+        "partition",
+        "time_limit",
+        "width"
+      ],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmResources",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmresources",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SlurmTask",
+      "definition": "trade_study.slurm.SlurmTask",
+      "fields": [
+        "args",
+        "outputs"
+      ],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmTask",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmtask",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.Study",
+      "definition": "trade_study.study.Study",
+      "fields": [
+        "annotations",
+        "checkpoint_key",
+        "factors",
+        "observables",
+        "phases",
+        "scorer",
+        "world"
+      ],
+      "owned_methods": [
+        "compare_phases",
+        "front",
+        "front_hypervolume",
+        "load",
+        "results",
+        "run",
+        "save",
+        "stack",
+        "summary"
+      ],
+      "reference": "api/study/index.html#trade_study.Study",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SurrogateModel",
+      "definition": "trade_study.surrogate.SurrogateModel",
+      "fields": [
+        "cv_group_by",
+        "cv_group_labels",
+        "cv_group_source",
+        "cv_r2",
+        "cv_rmse",
+        "encoder",
+        "method",
+        "models",
+        "observable_names",
+        "row_cv_r2",
+        "row_cv_rmse",
+        "support_levels",
+        "support_ranges",
+        "validation_groups"
+      ],
+      "owned_methods": [
+        "predict",
+        "predict_batch",
+        "spread_batch",
+        "support",
+        "uncertainty"
+      ],
+      "reference": "api/surrogate/index.html#trade_study.SurrogateModel",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.TNDInterval",
+      "definition": "trade_study.trials.TNDInterval",
+      "fields": [
+        "cases",
+        "confidence",
+        "controls",
+        "estimate",
+        "lower",
+        "margin",
+        "odds_ratio",
+        "success",
+        "upper",
+        "vaccinated_cases",
+        "vaccinated_controls"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.TNDInterval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.TableSensitivity",
+      "definition": "trade_study.sensitivity.TableSensitivity",
+      "fields": [
+        "conditioning",
+        "cv_folds_requested",
+        "cv_group_by",
+        "cv_group_labels",
+        "cv_group_source",
+        "fixed_factors",
+        "importance",
+        "metadata_keys",
+        "omitted_config_keys",
+        "sampling_factors",
+        "screened_factors",
+        "source_rows",
+        "support_ranges",
+        "surrogate_cv_r2",
+        "surrogate_cv_rmse",
+        "surrogate_row_cv_r2",
+        "surrogate_row_cv_rmse",
+        "validation_groups",
+        "validation_scheme"
+      ],
+      "owned_methods": [],
+      "reference": "api/sensitivity/index.html#trade_study.TableSensitivity",
+      "workflows": [
+        "docs/api/sensitivity.md"
+      ],
+      "executed_by": [
+        "tests/test_sensitivity.py",
+        "tests/test_sensitivity_scope.py"
+      ],
+      "scope": "core import; surrogate/design extras for fitted Sobol analysis",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.TrialResult",
+      "definition": "trade_study.protocols.TrialResult",
+      "fields": [
+        "config",
+        "metadata",
+        "scores",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.TrialResult",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "field_contract": "api/record-fields/index.html#trialresult",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.TruthScore",
+      "definition": "trade_study.information.TruthScore",
+      "fields": [
+        "label",
+        "mean_log_probability",
+        "mean_probability",
+        "n",
+        "standard_error"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.TruthScore",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.__version__",
+      "definition": "trade_study._version.__version__",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.__version__",
+      "workflows": [
+        "docs/api/constants.md"
+      ],
+      "executed_by": [
+        "tests/test_api_audit.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.aggregate_bucketed_config",
+      "definition": "trade_study.regime.aggregate_bucketed_config",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.aggregate_bucketed_config",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.alpha_spending",
+      "definition": "trade_study.trials.alpha_spending",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.alpha_spending",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.build_grid",
+      "definition": "trade_study.design.build_grid",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.build_grid",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.conditional_power",
+      "definition": "trade_study.trials.conditional_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.conditional_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.confusion_table",
+      "definition": "trade_study.confusion.confusion_table",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/confusion/index.html#trade_study.confusion_table",
+      "workflows": [
+        "docs/api/confusion.md"
+      ],
+      "executed_by": [
+        "tests/test_confusion.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.corrected_prevalence",
+      "definition": "trade_study.misclassification.corrected_prevalence",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.corrected_prevalence",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.coverage_curve",
+      "definition": "trade_study._scoring.coverage_curve",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/scoring/index.html#trade_study.coverage_curve",
+      "workflows": [
+        "docs/api/scoring.md"
+      ],
+      "executed_by": [
+        "tests/test_scoring.py"
+      ],
+      "scope": "core algebraic scorers; scoring extra for scoringrules wrappers",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.critical_count",
+      "definition": "trade_study.trials.critical_count",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.critical_count",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design_group_sequential",
+      "definition": "trade_study.trials.design_group_sequential",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.design_group_sequential",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.efficacy_from_share",
+      "definition": "trade_study.trials.efficacy_from_share",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_from_share",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.efficacy_interval",
+      "definition": "trade_study.trials.efficacy_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_interval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.efficacy_share",
+      "definition": "trade_study.trials.efficacy_share",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_share",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.ensemble_predict",
+      "definition": "trade_study.stacking.ensemble_predict",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.ensemble_predict",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.events_required",
+      "definition": "trade_study.trials.events_required",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.events_required",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.expected_events_by_period",
+      "definition": "trade_study.trials.expected_events_by_period",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.expected_events_by_period",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.expected_relative_half_width",
+      "definition": "trade_study.rates.expected_relative_half_width",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.expected_relative_half_width",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.extract_front",
+      "definition": "trade_study._pareto.extract_front",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/pareto/index.html#trade_study.extract_front",
+      "workflows": [
+        "docs/api/pareto.md"
+      ],
+      "executed_by": [
+        "tests/test_pareto.py"
+      ],
+      "scope": "pareto",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.feasibility_filter",
+      "definition": "trade_study.study.feasibility_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.feasibility_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fidelity_budget",
+      "definition": "trade_study.fidelity.fidelity_budget",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.fidelity_budget",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fisher_screen_counts",
+      "definition": "trade_study.fisher.fisher_screen_counts",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fisher/index.html#trade_study.fisher_screen_counts",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fit_regime_surrogate",
+      "definition": "trade_study.regime.fit_regime_surrogate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.fit_regime_surrogate",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fit_surrogate",
+      "definition": "trade_study.surrogate.fit_surrogate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/surrogate/index.html#trade_study.fit_surrogate",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.freeze_checkout",
+      "definition": "trade_study.slurm.freeze_checkout",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.freeze_checkout",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.hypervolume",
+      "definition": "trade_study._pareto.hypervolume",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/pareto/index.html#trade_study.hypervolume",
+      "workflows": [
+        "docs/api/pareto.md"
+      ],
+      "executed_by": [
+        "tests/test_pareto.py"
+      ],
+      "scope": "pareto",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.igd_plus",
+      "definition": "trade_study._pareto.igd_plus",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/pareto/index.html#trade_study.igd_plus",
+      "workflows": [
+        "docs/api/pareto.md"
+      ],
+      "executed_by": [
+        "tests/test_pareto.py"
+      ],
+      "scope": "pareto",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.information_curve",
+      "definition": "trade_study.information.information_curve",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.information_curve",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.load_result_bundle",
+      "definition": "trade_study.artifacts.load_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.load_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.load_results",
+      "definition": "trade_study.io.load_results",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/io/index.html#trade_study.load_results",
+      "workflows": [
+        "docs/api/io.md"
+      ],
+      "executed_by": [
+        "tests/test_io.py"
+      ],
+      "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.max_events_for_power",
+      "definition": "trade_study.trials.max_events_for_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.max_events_for_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.minimum_adequate",
+      "definition": "trade_study.power.minimum_adequate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.minimum_adequate",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.minimum_adequate_information",
+      "definition": "trade_study.information.minimum_adequate_information",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.minimum_adequate_information",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.model_information",
+      "definition": "trade_study.information.model_information",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.model_information",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.observed_efficacy",
+      "definition": "trade_study.misclassification.observed_efficacy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.observed_efficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.operating_characteristics",
+      "definition": "trade_study.trials.operating_characteristics",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.operating_characteristics",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired_difference",
+      "definition": "trade_study.paired.paired_difference",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_difference",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired_rank",
+      "definition": "trade_study.paired.paired_rank",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_rank",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.pareto_rank",
+      "definition": "trade_study._pareto.pareto_rank",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/pareto/index.html#trade_study.pareto_rank",
+      "workflows": [
+        "docs/api/pareto.md"
+      ],
+      "executed_by": [
+        "tests/test_pareto.py"
+      ],
+      "scope": "pareto",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.periods_to_events",
+      "definition": "trade_study.trials.periods_to_events",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.periods_to_events",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.person_time_for_events",
+      "definition": "trade_study.trials.person_time_for_events",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.person_time_for_events",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.person_time_for_positives",
+      "definition": "trade_study.rates.person_time_for_positives",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.person_time_for_positives",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.plot_calibration",
+      "definition": "trade_study.viz.plot_calibration",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_calibration",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.plot_front",
+      "definition": "trade_study.viz.plot_front",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_front",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.plot_parallel",
+      "definition": "trade_study.viz.plot_parallel",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_parallel",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.plot_scores",
+      "definition": "trade_study.viz.plot_scores",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_scores",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.power_curve",
+      "definition": "trade_study.power.power_curve",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.power_curve",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.preference_sweep",
+      "definition": "trade_study.decision.preference_sweep",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.preference_sweep",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.prepare_slurm_plan",
+      "definition": "trade_study.slurm.prepare_slurm_plan",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.prepare_slurm_plan",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.proportion_interval",
+      "definition": "trade_study.proportions.proportion_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.proportion_interval",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.publish_result_bundle",
+      "definition": "trade_study.artifacts.publish_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.publish_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_publication.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.rate_interval",
+      "definition": "trade_study.rates.rate_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.rate_interval",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.recommend_bucketed_config",
+      "definition": "trade_study.regime.recommend_bucketed_config",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.recommend_bucketed_config",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.recommend_per_regime",
+      "definition": "trade_study.regime.recommend_per_regime",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.recommend_per_regime",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.reduce_factors",
+      "definition": "trade_study.design.reduce_factors",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.reduce_factors",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.repeated_test_accuracy",
+      "definition": "trade_study.misclassification.repeated_test_accuracy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.repeated_test_accuracy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.replicates_for_half_width",
+      "definition": "trade_study.proportions.replicates_for_half_width",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.replicates_for_half_width",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.require_compatible_fidelity",
+      "definition": "trade_study.fidelity.require_compatible_fidelity",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.require_compatible_fidelity",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_adaptive",
+      "definition": "trade_study.runner.run_adaptive",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_adaptive",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_grid",
+      "definition": "trade_study.runner.run_grid",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_grid",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_hyperband",
+      "definition": "trade_study.runner.run_hyperband",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_hyperband",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_sequential",
+      "definition": "trade_study.sequential.run_sequential",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_sequential",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_successive_halving",
+      "definition": "trade_study.runner.run_successive_halving",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_successive_halving",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.save_result_bundle",
+      "definition": "trade_study.artifacts.save_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.save_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.save_results",
+      "definition": "trade_study.io.save_results",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/io/index.html#trade_study.save_results",
+      "workflows": [
+        "docs/api/io.md"
+      ],
+      "executed_by": [
+        "tests/test_io.py"
+      ],
+      "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.score",
+      "definition": "trade_study._scoring.score",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/scoring/index.html#trade_study.score",
+      "workflows": [
+        "docs/api/scoring.md"
+      ],
+      "executed_by": [
+        "tests/test_scoring.py"
+      ],
+      "scope": "core algebraic scorers; scoring extra for scoringrules wrappers",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.screen",
+      "definition": "trade_study.design.screen",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.screen",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.screen_fisher",
+      "definition": "trade_study.fisher.screen_fisher",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fisher/index.html#trade_study.screen_fisher",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.sensitivity_from_table",
+      "definition": "trade_study.sensitivity.sensitivity_from_table",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/sensitivity/index.html#trade_study.sensitivity_from_table",
+      "workflows": [
+        "docs/api/sensitivity.md"
+      ],
+      "executed_by": [
+        "tests/test_sensitivity.py",
+        "tests/test_sensitivity_scope.py"
+      ],
+      "scope": "core import; surrogate/design extras for fitted Sobol analysis",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.sobol_indices",
+      "definition": "trade_study.design.sobol_indices",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.sobol_indices",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stack_bayesian",
+      "definition": "trade_study.stacking.stack_bayesian",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_bayesian",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stack_proportional",
+      "definition": "trade_study.stacking.stack_proportional",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_proportional",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stack_scores",
+      "definition": "trade_study.stacking.stack_scores",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_scores",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.tnd_cases_required",
+      "definition": "trade_study.trials.tnd_cases_required",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_cases_required",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.tnd_efficacy_interval",
+      "definition": "trade_study.trials.tnd_efficacy_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_efficacy_interval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.tnd_observed_efficacy",
+      "definition": "trade_study.misclassification.tnd_observed_efficacy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.tnd_observed_efficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.tnd_power",
+      "definition": "trade_study.trials.tnd_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.top_k_pareto_filter",
+      "definition": "trade_study.study.top_k_pareto_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.top_k_pareto_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials_for_positives",
+      "definition": "trade_study.rates.trials_for_positives",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.trials_for_positives",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials_for_relative_precision",
+      "definition": "trade_study.rates.trials_for_relative_precision",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.trials_for_relative_precision",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.unconditional_power",
+      "definition": "trade_study.trials.unconditional_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.unconditional_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.unit_to_value",
+      "definition": "trade_study.design.unit_to_value",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.unit_to_value",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.value_to_unit",
+      "definition": "trade_study.design.value_to_unit",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.value_to_unit",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.weighted_sum_filter",
+      "definition": "trade_study.study.weighted_sum_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.weighted_sum_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.artifacts.ResultsBundle",
+      "definition": "trade_study.artifacts.ResultsBundle",
+      "fields": [
+        "generation",
+        "observables",
+        "provenance",
+        "results",
+        "schema_version"
+      ],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.ResultsBundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.artifacts.load_result_bundle",
+      "definition": "trade_study.artifacts.load_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.load_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.artifacts.publish_result_bundle",
+      "definition": "trade_study.artifacts.publish_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.publish_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_publication.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.artifacts.save_result_bundle",
+      "definition": "trade_study.artifacts.save_result_bundle",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/artifacts/index.html#trade_study.artifacts.save_result_bundle",
+      "workflows": [
+        "docs/api/artifacts.md"
+      ],
+      "executed_by": [
+        "tests/test_aggregate_artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.cache.EvaluationCache",
+      "definition": "trade_study.cache.EvaluationCache",
+      "fields": [
+        "fidelity",
+        "path",
+        "replicate_namespace",
+        "revision"
+      ],
+      "owned_methods": [
+        "clear"
+      ],
+      "reference": "api/runner/index.html#trade_study.EvaluationCache",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_cache.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.confusion.ConfusionTable",
+      "definition": "trade_study.confusion.ConfusionTable",
+      "fields": [
+        "adjustment",
+        "columns",
+        "confidence",
+        "counts",
+        "family_confidence",
+        "intervals",
+        "method",
+        "rows"
+      ],
+      "owned_methods": [
+        "cell",
+        "row_total"
+      ],
+      "reference": "api/confusion/index.html#trade_study.ConfusionTable",
+      "workflows": [
+        "docs/api/confusion.md"
+      ],
+      "executed_by": [
+        "tests/test_confusion.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.confusion.confusion_table",
+      "definition": "trade_study.confusion.confusion_table",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/confusion/index.html#trade_study.confusion_table",
+      "workflows": [
+        "docs/api/confusion.md"
+      ],
+      "executed_by": [
+        "tests/test_confusion.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.decision.PreferencePolicy",
+      "definition": "trade_study.decision.PreferencePolicy",
+      "fields": [
+        "equivalence",
+        "n_boot",
+        "normalization",
+        "paired_confidence",
+        "paired_method",
+        "reference_bounds",
+        "seed",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.PreferencePolicy",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.decision.PreferenceSweep",
+      "definition": "trade_study.decision.PreferenceSweep",
+      "fields": [
+        "equivalent",
+        "feasible",
+        "normalization_bounds",
+        "paired",
+        "pareto",
+        "policy",
+        "ranks",
+        "summary",
+        "utilities",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.PreferenceSweep",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.decision.preference_sweep",
+      "definition": "trade_study.decision.preference_sweep",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/decision/index.html#trade_study.preference_sweep",
+      "workflows": [
+        "docs/api/decision.md"
+      ],
+      "executed_by": [
+        "tests/test_decision.py"
+      ],
+      "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.Factor",
+      "definition": "trade_study.design.Factor",
+      "fields": [
+        "bounds",
+        "factor_type",
+        "levels",
+        "log_scale",
+        "name"
+      ],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.Factor",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.design.FactorConstraint",
+      "definition": "trade_study.design.FactorConstraint",
+      "fields": [
+        "name",
+        "predicate"
+      ],
+      "owned_methods": [
+        "is_feasible"
+      ],
+      "reference": "api/design/index.html#trade_study.FactorConstraint",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.design.FactorType",
+      "definition": "trade_study.design.FactorType",
+      "fields": [
+        "CATEGORICAL",
+        "CONTINUOUS",
+        "DISCRETE"
+      ],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.FactorType",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "enumeration, not a fitted record"
+    },
+    {
+      "import": "trade_study.design.build_grid",
+      "definition": "trade_study.design.build_grid",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.build_grid",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.reduce_factors",
+      "definition": "trade_study.design.reduce_factors",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.reduce_factors",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.screen",
+      "definition": "trade_study.design.screen",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.screen",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.sobol_indices",
+      "definition": "trade_study.design.sobol_indices",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.sobol_indices",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.unit_to_value",
+      "definition": "trade_study.design.unit_to_value",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.unit_to_value",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.design.value_to_unit",
+      "definition": "trade_study.design.value_to_unit",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/design/index.html#trade_study.value_to_unit",
+      "workflows": [
+        "docs/api/design.md"
+      ],
+      "executed_by": [
+        "tests/test_design.py",
+        "tests/test_log_scale.py"
+      ],
+      "scope": "core;design extra for advanced sampling",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityAttempt",
+      "definition": "trade_study.fidelity.FidelityAttempt",
+      "fields": [
+        "actual_fidelity",
+        "artifact_reference",
+        "status",
+        "task_id",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityAttempt",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelityattempt",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityBudget",
+      "definition": "trade_study.fidelity.FidelityBudget",
+      "fields": [
+        "complete_budget",
+        "failed",
+        "missing",
+        "missing_costs",
+        "non_target_validation",
+        "observed_seconds",
+        "planned",
+        "planned_costs",
+        "success",
+        "timeout",
+        "unknown_costs"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityBudget",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitybudget",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityContext",
+      "definition": "trade_study.fidelity.FidelityContext",
+      "fields": [
+        "data_revision",
+        "model_revision",
+        "objective_definition",
+        "observation_definition",
+        "replication_policy",
+        "score_revision",
+        "target_fidelity"
+      ],
+      "owned_methods": [
+        "revision"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityContext",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitycontext",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityCost",
+      "definition": "trade_study.fidelity.FidelityCost",
+      "fields": [
+        "artifact_reference",
+        "cost_id",
+        "phase",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityCost",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitycost",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityPromotion",
+      "definition": "trade_study.fidelity.FidelityPromotion",
+      "fields": [
+        "criterion_reference",
+        "development",
+        "final_stream_namespace",
+        "selected_configurations",
+        "validation"
+      ],
+      "owned_methods": [
+        "freeze",
+        "validate_final"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityPromotion",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitypromotion",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.FidelityTask",
+      "definition": "trade_study.fidelity.FidelityTask",
+      "fields": [
+        "configuration",
+        "context",
+        "parent_task",
+        "phase",
+        "replicate_id",
+        "requested_fidelity",
+        "role",
+        "stream_namespace",
+        "task_id"
+      ],
+      "owned_methods": [
+        "cache",
+        "evaluation_address",
+        "execution_revision",
+        "identity"
+      ],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.FidelityTask",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/fidelity/index.html#fidelitytask",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fidelity.fidelity_budget",
+      "definition": "trade_study.fidelity.fidelity_budget",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.fidelity_budget",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fidelity.require_compatible_fidelity",
+      "definition": "trade_study.fidelity.require_compatible_fidelity",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fidelity/index.html#trade_study.fidelity.require_compatible_fidelity",
+      "workflows": [
+        "docs/api/fidelity.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fidelity.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fisher.FisherContext",
+      "definition": "trade_study.fisher.FisherContext",
+      "fields": [
+        "design",
+        "information_reference",
+        "nuisance_treatment",
+        "numerical_reference",
+        "observation_model",
+        "parameter_coordinates",
+        "parameter_names",
+        "parameter_scales",
+        "qualification_reference",
+        "reference_regime",
+        "sensitivity_reference"
+      ],
+      "owned_methods": [
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherContext",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fisher.FisherScreenPolicy",
+      "definition": "trade_study.fisher.FisherScreenPolicy",
+      "fields": [
+        "atol",
+        "directions",
+        "max_parameters",
+        "rtol",
+        "threshold"
+      ],
+      "owned_methods": [
+        "constraint",
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherScreenPolicy",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fisher.FisherScreenResult",
+      "definition": "trade_study.fisher.FisherScreenResult",
+      "fields": [
+        "context",
+        "eigenvalues",
+        "matrix_digest",
+        "policy",
+        "reason",
+        "status"
+      ],
+      "owned_methods": [
+        "as_scores",
+        "to_metadata"
+      ],
+      "reference": "api/fisher/index.html#trade_study.FisherScreenResult",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.fisher.ScreenStatus",
+      "definition": "trade_study.fisher.ScreenStatus",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.fisher.ScreenStatus",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fisher.fisher_screen_counts",
+      "definition": "trade_study.fisher.fisher_screen_counts",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fisher/index.html#trade_study.fisher_screen_counts",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.fisher.screen_fisher",
+      "definition": "trade_study.fisher.screen_fisher",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/fisher/index.html#trade_study.screen_fisher",
+      "workflows": [
+        "docs/api/fisher.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_fisher.py"
+      ],
+      "scope": "core;OP adapter examples separately qualified",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.information.AdequateInformation",
+      "definition": "trade_study.information.AdequateInformation",
+      "fields": [
+        "along",
+        "fraction",
+        "monotone_above",
+        "point",
+        "rule",
+        "stratum",
+        "target",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.AdequateInformation",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.information.InformationCurve",
+      "definition": "trade_study.information.InformationCurve",
+      "fields": [
+        "adjustment",
+        "along",
+        "confidence",
+        "family_confidence",
+        "labels",
+        "log_score",
+        "points",
+        "prior",
+        "prior_entropy",
+        "stratum",
+        "truth",
+        "values"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.InformationCurve",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.information.InformationPoint",
+      "definition": "trade_study.information.InformationPoint",
+      "fields": [
+        "bound",
+        "by_truth",
+        "fraction_resolved",
+        "high",
+        "low",
+        "n",
+        "standard_error",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.InformationPoint",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.information.ModelInformation",
+      "definition": "trade_study.information.ModelInformation",
+      "fields": [
+        "bound",
+        "by_truth",
+        "confidence",
+        "floor",
+        "fraction_resolved",
+        "high",
+        "labels",
+        "low",
+        "n",
+        "n_failed",
+        "n_floored",
+        "prior",
+        "prior_entropy",
+        "standard_error"
+      ],
+      "owned_methods": [
+        "bound_bits"
+      ],
+      "reference": "api/information/index.html#trade_study.ModelInformation",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.information.TruthScore",
+      "definition": "trade_study.information.TruthScore",
+      "fields": [
+        "label",
+        "mean_log_probability",
+        "mean_probability",
+        "n",
+        "standard_error"
+      ],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.TruthScore",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.information.information_curve",
+      "definition": "trade_study.information.information_curve",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.information_curve",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.information.minimum_adequate_information",
+      "definition": "trade_study.information.minimum_adequate_information",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.minimum_adequate_information",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.information.model_information",
+      "definition": "trade_study.information.model_information",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/information/index.html#trade_study.model_information",
+      "workflows": [
+        "docs/api/information.md"
+      ],
+      "executed_by": [
+        "tests/test_information.py",
+        "tests/test_information_curve.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.io.load_results",
+      "definition": "trade_study.io.load_results",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/io/index.html#trade_study.load_results",
+      "workflows": [
+        "docs/api/io.md"
+      ],
+      "executed_by": [
+        "tests/test_io.py"
+      ],
+      "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.io.save_results",
+      "definition": "trade_study.io.save_results",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/io/index.html#trade_study.save_results",
+      "workflows": [
+        "docs/api/io.md"
+      ],
+      "executed_by": [
+        "tests/test_io.py"
+      ],
+      "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.misclassification.CorrectedPrevalence",
+      "definition": "trade_study.misclassification.CorrectedPrevalence",
+      "fields": [
+        "apparent",
+        "confidence",
+        "estimate",
+        "high",
+        "k",
+        "low",
+        "method",
+        "n",
+        "sensitivity",
+        "specificity",
+        "truncated"
+      ],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.CorrectedPrevalence",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.misclassification.ObservedEfficacy",
+      "definition": "trade_study.misclassification.ObservedEfficacy",
+      "fields": [
+        "control_positive",
+        "efficacy",
+        "false_share",
+        "observed",
+        "treatment_positive"
+      ],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.ObservedEfficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.misclassification.corrected_prevalence",
+      "definition": "trade_study.misclassification.corrected_prevalence",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.corrected_prevalence",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.misclassification.observed_efficacy",
+      "definition": "trade_study.misclassification.observed_efficacy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.observed_efficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.misclassification.repeated_test_accuracy",
+      "definition": "trade_study.misclassification.repeated_test_accuracy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.repeated_test_accuracy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.misclassification.tnd_observed_efficacy",
+      "definition": "trade_study.misclassification.tnd_observed_efficacy",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/misclassification/index.html#trade_study.tnd_observed_efficacy",
+      "workflows": [
+        "docs/api/misclassification.md"
+      ],
+      "executed_by": [
+        "tests/test_misclassification.py"
+      ],
+      "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired.Design",
+      "definition": "trade_study.paired.Design",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.paired.Design",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired.METHODS",
+      "definition": "trade_study.paired.METHODS",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.paired.METHODS",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired.PairedDifference",
+      "definition": "trade_study.paired.PairedDifference",
+      "fields": [
+        "confidence",
+        "design_a",
+        "design_b",
+        "lower",
+        "mean",
+        "method",
+        "n_pairs",
+        "observable",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.PairedDifference",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.paired.paired_difference",
+      "definition": "trade_study.paired.paired_difference",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_difference",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired.paired_rank",
+      "definition": "trade_study.paired.paired_rank",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_rank",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired.py"
+      ],
+      "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.power.AdequateDesign",
+      "definition": "trade_study.power.AdequateDesign",
+      "fields": [
+        "along",
+        "interval",
+        "monotone_above",
+        "rule",
+        "stratum",
+        "target",
+        "value"
+      ],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.AdequateDesign",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.power.PowerCurve",
+      "definition": "trade_study.power.PowerCurve",
+      "fields": [
+        "adjustment",
+        "along",
+        "confidence",
+        "family_confidence",
+        "indicator",
+        "intervals",
+        "stratum",
+        "values"
+      ],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.PowerCurve",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.power.minimum_adequate",
+      "definition": "trade_study.power.minimum_adequate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.minimum_adequate",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.power.power_curve",
+      "definition": "trade_study.power.power_curve",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/power/index.html#trade_study.power_curve",
+      "workflows": [
+        "docs/api/power.md"
+      ],
+      "executed_by": [
+        "tests/test_power.py"
+      ],
+      "scope": "core; stats for composed exact proportion intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.proportions.ProportionInterval",
+      "definition": "trade_study.proportions.ProportionInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "high",
+        "k",
+        "low",
+        "method",
+        "n"
+      ],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.ProportionInterval",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.proportions.proportion_interval",
+      "definition": "trade_study.proportions.proportion_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.proportion_interval",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.proportions.replicates_for_half_width",
+      "definition": "trade_study.proportions.replicates_for_half_width",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/proportions/index.html#trade_study.replicates_for_half_width",
+      "workflows": [
+        "docs/api/proportions.md"
+      ],
+      "executed_by": [
+        "tests/test_proportions.py"
+      ],
+      "scope": "core Wilson; stats for Clopper-Pearson intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.protocols.Annotation",
+      "definition": "trade_study.protocols.Annotation",
+      "fields": [
+        "key",
+        "lookup",
+        "name"
+      ],
+      "owned_methods": [
+        "resolve"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Annotation",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.Constraint",
+      "definition": "trade_study.protocols.Constraint",
+      "fields": [
+        "confidence",
+        "name",
+        "observable",
+        "op",
+        "threshold"
+      ],
+      "owned_methods": [
+        "bound",
+        "check"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Constraint",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.Direction",
+      "definition": "trade_study.protocols.Direction",
+      "fields": [
+        "MAXIMIZE",
+        "MINIMIZE"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.Direction",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "enumeration, not a fitted record"
+    },
+    {
+      "import": "trade_study.protocols.Observable",
+      "definition": "trade_study.protocols.Observable",
+      "fields": [
+        "direction",
+        "name",
+        "weight"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.Observable",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.PartialEvaluator",
+      "definition": "trade_study.protocols.PartialEvaluator",
+      "fields": [],
+      "owned_methods": [
+        "evaluate"
+      ],
+      "reference": "api/protocols/index.html#trade_study.PartialEvaluator",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.ResultsTable",
+      "definition": "trade_study.protocols.ResultsTable",
+      "fields": [
+        "annotation_names",
+        "annotations",
+        "configs",
+        "metadata",
+        "observable_names",
+        "scores"
+      ],
+      "owned_methods": [
+        "aggregate_replicates",
+        "feasible",
+        "to_dataframe"
+      ],
+      "reference": "api/protocols/index.html#trade_study.ResultsTable",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "field_contract": "api/record-fields/index.html#resultstable",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.Scorer",
+      "definition": "trade_study.protocols.Scorer",
+      "fields": [],
+      "owned_methods": [
+        "score"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Scorer",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.Simulator",
+      "definition": "trade_study.protocols.Simulator",
+      "fields": [],
+      "owned_methods": [
+        "generate"
+      ],
+      "reference": "api/protocols/index.html#trade_study.Simulator",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.protocols.TrialResult",
+      "definition": "trade_study.protocols.TrialResult",
+      "fields": [
+        "config",
+        "metadata",
+        "scores",
+        "wall_seconds"
+      ],
+      "owned_methods": [],
+      "reference": "api/protocols/index.html#trade_study.TrialResult",
+      "workflows": [
+        "docs/api/protocols.md"
+      ],
+      "executed_by": [
+        "tests/test_dataframe.py",
+        "tests/test_protocols.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;dataframe for to_dataframe",
+      "field_contract": "api/record-fields/index.html#trialresult",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.rates.RateInterval",
+      "definition": "trade_study.rates.RateInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "events",
+        "high",
+        "low",
+        "person_time"
+      ],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.RateInterval",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.rates.expected_relative_half_width",
+      "definition": "trade_study.rates.expected_relative_half_width",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.expected_relative_half_width",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.rates.person_time_for_positives",
+      "definition": "trade_study.rates.person_time_for_positives",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.person_time_for_positives",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.rates.rate_interval",
+      "definition": "trade_study.rates.rate_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.rate_interval",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.rates.trials_for_positives",
+      "definition": "trade_study.rates.trials_for_positives",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.trials_for_positives",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.rates.trials_for_relative_precision",
+      "definition": "trade_study.rates.trials_for_relative_precision",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/rates/index.html#trade_study.trials_for_relative_precision",
+      "workflows": [
+        "docs/api/rates.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.regime.RegimeSurrogate",
+      "definition": "trade_study.regime.RegimeSurrogate",
+      "fields": [
+        "factors",
+        "inner",
+        "regime_factors"
+      ],
+      "owned_methods": [
+        "cv_r2",
+        "cv_rmse",
+        "predict",
+        "predict_batch",
+        "recommend",
+        "row_cv_r2",
+        "row_cv_rmse",
+        "support",
+        "uncertainty"
+      ],
+      "reference": "api/regime/index.html#trade_study.RegimeSurrogate",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.regime.aggregate_bucketed_config",
+      "definition": "trade_study.regime.aggregate_bucketed_config",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.aggregate_bucketed_config",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.regime.fit_regime_surrogate",
+      "definition": "trade_study.regime.fit_regime_surrogate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.fit_regime_surrogate",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.regime.recommend_bucketed_config",
+      "definition": "trade_study.regime.recommend_bucketed_config",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.recommend_bucketed_config",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.regime.recommend_per_regime",
+      "definition": "trade_study.regime.recommend_per_regime",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regime/index.html#trade_study.recommend_per_regime",
+      "workflows": [
+        "docs/api/regime.md"
+      ],
+      "executed_by": [
+        "tests/test_regime.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.ProgressCallback",
+      "definition": "trade_study.runner.ProgressCallback",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.runner.ProgressCallback",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "annotation-only under TYPE_CHECKING; concrete callback contracts exercised by runner/study tests",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.run_adaptive",
+      "definition": "trade_study.runner.run_adaptive",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_adaptive",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.run_grid",
+      "definition": "trade_study.runner.run_grid",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_grid",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.run_hyperband",
+      "definition": "trade_study.runner.run_hyperband",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_hyperband",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.run_successive_halving",
+      "definition": "trade_study.runner.run_successive_halving",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_successive_halving",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_adaptive_replication.py",
+        "tests/test_checkpoint.py",
+        "tests/test_runner.py"
+      ],
+      "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.sensitivity.TableSensitivity",
+      "definition": "trade_study.sensitivity.TableSensitivity",
+      "fields": [
+        "conditioning",
+        "cv_folds_requested",
+        "cv_group_by",
+        "cv_group_labels",
+        "cv_group_source",
+        "fixed_factors",
+        "importance",
+        "metadata_keys",
+        "omitted_config_keys",
+        "sampling_factors",
+        "screened_factors",
+        "source_rows",
+        "support_ranges",
+        "surrogate_cv_r2",
+        "surrogate_cv_rmse",
+        "surrogate_row_cv_r2",
+        "surrogate_row_cv_rmse",
+        "validation_groups",
+        "validation_scheme"
+      ],
+      "owned_methods": [],
+      "reference": "api/sensitivity/index.html#trade_study.TableSensitivity",
+      "workflows": [
+        "docs/api/sensitivity.md"
+      ],
+      "executed_by": [
+        "tests/test_sensitivity.py",
+        "tests/test_sensitivity_scope.py"
+      ],
+      "scope": "core import; surrogate/design extras for fitted Sobol analysis",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sensitivity.sensitivity_from_table",
+      "definition": "trade_study.sensitivity.sensitivity_from_table",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/sensitivity/index.html#trade_study.sensitivity_from_table",
+      "workflows": [
+        "docs/api/sensitivity.md"
+      ],
+      "executed_by": [
+        "tests/test_sensitivity.py",
+        "tests/test_sensitivity_scope.py"
+      ],
+      "scope": "core import; surrogate/design extras for fitted Sobol analysis",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.sequential.ReplicationPolicy",
+      "definition": "trade_study.sequential.ReplicationPolicy",
+      "fields": [
+        "allocation",
+        "confidence",
+        "equivalence",
+        "max_evaluations",
+        "max_reps",
+        "min_reps",
+        "replicate_unit",
+        "score_bounds"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.ReplicationPolicy",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sequential.SequentialEvaluationError",
+      "definition": "trade_study.sequential.SequentialEvaluationError",
+      "fields": [
+        "failure"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.SequentialEvaluationError",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sequential.SequentialFailure",
+      "definition": "trade_study.sequential.SequentialFailure",
+      "fields": [
+        "completed_reps",
+        "constraints",
+        "exception_message",
+        "exception_type",
+        "failed_design",
+        "failed_rep",
+        "grid",
+        "observables",
+        "policy",
+        "results",
+        "stage"
+      ],
+      "owned_methods": [
+        "to_metadata"
+      ],
+      "reference": "api/runner/index.html#trade_study.SequentialFailure",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sequential.SequentialResult",
+      "definition": "trade_study.sequential.SequentialResult",
+      "fields": [
+        "allocations",
+        "feasibility",
+        "intervals",
+        "policy",
+        "results",
+        "stopping_reasons",
+        "summary"
+      ],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.SequentialResult",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "field_contract": "api/record-fields/index.html#sequentialresult",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sequential.run_sequential",
+      "definition": "trade_study.sequential.run_sequential",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.run_sequential",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_sequential.py",
+        "tests/test_sequential_failure.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.session.AdaptiveSession",
+      "definition": "trade_study.session.AdaptiveSession",
+      "fields": [
+        "constraints",
+        "factors",
+        "observables",
+        "revision"
+      ],
+      "owned_methods": [
+        "ask",
+        "enqueue",
+        "fail",
+        "results",
+        "retry",
+        "tell",
+        "trials",
+        "warm_start"
+      ],
+      "reference": "api/session/index.html#trade_study.AdaptiveSession",
+      "workflows": [
+        "docs/api/session.md"
+      ],
+      "executed_by": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "adaptive",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.session.SessionTrial",
+      "definition": "trade_study.session.SessionTrial",
+      "fields": [
+        "config",
+        "metadata",
+        "state",
+        "trial_id"
+      ],
+      "owned_methods": [],
+      "reference": "api/session/index.html#trade_study.SessionTrial",
+      "workflows": [
+        "docs/api/session.md"
+      ],
+      "executed_by": [
+        "tests/test_session.py",
+        "tests/test_warm_start.py"
+      ],
+      "scope": "adaptive",
+      "field_contract": "api/record-fields/index.html#sessiontrial",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.slurm.FrozenCheckout",
+      "definition": "trade_study.slurm.FrozenCheckout",
+      "fields": [
+        "commit",
+        "path"
+      ],
+      "owned_methods": [
+        "verify"
+      ],
+      "reference": "api/slurm/index.html#trade_study.slurm.FrozenCheckout",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#frozencheckout",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.slurm.SlurmPlan",
+      "definition": "trade_study.slurm.SlurmPlan",
+      "fields": [
+        "identity",
+        "path"
+      ],
+      "owned_methods": [
+        "run_local",
+        "submit"
+      ],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmPlan",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmplan",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.slurm.SlurmResources",
+      "definition": "trade_study.slurm.SlurmResources",
+      "fields": [
+        "account",
+        "cpus_per_task",
+        "memory",
+        "partition",
+        "time_limit",
+        "width"
+      ],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmResources",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmresources",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.slurm.SlurmTask",
+      "definition": "trade_study.slurm.SlurmTask",
+      "fields": [
+        "args",
+        "outputs"
+      ],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.SlurmTask",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "field_contract": "api/record-fields/index.html#slurmtask",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.slurm.freeze_checkout",
+      "definition": "trade_study.slurm.freeze_checkout",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.freeze_checkout",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.slurm.prepare_slurm_plan",
+      "definition": "trade_study.slurm.prepare_slurm_plan",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/slurm/index.html#trade_study.slurm.prepare_slurm_plan",
+      "workflows": [
+        "docs/api/slurm.md"
+      ],
+      "executed_by": [
+        "tests/test_documentation.py",
+        "tests/test_slurm.py"
+      ],
+      "scope": "core;POSIX and controlled scheduler fixtures",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stacking.ensemble_predict",
+      "definition": "trade_study.stacking.ensemble_predict",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.ensemble_predict",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stacking.stack_bayesian",
+      "definition": "trade_study.stacking.stack_bayesian",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_bayesian",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stacking.stack_proportional",
+      "definition": "trade_study.stacking.stack_proportional",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_proportional",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stacking.stack_scores",
+      "definition": "trade_study.stacking.stack_scores",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stacking/index.html#trade_study.stack_scores",
+      "workflows": [
+        "docs/api/stacking.md"
+      ],
+      "executed_by": [
+        "tests/test_stacking.py"
+      ],
+      "scope": "core score weighting; stacking extra for Bayesian predictive-density weighting",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.study.GridCallable",
+      "definition": "trade_study.study.GridCallable",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/constants/index.html#trade_study.study.GridCallable",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "annotation-only under TYPE_CHECKING; concrete callback contracts exercised by runner/study tests",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.study.Phase",
+      "definition": "trade_study.study.Phase",
+      "fields": [
+        "filter_fn",
+        "grid",
+        "n_reps",
+        "n_trials",
+        "name",
+        "scorer",
+        "world"
+      ],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.Phase",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.study.Study",
+      "definition": "trade_study.study.Study",
+      "fields": [
+        "annotations",
+        "checkpoint_key",
+        "factors",
+        "observables",
+        "phases",
+        "scorer",
+        "world"
+      ],
+      "owned_methods": [
+        "compare_phases",
+        "front",
+        "front_hypervolume",
+        "load",
+        "results",
+        "run",
+        "save",
+        "stack",
+        "summary"
+      ],
+      "reference": "api/study/index.html#trade_study.Study",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.study.feasibility_filter",
+      "definition": "trade_study.study.feasibility_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.feasibility_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.study.top_k_pareto_filter",
+      "definition": "trade_study.study.top_k_pareto_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.top_k_pareto_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.study.weighted_sum_filter",
+      "definition": "trade_study.study.weighted_sum_filter",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/study/index.html#trade_study.weighted_sum_filter",
+      "workflows": [
+        "docs/api/study.md"
+      ],
+      "executed_by": [
+        "tests/test_checkpoint.py",
+        "tests/test_compare_phases.py",
+        "tests/test_study.py"
+      ],
+      "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.surrogate.PredictionSupport",
+      "definition": "trade_study.surrogate.PredictionSupport",
+      "fields": [
+        "config_index",
+        "observable",
+        "outside_ranges",
+        "unseen_levels"
+      ],
+      "owned_methods": [
+        "supported"
+      ],
+      "reference": "api/surrogate/index.html#trade_study.PredictionSupport",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "field_contract": "api/record-fields/index.html#predictionsupport",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.surrogate.SurrogateModel",
+      "definition": "trade_study.surrogate.SurrogateModel",
+      "fields": [
+        "cv_group_by",
+        "cv_group_labels",
+        "cv_group_source",
+        "cv_r2",
+        "cv_rmse",
+        "encoder",
+        "method",
+        "models",
+        "observable_names",
+        "row_cv_r2",
+        "row_cv_rmse",
+        "support_levels",
+        "support_ranges",
+        "validation_groups"
+      ],
+      "owned_methods": [
+        "predict",
+        "predict_batch",
+        "spread_batch",
+        "support",
+        "uncertainty"
+      ],
+      "reference": "api/surrogate/index.html#trade_study.SurrogateModel",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.surrogate.fit_surrogate",
+      "definition": "trade_study.surrogate.fit_surrogate",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/surrogate/index.html#trade_study.fit_surrogate",
+      "workflows": [
+        "docs/api/surrogate.md"
+      ],
+      "executed_by": [
+        "tests/test_grouped_surrogate.py",
+        "tests/test_surrogate.py"
+      ],
+      "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.AccrualPlan",
+      "definition": "trade_study.trials.AccrualPlan",
+      "fields": [
+        "dropout_per_period",
+        "enrolled",
+        "peak_period",
+        "ramp_periods",
+        "season_length",
+        "seasonal_amplitude"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.AccrualPlan",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.trials.EfficacyInterval",
+      "definition": "trade_study.trials.EfficacyInterval",
+      "fields": [
+        "confidence",
+        "estimate",
+        "lower",
+        "margin",
+        "success",
+        "total_events",
+        "treatment_events",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.EfficacyInterval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.trials.GroupSequentialDesign",
+      "definition": "trade_study.trials.GroupSequentialDesign",
+      "fields": [
+        "alpha",
+        "alpha_spent",
+        "critical",
+        "looks",
+        "margin",
+        "rho",
+        "spending"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.GroupSequentialDesign",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.trials.OperatingCharacteristics",
+      "definition": "trade_study.trials.OperatingCharacteristics",
+      "fields": [
+        "efficacy",
+        "efficacy_stop",
+        "expected_events",
+        "futility_stop",
+        "futility_threshold",
+        "power"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.OperatingCharacteristics",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.trials.TNDInterval",
+      "definition": "trade_study.trials.TNDInterval",
+      "fields": [
+        "cases",
+        "confidence",
+        "controls",
+        "estimate",
+        "lower",
+        "margin",
+        "odds_ratio",
+        "success",
+        "upper",
+        "vaccinated_cases",
+        "vaccinated_controls"
+      ],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.TNDInterval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.trials.alpha_spending",
+      "definition": "trade_study.trials.alpha_spending",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.alpha_spending",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.conditional_power",
+      "definition": "trade_study.trials.conditional_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.conditional_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.critical_count",
+      "definition": "trade_study.trials.critical_count",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.critical_count",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.design_group_sequential",
+      "definition": "trade_study.trials.design_group_sequential",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.design_group_sequential",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.efficacy_from_share",
+      "definition": "trade_study.trials.efficacy_from_share",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_from_share",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.efficacy_interval",
+      "definition": "trade_study.trials.efficacy_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_interval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.efficacy_share",
+      "definition": "trade_study.trials.efficacy_share",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.efficacy_share",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.events_required",
+      "definition": "trade_study.trials.events_required",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.events_required",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.expected_events_by_period",
+      "definition": "trade_study.trials.expected_events_by_period",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.expected_events_by_period",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.max_events_for_power",
+      "definition": "trade_study.trials.max_events_for_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.max_events_for_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.operating_characteristics",
+      "definition": "trade_study.trials.operating_characteristics",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.operating_characteristics",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.periods_to_events",
+      "definition": "trade_study.trials.periods_to_events",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.periods_to_events",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.person_time_for_events",
+      "definition": "trade_study.trials.person_time_for_events",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.person_time_for_events",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_rates.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.tnd_cases_required",
+      "definition": "trade_study.trials.tnd_cases_required",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_cases_required",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.tnd_efficacy_interval",
+      "definition": "trade_study.trials.tnd_efficacy_interval",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_efficacy_interval",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.tnd_power",
+      "definition": "trade_study.trials.tnd_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.tnd_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_tnd.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trials.unconditional_power",
+      "definition": "trade_study.trials.unconditional_power",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/trials/index.html#trade_study.unconditional_power",
+      "workflows": [
+        "docs/api/trials.md"
+      ],
+      "executed_by": [
+        "tests/test_trials.py"
+      ],
+      "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.viz.plot_calibration",
+      "definition": "trade_study.viz.plot_calibration",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_calibration",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.viz.plot_front",
+      "definition": "trade_study.viz.plot_front",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_front",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.viz.plot_parallel",
+      "definition": "trade_study.viz.plot_parallel",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_parallel",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.viz.plot_scores",
+      "definition": "trade_study.viz.plot_scores",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/viz/index.html#trade_study.plot_scores",
+      "workflows": [
+        "docs/api/viz.md"
+      ],
+      "executed_by": [
+        "tests/test_viz.py"
+      ],
+      "scope": "viz",
+      "kind": "function or declaration"
+    }
+  ]
+}

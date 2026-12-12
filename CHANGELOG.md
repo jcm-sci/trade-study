@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Complete the public API documentation audit with checked import/method/field
+  contracts, explicit optional boundaries, source-bound tutorial classifications
+  and executed proportion, stacking, bundle and trial guide examples.
+
 - Document every fidelity record field, including unknown costs, requested versus
   actual fidelity and the accounting-only meaning of a complete budget.
 

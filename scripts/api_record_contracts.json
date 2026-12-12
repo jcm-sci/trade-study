@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "records": {
+    "trade_study.protocols.TrialResult": {
+      "fields": {
+        "config": "Configuration mapping for this single trial; the mutable record does not deep-freeze nested values.",
+        "scores": "Named scalar observable scores in their declared raw units. A finite score is not a numerical or scientific adequacy verdict.",
+        "wall_seconds": "Elapsed trial wall time in seconds, default zero for caller-constructed records; does not automatically include campaign-wide setup or fitting costs.",
+        "metadata": "Mutable per-trial provenance and execution bookkeeping, such as replicate/design-point IDs, attempts and cache status."
+      },
+      "reference": "api/record-fields/index.html#trialresult"
+    },
+    "trade_study.protocols.ResultsTable": {
+      "fields": {
+        "configs": "Ordered list of configuration mappings, one per trial row; mutable containers are not immutable snapshots.",
+        "scores": "NumPy array of shape (n_trials,n_observables), columns aligned with observable_names. Grid scores retain raw observable units; adaptive session/runner results store weighted objectives and retain raw means in metadata under scores. Missing/nonfinite values retain operation-specific meaning.",
+        "observable_names": "Ordered column names for scores; weights/directions remain separate Observable declarations.",
+        "annotations": "Optional NumPy array of shape (n_trials,n_annotations) aligned with configs; absent when no annotation array is supplied.",
+        "annotation_names": "Ordered column names for annotations; empty when no annotation columns are declared.",
+        "metadata": "Per-row mutable execution/provenance dictionaries when supplied; an empty list denotes absent metadata. DataFrame export requires supplied metadata count to match trial rows."
+      },
+      "reference": "api/record-fields/index.html#resultstable"
+    },
+    "trade_study.sequential.SequentialResult": {
+      "fields": {
+        "results": "Raw completed replicate ResultsTable retaining design-point and replicate IDs; do not substitute a fixed-sample interval for the sequential decision.",
+        "summary": "Replicate-aggregated design means with allocation, interval, stopping and replication-contract metadata.",
+        "intervals": "Mapping from observable name to float64 array of shape (n_designs,2), lower/upper simultaneous mean bounds in raw observable units. Guarantees require the declared bounded independent within-design replicate contract.",
+        "allocations": "Completed replicate counts in original grid order, including designs retired before the maximum budget.",
+        "stopping_reasons": "Per-design stopping labels in grid order, including budget limits; a budget stop is not a winner certificate.",
+        "feasibility": "Per-design interval-based feasibility labels in original grid order, separate from ordinary fixed-sample ResultsTable.feasible.",
+        "policy": "ReplicationPolicy used for bounds, confidence, work limits and allocation. Frozen fields do not freeze nested lists, mappings or arrays."
+      },
+      "reference": "api/record-fields/index.html#sequentialresult"
+    },
+    "trade_study.session.SessionTrial": {
+      "fields": {
+        "trial_id": "Persistent native trial number used for ask/tell, failure and retry bookkeeping.",
+        "config": "Independent snapshot of that trial\u2019s suggested or fixed configuration.",
+        "state": "pending, complete, failed, waiting or pruned; pending means external evaluation has not been reported.",
+        "metadata": "Snapshot of native trial user attributes, including raw scores, failure reasons and retry lineage when available. Frozen fields do not prevent mutation of these detached dictionaries."
+      },
+      "reference": "api/record-fields/index.html#sessiontrial"
+    },
+    "trade_study.surrogate.PredictionSupport": {
+      "fields": {
+        "config_index": "Zero-based position of the query configuration in the supplied batch.",
+        "observable": "Fitted observable whose finite training rows define these marginal checks.",
+        "outside_ranges": "Mapping from out-of-range continuous factor name to its observed (minimum,maximum) training bounds in raw factor units, including log-scaled factors.",
+        "unseen_levels": "Mapping from categorical/discrete factor name to the query level absent from this observable\u2019s finite training rows. Frozen fields do not freeze the dictionaries; marginal support does not establish joint support or calibrated uncertainty."
+      },
+      "reference": "api/record-fields/index.html#predictionsupport"
+    },
+    "trade_study.slurm.FrozenCheckout": {
+      "fields": {
+        "path": "Detached checkout location used by the frozen plan. Construction alone does not verify its files.",
+        "commit": "Full Git commit identity expected by verify, which checks current commit and tracked worktree/index before submission and each task boundary; untracked data are not a source-identity guarantee."
+      },
+      "reference": "api/record-fields/index.html#frozencheckout"
+    },
+    "trade_study.slurm.SlurmResources": {
+      "fields": {
+        "width": "Positive concurrent child-task count packed in one allocation.",
+        "cpus_per_task": "Positive declared CPU count per child; total request is width times cpus_per_task. Children share the allocation CPU set without per-child affinity.",
+        "time_limit": "Syntactically validated Slurm wall-time token applying to the whole allocation; default 01:00:00. Actual site validity remains a scheduler responsibility.",
+        "memory": "Optional site-specific Slurm memory token for the whole allocation, not per child.",
+        "partition": "Optional Slurm partition name.",
+        "account": "Optional Slurm account name; availability/authorization remain scheduler responsibilities."
+      },
+      "reference": "api/record-fields/index.html#slurmresources"
+    },
+    "trade_study.slurm.SlurmTask": {
+      "fields": {
+        "args": "Immutable Python argument tuple defining one task; it is an argv vector, not a shell command string.",
+        "outputs": "Optional tuple of absolute output file paths outside the frozen checkout. Receipts hash declared files; missing files cause reevaluation and changed content is refused. Without outputs, successful exit alone is attested."
+      },
+      "reference": "api/record-fields/index.html#slurmtask"
+    },
+    "trade_study.slurm.SlurmPlan": {
+      "fields": {
+        "path": "Location of the reviewed plan.json manifest. Local and scheduler execution both check plan/source/runtime integrity and matching completion receipts.",
+        "identity": "Independently retained hash of the complete canonical plan payload. A matching identity establishes content bookkeeping, not scientific adequacy or scheduler success."
+      },
+      "reference": "api/record-fields/index.html#slurmplan"
+    },
+    "trade_study.fidelity.FidelityContext": {
+      "fields": {
+        "model_revision": "Caller-retained implementation/behavior reference; include every behavior-changing input.",
+        "data_revision": "Reference identifying the data used by the declared task.",
+        "score_revision": "Reference identifying the score implementation and settings.",
+        "observation_definition": "Declared scientific observation meaning shared across compared stages.",
+        "objective_definition": "Declared objective meaning shared across compared stages.",
+        "replication_policy": "Declared definition of a statistical replicate and its replication policy.",
+        "target_fidelity": "Label for the intended final-validation fidelity; labels are not an accuracy ordering."
+      },
+      "reference": "api/fidelity/index.html#fidelitycontext"
+    },
+    "trade_study.fidelity.FidelityTask": {
+      "fields": {
+        "context": "FidelityContext binding the shared scientific meaning and implementation declarations.",
+        "task_id": "Nonempty task label used by attempt records and lineage; a new label does not make an evaluation independent.",
+        "configuration": "Reference to retained configuration bytes. The existing runner still receives and keys the actual configuration.",
+        "phase": "Caller-declared campaign phase, such as development or final evaluation.",
+        "parent_task": "Parent task label, or None for no parent; promotion validates the full registry and lineage.",
+        "requested_fidelity": "Fidelity requested for this evaluation; preserve the actual executed fidelity separately in its attempt.",
+        "stream_namespace": "Declared random experiment namespace, which the simulator must actually implement.",
+        "replicate_id": "Nonnegative integer replicate address, without any automatic independence guarantee.",
+        "role": "Screening, tuning or validation; the actual string values are \"screening\", \"tuning\" and \"validation\"."
+      },
+      "reference": "api/fidelity/index.html#fidelitytask"
+    },
+    "trade_study.fidelity.FidelityAttempt": {
+      "fields": {
+        "task_id": "Label of the planned task whose outcome is retained.",
+        "actual_fidelity": "Fidelity actually executed, including any fallback; a finite fallback is not automatically target validation.",
+        "status": "\"success\", \"failed\" or \"timeout\". Success is an execution outcome, not an accuracy or adequacy certificate.",
+        "wall_seconds": "Finite nonnegative attempt cost in seconds, or None for unknown cost. Include applicable compilation, execution and fitting; do not double-charge separate shared costs.",
+        "artifact_reference": "Caller-retained raw outcome reference, including failed or timed-out attempts."
+      },
+      "reference": "api/fidelity/index.html#fidelityattempt"
+    },
+    "trade_study.fidelity.FidelityCost": {
+      "fields": {
+        "cost_id": "Unique identity of one separately planned charge, counted once.",
+        "phase": "Caller-declared setup, training, calibration or other cost phase.",
+        "wall_seconds": "Finite nonnegative cost in seconds, or None when unknown. Failed preparation still needs a row.",
+        "artifact_reference": "Retained evidence explaining the separately charged preparation and its outcome."
+      },
+      "reference": "api/fidelity/index.html#fidelitycost"
+    },
+    "trade_study.fidelity.FidelityPromotion": {
+      "fields": {
+        "development": "Detached tuple of development tasks, excluding validation roles.",
+        "selected_configurations": "Detached nonempty tuple of unique retained configuration references selected from development. This record does not choose them.",
+        "criterion_reference": "Reference to the caller's prespecified selection criterion; its validity and prior use are not authenticated.",
+        "final_stream_namespace": "Declared final random experiment, different from all development namespaces.",
+        "validation": "Detached tuple of the complete planned final tasks; compatibility, target fidelity, stream and lineage are validated."
+      },
+      "reference": "api/fidelity/index.html#fidelitypromotion"
+    },
+    "trade_study.fidelity.FidelityBudget": {
+      "fields": {
+        "planned": "Number of declared planned tasks, including tasks without an attempt.",
+        "success": "Number of retained successful attempts, including successful fallbacks.",
+        "failed": "Number of retained failed attempts.",
+        "timeout": "Number of retained timed-out attempts.",
+        "missing": "Number of planned tasks with no retained attempt.",
+        "unknown_costs": "Number of recorded attempt or separate-cost rows whose wall_seconds is None; absent rows are counted separately.",
+        "planned_costs": "Number of separately declared planned cost identities.",
+        "missing_costs": "Number of those planned separate charges without a retained cost row.",
+        "non_target_validation": "Number of successful validation attempts whose actual fidelity differs from the context's target fidelity.",
+        "observed_seconds": "Sum of known attempt and separate costs in seconds. It is only a lower bound when rows or costs are missing; zero does not imply an unknown charge was free.",
+        "complete_budget": "True exactly when no task attempts or separate charges are missing and no recorded cost is unknown. It can remain true with failures, timeouts or non-target validation; it does not certify success, accuracy or adequacy."
+      },
+      "reference": "api/fidelity/index.html#fidelitybudget"
+    }
+  }
+}

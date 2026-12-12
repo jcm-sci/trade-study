@@ -57,14 +57,11 @@ build-test:
 	uv pip install --python "$CLEANROOM/venv/bin/python" --no-cache "$CLEANROOM/dist/$(ls "$CLEANROOM/dist/" | grep '\.whl$')[test]"
 	cp -R tests examples scripts "$CLEANROOM/"
 	cp README.md "$CLEANROOM/README.md"
+	mkdir -p "$CLEANROOM/.github/workflows"
+	cp .github/workflows/ci.yml "$CLEANROOM/.github/workflows/"
 	mkdir -p "$CLEANROOM/docs/assets"
 	cp -R docs/assets/proposal-policy "$CLEANROOM/docs/assets/"
-	mkdir -p "$CLEANROOM/docs/guide"
-	cp docs/guide/fisher.md "$CLEANROOM/docs/guide/"
-	cp docs/guide/table-sensitivity.md "$CLEANROOM/docs/guide/"
-	cp docs/guide/rare-event-planning.md "$CLEANROOM/docs/guide/"
-	mkdir -p "$CLEANROOM/docs/api"
-	cp docs/api/fidelity.md "$CLEANROOM/docs/api/"
+	cp -R docs/guide docs/api "$CLEANROOM/docs/"
 	cd "$CLEANROOM"
 	unset PYTHONPATH
 	"$CLEANROOM/venv/bin/python" -c 'import trade_study; assert "site-packages" in trade_study.__file__'
@@ -83,7 +80,7 @@ clean:
 
 # API examples plus the actual complete README and standalone study.
 doctest:
-	uv run pytest --doctest-modules src/trade_study tests/test_documentation.py
+	uv run pytest --doctest-modules src/trade_study tests/test_documentation.py tests/test_api_audit.py
 
 example-replicates:
 	uv run python examples/replicated_study.py
