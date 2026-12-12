@@ -62,6 +62,8 @@ checkpoints can populate the cache without re-evaluation; bypassing the cache
 does not bypass checkpoints. Concurrent workers may evaluate an absent identity
 more than once before either saves; reuse does not promise exactly-once effects.
 
+::: trade_study.EvaluationCache
+
 ::: trade_study.run_grid
 
 ::: trade_study.run_adaptive

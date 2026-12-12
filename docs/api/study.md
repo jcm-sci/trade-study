@@ -35,3 +35,22 @@ recovery. Final phase results keep the existing `save_results()` format.
 Externally evaluated phase results can still be supplied with `save_results()`
 after initializing the manifest using `Study.save()`. Their observable schema
 must match the study.
+
+## Stored-phase operations
+
+`Study.stack(phase, maximize=False)` looks up a completed phase by name and
+passes its score matrix, transposed, to [`stack_scores`](stacking.md).
+The returned one-dimensional weights span **observable columns**, in
+`observable_names` order, rather than design configurations. The global
+`maximize` flag selects the common score direction; this operation does not
+apply each observable's direction or weight. It requires a finite, nonempty
+matrix and inherits the exact best-mean tie split and numerical refusals of
+`stack_scores`. These are score weights, with no predictive-mixture interpretation.
+
+`Study.front_hypervolume(phase, ref_point)` selects the stored phase's Pareto
+front and computes its [`hypervolume`](pareto.md). Supply the reference point
+in observable order and original score units, worse than selected points after
+direction normalization. Observable directions and weights transform both the
+scores and reference point; the scalar volume uses those scaled coordinates.
+This operation requires the `pareto` extra. Both methods raise `KeyError` for
+an unknown phase.

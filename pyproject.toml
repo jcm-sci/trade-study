@@ -96,6 +96,8 @@ notebook = [
   "trade-study[pareto,viz,dataframe]",
 ]
 test = [
+  "griffe>=1.5",
+  "Markdown>=3.6",
   "pytest>=8.1",
   "pytest-cov>=6.0",
   "trade-study[all]",

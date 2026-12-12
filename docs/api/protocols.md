@@ -4,6 +4,8 @@ Core types and interfaces for trade-study workflows.
 
 ::: trade_study.Direction
 
+::: trade_study.Constraint
+
 ::: trade_study.Observable
 
 ::: trade_study.Annotation

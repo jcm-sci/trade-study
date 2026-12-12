@@ -42,7 +42,10 @@ jobs:
       - name: Type check (strict)
         run: uv run mypy --strict src
       - name: Build documentation (strict)
-        run: uv run mkdocs build --strict
+        run: |
+          uv run mkdocs build --strict
+          uv run python -m scripts.check_api_reference
+          uv run pytest tests/test_api_audit.py -q
 
   test:
     runs-on: ubuntu-latest
