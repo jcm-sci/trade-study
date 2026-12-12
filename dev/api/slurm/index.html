@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1181,6 +1183,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../protocols/" class="md-nav__link">
         
   
@@ -1373,23 +1431,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SlurmResources">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.slurm.SlurmResources.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -1400,23 +1441,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="SlurmTask">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.slurm.SlurmTask.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -2179,6 +2203,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/execution-roadmap/" class="md-nav__link">
         
   
@@ -2336,23 +2388,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="SlurmResources">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.slurm.SlurmResources.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -2363,23 +2398,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="SlurmTask">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.slurm.SlurmTask.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -2689,82 +2707,6 @@ Memory and wall time apply to the whole allocation, rather than each child.</p>
 
 
 
-<div class="doc doc-object doc-function">
-
-
-<h4 id="trade_study.slurm.SlurmResources.__post_init__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
-
-<a href="#trade_study.slurm.SlurmResources.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Reject invalid packing sizes and malformed resource tokens.</p>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ValueError">ValueError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Counts are not positive integers or a token is invalid.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149">149</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156">156</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157">157</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158">158</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159">159</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160">160</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161">161</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162">162</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163">163</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-148"></a><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-149"></a><span class="w">    </span><span class="sd">"""Reject invalid packing sizes and malformed resource tokens.</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-150"></a>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-151"></a><span class="sd">    Raises:</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-152"></a><span class="sd">        ValueError: Counts are not positive integers or a token is invalid.</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-153"></a><span class="sd">    """</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-154"></a>    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-155"></a>        <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">1</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-156"></a>        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cpus_per_task</span><span class="p">)</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-157"></a>    <span class="p">):</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-158"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm width and CPUs per task must be positive integers"</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-159"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-160"></a>    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">time_limit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">memory</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">partition</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">account</span><span class="p">):</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-161"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9_.:+/-]+"</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-162"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Slurm resource values must be nonempty single tokens"</span>
-<a id="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163" name="trade_study.slurm.SlurmResources.__post_init__--source--__codelineno-0-163"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
 
 
   </div>
@@ -2816,90 +2758,6 @@ is refused. Without declared outputs, a receipt attests successful exit only.</p
 
 
 
-
-<div class="doc doc-object doc-function">
-
-
-<h4 id="trade_study.slurm.SlurmTask.__post_init__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
-
-<a href="#trade_study.slurm.SlurmTask.__post_init__" class="headerlink" title="Permanent link">&para;</a></h4>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Validate immutable task arguments and explicit output locations.</p>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ValueError">ValueError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Arguments or output paths do not meet the task contract.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/trade_study/slurm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198">198</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199">199</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200">200</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201">201</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202">202</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203">203</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204">204</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205">205</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206">206</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207">207</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208">208</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209">209</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210">210</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211">211</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212">212</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213">213</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214">214</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215">215</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216">216</a></span>
-<span class="normal"><a href="#trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217">217</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-198"></a><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-199"></a><span class="w">    </span><span class="sd">"""Validate immutable task arguments and explicit output locations.</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-200"></a>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-201"></a><span class="sd">    Raises:</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-202"></a><span class="sd">        ValueError: Arguments or output paths do not meet the task contract.</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-203"></a><span class="sd">    """</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-204"></a>    <span class="k">if</span> <span class="p">(</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-205"></a>        <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-206"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-207"></a>        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">outputs</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-208"></a>        <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-209"></a>            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">arg</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\0</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">arg</span> <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-210"></a>        <span class="p">)</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-211"></a>        <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-212"></a>            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-213"></a>            <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">outputs</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-214"></a>        <span class="p">)</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-215"></a>    <span class="p">):</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-216"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Use immutable Python argv and absolute declared output paths"</span>
-<a id="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217" name="trade_study.slurm.SlurmTask.__post_init__--source--__codelineno-0-217"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
 
 
 

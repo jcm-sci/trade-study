@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1181,6 +1183,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../protocols/" class="md-nav__link">
         
   
@@ -1983,6 +2041,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#trade_study.aggregate_bucketed_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aggregate_bucketed_config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.recommend_bucketed_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_bucketed_config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.recommend_per_regime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_per_regime
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2136,6 +2227,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -2376,6 +2495,39 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.aggregate_bucketed_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aggregate_bucketed_config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.recommend_bucketed_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_bucketed_config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.recommend_per_regime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recommend_per_regime
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4184,6 +4336,1017 @@ negative, or if there are no candidates to score.</p>
 
   </div>
 
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.aggregate_bucketed_config" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">aggregate_bucketed_config</span><span class="p">(</span><span class="n">per_regime_best</span><span class="p">,</span> <span class="n">regimes</span><span class="p">,</span> <span class="n">bucket_fn</span><span class="p">,</span> <span class="n">factors</span><span class="p">)</span></code>
+
+<a href="#trade_study.aggregate_bucketed_config" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Aggregate per-regime best configs into named buckets.</p>
+<p>Pure post-processing over :func:<code>recommend_per_regime</code>'s output --
+groups regimes into named buckets via <code>bucket_fn</code> and aggregates
+each bucket's members' best configs (median for continuous/discrete
+factors, mode for categorical). Cheap enough to call repeatedly with
+different <code>bucket_fn</code>s (e.g. finer-grained groupings) against the
+same search results.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>per_regime_best</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output of :func:<code>recommend_per_regime</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>regimes</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same regime dict passed to :func:<code>recommend_per_regime</code>
+(<code>bucket_fn</code> receives each regime's descriptor, not just its
+name).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>bucket_fn</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]], <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maps <code>(regime_name, regime_dict)</code> to a bucket name;
+regimes sharing a bucket name have their best configs
+aggregated together.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>factors</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Factor(name, factor_type, levels=None, bounds=None, log_scale=False)
+
+  
+      dataclass
+   (trade_study.design.Factor)" href="../design/#trade_study.Factor">Factor</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The same factor list passed to :func:<code>recommend_per_regime</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from bucket name to its aggregated recommended config.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/regime.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-479">479</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-480">480</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-481">481</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-482">482</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-483">483</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-484">484</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-485">485</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-486">486</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-487">487</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-491">491</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-492">492</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-493">493</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-494">494</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-495">495</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-496">496</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-497">497</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-498">498</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-499">499</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-500">500</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-501">501</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-502">502</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-503">503</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-504">504</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-505">505</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-506">506</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-507">507</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-508">508</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-509">509</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-510">510</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-511">511</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#trade_study.aggregate_bucketed_config--source--__codelineno-0-516">516</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-474" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-474"></a><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_bucketed_config</span><span class="p">(</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-475" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-475"></a>    <span class="n">per_regime_best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-476" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-476"></a>    <span class="n">regimes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-477" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-477"></a>    <span class="n">bucket_fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="nb">str</span><span class="p">],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-478" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-478"></a>    <span class="n">factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Factor</span><span class="p">],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-479" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-479"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-480" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-480"></a><span class="w">    </span><span class="sd">"""Aggregate per-regime best configs into named buckets.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-481" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-481"></a>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-482" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-482"></a><span class="sd">    Pure post-processing over :func:`recommend_per_regime`'s output --</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-483" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-483"></a><span class="sd">    groups regimes into named buckets via ``bucket_fn`` and aggregates</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-484" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-484"></a><span class="sd">    each bucket's members' best configs (median for continuous/discrete</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-485" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-485"></a><span class="sd">    factors, mode for categorical). Cheap enough to call repeatedly with</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-486" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-486"></a><span class="sd">    different ``bucket_fn``s (e.g. finer-grained groupings) against the</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-487" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-487"></a><span class="sd">    same search results.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-488" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-488"></a>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-489" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-489"></a><span class="sd">    Args:</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-490" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-490"></a><span class="sd">        per_regime_best: Output of :func:`recommend_per_regime`.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-491" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-491"></a><span class="sd">        regimes: The same regime dict passed to :func:`recommend_per_regime`</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-492" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-492"></a><span class="sd">            (``bucket_fn`` receives each regime's descriptor, not just its</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-493" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-493"></a><span class="sd">            name).</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-494" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-494"></a><span class="sd">        bucket_fn: Maps ``(regime_name, regime_dict)`` to a bucket name;</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-495" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-495"></a><span class="sd">            regimes sharing a bucket name have their best configs</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-496" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-496"></a><span class="sd">            aggregated together.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-497" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-497"></a><span class="sd">        factors: The same factor list passed to :func:`recommend_per_regime`.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-498" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-498"></a>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-499" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-499"></a><span class="sd">    Returns:</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-500" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-500"></a><span class="sd">        Mapping from bucket name to its aggregated recommended config.</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-501" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-501"></a><span class="sd">    """</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-502" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-502"></a>    <span class="n">bucket_members</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-503" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-503"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">regime</span> <span class="ow">in</span> <span class="n">regimes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-504" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-504"></a>        <span class="n">bucket_members</span><span class="p">[</span><span class="n">bucket_fn</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">regime</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-505" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-505"></a>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-506" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-506"></a>    <span class="n">factors_by_name</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">factors</span><span class="p">}</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-507" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-507"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-508" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-508"></a>        <span class="n">bucket</span><span class="p">:</span> <span class="p">{</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-509" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-509"></a>            <span class="n">key</span><span class="p">:</span> <span class="n">_aggregate_factor_values</span><span class="p">(</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-510" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-510"></a>                <span class="n">factors_by_name</span><span class="p">[</span><span class="n">key</span><span class="p">],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-511" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-511"></a>                <span class="p">[</span><span class="n">per_regime_best</span><span class="p">[</span><span class="n">member</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">members</span><span class="p">],</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-512" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-512"></a>            <span class="p">)</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-513" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-513"></a>            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">factors_by_name</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-514" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-514"></a>        <span class="p">}</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-515" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-515"></a>        <span class="k">for</span> <span class="n">bucket</span><span class="p">,</span> <span class="n">members</span> <span class="ow">in</span> <span class="n">bucket_members</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<a id="trade_study.aggregate_bucketed_config--source--__codelineno-0-516" name="trade_study.aggregate_bucketed_config--source--__codelineno-0-516"></a>    <span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.recommend_bucketed_config" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">recommend_bucketed_config</span><span class="p">(</span><span class="n">regimes</span><span class="p">,</span> <span class="n">bucket_fn</span><span class="p">,</span> <span class="n">world_factory</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">factors</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">primary</span><span class="p">,</span> <span class="n">n_trials</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">n_reps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span></code>
+
+<a href="#trade_study.recommend_bucketed_config" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Recommend a config per named bucket via per-regime adaptive search.</p>
+<p>The discrete counterpart to :func:<code>fit_regime_surrogate</code>: for a
+handful of named regimes too sparse (and too far outside any
+existing training data) for a surrogate to extrapolate across
+sensibly, this instead runs :func:<code>~trade_study.run_adaptive</code> (NSGA-II)
+independently per regime, picks each regime's best-found config by
+<code>primary</code>, groups regimes into named buckets via <code>bucket_fn</code>, and
+aggregates each bucket's per-regime best configs (median for
+continuous/discrete factors, mode for categorical) into one
+recommended config per bucket.</p>
+<p>A convenience wrapper composing :func:<code>recommend_per_regime</code> (the
+expensive search) and :func:<code>aggregate_bucketed_config</code> (cheap
+post-processing) -- call those directly if you want to try more than
+one <code>bucket_fn</code> without repeating the search.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>regimes</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from regime name to a regime descriptor dict
+(whatever <code>world_factory</code> needs to fix that regime).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>bucket_fn</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]], <span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maps <code>(regime_name, regime_dict)</code> to a bucket name;
+regimes sharing a bucket name have their best configs
+aggregated together.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>world_factory</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]], <a class="autorefs autorefs-internal" title="trade_study.Simulator (trade_study.protocols.Simulator)" href="../protocols/#trade_study.Simulator">Simulator</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Builds a regime-scoped :class:<code>Simulator</code> from a
+regime dict, e.g. <code>lambda r: MySimulator(regime_defaults=r)</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scorer</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.Scorer (trade_study.protocols.Scorer)" href="../protocols/#trade_study.Scorer">Scorer</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scorer for observables (shared across all regimes).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>factors</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Factor(name, factor_type, levels=None, bounds=None, log_scale=False)
+
+  
+      dataclass
+   (trade_study.design.Factor)" href="../design/#trade_study.Factor">Factor</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tunable factors searched by <code>run_adaptive</code> at each
+regime (the regime itself is fixed via <code>world_factory</code>, not
+part of this search space).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Observable(name, direction, weight=1.0)
+
+  
+      dataclass
+   (trade_study.protocols.Observable)" href="../protocols/#trade_study.Observable">Observable</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observable definitions passed to <code>run_adaptive</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>primary</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name of the observable used to pick each regime's single
+best trial (the one minimizing/maximizing it, per that
+observable's <code>direction</code>) from <code>run_adaptive</code>'s Pareto set.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_trials</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optuna trials per regime.</p>
+              </div>
+            </td>
+            <td>
+                  <code>30</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_reps</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replicate draws averaged per trial -- see
+:func:<code>~trade_study.run_adaptive</code>'s <code>n_reps</code> for the full
+rationale. Default 1 (a single draw per trial).</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random seed forwarded to each regime's <code>run_adaptive</code> call.</p>
+              </div>
+            </td>
+            <td>
+                  <code>42</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from bucket name to its aggregated recommended config.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/regime.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-530">530</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-531">531</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-532">532</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-533">533</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-534">534</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-535">535</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-536">536</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-537">537</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-538">538</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-539">539</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-540">540</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-541">541</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-542">542</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-543">543</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-544">544</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-545">545</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-546">546</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-547">547</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-548">548</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-549">549</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-550">550</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-551">551</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-552">552</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-553">553</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-554">554</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-555">555</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-556">556</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-557">557</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-558">558</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-559">559</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-560">560</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-561">561</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-562">562</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-563">563</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-564">564</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-565">565</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-566">566</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-567">567</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-568">568</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-569">569</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-570">570</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-571">571</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-572">572</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-573">573</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-574">574</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-575">575</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-576">576</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-577">577</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-578">578</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-579">579</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-580">580</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-581">581</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-582">582</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-583">583</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-584">584</a></span>
+<span class="normal"><a href="#trade_study.recommend_bucketed_config--source--__codelineno-0-585">585</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.recommend_bucketed_config--source--__codelineno-0-519" name="trade_study.recommend_bucketed_config--source--__codelineno-0-519"></a><span class="k">def</span><span class="w"> </span><span class="nf">recommend_bucketed_config</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-520" name="trade_study.recommend_bucketed_config--source--__codelineno-0-520"></a>    <span class="n">regimes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-521" name="trade_study.recommend_bucketed_config--source--__codelineno-0-521"></a>    <span class="n">bucket_fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="nb">str</span><span class="p">],</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-522" name="trade_study.recommend_bucketed_config--source--__codelineno-0-522"></a>    <span class="n">world_factory</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">Simulator</span><span class="p">],</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-523" name="trade_study.recommend_bucketed_config--source--__codelineno-0-523"></a>    <span class="n">scorer</span><span class="p">:</span> <span class="n">Scorer</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-524" name="trade_study.recommend_bucketed_config--source--__codelineno-0-524"></a>    <span class="n">factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Factor</span><span class="p">],</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-525" name="trade_study.recommend_bucketed_config--source--__codelineno-0-525"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-526" name="trade_study.recommend_bucketed_config--source--__codelineno-0-526"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-527" name="trade_study.recommend_bucketed_config--source--__codelineno-0-527"></a>    <span class="n">primary</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-528" name="trade_study.recommend_bucketed_config--source--__codelineno-0-528"></a>    <span class="n">n_trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-529" name="trade_study.recommend_bucketed_config--source--__codelineno-0-529"></a>    <span class="n">n_reps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-530" name="trade_study.recommend_bucketed_config--source--__codelineno-0-530"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-531" name="trade_study.recommend_bucketed_config--source--__codelineno-0-531"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-532" name="trade_study.recommend_bucketed_config--source--__codelineno-0-532"></a><span class="w">    </span><span class="sd">"""Recommend a config per named bucket via per-regime adaptive search.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-533" name="trade_study.recommend_bucketed_config--source--__codelineno-0-533"></a>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-534" name="trade_study.recommend_bucketed_config--source--__codelineno-0-534"></a><span class="sd">    The discrete counterpart to :func:`fit_regime_surrogate`: for a</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-535" name="trade_study.recommend_bucketed_config--source--__codelineno-0-535"></a><span class="sd">    handful of named regimes too sparse (and too far outside any</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-536" name="trade_study.recommend_bucketed_config--source--__codelineno-0-536"></a><span class="sd">    existing training data) for a surrogate to extrapolate across</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-537" name="trade_study.recommend_bucketed_config--source--__codelineno-0-537"></a><span class="sd">    sensibly, this instead runs :func:`~trade_study.run_adaptive` (NSGA-II)</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-538" name="trade_study.recommend_bucketed_config--source--__codelineno-0-538"></a><span class="sd">    independently per regime, picks each regime's best-found config by</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-539" name="trade_study.recommend_bucketed_config--source--__codelineno-0-539"></a><span class="sd">    ``primary``, groups regimes into named buckets via ``bucket_fn``, and</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-540" name="trade_study.recommend_bucketed_config--source--__codelineno-0-540"></a><span class="sd">    aggregates each bucket's per-regime best configs (median for</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-541" name="trade_study.recommend_bucketed_config--source--__codelineno-0-541"></a><span class="sd">    continuous/discrete factors, mode for categorical) into one</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-542" name="trade_study.recommend_bucketed_config--source--__codelineno-0-542"></a><span class="sd">    recommended config per bucket.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-543" name="trade_study.recommend_bucketed_config--source--__codelineno-0-543"></a>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-544" name="trade_study.recommend_bucketed_config--source--__codelineno-0-544"></a><span class="sd">    A convenience wrapper composing :func:`recommend_per_regime` (the</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-545" name="trade_study.recommend_bucketed_config--source--__codelineno-0-545"></a><span class="sd">    expensive search) and :func:`aggregate_bucketed_config` (cheap</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-546" name="trade_study.recommend_bucketed_config--source--__codelineno-0-546"></a><span class="sd">    post-processing) -- call those directly if you want to try more than</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-547" name="trade_study.recommend_bucketed_config--source--__codelineno-0-547"></a><span class="sd">    one ``bucket_fn`` without repeating the search.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-548" name="trade_study.recommend_bucketed_config--source--__codelineno-0-548"></a>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-549" name="trade_study.recommend_bucketed_config--source--__codelineno-0-549"></a><span class="sd">    Args:</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-550" name="trade_study.recommend_bucketed_config--source--__codelineno-0-550"></a><span class="sd">        regimes: Mapping from regime name to a regime descriptor dict</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-551" name="trade_study.recommend_bucketed_config--source--__codelineno-0-551"></a><span class="sd">            (whatever ``world_factory`` needs to fix that regime).</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-552" name="trade_study.recommend_bucketed_config--source--__codelineno-0-552"></a><span class="sd">        bucket_fn: Maps ``(regime_name, regime_dict)`` to a bucket name;</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-553" name="trade_study.recommend_bucketed_config--source--__codelineno-0-553"></a><span class="sd">            regimes sharing a bucket name have their best configs</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-554" name="trade_study.recommend_bucketed_config--source--__codelineno-0-554"></a><span class="sd">            aggregated together.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-555" name="trade_study.recommend_bucketed_config--source--__codelineno-0-555"></a><span class="sd">        world_factory: Builds a regime-scoped :class:`Simulator` from a</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-556" name="trade_study.recommend_bucketed_config--source--__codelineno-0-556"></a><span class="sd">            regime dict, e.g. ``lambda r: MySimulator(regime_defaults=r)``.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-557" name="trade_study.recommend_bucketed_config--source--__codelineno-0-557"></a><span class="sd">        scorer: Scorer for observables (shared across all regimes).</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-558" name="trade_study.recommend_bucketed_config--source--__codelineno-0-558"></a><span class="sd">        factors: Tunable factors searched by ``run_adaptive`` at each</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-559" name="trade_study.recommend_bucketed_config--source--__codelineno-0-559"></a><span class="sd">            regime (the regime itself is fixed via ``world_factory``, not</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-560" name="trade_study.recommend_bucketed_config--source--__codelineno-0-560"></a><span class="sd">            part of this search space).</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-561" name="trade_study.recommend_bucketed_config--source--__codelineno-0-561"></a><span class="sd">        observables: Observable definitions passed to ``run_adaptive``.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-562" name="trade_study.recommend_bucketed_config--source--__codelineno-0-562"></a><span class="sd">        primary: Name of the observable used to pick each regime's single</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-563" name="trade_study.recommend_bucketed_config--source--__codelineno-0-563"></a><span class="sd">            best trial (the one minimizing/maximizing it, per that</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-564" name="trade_study.recommend_bucketed_config--source--__codelineno-0-564"></a><span class="sd">            observable's ``direction``) from ``run_adaptive``'s Pareto set.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-565" name="trade_study.recommend_bucketed_config--source--__codelineno-0-565"></a><span class="sd">        n_trials: Optuna trials per regime.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-566" name="trade_study.recommend_bucketed_config--source--__codelineno-0-566"></a><span class="sd">        n_reps: Replicate draws averaged per trial -- see</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-567" name="trade_study.recommend_bucketed_config--source--__codelineno-0-567"></a><span class="sd">            :func:`~trade_study.run_adaptive`'s ``n_reps`` for the full</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-568" name="trade_study.recommend_bucketed_config--source--__codelineno-0-568"></a><span class="sd">            rationale. Default 1 (a single draw per trial).</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-569" name="trade_study.recommend_bucketed_config--source--__codelineno-0-569"></a><span class="sd">        seed: Random seed forwarded to each regime's ``run_adaptive`` call.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-570" name="trade_study.recommend_bucketed_config--source--__codelineno-0-570"></a>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-571" name="trade_study.recommend_bucketed_config--source--__codelineno-0-571"></a><span class="sd">    Returns:</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-572" name="trade_study.recommend_bucketed_config--source--__codelineno-0-572"></a><span class="sd">        Mapping from bucket name to its aggregated recommended config.</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-573" name="trade_study.recommend_bucketed_config--source--__codelineno-0-573"></a><span class="sd">    """</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-574" name="trade_study.recommend_bucketed_config--source--__codelineno-0-574"></a>    <span class="n">per_regime_best</span> <span class="o">=</span> <span class="n">recommend_per_regime</span><span class="p">(</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-575" name="trade_study.recommend_bucketed_config--source--__codelineno-0-575"></a>        <span class="n">regimes</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-576" name="trade_study.recommend_bucketed_config--source--__codelineno-0-576"></a>        <span class="n">world_factory</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-577" name="trade_study.recommend_bucketed_config--source--__codelineno-0-577"></a>        <span class="n">scorer</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-578" name="trade_study.recommend_bucketed_config--source--__codelineno-0-578"></a>        <span class="n">factors</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-579" name="trade_study.recommend_bucketed_config--source--__codelineno-0-579"></a>        <span class="n">observables</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-580" name="trade_study.recommend_bucketed_config--source--__codelineno-0-580"></a>        <span class="n">primary</span><span class="o">=</span><span class="n">primary</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-581" name="trade_study.recommend_bucketed_config--source--__codelineno-0-581"></a>        <span class="n">n_trials</span><span class="o">=</span><span class="n">n_trials</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-582" name="trade_study.recommend_bucketed_config--source--__codelineno-0-582"></a>        <span class="n">n_reps</span><span class="o">=</span><span class="n">n_reps</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-583" name="trade_study.recommend_bucketed_config--source--__codelineno-0-583"></a>        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-584" name="trade_study.recommend_bucketed_config--source--__codelineno-0-584"></a>    <span class="p">)</span>
+<a id="trade_study.recommend_bucketed_config--source--__codelineno-0-585" name="trade_study.recommend_bucketed_config--source--__codelineno-0-585"></a>    <span class="k">return</span> <span class="n">aggregate_bucketed_config</span><span class="p">(</span><span class="n">per_regime_best</span><span class="p">,</span> <span class="n">regimes</span><span class="p">,</span> <span class="n">bucket_fn</span><span class="p">,</span> <span class="n">factors</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.recommend_per_regime" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">recommend_per_regime</span><span class="p">(</span><span class="n">regimes</span><span class="p">,</span> <span class="n">world_factory</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">factors</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">primary</span><span class="p">,</span> <span class="n">n_trials</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">n_reps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span></code>
+
+<a href="#trade_study.recommend_per_regime" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Find each regime's best config via independent adaptive search.</p>
+<p>Runs :func:<code>~trade_study.run_adaptive</code> (NSGA-II) independently per
+regime and picks each regime's best-found config by <code>primary</code>. This
+is the expensive half of :func:<code>recommend_bucketed_config</code> (the other
+half, :func:<code>aggregate_bucketed_config</code>, is pure post-processing) --
+split out so a caller can experiment with different bucket groupings
+(different <code>bucket_fn</code>s) against the same search results without
+re-running it.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>regimes</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from regime name to a regime descriptor dict
+(whatever <code>world_factory</code> needs to fix that regime).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>world_factory</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]], <a class="autorefs autorefs-internal" title="trade_study.Simulator (trade_study.protocols.Simulator)" href="../protocols/#trade_study.Simulator">Simulator</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Builds a regime-scoped :class:<code>Simulator</code> from a
+regime dict, e.g. <code>lambda r: MySimulator(regime_defaults=r)</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scorer</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.Scorer (trade_study.protocols.Scorer)" href="../protocols/#trade_study.Scorer">Scorer</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scorer for observables (shared across all regimes).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>factors</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Factor(name, factor_type, levels=None, bounds=None, log_scale=False)
+
+  
+      dataclass
+   (trade_study.design.Factor)" href="../design/#trade_study.Factor">Factor</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tunable factors searched by <code>run_adaptive</code> at each
+regime (the regime itself is fixed via <code>world_factory</code>, not
+part of this search space).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Observable(name, direction, weight=1.0)
+
+  
+      dataclass
+   (trade_study.protocols.Observable)" href="../protocols/#trade_study.Observable">Observable</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observable definitions passed to <code>run_adaptive</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>primary</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name of the observable used to pick each regime's single
+best trial (the one minimizing/maximizing it, per that
+observable's <code>direction</code>) from <code>run_adaptive</code>'s Pareto set.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_trials</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optuna trials per regime.</p>
+              </div>
+            </td>
+            <td>
+                  <code>30</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_reps</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replicate draws averaged per trial -- see
+:func:<code>~trade_study.run_adaptive</code>'s <code>n_reps</code> for the full
+rationale. Default 1 (a single draw per trial).</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Random seed forwarded to each regime's <code>run_adaptive</code> call.</p>
+              </div>
+            </td>
+            <td>
+                  <code>42</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from regime name to its best-found config.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>regimes</code> is empty, or <code>primary</code> doesn't match
+any name in <code>observables</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/regime.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-413">413</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-414">414</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-415">415</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-417">417</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-418">418</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-419">419</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-420">420</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-421">421</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-422">422</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-423">423</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-424">424</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-434">434</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-435">435</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-436">436</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-451">451</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-452">452</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-453">453</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#trade_study.recommend_per_regime--source--__codelineno-0-471">471</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.recommend_per_regime--source--__codelineno-0-395" name="trade_study.recommend_per_regime--source--__codelineno-0-395"></a><span class="k">def</span><span class="w"> </span><span class="nf">recommend_per_regime</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-396" name="trade_study.recommend_per_regime--source--__codelineno-0-396"></a>    <span class="n">regimes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-397" name="trade_study.recommend_per_regime--source--__codelineno-0-397"></a>    <span class="n">world_factory</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">Simulator</span><span class="p">],</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-398" name="trade_study.recommend_per_regime--source--__codelineno-0-398"></a>    <span class="n">scorer</span><span class="p">:</span> <span class="n">Scorer</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-399" name="trade_study.recommend_per_regime--source--__codelineno-0-399"></a>    <span class="n">factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Factor</span><span class="p">],</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-400" name="trade_study.recommend_per_regime--source--__codelineno-0-400"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-401" name="trade_study.recommend_per_regime--source--__codelineno-0-401"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-402" name="trade_study.recommend_per_regime--source--__codelineno-0-402"></a>    <span class="n">primary</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-403" name="trade_study.recommend_per_regime--source--__codelineno-0-403"></a>    <span class="n">n_trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-404" name="trade_study.recommend_per_regime--source--__codelineno-0-404"></a>    <span class="n">n_reps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-405" name="trade_study.recommend_per_regime--source--__codelineno-0-405"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-406" name="trade_study.recommend_per_regime--source--__codelineno-0-406"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-407" name="trade_study.recommend_per_regime--source--__codelineno-0-407"></a><span class="w">    </span><span class="sd">"""Find each regime's best config via independent adaptive search.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-408" name="trade_study.recommend_per_regime--source--__codelineno-0-408"></a>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-409" name="trade_study.recommend_per_regime--source--__codelineno-0-409"></a><span class="sd">    Runs :func:`~trade_study.run_adaptive` (NSGA-II) independently per</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-410" name="trade_study.recommend_per_regime--source--__codelineno-0-410"></a><span class="sd">    regime and picks each regime's best-found config by ``primary``. This</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-411" name="trade_study.recommend_per_regime--source--__codelineno-0-411"></a><span class="sd">    is the expensive half of :func:`recommend_bucketed_config` (the other</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-412" name="trade_study.recommend_per_regime--source--__codelineno-0-412"></a><span class="sd">    half, :func:`aggregate_bucketed_config`, is pure post-processing) --</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-413" name="trade_study.recommend_per_regime--source--__codelineno-0-413"></a><span class="sd">    split out so a caller can experiment with different bucket groupings</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-414" name="trade_study.recommend_per_regime--source--__codelineno-0-414"></a><span class="sd">    (different ``bucket_fn``s) against the same search results without</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-415" name="trade_study.recommend_per_regime--source--__codelineno-0-415"></a><span class="sd">    re-running it.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-416" name="trade_study.recommend_per_regime--source--__codelineno-0-416"></a>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-417" name="trade_study.recommend_per_regime--source--__codelineno-0-417"></a><span class="sd">    Args:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-418" name="trade_study.recommend_per_regime--source--__codelineno-0-418"></a><span class="sd">        regimes: Mapping from regime name to a regime descriptor dict</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-419" name="trade_study.recommend_per_regime--source--__codelineno-0-419"></a><span class="sd">            (whatever ``world_factory`` needs to fix that regime).</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-420" name="trade_study.recommend_per_regime--source--__codelineno-0-420"></a><span class="sd">        world_factory: Builds a regime-scoped :class:`Simulator` from a</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-421" name="trade_study.recommend_per_regime--source--__codelineno-0-421"></a><span class="sd">            regime dict, e.g. ``lambda r: MySimulator(regime_defaults=r)``.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-422" name="trade_study.recommend_per_regime--source--__codelineno-0-422"></a><span class="sd">        scorer: Scorer for observables (shared across all regimes).</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-423" name="trade_study.recommend_per_regime--source--__codelineno-0-423"></a><span class="sd">        factors: Tunable factors searched by ``run_adaptive`` at each</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-424" name="trade_study.recommend_per_regime--source--__codelineno-0-424"></a><span class="sd">            regime (the regime itself is fixed via ``world_factory``, not</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-425" name="trade_study.recommend_per_regime--source--__codelineno-0-425"></a><span class="sd">            part of this search space).</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-426" name="trade_study.recommend_per_regime--source--__codelineno-0-426"></a><span class="sd">        observables: Observable definitions passed to ``run_adaptive``.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-427" name="trade_study.recommend_per_regime--source--__codelineno-0-427"></a><span class="sd">        primary: Name of the observable used to pick each regime's single</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-428" name="trade_study.recommend_per_regime--source--__codelineno-0-428"></a><span class="sd">            best trial (the one minimizing/maximizing it, per that</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-429" name="trade_study.recommend_per_regime--source--__codelineno-0-429"></a><span class="sd">            observable's ``direction``) from ``run_adaptive``'s Pareto set.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-430" name="trade_study.recommend_per_regime--source--__codelineno-0-430"></a><span class="sd">        n_trials: Optuna trials per regime.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-431" name="trade_study.recommend_per_regime--source--__codelineno-0-431"></a><span class="sd">        n_reps: Replicate draws averaged per trial -- see</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-432" name="trade_study.recommend_per_regime--source--__codelineno-0-432"></a><span class="sd">            :func:`~trade_study.run_adaptive`'s ``n_reps`` for the full</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-433" name="trade_study.recommend_per_regime--source--__codelineno-0-433"></a><span class="sd">            rationale. Default 1 (a single draw per trial).</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-434" name="trade_study.recommend_per_regime--source--__codelineno-0-434"></a><span class="sd">        seed: Random seed forwarded to each regime's ``run_adaptive`` call.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-435" name="trade_study.recommend_per_regime--source--__codelineno-0-435"></a>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-436" name="trade_study.recommend_per_regime--source--__codelineno-0-436"></a><span class="sd">    Returns:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-437" name="trade_study.recommend_per_regime--source--__codelineno-0-437"></a><span class="sd">        Mapping from regime name to its best-found config.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-438" name="trade_study.recommend_per_regime--source--__codelineno-0-438"></a>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-439" name="trade_study.recommend_per_regime--source--__codelineno-0-439"></a><span class="sd">    Raises:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-440" name="trade_study.recommend_per_regime--source--__codelineno-0-440"></a><span class="sd">        ValueError: If ``regimes`` is empty, or ``primary`` doesn't match</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-441" name="trade_study.recommend_per_regime--source--__codelineno-0-441"></a><span class="sd">            any name in ``observables``.</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-442" name="trade_study.recommend_per_regime--source--__codelineno-0-442"></a><span class="sd">    """</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-443" name="trade_study.recommend_per_regime--source--__codelineno-0-443"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">regimes</span><span class="p">:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-444" name="trade_study.recommend_per_regime--source--__codelineno-0-444"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"recommend_per_regime: regimes must be non-empty"</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-445" name="trade_study.recommend_per_regime--source--__codelineno-0-445"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-446" name="trade_study.recommend_per_regime--source--__codelineno-0-446"></a>    <span class="n">matching</span> <span class="o">=</span> <span class="p">[</span><span class="n">o</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">observables</span> <span class="k">if</span> <span class="n">o</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">primary</span><span class="p">]</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-447" name="trade_study.recommend_per_regime--source--__codelineno-0-447"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">matching</span><span class="p">:</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-448" name="trade_study.recommend_per_regime--source--__codelineno-0-448"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"primary=</span><span class="si">{</span><span class="n">primary</span><span class="si">!r}</span><span class="s2"> not found in observables"</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-449" name="trade_study.recommend_per_regime--source--__codelineno-0-449"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-450" name="trade_study.recommend_per_regime--source--__codelineno-0-450"></a>    <span class="n">minimize</span> <span class="o">=</span> <span class="n">matching</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">direction</span> <span class="o">==</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-451" name="trade_study.recommend_per_regime--source--__codelineno-0-451"></a>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-452" name="trade_study.recommend_per_regime--source--__codelineno-0-452"></a>    <span class="n">per_regime_best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-453" name="trade_study.recommend_per_regime--source--__codelineno-0-453"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">regime</span> <span class="ow">in</span> <span class="n">regimes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-454" name="trade_study.recommend_per_regime--source--__codelineno-0-454"></a>        <span class="n">world</span> <span class="o">=</span> <span class="n">world_factory</span><span class="p">(</span><span class="n">regime</span><span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-455" name="trade_study.recommend_per_regime--source--__codelineno-0-455"></a>        <span class="n">table</span> <span class="o">=</span> <span class="n">run_adaptive</span><span class="p">(</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-456" name="trade_study.recommend_per_regime--source--__codelineno-0-456"></a>            <span class="n">world</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-457" name="trade_study.recommend_per_regime--source--__codelineno-0-457"></a>            <span class="n">scorer</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-458" name="trade_study.recommend_per_regime--source--__codelineno-0-458"></a>            <span class="n">factors</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-459" name="trade_study.recommend_per_regime--source--__codelineno-0-459"></a>            <span class="n">observables</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-460" name="trade_study.recommend_per_regime--source--__codelineno-0-460"></a>            <span class="n">n_trials</span><span class="o">=</span><span class="n">n_trials</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-461" name="trade_study.recommend_per_regime--source--__codelineno-0-461"></a>            <span class="n">n_reps</span><span class="o">=</span><span class="n">n_reps</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-462" name="trade_study.recommend_per_regime--source--__codelineno-0-462"></a>            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-463" name="trade_study.recommend_per_regime--source--__codelineno-0-463"></a>        <span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-464" name="trade_study.recommend_per_regime--source--__codelineno-0-464"></a>        <span class="n">primary_col</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">observable_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">primary</span><span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-465" name="trade_study.recommend_per_regime--source--__codelineno-0-465"></a>        <span class="n">best_i</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-466" name="trade_study.recommend_per_regime--source--__codelineno-0-466"></a>            <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">scores</span><span class="p">[:,</span> <span class="n">primary_col</span><span class="p">]))</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-467" name="trade_study.recommend_per_regime--source--__codelineno-0-467"></a>            <span class="k">if</span> <span class="n">minimize</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-468" name="trade_study.recommend_per_regime--source--__codelineno-0-468"></a>            <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">scores</span><span class="p">[:,</span> <span class="n">primary_col</span><span class="p">]))</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-469" name="trade_study.recommend_per_regime--source--__codelineno-0-469"></a>        <span class="p">)</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-470" name="trade_study.recommend_per_regime--source--__codelineno-0-470"></a>        <span class="n">per_regime_best</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="n">best_i</span><span class="p">]</span>
+<a id="trade_study.recommend_per_regime--source--__codelineno-0-471" name="trade_study.recommend_per_regime--source--__codelineno-0-471"></a>    <span class="k">return</span> <span class="n">per_regime_best</span>
+</code></pre></div></td></tr></table></div>
+            </details>
     </div>
 
 </div>

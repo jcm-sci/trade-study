@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/api/protocols/">
       
       
-        <link rel="prev" href="../../guide/slurm/">
+        <link rel="prev" href="../record-fields/">
       
       
         <link rel="next" href="../design/">
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
     
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     
@@ -1178,6 +1180,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1248,6 +1306,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constraint">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Constraint.bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Constraint.check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2223,6 +2320,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/execution-roadmap/" class="md-nav__link">
         
   
@@ -2339,6 +2464,45 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.Constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constraint">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Constraint.bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.Constraint.check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2600,6 +2764,422 @@
 
 
 
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.Constraint" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">Constraint</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.Constraint" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Feasibility constraint on an observable or annotation.</p>
+<p>A design is feasible when <code>scores[observable] &lt;op&gt; threshold</code> is
+true.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Constraint.name">name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Human-readable label (e.g. <code>"min_conversion"</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Constraint.observable">observable</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name of the observable or annotation column to test.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Constraint.op">op</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Comparison operator as a string (<code>"&gt;="</code> <code>"&lt;="</code> <code>"&gt;"</code>
+<code>"&lt;"</code> <code>"=="</code> <code>"!="</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Constraint.threshold">threshold</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scalar threshold value.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.Constraint.confidence">confidence</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional one-sided confidence level in (0.5, 1). When
+set, :meth:<code>ResultsTable.feasible</code> tests the pessimistic bound
+<code>mean + z * se</code> (for <code>&lt;=</code>/<code>&lt;</code>) or <code>mean - z * se</code> (for
+<code>&gt;=</code>/<code>&gt;</code>) instead of the mean, using each row's Monte Carlo
+standard error. Only inequality operators are allowed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cap</span> <span class="o">=</span> <span class="n">Constraint</span><span class="p">(</span><span class="s2">"budget"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">cap</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="mf">8.0</span><span class="p">),</span> <span class="n">cap</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="mf">12.0</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">(True, False)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.Constraint.bound" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bound</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">standard_error</span><span class="p">)</span></code>
+
+<a href="#trade_study.Constraint.bound" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the value a confident constraint tests.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mean</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Estimated value.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>standard_error</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Its Monte Carlo standard error.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>mean</code> without <code>confidence</code>; otherwise the one-sided bound</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>on the unfavourable side of <code>threshold</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a confidence bound has a non-finite mean or a
+non-finite or negative standard error.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#trade_study.Constraint.bound--source--__codelineno-0-138">138</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Constraint.bound--source--__codelineno-0-107" name="trade_study.Constraint.bound--source--__codelineno-0-107"></a><span class="k">def</span><span class="w"> </span><span class="nf">bound</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mean</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">standard_error</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-108" name="trade_study.Constraint.bound--source--__codelineno-0-108"></a><span class="w">    </span><span class="sd">"""Return the value a confident constraint tests.</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-109" name="trade_study.Constraint.bound--source--__codelineno-0-109"></a>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-110" name="trade_study.Constraint.bound--source--__codelineno-0-110"></a><span class="sd">    Args:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-111" name="trade_study.Constraint.bound--source--__codelineno-0-111"></a><span class="sd">        mean: Estimated value.</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-112" name="trade_study.Constraint.bound--source--__codelineno-0-112"></a><span class="sd">        standard_error: Its Monte Carlo standard error.</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-113" name="trade_study.Constraint.bound--source--__codelineno-0-113"></a>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-114" name="trade_study.Constraint.bound--source--__codelineno-0-114"></a><span class="sd">    Returns:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-115" name="trade_study.Constraint.bound--source--__codelineno-0-115"></a><span class="sd">        ``mean`` without ``confidence``; otherwise the one-sided bound</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-116" name="trade_study.Constraint.bound--source--__codelineno-0-116"></a><span class="sd">        on the unfavourable side of ``threshold``.</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-117" name="trade_study.Constraint.bound--source--__codelineno-0-117"></a>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-118" name="trade_study.Constraint.bound--source--__codelineno-0-118"></a><span class="sd">    Raises:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-119" name="trade_study.Constraint.bound--source--__codelineno-0-119"></a><span class="sd">        ValueError: If a confidence bound has a non-finite mean or a</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-120" name="trade_study.Constraint.bound--source--__codelineno-0-120"></a><span class="sd">            non-finite or negative standard error.</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-121" name="trade_study.Constraint.bound--source--__codelineno-0-121"></a><span class="sd">    """</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-122" name="trade_study.Constraint.bound--source--__codelineno-0-122"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">confidence</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-123" name="trade_study.Constraint.bound--source--__codelineno-0-123"></a>        <span class="k">return</span> <span class="n">mean</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-124" name="trade_study.Constraint.bound--source--__codelineno-0-124"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalDist</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-125" name="trade_study.Constraint.bound--source--__codelineno-0-125"></a>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-126" name="trade_study.Constraint.bound--source--__codelineno-0-126"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">mean</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">standard_error</span><span class="p">)</span> <span class="ow">or</span> <span class="n">standard_error</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-127" name="trade_study.Constraint.bound--source--__codelineno-0-127"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-128" name="trade_study.Constraint.bound--source--__codelineno-0-128"></a>            <span class="sa">f</span><span class="s2">"Constraint </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: confidence bound needs a finite mean "</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-129" name="trade_study.Constraint.bound--source--__codelineno-0-129"></a>            <span class="s2">"and a finite non-negative standard error; report at least "</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-130" name="trade_study.Constraint.bound--source--__codelineno-0-130"></a>            <span class="s2">"two finite replicates"</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-131" name="trade_study.Constraint.bound--source--__codelineno-0-131"></a>        <span class="p">)</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-132" name="trade_study.Constraint.bound--source--__codelineno-0-132"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-133" name="trade_study.Constraint.bound--source--__codelineno-0-133"></a>    <span class="n">z</span> <span class="o">=</span> <span class="n">NormalDist</span><span class="p">()</span><span class="o">.</span><span class="n">inv_cdf</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-134" name="trade_study.Constraint.bound--source--__codelineno-0-134"></a>    <span class="k">return</span> <span class="p">(</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-135" name="trade_study.Constraint.bound--source--__codelineno-0-135"></a>        <span class="n">mean</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">standard_error</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-136" name="trade_study.Constraint.bound--source--__codelineno-0-136"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"&lt;="</span><span class="p">,</span> <span class="s2">"&lt;"</span><span class="p">}</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-137" name="trade_study.Constraint.bound--source--__codelineno-0-137"></a>        <span class="k">else</span> <span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">z</span> <span class="o">*</span> <span class="n">standard_error</span><span class="p">)</span>
+<a id="trade_study.Constraint.bound--source--__codelineno-0-138" name="trade_study.Constraint.bound--source--__codelineno-0-138"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.Constraint.check" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></code>
+
+<a href="#trade_study.Constraint.check" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Test whether a scalar value satisfies the constraint.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scalar score or annotation value to test.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>True</code> if the value satisfies the constraint.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/protocols.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#trade_study.Constraint.check--source--__codelineno-0-149">149</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Constraint.check--source--__codelineno-0-140" name="trade_study.Constraint.check--source--__codelineno-0-140"></a><span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-141" name="trade_study.Constraint.check--source--__codelineno-0-141"></a><span class="w">    </span><span class="sd">"""Test whether a scalar value satisfies the constraint.</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-142" name="trade_study.Constraint.check--source--__codelineno-0-142"></a>
+<a id="trade_study.Constraint.check--source--__codelineno-0-143" name="trade_study.Constraint.check--source--__codelineno-0-143"></a><span class="sd">    Args:</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-144" name="trade_study.Constraint.check--source--__codelineno-0-144"></a><span class="sd">        value: Scalar score or annotation value to test.</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-145" name="trade_study.Constraint.check--source--__codelineno-0-145"></a>
+<a id="trade_study.Constraint.check--source--__codelineno-0-146" name="trade_study.Constraint.check--source--__codelineno-0-146"></a><span class="sd">    Returns:</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-147" name="trade_study.Constraint.check--source--__codelineno-0-147"></a><span class="sd">        ``True`` if the value satisfies the constraint.</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-148" name="trade_study.Constraint.check--source--__codelineno-0-148"></a><span class="sd">    """</span>
+<a id="trade_study.Constraint.check--source--__codelineno-0-149" name="trade_study.Constraint.check--source--__codelineno-0-149"></a>    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_OP_MAP</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">](</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
 
 
 
@@ -3790,7 +4370,11 @@ A row is feasible only when <strong>every</strong> constraint evaluates to <code
                 <code>constraints</code>
             </td>
             <td>
-                  <code><span title="list">list</span>[<span title="trade_study.protocols.Constraint">Constraint</span>]</code>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Constraint(name, observable, op, threshold, confidence=None)
+
+  
+      dataclass
+   (trade_study.protocols.Constraint)" href="#trade_study.Constraint">Constraint</a>]</code>
             </td>
             <td>
               <div class="doc-md-description">

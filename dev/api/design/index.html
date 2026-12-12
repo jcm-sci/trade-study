@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1181,6 +1183,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../protocols/" class="md-nav__link">
         
   
@@ -1298,23 +1356,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Factor">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.Factor.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2161,6 +2202,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guide/execution-roadmap/" class="md-nav__link">
         
   
@@ -2299,23 +2368,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Factor">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#trade_study.Factor.__post_init__" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        __post_init__
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2610,125 +2662,6 @@ span orders of magnitude.</p>
 
 
 
-
-<div class="doc doc-object doc-function">
-
-
-<h3 id="trade_study.Factor.__post_init__" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">__post_init__</span><span class="p">()</span></code>
-
-<a href="#trade_study.Factor.__post_init__" class="headerlink" title="Permanent link">&para;</a></h3>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Validate factor constraints.</p>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="ValueError">ValueError</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>If name is empty, continuous factor has missing or
-invalid bounds, a log-scale factor has non-positive bounds or
-is not continuous, or discrete/categorical factor has empty
-levels.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/trade_study/design.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-60">60</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-61">61</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-63">63</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-64">64</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-66">66</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-67">67</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-68">68</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-69">69</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-70">70</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-71">71</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-72">72</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-73">73</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-74">74</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-75">75</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-76">76</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-77">77</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-78">78</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-79">79</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-80">80</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-81">81</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-82">82</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-83">83</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-84">84</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-85">85</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-86">86</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-87">87</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-88">88</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-89">89</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-90">90</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-91">91</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-92">92</a></span>
-<span class="normal"><a href="#trade_study.Factor.__post_init__--source--__codelineno-0-93">93</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.Factor.__post_init__--source--__codelineno-0-58" name="trade_study.Factor.__post_init__--source--__codelineno-0-58"></a><span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-59" name="trade_study.Factor.__post_init__--source--__codelineno-0-59"></a><span class="w">    </span><span class="sd">"""Validate factor constraints.</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-60" name="trade_study.Factor.__post_init__--source--__codelineno-0-60"></a>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-61" name="trade_study.Factor.__post_init__--source--__codelineno-0-61"></a><span class="sd">    Raises:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-62" name="trade_study.Factor.__post_init__--source--__codelineno-0-62"></a><span class="sd">        ValueError: If name is empty, continuous factor has missing or</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-63" name="trade_study.Factor.__post_init__--source--__codelineno-0-63"></a><span class="sd">            invalid bounds, a log-scale factor has non-positive bounds or</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-64" name="trade_study.Factor.__post_init__--source--__codelineno-0-64"></a><span class="sd">            is not continuous, or discrete/categorical factor has empty</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-65" name="trade_study.Factor.__post_init__--source--__codelineno-0-65"></a><span class="sd">            levels.</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-66" name="trade_study.Factor.__post_init__--source--__codelineno-0-66"></a><span class="sd">    """</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-67" name="trade_study.Factor.__post_init__--source--__codelineno-0-67"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-68" name="trade_study.Factor.__post_init__--source--__codelineno-0-68"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Factor name must be a non-empty string"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-69" name="trade_study.Factor.__post_init__--source--__codelineno-0-69"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-70" name="trade_study.Factor.__post_init__--source--__codelineno-0-70"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">factor_type</span> <span class="o">==</span> <span class="n">FactorType</span><span class="o">.</span><span class="n">CONTINUOUS</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-71" name="trade_study.Factor.__post_init__--source--__codelineno-0-71"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-72" name="trade_study.Factor.__post_init__--source--__codelineno-0-72"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Continuous factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' requires bounds"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-73" name="trade_study.Factor.__post_init__--source--__codelineno-0-73"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-74" name="trade_study.Factor.__post_init__--source--__codelineno-0-74"></a>        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-75" name="trade_study.Factor.__post_init__--source--__codelineno-0-75"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">lo</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">hi</span><span class="p">)):</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-76" name="trade_study.Factor.__post_init__--source--__codelineno-0-76"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Continuous factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' bounds must be finite"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-77" name="trade_study.Factor.__post_init__--source--__codelineno-0-77"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-78" name="trade_study.Factor.__post_init__--source--__codelineno-0-78"></a>        <span class="k">if</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-79" name="trade_study.Factor.__post_init__--source--__codelineno-0-79"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Continuous factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' requires lo &lt; hi"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-80" name="trade_study.Factor.__post_init__--source--__codelineno-0-80"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-81" name="trade_study.Factor.__post_init__--source--__codelineno-0-81"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_scale</span> <span class="ow">and</span> <span class="n">lo</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-82" name="trade_study.Factor.__post_init__--source--__codelineno-0-82"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Log-scale factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' requires positive bounds"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-83" name="trade_study.Factor.__post_init__--source--__codelineno-0-83"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-84" name="trade_study.Factor.__post_init__--source--__codelineno-0-84"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-85" name="trade_study.Factor.__post_init__--source--__codelineno-0-85"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">log_scale</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-86" name="trade_study.Factor.__post_init__--source--__codelineno-0-86"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">': log_scale applies to continuous factors"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-87" name="trade_study.Factor.__post_init__--source--__codelineno-0-87"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-88" name="trade_study.Factor.__post_init__--source--__codelineno-0-88"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">levels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-89" name="trade_study.Factor.__post_init__--source--__codelineno-0-89"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' of type </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">factor_type</span><span class="si">}</span><span class="s2"> requires levels"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-90" name="trade_study.Factor.__post_init__--source--__codelineno-0-90"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-91" name="trade_study.Factor.__post_init__--source--__codelineno-0-91"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">levels</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-92" name="trade_study.Factor.__post_init__--source--__codelineno-0-92"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Factor '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' levels must be non-empty"</span>
-<a id="trade_study.Factor.__post_init__--source--__codelineno-0-93" name="trade_study.Factor.__post_init__--source--__codelineno-0-93"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
 
 
 
