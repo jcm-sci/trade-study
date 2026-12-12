@@ -14,10 +14,10 @@
 Define factors, build parameter grids, run replicated study phases, and
 extract Pareto fronts using a simulator and scorer supplied by the caller.
 
-Published version `0.9.0` includes the bounded fidelity and complete-cost
-interfaces. [Release documentation](https://jcm-sci.github.io/trade-study/latest/)
+Release metadata is `0.9.1`, covering the public API audit and worked examples.
+The bounded fidelity and complete-cost interfaces were introduced in `0.9.0`. [Release documentation](https://jcm-sci.github.io/trade-study/latest/)
 tracks the published package; [development documentation](https://jcm-sci.github.io/trade-study/dev/)
-follows public `main`, including newer teaching examples. Use the version
+follows public `main`. Use the version
 selector for an immutable numeric release and record a commit for source runs.
 
 ## Start with a study question
@@ -32,7 +32,7 @@ selector for an immutable numeric release and record a commit for source runs.
 
 The [capability index](https://jcm-sci.github.io/trade-study/dev/guide/capabilities/)
 maps public interfaces, extras, executable controls and limits. The connected
-OP example and adverse-fidelity panels are development-source additions; they
+OP example and adverse-fidelity panels are included in the 0.9.1 source; they
 do not rewrite the 0.9.0 archive or establish application calibration.
 
 The experimental [Slurm launch layer](https://jcm-sci.github.io/trade-study/dev/guide/slurm/) runs explicit Python
@@ -373,13 +373,15 @@ If you use this package in your research, please cite:
   title = {{trade-study}: Multi-Objective Trade-Study Orchestration},
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
-  version = {0.9.0},
-  doi = {10.5281/zenodo.25059701},
+  version = {0.9.1},
+  doi = {10.5281/zenodo.19599838},
 }
 ```
 
-The citation identifies the 0.9.0 archive. The badge uses the concept DOI,
-which resolves to the archive containing all package releases.
+The citation uses the concept DOI with version 0.9.1 until its version DOI is
+minted after publication. Use the version DOI once available. The badge also
+uses the concept DOI, which identifies all versions; the historical
+[0.9.0 archive](https://doi.org/10.5281/zenodo.25059701) remains separate.
 
 See [CITATION.cff](https://github.com/jcm-sci/trade-study/blob/main/CITATION.cff) for machine-readable metadata.
 
