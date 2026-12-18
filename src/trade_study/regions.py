@@ -306,10 +306,13 @@ def _solve_chunk(
     regular = det > 1e-12
     if not np.any(regular):
         return np.zeros((0, k))
-    points = np.linalg.solve(systems[regular], values[regular][..., None])[..., 0]
-    # solution error grows like eps / |det| for unit rows; allow for it
-    slack = _FEASIBLE + 64 * _EPS * k / det[regular]
-    inside = np.all(points @ a.T <= b + slack[:, None], axis=1)
+    systems, values = systems[regular], values[regular][..., None]
+    points = np.linalg.solve(systems, values)
+    # one step of iterative refinement, then a fixed slack on unit rows:
+    # solves too ill-conditioned to meet it are rejected, never admitted
+    points += np.linalg.solve(systems, values - systems @ points)
+    points = points[..., 0]
+    inside = np.all(points @ a.T <= b + _FEASIBLE, axis=1)
     return np.asarray(points[inside], dtype=float)
 
 
@@ -547,6 +550,20 @@ def _exact_probabilities(
     }
 
 
+def _in_domain(w: NDArray[np.float64], domain: WeightDomain) -> NDArray[np.bool_]:
+    """Domain membership with the slack applied to unit-normalised rows.
+
+    Returns:
+        Boolean mask over the rows of ``w``.
+    """
+    norms = np.linalg.norm(domain.matrix, axis=1)
+    if np.any((norms == 0) & (domain.rhs < 0)):
+        return np.zeros(len(w), dtype=bool)
+    rows = norms > 0
+    excess = (w @ domain.matrix[rows].T - domain.rhs[rows]) / norms[rows]
+    return np.asarray(np.all(excess <= _FEASIBLE, axis=1))
+
+
 def _monte_carlo(
     losses: NDArray[np.float64],
     eligible: NDArray[np.bool_],
@@ -570,7 +587,7 @@ def _monte_carlo(
         if w.ndim != 2 or w.shape[1] != k:
             msg = "Weight sampler must return an array of shape (n, K)"
             raise ValueError(msg)
-        w = w[np.all(w @ domain.matrix.T <= domain.rhs + _FEASIBLE, axis=1)]
+        w = w[_in_domain(w, domain)]
         w = w[: n_samples - accepted]
         accepted += len(w)
         if not len(w) or not len(index):

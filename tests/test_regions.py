@@ -383,3 +383,30 @@ def test_results_are_invariant_to_common_scale_and_offset() -> None:
         assert [(f.first, f.second) for f in moved.facets] == [
             (f.first, f.second) for f in base.facets
         ]
+
+
+def test_ill_conditioned_vertex_solves_are_rejected_not_admitted() -> None:
+    # two nearly parallel domain rows meet outside the simplex near
+    # (0.5, 0.501, -0.001); that point must not become a vertex
+    domain = WeightDomain(
+        np.array([[1.0, 0.0, 0.0], [1.0, 1e-11, 0.0]]),
+        np.array([0.5, 0.50000000000501]),
+    )
+    regions = preference_regions(np.eye(3), _obs(3), domain=domain)
+    assert regions.domain_vertices.min() >= -1e-12
+    for cell in regions.cells:
+        assert cell.min(initial=0.0) >= -1e-12
+    rng = np.random.default_rng(9)
+    n = 1_000_000
+    w = rng.dirichlet(np.ones(3), size=n)
+    w = w[w[:, 0] <= 0.5]
+    _within(_brute(np.eye(3), w)["probability"], regions.probability, len(w))
+
+
+def test_sampling_respects_tiny_domain_rows() -> None:
+    # 1e-14 w0 <= 2.5e-15 is the domain w0 <= 0.25
+    domain = WeightDomain(np.array([[1e-14, 0.0]]), np.array([2.5e-15]))
+    scores = [[0.0, 1.0], [1.0, 0.0]]
+    for measure in ("simplex", np.ones(2)):
+        regions = preference_regions(scores, _obs(2), domain=domain, measure=measure)
+        np.testing.assert_allclose(regions.probability, [0.0, 1.0], atol=1e-12)
