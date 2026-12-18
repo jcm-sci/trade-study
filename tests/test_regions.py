@@ -410,3 +410,32 @@ def test_sampling_respects_tiny_domain_rows() -> None:
     for measure in ("simplex", np.ones(2)):
         regions = preference_regions(scores, _obs(2), domain=domain, measure=measure)
         np.testing.assert_allclose(regions.probability, [0.0, 1.0], atol=1e-12)
+
+
+def test_constraints_are_reduced_against_the_simplex() -> None:
+    # (1e12 + 1) w0 + 1e12 w1 <= 1e12 + 0.25 is w0 <= 0.25 on the simplex
+    domain = WeightDomain(np.array([[1e12 + 1, 1e12]]), np.array([1e12 + 0.25]))
+    scores = [[0.0, 1.0], [1.0, 0.0]]
+    for measure in ("simplex", np.ones(2)):
+        regions = preference_regions(scores, _obs(2), domain=domain, measure=measure)
+        np.testing.assert_allclose(regions.probability, [0.0, 1.0], atol=1e-12)
+    np.testing.assert_allclose(
+        sorted(regions.domain_vertices[:, 0]), [0.0, 0.25], atol=1e-12
+    )
+
+
+def test_boundaries_with_large_offsets_match_breakpoints() -> None:
+    # per-alternative offsets give loss differences a large constant part;
+    # boundaries must still be found where the lower envelope changes
+    rng = np.random.default_rng(10)
+    for _ in range(10):
+        y = rng.normal(size=(5, 2)) + rng.normal(scale=0.3, size=(5, 1)) + 1e6
+        regions = preference_regions(y, _obs(2))
+        t = np.linspace(0, 1, 200_001)
+        winners = (np.c_[t, 1 - t] @ y.T).argmin(axis=1)
+        changes = {
+            tuple(sorted(pair))
+            for pair in itertools.pairwise(winners)
+            if pair[0] != pair[1]
+        }
+        assert {(f.first, f.second) for f in regions.facets} == changes

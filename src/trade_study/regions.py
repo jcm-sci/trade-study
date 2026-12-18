@@ -265,12 +265,9 @@ def _vertices(
         ValueError: If enumeration exceeds the supported number of systems.
     """
     k = matrix.shape[1]
-    norms = np.linalg.norm(matrix, axis=1)
-    zero = norms == 0
-    if np.any(zero & (rhs < 0)):
+    a, b, consistent = _reduce(matrix, rhs)
+    if not consistent:
         return np.zeros((0, k))
-    a = matrix[~zero] / norms[~zero, None]
-    b = rhs[~zero] / norms[~zero]
     if math.comb(len(a), k - 1) > _MAX_SYSTEMS:
         msg = (
             f"Vertex enumeration needs {math.comb(len(a), k - 1)} systems; reduce "
@@ -288,6 +285,31 @@ def _vertices(
         np.round(points / _FEASIBLE).astype(np.int64), axis=0, return_index=True
     )
     return points[np.sort(first)]
+
+
+def _reduce(
+    matrix: NDArray[np.float64], rhs: NDArray[np.float64]
+) -> tuple[NDArray[np.float64], NDArray[np.float64], bool]:
+    """Reduce inequalities against ``sum(w) = 1``, then normalise them.
+
+    On the simplex ``a @ w = (a - c 1) @ w + c`` with ``c = mean(a)``, so each
+    row is replaced by its component in the simplex plane and its bound
+    shifted by ``c``. Rows with no such component are constants, checked
+    directly.
+
+    Returns:
+        Unit rows, matching bounds, and whether every constant row holds.
+    """
+    shift = matrix.mean(axis=1) if matrix.size else np.zeros(len(matrix))
+    a = matrix - shift[:, None]
+    b = rhs - shift
+    size = np.abs(matrix).max(axis=1, initial=0.0)
+    norms = np.linalg.norm(a, axis=1)
+    flat = norms <= 16 * _EPS * matrix.shape[1] * size
+    roundoff = 16 * _EPS * (np.abs(rhs) + size)
+    consistent = bool(np.all(b[flat] >= -roundoff[flat]))
+    keep = ~flat
+    return a[keep] / norms[keep, None], b[keep] / norms[keep], consistent
 
 
 def _solve_chunk(
@@ -500,7 +522,11 @@ def _facets(
         if frozenset((int(i), int(j))) in twin:
             continue
         normal = losses[i] - losses[j]
-        distance = np.abs(cells[i] @ normal) / np.linalg.norm(normal)
+        # distance within the simplex plane uses the in-plane normal
+        in_plane = float(np.linalg.norm(normal - normal.mean()))
+        if in_plane == 0:
+            continue
+        distance = np.abs(cells[i] @ normal) / in_plane
         on = cells[i][distance <= _ON_FACET]
         if _affine_rank(on) != k - 2:
             continue
@@ -551,17 +577,17 @@ def _exact_probabilities(
 
 
 def _in_domain(w: NDArray[np.float64], domain: WeightDomain) -> NDArray[np.bool_]:
-    """Domain membership with the slack applied to unit-normalised rows.
+    """Domain membership with the slack applied to reduced, unit rows.
 
     Returns:
         Boolean mask over the rows of ``w``.
     """
-    norms = np.linalg.norm(domain.matrix, axis=1)
-    if np.any((norms == 0) & (domain.rhs < 0)):
+    a, b, consistent = _reduce(domain.matrix, domain.rhs)
+    if not consistent:
         return np.zeros(len(w), dtype=bool)
-    rows = norms > 0
-    excess = (w @ domain.matrix[rows].T - domain.rhs[rows]) / norms[rows]
-    return np.asarray(np.all(excess <= _FEASIBLE, axis=1))
+    # weights are renormalised to sum to one, as the reduction assumes
+    scaled = w / w.sum(axis=1, keepdims=True)
+    return np.asarray(np.all(scaled @ a.T - b <= _FEASIBLE, axis=1))
 
 
 def _monte_carlo(
