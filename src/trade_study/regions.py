@@ -33,7 +33,12 @@ if TYPE_CHECKING:
 
     _WeightSampler = Callable[[np.random.Generator, int], NDArray[np.float64]]
 
-_TOL = 1e-9
+# Tolerances act on unit-normalised constraint rows and on simplex
+# coordinates (all in [0, 1]), so they are scale-free in the scores.
+_FEASIBLE = 1e-12  # slack for a candidate vertex to satisfy a constraint
+_RANK = 1e-12  # singular-value cutoff for the dimension of a vertex set
+_ON_FACET = 1e-10  # distance from a vertex to a shared boundary hyperplane
+_EPS = float(np.finfo(float).eps)
 _MAX_SYSTEMS = 1_000_000
 _CHUNK = 50_000
 
@@ -261,8 +266,8 @@ def _vertices(
     """
     k = matrix.shape[1]
     norms = np.linalg.norm(matrix, axis=1)
-    zero = norms <= _TOL
-    if np.any(zero & (rhs < -_TOL)):
+    zero = norms == 0
+    if np.any(zero & (rhs < 0)):
         return np.zeros((0, k))
     a = matrix[~zero] / norms[~zero, None]
     b = rhs[~zero] / norms[~zero]
@@ -280,7 +285,7 @@ def _vertices(
     if not len(points):
         return points
     _, first = np.unique(
-        np.round(points / _TOL).astype(np.int64), axis=0, return_index=True
+        np.round(points / _FEASIBLE).astype(np.int64), axis=0, return_index=True
     )
     return points[np.sort(first)]
 
@@ -297,17 +302,21 @@ def _solve_chunk(
     idx = idx.reshape(len(idx), k - 1)
     systems = np.concatenate([a[idx], np.ones((len(idx), 1, k))], axis=1)
     values = np.concatenate([b[idx], np.ones((len(idx), 1))], axis=1)
-    regular = np.abs(np.linalg.det(systems)) > 1e-12
+    det = np.abs(np.linalg.det(systems))
+    regular = det > 1e-12
     if not np.any(regular):
         return np.zeros((0, k))
     points = np.linalg.solve(systems[regular], values[regular][..., None])[..., 0]
-    return np.asarray(points[np.all(points @ a.T <= b + _TOL, axis=1)], dtype=float)
+    # solution error grows like eps / |det| for unit rows; allow for it
+    slack = _FEASIBLE + 64 * _EPS * k / det[regular]
+    inside = np.all(points @ a.T <= b + slack[:, None], axis=1)
+    return np.asarray(points[inside], dtype=float)
 
 
 def _affine_rank(points: NDArray[np.float64]) -> int:
     if len(points) < 2:
         return 0 if len(points) else -1
-    return int(np.linalg.matrix_rank(points[1:] - points[0], tol=1e-8))
+    return int(np.linalg.matrix_rank(points[1:] - points[0], tol=_RANK))
 
 
 def _ordered(points: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -319,7 +328,8 @@ def _ordered(points: NDArray[np.float64]) -> NDArray[np.float64]:
     centred = points - points.mean(axis=0)
     e1 = np.array([1.0, -1.0, 0.0]) / math.sqrt(2)
     e2 = np.array([1.0, 1.0, -2.0]) / math.sqrt(6)
-    return points[np.argsort(np.arctan2(centred @ e2, centred @ e1))]
+    order = np.argsort(np.arctan2(centred @ e2, centred @ e1))
+    return np.asarray(points[order], dtype=float)
 
 
 def _extent(points: NDArray[np.float64]) -> tuple[int, int]:
@@ -412,7 +422,8 @@ def _duplicate_groups(
 ) -> list[tuple[int, ...]]:
     groups: dict[bytes, list[int]] = {}
     for i in np.flatnonzero(eligible):
-        groups.setdefault(losses[i].tobytes(), []).append(int(i))
+        # adding 0.0 maps -0.0 to 0.0 so equal losses share a key
+        groups.setdefault((losses[i] + 0.0).tobytes(), []).append(int(i))
     return [tuple(g) for g in groups.values() if len(g) > 1]
 
 
@@ -421,19 +432,24 @@ def _dominance(
     eligible: NDArray[np.bool_],
     vertices: NDArray[np.float64],
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
-    n = len(losses)
+    n, k = losses.shape
     safe = np.where(eligible[:, None], losses, 0.0)
-    values = safe @ vertices.T  # (N, V)
-    scale = _TOL * max(1.0, float(np.abs(values).max(initial=0.0)))
-    diff = values[:, None, :] - values[None, :, :]
+    # differences first, so common offsets cancel before weighting
+    diff = (safe[:, None, :] - safe[None, :, :]) @ vertices.T  # (N, N, V)
+    size = np.abs(safe).max(axis=1)
+    roundoff = 16 * _EPS * k * (size[:, None] + size[None, :])
     pair = eligible[:, None] & eligible[None, :] & ~np.eye(n, dtype=bool)
-    dominates = pair & np.all(diff <= scale, axis=2)
-    strictly = dominates & np.any(diff < -scale, axis=2)
+    below = np.any(diff < -roundoff[..., None], axis=2)
+    dominates = pair & np.all(diff <= roundoff[..., None], axis=2)
+    strictly = dominates & below
+    # pruning drops a comparison, so require dominance without slack
+    certified = pair & np.all(diff <= 0, axis=2) & below
+    values = safe @ vertices.T
     absolute = pair & (
-        values.max(axis=1)[:, None] < values.min(axis=1)[None, :] - scale
+        values.max(axis=1)[:, None] < values.min(axis=1)[None, :] - roundoff
     )
     undominated = eligible & ~np.any(strictly, axis=0)
-    return dominates, strictly, absolute, undominated
+    return dominates, certified, absolute, undominated
 
 
 def _keep_rows(
@@ -481,9 +497,8 @@ def _facets(
         if frozenset((int(i), int(j))) in twin:
             continue
         normal = losses[i] - losses[j]
-        on = cells[i][
-            np.abs(cells[i] @ normal) <= _TOL * max(1.0, float(np.linalg.norm(normal)))
-        ]
+        distance = np.abs(cells[i] @ normal) / np.linalg.norm(normal)
+        on = cells[i][distance <= _ON_FACET]
         if _affine_rank(on) != k - 2:
             continue
         if k == 2:
@@ -555,7 +570,7 @@ def _monte_carlo(
         if w.ndim != 2 or w.shape[1] != k:
             msg = "Weight sampler must return an array of shape (n, K)"
             raise ValueError(msg)
-        w = w[np.all(w @ domain.matrix.T <= domain.rhs + _TOL, axis=1)]
+        w = w[np.all(w @ domain.matrix.T <= domain.rhs + _FEASIBLE, axis=1)]
         w = w[: n_samples - accepted]
         accepted += len(w)
         if not len(w) or not len(index):
@@ -617,10 +632,10 @@ class _Geometry:
             msg = "Weight domain must have an interior in the simplex"
             raise ValueError(msg)
         duplicates = _duplicate_groups(losses, eligible)
-        dominates, strictly, absolute, undominated = _dominance(
+        dominates, certified, absolute, undominated = _dominance(
             losses, eligible, corners
         )
-        keep = _keep_rows(eligible, strictly, duplicates)
+        keep = _keep_rows(eligible, certified, duplicates)
         cells = [
             _cell_vertices(losses, domain, i, keep, duplicates, 0.0)
             if eligible[i]

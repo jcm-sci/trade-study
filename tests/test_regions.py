@@ -336,3 +336,50 @@ def test_documented_workflow_executes() -> None:
     assert ranked.probability.sum() == pytest.approx(1.0)
     assert np.all(regions.near_optimal >= regions.probability_weak - 1e-12)
     assert namespace["summary"]["neighbours"]
+
+
+@pytest.mark.parametrize(
+    ("scores", "probability", "strict", "pairs"),
+    [
+        # tiny but nonzero comparison rows are kept and normalised
+        ([[0.0, 1e-10], [1e-10, 0.0]], [0.5, 0.5], [0.5, 0.5], [(0, 1)]),
+        # signed zeros are the same loss, so these are duplicates
+        ([[0.0, 1.0], [-0.0, 1.0]], [1.0, 0.0], [0.0, 0.0], []),
+        # an unrelated poor alternative cannot create false dominance
+        ([[0.0, 0.0], [2.0, -1.0], [1e9, 1e9]], [2 / 3, 1 / 3, 0.0], None, [(0, 1)]),
+        # a cell 4e-9 wide is still full-dimensional, with both boundaries
+        (
+            [[0.0, 1.0], [1.0, 0.0], [0.499999998, 0.499999998]],
+            [0.499999998, 0.499999998, 4e-9],
+            None,
+            [(0, 2), (1, 2)],
+        ),
+        # the boundary test is scaled by the actual normal, not floored at 1
+        ([[0.0, 1e-9], [1e-9, 0.0]], [0.5, 0.5], None, [(0, 1)]),
+    ],
+)
+def test_tolerances_are_scale_free(
+    scores: list[list[float]],
+    probability: list[float],
+    strict: list[float] | None,
+    pairs: list[tuple[int, int]],
+) -> None:
+    regions = preference_regions(np.array(scores), _obs(2))
+    np.testing.assert_allclose(regions.probability, probability, rtol=1e-6, atol=1e-15)
+    if strict is not None:
+        np.testing.assert_allclose(regions.probability_strict, strict, atol=1e-15)
+    assert [(f.first, f.second) for f in regions.facets] == pairs
+
+
+def test_results_are_invariant_to_common_scale_and_offset() -> None:
+    rng = np.random.default_rng(8)
+    y = rng.normal(size=(8, 3))
+    base = preference_regions(y, _obs(3))
+    for scale, offset in ((1e-9, 0.0), (1e9, 0.0), (1.0, 1e6), (1e-6, -3e3)):
+        moved = preference_regions(y * scale + offset, _obs(3))
+        np.testing.assert_allclose(moved.probability, base.probability, atol=1e-9)
+        np.testing.assert_array_equal(moved.dominates, base.dominates)
+        np.testing.assert_array_equal(moved.undominated, base.undominated)
+        assert [(f.first, f.second) for f in moved.facets] == [
+            (f.first, f.second) for f in base.facets
+        ]
