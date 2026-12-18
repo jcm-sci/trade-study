@@ -889,6 +889,27 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.PreferenceFacet",
+      "definition": "trade_study.regions.PreferenceFacet",
+      "fields": [
+        "first",
+        "gap",
+        "second",
+        "size",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/regions/index.html#trade_study.PreferenceFacet",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.PreferencePolicy",
       "definition": "trade_study.decision.PreferencePolicy",
       "fields": [
@@ -910,6 +931,46 @@
         "tests/test_decision.py"
       ],
       "scope": "core rules; pareto/stats extras according to composed operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PreferenceRegions",
+      "definition": "trade_study.regions.PreferenceRegions",
+      "fields": [
+        "absolute_dominates",
+        "cells",
+        "domain",
+        "domain_vertices",
+        "dominates",
+        "duplicates",
+        "eligible",
+        "epsilon",
+        "exact",
+        "facets",
+        "losses",
+        "measure",
+        "n_samples",
+        "near_optimal",
+        "near_optimal_set",
+        "observable_names",
+        "potentially_optimal",
+        "probability",
+        "probability_strict",
+        "probability_weak",
+        "standard_errors",
+        "undominated"
+      ],
+      "owned_methods": [
+        "cell_halfspaces"
+      ],
+      "reference": "api/regions/index.html#trade_study.PreferenceRegions",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
       "kind": "record/class"
     },
     {
@@ -1467,6 +1528,27 @@
         "tests/test_information_curve.py"
       ],
       "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.WeightDomain",
+      "definition": "trade_study.regions.WeightDomain",
+      "fields": [
+        "matrix",
+        "rhs"
+      ],
+      "owned_methods": [
+        "ranked",
+        "simplex"
+      ],
+      "reference": "api/regions/index.html#trade_study.WeightDomain",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
       "kind": "record/class"
     },
     {
@@ -2168,6 +2250,21 @@
         "tests/test_power.py"
       ],
       "scope": "core; stats for composed exact proportion intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.preference_regions",
+      "definition": "trade_study.regions.preference_regions",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regions/index.html#trade_study.preference_regions",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
       "kind": "function or declaration"
     },
     {
@@ -4345,6 +4442,103 @@
         "tests/test_regime.py"
       ],
       "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.regions.PreferenceFacet",
+      "definition": "trade_study.regions.PreferenceFacet",
+      "fields": [
+        "first",
+        "gap",
+        "second",
+        "size",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/regions/index.html#trade_study.PreferenceFacet",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.regions.PreferenceRegions",
+      "definition": "trade_study.regions.PreferenceRegions",
+      "fields": [
+        "absolute_dominates",
+        "cells",
+        "domain",
+        "domain_vertices",
+        "dominates",
+        "duplicates",
+        "eligible",
+        "epsilon",
+        "exact",
+        "facets",
+        "losses",
+        "measure",
+        "n_samples",
+        "near_optimal",
+        "near_optimal_set",
+        "observable_names",
+        "potentially_optimal",
+        "probability",
+        "probability_strict",
+        "probability_weak",
+        "standard_errors",
+        "undominated"
+      ],
+      "owned_methods": [
+        "cell_halfspaces"
+      ],
+      "reference": "api/regions/index.html#trade_study.PreferenceRegions",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.regions.WeightDomain",
+      "definition": "trade_study.regions.WeightDomain",
+      "fields": [
+        "matrix",
+        "rhs"
+      ],
+      "owned_methods": [
+        "ranked",
+        "simplex"
+      ],
+      "reference": "api/regions/index.html#trade_study.WeightDomain",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.regions.preference_regions",
+      "definition": "trade_study.regions.preference_regions",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/regions/index.html#trade_study.preference_regions",
+      "workflows": [
+        "docs/api/regions.md"
+      ],
+      "executed_by": [
+        "tests/test_regions.py"
+      ],
+      "scope": "core; stats only for the linear-programming cross-checks in tests",
       "kind": "function or declaration"
     },
     {

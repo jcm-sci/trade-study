@@ -95,6 +95,12 @@ from .regime import (
     recommend_bucketed_config,
     recommend_per_regime,
 )
+from .regions import (
+    PreferenceFacet,
+    PreferenceRegions,
+    WeightDomain,
+    preference_regions,
+)
 from .runner import run_adaptive, run_grid, run_hyperband, run_successive_halving
 from .sensitivity import TableSensitivity, sensitivity_from_table
 from .sequential import (
@@ -185,7 +191,9 @@ __all__ = [
     "Phase",
     "PowerCurve",
     "PredictionSupport",
+    "PreferenceFacet",
     "PreferencePolicy",
+    "PreferenceRegions",
     "PreferenceSweep",
     "ProportionInterval",
     "RateInterval",
@@ -208,6 +216,7 @@ __all__ = [
     "TableSensitivity",
     "TrialResult",
     "TruthScore",
+    "WeightDomain",
     "__version__",
     "aggregate_bucketed_config",
     "alpha_spending",
@@ -254,6 +263,7 @@ __all__ = [
     "plot_parallel",
     "plot_scores",
     "power_curve",
+    "preference_regions",
     "preference_sweep",
     "prepare_slurm_plan",
     "proportion_interval",
