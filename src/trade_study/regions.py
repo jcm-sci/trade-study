@@ -590,6 +590,29 @@ def _in_domain(w: NDArray[np.float64], domain: WeightDomain) -> NDArray[np.bool_
     return np.asarray(np.all(scaled @ a.T - b <= _FEASIBLE, axis=1))
 
 
+def _sample_comparisons(
+    losses: NDArray[np.float64], w: NDArray[np.float64], epsilon: float
+) -> tuple[NDArray[np.int_], NDArray[np.bool_], NDArray[np.bool_]]:
+    """Compare sampled weighted losses using differences before weighting.
+
+    Returns:
+        Lowest-index winners, weak optima, and near-optimal alternatives.
+    """
+    winner = np.zeros(len(w), dtype=int)
+    for j in range(1, len(losses)):
+        diff = losses[j] - losses[winner]
+        better = np.einsum("ij,ij->i", w, diff) < 0
+        winner[better] = j
+    weak = np.empty((len(w), len(losses)), dtype=bool)
+    near = np.empty_like(weak)
+    for j in range(len(losses)):
+        diff = losses[j] - losses[winner]
+        gap = np.einsum("ij,ij->i", w, diff)
+        weak[:, j] = gap <= 0
+        near[:, j] = gap <= epsilon
+    return winner, weak, near
+
+
 def _monte_carlo(
     losses: NDArray[np.float64],
     eligible: NDArray[np.bool_],
@@ -618,17 +641,13 @@ def _monte_carlo(
         accepted += len(w)
         if not len(w) or not len(index):
             continue
-        u = w @ losses[index].T
-        best = u.min(axis=1, keepdims=True)
-        weak = u <= best
+        winner, weak, near = _sample_comparisons(losses[index], w, epsilon)
         counts["weak"][index] += weak.sum(axis=0)
         counts["strict"][index] += (weak & (weak.sum(axis=1, keepdims=True) == 1)).sum(
             axis=0
         )
-        counts["probability"][index] += np.bincount(
-            u.argmin(axis=1), minlength=len(index)
-        )
-        counts["near_optimal"][index] += (u - best <= epsilon).sum(axis=0)
+        counts["probability"][index] += np.bincount(winner, minlength=len(index))
+        counts["near_optimal"][index] += near.sum(axis=0)
     if accepted == 0:
         msg = "No sampled weights fell in the weight domain"
         raise ValueError(msg)

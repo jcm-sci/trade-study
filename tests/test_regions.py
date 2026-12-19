@@ -160,6 +160,50 @@ def test_monte_carlo_laws_and_higher_dimensions() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("epsilon", "near"),
+    [(0.0, [0.0, 1.0]), (0.49, [0.0, 1.0]), (0.5, [1.0, 1.0])],
+)
+def test_sampled_comparisons_preserve_small_loss_differences(
+    epsilon: float, near: list[float]
+) -> None:
+    base = float(2**52)
+    scores = [[base + 1, base], [base, base]]
+    regions = preference_regions(
+        scores,
+        _obs(2),
+        measure=lambda _rng, n: np.tile([0.5, 0.5], (n, 1)),
+        epsilon=epsilon,
+        n_samples=4,
+    )
+    np.testing.assert_array_equal(regions.probability, [0.0, 1.0])
+    np.testing.assert_array_equal(regions.probability_strict, [0.0, 1.0])
+    np.testing.assert_array_equal(regions.probability_weak, [0.0, 1.0])
+    np.testing.assert_array_equal(regions.near_optimal, near)
+
+
+def test_sampled_comparisons_handle_ties_and_exclusions() -> None:
+    base = float(2**52)
+    scores = [
+        [base - 10, base - 10],
+        [base + 100, base + 100],
+        [base + 1, base],
+        [base, base],
+        [base, base],
+    ]
+    regions = preference_regions(
+        scores,
+        _obs(2),
+        feasible=[False, True, True, True, True],
+        measure=lambda _rng, n: np.tile([[0.5, 0.5], [0.0, 1.0]], (n // 2, 1)),
+        n_samples=4,
+    )
+    np.testing.assert_array_equal(regions.probability, [0.0, 0.0, 0.5, 0.5, 0.0])
+    np.testing.assert_array_equal(regions.probability_strict, [0.0] * 5)
+    np.testing.assert_array_equal(regions.probability_weak, [0.0, 0.0, 0.5, 1.0, 1.0])
+    np.testing.assert_array_equal(regions.near_optimal, regions.probability_weak)
+
+
 def test_ranked_domain_dominance_matches_linear_programs() -> None:
     linprog = pytest.importorskip("scipy.optimize").linprog
     rng = np.random.default_rng(6)
