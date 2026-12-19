@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add `preference_regions`, which decomposes the weight simplex, or a weight
+  polytope such as ordinal restrictions (`WeightDomain`), into the regions where
+  each alternative is optimal. It reports cell vertices and inequalities, cell
+  probabilities under the uniform simplex, uniform sphere, Dirichlet or a
+  caller-supplied law, strict and weak probabilities that bracket every
+  tie-breaking rule, duplicates, shared boundaries with their size and gap,
+  near-optimal regions for a tolerance, potential optimality, and pairwise and
+  absolute dominance over the domain. Geometry is exact for any number of
+  objectives; probabilities are exact for two or three objectives under the
+  simplex and sphere laws and Monte Carlo with standard errors otherwise.
+  Infeasible and non-finite alternatives are excluded, not penalised.
+
 ## [0.9.1] - 2026-12-12
 
 - Complete the public API documentation audit with checked import/method/field
