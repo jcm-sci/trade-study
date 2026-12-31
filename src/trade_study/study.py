@@ -594,7 +594,10 @@ def _finite_front(
     finite = scores[np.all(np.isfinite(scores), axis=1)]
     if len(finite) == 0:
         return finite
-    return finite[extract_front(finite, directions, weights)]
+    front: NDArray[np.floating[Any]] = finite[
+        extract_front(finite, directions, weights)
+    ]
+    return front
 
 
 def _padded_worst(
