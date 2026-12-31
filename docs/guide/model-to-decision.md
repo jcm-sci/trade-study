@@ -37,8 +37,8 @@ objectives separately rather than treating the preference weight as a fact.
 
 ## Reproduce the small control
 
-Install this source checkout with system 0.12.0, engine 0.10.1 and the reviewed
-public inference source pinned by the `model-to-decision-current` CI job. The
+Install this source checkout with system 0.13.0, engine 0.11.0 and the
+inference 0.0.4 source pinned by the `model-to-decision-current` CI job. The
 historical `fisher-op-stack` lane is retained separately. Exact pins are in
 [the workflow](https://github.com/jcm-sci/trade-study/blob/main/.github/workflows/ci.yml).
 The optional OP packages are not trade-study core dependencies. Then run:

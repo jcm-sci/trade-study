@@ -95,7 +95,7 @@ an inference dependency to the trade-study core. From a source checkout:
 ```sh
 uv sync --extra dev --python 3.12
 uv pip install --python .venv/bin/python \
-  'op-infer[study] @ git+https://github.com/ACCIDDA/op_infer@fa52f8d5eedd43a4f1da21c80afcf6f42f113f03'
+  'op-infer[study] @ git+https://github.com/ACCIDDA/op_infer@v0.0.4'
 timeout 600 .venv/bin/python examples/proposal_policy.py /tmp/proposal-policy-new
 .venv/bin/python examples/illustrate_proposal_policy.py \
   --native-directory /tmp/proposal-policy-new
