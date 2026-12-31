@@ -234,10 +234,12 @@ def test_regret_is_averaged_over_feasible_choices_only() -> None:
 
 def test_standard_errors_describe_repeated_sampling() -> None:
     """Reported errors match the spread over independent seeds."""
+    # the other table picks excluded 2 on half the weights and 0 on the rest,
+    # where regret is uniform on (0, 1)
     runs = [
         decision_stability(
             [[0, 1], [1, 0], [0.2, 0.2]],
-            [[0, 1], [3, 0], [0.7, 0.7]],
+            [[1, 0], [9, 9], [0, 1]],
             _minimize(2),
             feasible=[True, True, False],
             measure=[1.0, 1.0],
@@ -268,6 +270,40 @@ def test_large_penalties_do_not_corrupt_the_worst_case(penalty: float) -> None:
     )
     assert invented.worst_regret == 0
     assert invented.change_probability == 0
+
+
+@pytest.mark.parametrize("penalty", [1e6, 1e8, 1e10])
+def test_large_scores_keep_every_corner_with_many_objectives(penalty: float) -> None:
+    """Nearly parallel boundaries do not lose the corner with the worst regret."""
+    reference = np.array([
+        [-1.228, -1.382, -0.461, 1.089],
+        [-0.882, 0.349, 1.836, -1.505],
+        [0.458, -0.581, -0.075, 1.729],
+        [penalty, -0.754, -0.795, -1.257],
+    ])
+    other = np.array([
+        [-1.357, -1.511, -0.092, 2.057],
+        [-1.352, 0.502, 1.033, -1.897],
+        [0.852, -0.101, 0.579, 2.017],
+        [0.117, 0.109, penalty, -1.33],
+    ])
+    report = decision_stability(reference, other, _minimize(4), n_samples=10)
+    # the other table's last alternative wins on the face w2 = 0; there its
+    # boundaries with 0 and 1 in (w0, w1, w3) bound the largest w0
+    face = [0, 1, 3]
+    corners = []
+    rows = [*np.eye(3), *(other[:3, face] - other[3, face])]
+    for i in range(6):
+        for j in range(i):
+            system = np.array([rows[i], rows[j], np.ones(3)])
+            if abs(np.linalg.det(system)) > 1e-9:
+                w = np.linalg.solve(system, [0, 0, 1])
+                if min(row @ w for row in rows) > -1e-12:
+                    corners.append(w)
+    regret = [
+        (reference[3, face] @ w) - (reference[:, face] @ w).min() for w in corners
+    ]
+    assert report.worst_regret == pytest.approx(max(regret), rel=1e-5)
 
 
 def test_duplicates_share_one_choice() -> None:

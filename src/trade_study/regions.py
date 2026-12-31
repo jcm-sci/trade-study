@@ -325,7 +325,13 @@ def _solve_chunk(
     systems = np.concatenate([a[idx], np.ones((len(idx), 1, k))], axis=1)
     values = np.concatenate([b[idx], np.ones((len(idx), 1))], axis=1)
     det = np.abs(np.linalg.det(systems))
-    regular = det > 1e-12
+    regular = det > _RANK
+    # several nearly parallel pairs make the determinant tiny although no
+    # direction is lost, so judge those systems by their smallest singular value
+    unclear = np.flatnonzero(~regular & (det > 0))
+    if len(unclear):
+        spread = np.linalg.svd(systems[unclear], compute_uv=False)[:, -1]
+        regular[unclear] = spread > _RANK
     if not np.any(regular):
         return np.zeros((0, k))
     systems, values = systems[regular], values[regular][..., None]
