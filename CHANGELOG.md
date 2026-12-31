@@ -17,6 +17,10 @@ All notable changes to this project will be documented in this file.
   share of the preference space within a given margin of a change (exact for two
   or three objectives under the simplex and sphere laws). `PreferenceSweep` gains
   a `margins` property.
+- Add seeded problems whose answers are known: `gaussian_selection`,
+  `tied_selection` (exact ties and duplicates), both with paired or independent
+  sampling, and `paired_schedules`, one set of trajectories observed under
+  several schedules.
 
 - Add `preference_regions`, which decomposes the weight simplex, or a weight
   polytope such as ordinal restrictions (`WeightDomain`), into the regions where

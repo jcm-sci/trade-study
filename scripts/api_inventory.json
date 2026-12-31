@@ -1200,6 +1200,32 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.ScheduleFixture",
+      "definition": "trade_study.benchmarks.ScheduleFixture",
+      "fields": [
+        "costs",
+        "decay_rate",
+        "feature_names",
+        "features",
+        "log_sds",
+        "medians",
+        "noise_sd",
+        "observations",
+        "schedules",
+        "seed"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.ScheduleFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.Scorer",
       "definition": "trade_study.protocols.Scorer",
       "fields": [],
@@ -1216,6 +1242,49 @@
         "tests/test_runner.py"
       ],
       "scope": "core;dataframe for to_dataframe",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SelectionFixture",
+      "definition": "trade_study.benchmarks.SelectionFixture",
+      "fields": [
+        "alternative_correlation",
+        "covariance",
+        "means",
+        "name",
+        "observables",
+        "specification"
+      ],
+      "owned_methods": [
+        "sample",
+        "truth"
+      ],
+      "reference": "api/benchmarks/index.html#trade_study.SelectionFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SelectionTruth",
+      "definition": "trade_study.benchmarks.SelectionTruth",
+      "fields": [
+        "pareto",
+        "regions"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.SelectionTruth",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
       "kind": "record/class"
     },
     {
@@ -1983,6 +2052,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.gaussian_selection",
+      "definition": "trade_study.benchmarks.gaussian_selection",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.gaussian_selection",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.hypervolume",
       "definition": "trade_study._pareto.hypervolume",
       "fields": [],
@@ -2194,6 +2278,21 @@
         "tests/test_paired.py"
       ],
       "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired_schedules",
+      "definition": "trade_study.benchmarks.paired_schedules",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.paired_schedules",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -2754,6 +2853,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.tied_selection",
+      "definition": "trade_study.benchmarks.tied_selection",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.tied_selection",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.tnd_cases_required",
       "definition": "trade_study.trials.tnd_cases_required",
       "fields": [],
@@ -2828,6 +2942,21 @@
         "tests/test_study.py"
       ],
       "scope": "core;pareto/adaptive/stats by operation",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.trajectory_level",
+      "definition": "trade_study.benchmarks.trajectory_level",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.trajectory_level",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -2989,6 +3118,135 @@
       "executed_by": [
         "tests/test_aggregate_artifacts.py",
         "tests/test_artifacts.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.benchmarks.ScheduleFixture",
+      "definition": "trade_study.benchmarks.ScheduleFixture",
+      "fields": [
+        "costs",
+        "decay_rate",
+        "feature_names",
+        "features",
+        "log_sds",
+        "medians",
+        "noise_sd",
+        "observations",
+        "schedules",
+        "seed"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.ScheduleFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.SelectionFixture",
+      "definition": "trade_study.benchmarks.SelectionFixture",
+      "fields": [
+        "alternative_correlation",
+        "covariance",
+        "means",
+        "name",
+        "observables",
+        "specification"
+      ],
+      "owned_methods": [
+        "sample",
+        "truth"
+      ],
+      "reference": "api/benchmarks/index.html#trade_study.SelectionFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.SelectionTruth",
+      "definition": "trade_study.benchmarks.SelectionTruth",
+      "fields": [
+        "pareto",
+        "regions"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.SelectionTruth",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.gaussian_selection",
+      "definition": "trade_study.benchmarks.gaussian_selection",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.gaussian_selection",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.benchmarks.paired_schedules",
+      "definition": "trade_study.benchmarks.paired_schedules",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.paired_schedules",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.benchmarks.tied_selection",
+      "definition": "trade_study.benchmarks.tied_selection",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.tied_selection",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.benchmarks.trajectory_level",
+      "definition": "trade_study.benchmarks.trajectory_level",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.trajectory_level",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
       ],
       "scope": "core",
       "kind": "function or declaration"

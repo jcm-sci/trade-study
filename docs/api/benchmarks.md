@@ -1,0 +1,89 @@
+# Benchmark fixtures
+
+These generators build small synthetic problems whose correct answers are known.
+Use them to test a selection rule, an interval or an allocation policy before
+applying it to a real simulator.
+
+## Selecting among noisy alternatives
+
+`gaussian_selection` draws true means at random. `tied_selection` builds exact
+ties, duplicates and a point where several preference regions meet, where interval
+methods can fail. Both return a `SelectionFixture`:
+
+```python
+import numpy as np
+
+from trade_study import gaussian_selection
+
+problem = gaussian_selection(8, 2, seed=1, alternative_correlation=0.8)
+truth = problem.truth(epsilon=0.1)
+table = problem.sample(20, seed=2)
+means = table.scores.reshape(8, 20, 2).mean(axis=1)
+dominated = [
+    any(np.all(b <= a) and np.any(b < a) for b in means) for a in means
+]
+missed = int(np.sum(truth.pareto & np.array(dominated)))
+```
+
+`missed` counts the true Pareto alternatives that the sample means place off the
+front. Repeat over many sampling seeds to estimate an error rate, and report its
+Monte Carlo error. The sampling seed has its own random stream, so it may equal the
+generator's seed.
+
+`truth()` takes a weight domain and a tolerance, and returns the
+[preference regions](regions.md) of the true means. `regions.potentially_optimal`
+marks the supported alternatives: those that are best for some weight. An
+alternative can be on the Pareto front and not be supported.
+
+Noise has the stated covariance across objectives. Paired sampling, the default,
+also correlates alternatives within a replicate, as common random numbers would.
+With `paired=False` every row is independent and has its own `rep` label, so
+[paired comparisons](paired.md) refuse the table instead of pairing unrelated
+rows.
+
+## Comparing sampling schedules
+
+`paired_schedules` simulates one set of trajectories and observes them under each
+schedule. The truth is the onset, growth rate and peak level of each trajectory:
+
+```python
+from trade_study import paired_schedules
+
+fixture = paired_schedules(
+    {"weekly": [0, 7, 14, 21], "around_peak": [6, 8, 9, 11]},
+    n_trajectories=2000,
+    seed=3,
+)
+peak = fixture.features[:, 2]
+peak_error = {
+    name: float(np.sqrt(np.mean((values.max(axis=1) - peak) ** 2)))
+    for name, values in fixture.observations.items()
+}
+```
+
+Both schedules cost four samples, and here the highest observed value estimates
+the peak better when samples fall around it. The highest value is a crude
+estimator, used only to keep the example short. The comparison is paired: every
+row is the same trajectory in each schedule, and shared sampling times share the
+observed value.
+
+## Scope
+
+These fixtures are synthetic and Gaussian. Good performance on them does not show
+that a method suits a real simulator with skewed, heavy-tailed or
+input-dependent noise. Two-source problems and published reference instances are
+planned in [issue 280](https://github.com/jcm-sci/trade-study/issues/280).
+
+::: trade_study.gaussian_selection
+
+::: trade_study.tied_selection
+
+::: trade_study.SelectionFixture
+
+::: trade_study.SelectionTruth
+
+::: trade_study.paired_schedules
+
+::: trade_study.ScheduleFixture
+
+::: trade_study.trajectory_level
