@@ -153,6 +153,15 @@
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     },
     {
+      "path": "docs/api/stability.md",
+      "block": 0,
+      "sha256": "a35c1a34b70911208e39c52226308b920521746015bff737509377f92989aadc",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_stability.py"
+      ]
+    },
+    {
       "path": "docs/api/trials.md",
       "block": 0,
       "sha256": "3385f363267dc50181568062e1f27fc138dc78649bb445504c03177c23954ac0",

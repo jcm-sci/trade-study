@@ -17,6 +17,13 @@ All notable changes to this project will be documented in this file.
   share of the preference space within a given margin of a change (exact for two
   or three objectives under the simplex and sphere laws). `PreferenceSweep` gains
   a `margins` property.
+- Add `decision_stability`, which compares the choices of two score tables over a
+  weight domain: probability of a change, mean and worst-case regret, infeasible
+  choices counted separately, and the regions where choices differ.
+  `replicate_stability` repeats it over replicate or bootstrap draws, matching
+  replicates by `rep`.
+- Keep every corner of a preference region when scores of very different size meet
+  among four or more objectives; some were dropped, which could shrink `cells`.
 - Add seeded problems whose answers are known: `gaussian_selection`,
   `tied_selection` (exact ties and duplicates), both with paired or independent
   sampling, and `paired_schedules`, one set of trajectories observed under

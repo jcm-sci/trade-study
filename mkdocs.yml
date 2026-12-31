@@ -112,6 +112,7 @@ nav:
   - Decision Summaries: api/decision.md
   - Preference Regions: api/regions.md
   - Decision Margins: api/margins.md
+  - Decision Stability: api/stability.md
   - Benchmark Fixtures: api/benchmarks.md
   - Post-hoc Sensitivity: api/sensitivity.md
   - Study: api/study.md
