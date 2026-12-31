@@ -111,6 +111,7 @@ nav:
   - Fidelity Records: api/fidelity.md
   - Decision Summaries: api/decision.md
   - Preference Regions: api/regions.md
+  - Decision Margins: api/margins.md
   - Post-hoc Sensitivity: api/sensitivity.md
   - Study: api/study.md
   - Scoring: api/scoring.md

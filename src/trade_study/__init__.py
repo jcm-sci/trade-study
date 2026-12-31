@@ -54,6 +54,12 @@ from .information import (
     model_information,
 )
 from .io import load_results, save_results
+from .margins import (
+    DecisionMargins,
+    MarginProfile,
+    decision_margins,
+    margin_profile,
+)
 from .misclassification import (
     CorrectedPrevalence,
     ObservedEfficacy,
@@ -163,6 +169,7 @@ __all__ = [
     "ConfusionTable",
     "Constraint",
     "CorrectedPrevalence",
+    "DecisionMargins",
     "Direction",
     "EfficacyInterval",
     "EvaluationCache",
@@ -182,6 +189,7 @@ __all__ = [
     "GroupSequentialDesign",
     "InformationCurve",
     "InformationPoint",
+    "MarginProfile",
     "ModelInformation",
     "Observable",
     "ObservedEfficacy",
@@ -226,6 +234,7 @@ __all__ = [
     "corrected_prevalence",
     "coverage_curve",
     "critical_count",
+    "decision_margins",
     "design_group_sequential",
     "efficacy_from_share",
     "efficacy_interval",
@@ -246,6 +255,7 @@ __all__ = [
     "information_curve",
     "load_result_bundle",
     "load_results",
+    "margin_profile",
     "max_events_for_power",
     "minimum_adequate",
     "minimum_adequate_information",

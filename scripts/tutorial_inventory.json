@@ -54,6 +54,15 @@
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     },
     {
+      "path": "docs/api/margins.md",
+      "block": 0,
+      "sha256": "0818c293a230f9ab881ecd274f746d64dc2d8fa461df985d66c3da895eaf5c57",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_margins.py"
+      ]
+    },
+    {
       "path": "docs/api/power.md",
       "block": 0,
       "sha256": "8835c5db40a518173def1718c49ebed4d90c7b66fcce05cf3a13eb2d7e5ebaba",

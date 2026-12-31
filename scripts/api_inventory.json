@@ -207,6 +207,29 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.DecisionMargins",
+      "definition": "trade_study.margins.DecisionMargins",
+      "fields": [
+        "choice",
+        "eligible",
+        "margin",
+        "observable_names",
+        "radius",
+        "runner_up",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.DecisionMargins",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.Direction",
       "definition": "trade_study.protocols.Direction",
       "fields": [
@@ -675,6 +698,30 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.MarginProfile",
+      "definition": "trade_study.margins.MarginProfile",
+      "fields": [
+        "exact",
+        "measure",
+        "n_samples",
+        "probability",
+        "slope",
+        "standard_errors",
+        "thresholds",
+        "tie_probability"
+      ],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.MarginProfile",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.ModelInformation",
       "definition": "trade_study.information.ModelInformation",
       "fields": [
@@ -988,7 +1035,9 @@
         "utilities",
         "weights"
       ],
-      "owned_methods": [],
+      "owned_methods": [
+        "margins"
+      ],
       "reference": "api/decision/index.html#trade_study.PreferenceSweep",
       "workflows": [
         "docs/api/decision.md"
@@ -1688,6 +1737,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.decision_margins",
+      "definition": "trade_study.margins.decision_margins",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.decision_margins",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.design_group_sequential",
       "definition": "trade_study.trials.design_group_sequential",
       "fields": [],
@@ -1993,6 +2057,21 @@
         "tests/test_io.py"
       ],
       "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.margin_profile",
+      "definition": "trade_study.margins.margin_profile",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.margin_profile",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -3017,7 +3096,9 @@
         "utilities",
         "weights"
       ],
-      "owned_methods": [],
+      "owned_methods": [
+        "margins"
+      ],
       "reference": "api/decision/index.html#trade_study.PreferenceSweep",
       "workflows": [
         "docs/api/decision.md"
@@ -3732,6 +3813,83 @@
         "tests/test_io.py"
       ],
       "scope": "core;dataframe for frame export",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.margins.DecisionMargins",
+      "definition": "trade_study.margins.DecisionMargins",
+      "fields": [
+        "choice",
+        "eligible",
+        "margin",
+        "observable_names",
+        "radius",
+        "runner_up",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.DecisionMargins",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.margins.MarginProfile",
+      "definition": "trade_study.margins.MarginProfile",
+      "fields": [
+        "exact",
+        "measure",
+        "n_samples",
+        "probability",
+        "slope",
+        "standard_errors",
+        "thresholds",
+        "tie_probability"
+      ],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.MarginProfile",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.margins.decision_margins",
+      "definition": "trade_study.margins.decision_margins",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.decision_margins",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.margins.margin_profile",
+      "definition": "trade_study.margins.margin_profile",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/margins/index.html#trade_study.margin_profile",
+      "workflows": [
+        "docs/api/margins.md"
+      ],
+      "executed_by": [
+        "tests/test_margins.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {

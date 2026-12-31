@@ -12,6 +12,12 @@ All notable changes to this project will be documented in this file.
   0.13.0 and op_engine 0.11.0 with op_infer 0.0.4, and the proposal-policy
   example against op_infer 0.0.4. The historical Fisher lane keeps its pins.
 
+- Add `decision_margins`, which reports the runner-up, margin and sup-norm
+  stability radius of a weighted choice, and `margin_profile`, which reports the
+  share of the preference space within a given margin of a change (exact for two
+  or three objectives under the simplex and sphere laws). `PreferenceSweep` gains
+  a `margins` property.
+
 - Add `preference_regions`, which decomposes the weight simplex, or a weight
   polytope such as ordinal restrictions (`WeightDomain`), into the regions where
   each alternative is optimal. It reports cell vertices and inequalities, cell
