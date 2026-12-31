@@ -23,8 +23,6 @@ All notable changes to this project will be documented in this file.
   choices counted separately, and the regions where choices differ.
   `replicate_stability` repeats it over replicate or bootstrap draws, matching
   replicates by `rep`.
-- Keep every corner of a preference region when scores of very different size meet
-  among four or more objectives; some were dropped, which could shrink `cells`.
 - Add `load_posterior_draws` and `posterior_draws`, which score op_infer posteriors
   with their importance weights and give a record, including the snapshot checksum,
   for result bundles. op_infer is imported only when a snapshot is loaded. A new
