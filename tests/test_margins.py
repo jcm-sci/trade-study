@@ -145,6 +145,81 @@ def test_exact_profile_matches_sampled_margins(k: int, law: str, *, ranked: bool
     assert np.all(np.diff(exact.probability) >= -1e-12)
 
 
+def test_excluded_rows_keep_original_indices_and_lowest_index_ties() -> None:
+    """Indices refer to the caller's rows, and tied runners-up take the lowest."""
+    scores = [[0.0, 0.0], [np.nan, 0.0], [3.0, 3.0], [1.0, 1.0], [2.0, 2.0], [2.0, 2.0]]
+    feasible = [False, True, True, True, True, True]
+    report = decision_margins(scores, _minimize(2), [1, 1], feasible=feasible)
+    assert (report.choice[0], report.runner_up[0]) == (3, 4)
+
+
+def test_weights_are_not_modified_and_may_be_huge() -> None:
+    """The caller's array is untouched, read-only input works, sums may overflow."""
+    weights = np.array([[2.0, 2.0], [9.0, 1.0]])
+    before = weights.copy()
+    weights.setflags(write=False)
+    report = decision_margins(np.eye(2), _minimize(2), weights)
+    np.testing.assert_array_equal(weights, before)
+    np.testing.assert_allclose(report.margin, [0.0, 0.8])
+    huge = decision_margins(np.eye(2), _minimize(2), [1.7e308, 1.7e308])
+    np.testing.assert_allclose(huge.weights, [[0.5, 0.5]])
+
+
+def test_constant_margin_counts_at_its_own_threshold() -> None:
+    """A margin equal to the threshold everywhere is included, however computed."""
+    regions = preference_regions([[0.0, 0.0], [0.1, 0.1]], _minimize(2))
+    for measure in ("simplex", "sphere", _law("simplex", 2)):
+        profile = margin_profile(regions, [0.0999, 0.1], measure=measure)
+        assert profile.probability.tolist() == [0.0, 1.0]
+
+
+def test_sampler_scale_does_not_scale_margins() -> None:
+    """Weights from a custom sampler are used as proportions."""
+    regions = preference_regions(np.eye(2), _minimize(2))
+    scaled = margin_profile(
+        regions, [0.2], measure=lambda rng, n: 10 * rng.dirichlet([1.0, 1.0], size=n)
+    )
+    p = 0.2
+    assert abs(scaled.probability[0] - p) < 4.5 * scaled.standard_errors[0]
+    assert scaled.standard_errors[0] == pytest.approx(
+        np.sqrt(p * (1 - p) / 200_000), rel=0.05
+    )
+
+
+@pytest.mark.parametrize(
+    ("scores", "ranked", "slope"),
+    [
+        ([[0, 0], [0, 1]], False, 1.0),  # tie where the second weight is 0
+        ([[0, 0, 0], [0, 0, 1], [0, 1, 0]], False, 4.0),
+        ([[0, 1], [1, 0]], True, 1.0),  # tie at the edge of a ranked domain
+        ([[0, 1], [0.5, 0.5], [1, 0]], False, 2.0),  # optimal at one point only
+    ],
+)
+def test_slope_with_shared_score_values(
+    scores: list[list[float]], slope: float, *, ranked: bool
+) -> None:
+    """Ties on boundaries and non-neighbouring runners-up count."""
+    k = len(scores[0])
+    domain = WeightDomain.ranked(list(range(k)), k) if ranked else None
+    regions = preference_regions(scores, _minimize(k), domain=domain)
+    assert margin_profile(regions, [0.1]).slope == pytest.approx(slope)
+
+
+@pytest.mark.parametrize("k", [2, 3])
+@pytest.mark.parametrize("law", ["simplex", "sphere"])
+def test_slope_matches_finite_differences_on_integer_scores(k: int, law: str) -> None:
+    """Shared values, duplicates and boundary ties occur throughout."""
+    rng = np.random.default_rng(10 * k)
+    for case in range(40):
+        scores = rng.integers(0, 4, size=(6, k)).astype(float)
+        domain = WeightDomain.ranked(list(range(k)), k) if case % 2 else None
+        regions = preference_regions(scores, _minimize(k), domain=domain)
+        profile = margin_profile(regions, [1e-6], measure=law)
+        step = (profile.probability[0] - profile.tie_probability) / 1e-6
+        # a tie at a single corner adds a term of order t, here near 1e-6
+        assert profile.slope == pytest.approx(step, rel=1e-3, abs=1e-4)
+
+
 @pytest.mark.parametrize("k", [2, 3])
 @pytest.mark.parametrize("law", ["simplex", "sphere"])
 def test_slope_is_the_derivative_at_zero(k: int, law: str) -> None:

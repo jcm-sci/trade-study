@@ -25,9 +25,9 @@ report = decision_margins(scores, observables, [[1, 1], [4, 1]])
 profile = margin_profile(preference_regions(scores, observables), [0.02, 0.1])
 ```
 
-At equal weights alternative 3 is chosen with a stability radius of 0.005:
-score errors below 0.005 cannot change the choice, but larger ones might. When cost has four times the weight of delay, alternative 0 is chosen with
-a radius of 0.042.
+At equal weights alternative 3 is chosen with a stability radius of 0.005: score
+errors below 0.005 cannot change the choice, but larger ones might. When cost has
+four times the weight of delay, alternative 0 is chosen with a radius of 0.042.
 
 ## Margins and radii
 
@@ -41,7 +41,7 @@ and improve the runner-up at the same time. It assumes the same error bound for
 every score. It says nothing about how likely such an error is: compare it with
 the uncertainty of your scores.
 
-A tie has margin 0. A single eligible alternative has an infinite margin and
+A tie has margin 0, up to roundoff in the score differences. A single eligible alternative has an infinite margin and
 radius. With no eligible alternative the choice is -1 and the margin is NaN.
 Infeasible alternatives and those with non-finite scores are never the choice or
 the runner-up.
@@ -60,8 +60,9 @@ laws, and a Monte Carlo estimate with standard errors otherwise. Pass the law in
 when duplicate alternatives are optimal.
 
 `slope` is an asymptotic diagnostic: the rate at which the probability grows from
-`tie_probability` for very small thresholds, computed from the shared boundaries
-of the regions. A large slope means that small score errors matter for many
+`tie_probability` for very small thresholds, computed from the edges of the
+regions where another alternative ties with the choice. This includes ties at the
+edge of the weight domain, where one objective may have no weight. A large slope means that small score errors matter for many
 weights. Use `probability` for thresholds of practical size.
 
 ::: trade_study.decision_margins

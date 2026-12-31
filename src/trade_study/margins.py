@@ -15,13 +15,14 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .regions import (
+    _ON_FACET,
+    _affine_rank,
     _domain_weights,
-    _dominance,
     _exact_measure,
-    _halfspaces,
+    _extent,
     _losses,
+    _ordered,
     _sampler,
-    _vertices,
 )
 
 if TYPE_CHECKING:
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
     from numpy.typing import ArrayLike, NDArray
 
     from .protocols import Observable
-    from .regions import PreferenceFacet, PreferenceRegions, _WeightSampler
+    from .regions import PreferenceRegions, _WeightSampler
 
 
 @dataclass(frozen=True)
@@ -79,8 +80,9 @@ class MarginProfile:
             is positive only when duplicate alternatives are optimal.
         slope: Asymptotic diagnostic: the rate at which ``probability`` grows
             above ``tie_probability`` as ``t`` tends to 0. NaN for more than
-            three objectives and for other laws. Do not extrapolate it to
-            margins that are large compared with the gaps between alternatives.
+            three objectives and for other laws. It includes ties on the
+            boundary of the weight domain. Do not extrapolate it to margins that
+            are large compared with the differences between alternatives.
     """
 
     thresholds: NDArray[np.float64]
@@ -103,8 +105,8 @@ def _simplex_weights(weights: ArrayLike, k: int) -> NDArray[np.float64]:
         msg = "Weights must be finite and nonnegative with a positive sum"
         raise ValueError(msg)
     # dividing by the largest first keeps the sum finite
-    w /= largest
-    return np.asarray(w / w.sum(axis=1, keepdims=True), dtype=float)
+    scaled = w / largest
+    return np.asarray(scaled / scaled.sum(axis=1, keepdims=True), dtype=float)
 
 
 def _top_two(
@@ -156,7 +158,9 @@ def decision_margins(
         Choice, runner-up, margin and stability radius for every weight vector.
 
     Notes:
-        Invalid shapes or weights raise ``ValueError``.
+        Invalid shapes or weights raise ``ValueError``. Margins are accurate to
+        roundoff in the score differences, so a tie between decimal scores can
+        appear as a margin near ``1e-16`` rather than exactly 0.
 
         The radius bounds the error in every score at once (sup norm), after any
         rescaling the caller applied. An error of exactly the radius can create a
@@ -194,84 +198,135 @@ def decision_margins(
     )
 
 
+def _clip(
+    points: NDArray[np.float64], value: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Keep the part of a segment or ordered convex polygon where ``value >= 0``.
+
+    ``value`` is linear on the cell and given at its vertices.
+
+    Returns:
+        Vertices of the remaining part; empty when nothing remains.
+    """
+    kept = []
+    for here in range(len(points)):
+        after = (here + 1) % len(points)
+        if value[here] >= 0:
+            kept.append(points[here])
+        if (value[here] >= 0) != (value[after] >= 0):
+            share = value[here] / (value[here] - value[after])
+            kept.append(points[here] + share * (points[after] - points[here]))
+    return np.array(kept).reshape(-1, points.shape[1])
+
+
+def _full_cells(
+    regions: PreferenceRegions,
+) -> Iterator[tuple[int, NDArray[np.float64], NDArray[np.float64]]]:
+    """List cells of positive measure whose winner is unique inside the cell.
+
+    Yields:
+        Alternative, ordered cell vertices, and the loss differences of every
+        other eligible alternative.
+    """
+    k = regions.losses.shape[1]
+    twinned = {i for group in regions.duplicates for i in group}
+    for i, cell in enumerate(regions.cells):
+        if i in twinned or _affine_rank(cell) < k - 1:
+            continue
+        others = regions.eligible.copy()
+        others[i] = False
+        points = cell[list(_extent(cell))] if k == 2 else _ordered(cell)
+        yield i, points, regions.losses[others] - regions.losses[i]
+
+
 def _clear_share(
     regions: PreferenceRegions, law: str, thresholds: NDArray[np.float64]
 ) -> NDArray[np.float64]:
     """Exact probability of a margin above each threshold, for ``K <= 3``.
 
-    An alternative wins by more than ``t`` on its cell with every comparison
-    tightened by ``t``. A comparison is dropped only when some third
-    alternative dominates it, because the runner-up may be dominated by the
-    choice itself.
+    An alternative wins by more than ``t`` on the part of its cell where every
+    other loss exceeds its own by more than ``t``.
 
     Returns:
         One probability per threshold.
     """
     total = _exact_measure(regions.domain_vertices, law)
-    certified = _dominance(regions.losses, regions.eligible, regions.domain_vertices)[1]
-    dominators = certified.sum(axis=0)
-    twinned = {i for group in regions.duplicates for i in group}
     share = np.zeros(len(thresholds))
-    for i in np.flatnonzero(regions.potentially_optimal):
-        if int(i) in twinned:  # its margin is 0 wherever it is optimal
-            continue
-        implied = dominators - certified[i] > 0
-        others = np.flatnonzero(regions.eligible & ~implied)
-        others = others[others != i]
+    slack = _roundoff(regions)
+    for _, cell, differences in _full_cells(regions):
         for row, t in enumerate(thresholds):
-            cell = _vertices(
-                *_halfspaces(
-                    regions.losses, regions.domain, int(i), others.tolist(), -float(t)
-                )
-            )
-            if len(cell):
-                share[row] += _exact_measure(cell, law) / total
+            points = cell
+            # the slack excludes a margin that equals t throughout the cell
+            limit = float(t) + slack
+            lowest = (differences @ cell.T).min(axis=1)
+            for difference in differences[lowest < limit]:
+                points = _clip(points, points @ difference - limit)
+                if not len(points):
+                    break
+            if len(points):
+                share[row] += _exact_measure(points, law) / total
     return share
 
 
-def _facet_density(facet: PreferenceFacet, law: str) -> float:
-    """Integrate the unnormalised law over a facet, per unit of plane measure.
+def _roundoff(regions: PreferenceRegions) -> float:
+    """Bound the roundoff in weighted loss differences.
+
+    Returns:
+        A few units in the last place of the largest eligible loss.
+    """
+    size = float(np.abs(regions.losses[regions.eligible]).max())
+    return 8 * float(np.finfo(float).eps) * size
+
+
+def _edge_density(
+    start: NDArray[np.float64], end: NDArray[np.float64], law: str
+) -> float:
+    """Integrate the unnormalised law over a boundary, per unit of plane measure.
 
     Returns:
         Integral over the point (``K = 2``) or segment (``K = 3``).
     """
-    points = facet.vertices
-    k = points.shape[1]
-    if k == 2:
-        start, end, nodes, node_weights = points[0], points[0], [0.0], [1.0]
-    else:
-        distance = np.linalg.norm(points[:, None] - points[None], axis=-1)
-        i, j = np.unravel_index(int(np.argmax(distance)), distance.shape)
-        start, end = points[i], points[j]
-        x, y = np.polynomial.legendre.leggauss(40)
-        nodes, node_weights = ((x + 1) / 2).tolist(), (y / 2).tolist()
+    k = len(start)
+    length = 1.0 if k == 2 else float(np.linalg.norm(end - start))
     if law == "simplex":
-        return facet.size
+        return length
+    x, y = np.polynomial.legendre.leggauss(40)
+    points = start + ((x + 1) / 2)[:, None] * (end - start)
     # solid angle per unit area of the plane sum(w) = 1 at distance |w|
-    values = [
-        q / (math.sqrt(k) * float(np.linalg.norm(start + s * (end - start))) ** k)
-        for s, q in zip(nodes, node_weights, strict=True)
-    ]
-    return facet.size * sum(values)
+    density = 1 / (math.sqrt(k) * np.linalg.norm(points, axis=1) ** k)
+    return length * float(y @ density) / 2
 
 
 def _small_margin_slope(regions: PreferenceRegions, law: str) -> float:
     """Rate at which the margin distribution leaves its value at zero.
 
+    Along each edge of a cell, including edges on the domain boundary, the
+    margin grows at the smallest rate among the alternatives tied there.
+
     Returns:
-        Sum over boundaries of the band width per unit margin times the density.
+        Sum over cell edges of the density divided by that rate.
     """
-    shadow = {i for group in regions.duplicates for i in group[1:]}
-    twinned = {i for group in regions.duplicates for i in group}
     total = _exact_measure(regions.domain_vertices, law)
     slope = 0.0
-    for facet in regions.facets:
-        pair = (facet.first, facet.second)
-        if shadow.intersection(pair):
-            continue
-        # a duplicated side already has margin 0, so only the other side adds
-        sides = sum(i not in twinned for i in pair)
-        slope += sides * _facet_density(facet, law) / (facet.gap * total)
+    for _, cell, differences in _full_cells(regions):
+        in_plane = differences - differences.mean(axis=1, keepdims=True)
+        rate = np.linalg.norm(in_plane, axis=1)
+        size = np.abs(differences).max(axis=1, initial=0.0)
+        varies = rate > 1e-12 * size
+        scaled = np.abs(differences[varies] @ cell.T) / rate[varies, None]
+        tied = scaled <= _ON_FACET
+        steps = range(len(cell))
+        # each end of a segment is an edge; a polygon's edges join neighbours
+        edges = (
+            [(v, v) for v in steps]
+            if cell.shape[1] == 2
+            else [(v, (v + 1) % len(cell)) for v in steps]
+        )
+        for a, b in edges:
+            along = tied[:, a] & tied[:, b]
+            if np.any(along):
+                slowest = float(rate[varies][along].min())
+                slope += _edge_density(cell[a], cell[b], law) / (slowest * total)
     return slope
 
 
@@ -283,7 +338,7 @@ def _sampled_margins(
 ) -> Iterator[NDArray[np.float64]]:
     losses = regions.losses[regions.eligible]
     for w in _domain_weights(regions.domain, sampler, n_samples, seed):
-        yield _top_two(losses, w)[2]
+        yield _top_two(losses, w / w.sum(axis=1, keepdims=True))[2]
 
 
 def margin_profile(
@@ -344,10 +399,11 @@ def margin_profile(
         accepted = 0
     else:
         counts = np.zeros(len(at))
+        slack = _roundoff(regions)
         accepted = 0
         for margin in _sampled_margins(regions, sampler, n_samples, seed):
             accepted += len(margin)
-            counts += (margin[:, None] <= at).sum(axis=0)
+            counts += (margin[:, None] <= at + slack).sum(axis=0)
         share = counts / accepted
         errors = np.sqrt(share[1:] * (1 - share[1:]) / accepted)
     return MarginProfile(

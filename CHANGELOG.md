@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 - Test the model-to-decision and Fisher examples against released op_system
   0.13.0 and op_engine 0.11.0 with op_infer 0.0.4, and the proposal-policy
   example against op_infer 0.0.4. The historical Fisher lane keeps its pins.
+
 - Add `decision_margins`, which reports the runner-up, margin and sup-norm
   stability radius of a weighted choice, and `margin_profile`, which reports the
   share of the preference space within a given margin of a change (exact for two
