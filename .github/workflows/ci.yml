@@ -221,7 +221,7 @@ jobs:
           uv venv
           uv pip install -e . 'op-system==0.13.0' 'op-engine==0.11.0' \
             'op-infer @ git+https://github.com/ACCIDDA/op_infer@3321774914c5faa62d3f60ed573f2501e32bfe8d'  # v0.0.4
-      - name: Check the fixed independent observation-design bank
+      - name: Check the Fisher screen and the fixed observation-design bank
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
