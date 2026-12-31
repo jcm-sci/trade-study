@@ -2499,7 +2499,7 @@ cohort. <a href="../confusion/"><code>confusion_table</code></a> reports how oft
 verdict rule is right; <code>model_information</code> reports how much the reader's
 posterior resolves the structure at all, as one number that can compare designs.</p>
 <p>For any distribution <code>q(m | y)</code> that the reader reports,</p>
-<div class="highlight"><pre><span></span><code>I(M; Y) &gt;= H(M) + E[log q(M | Y)]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>I(M; Y) &gt;= H(M) + E[log q(M | Y)]
 </code></pre></div>
 <p>because the difference is <code>E_Y KL(p(M | Y) || q(M | Y)) &gt;= 0</code>. The estimate is
 the stratified mean <code>H(pi) + sum_m pi_m * mean log q_i(m)</code> over the replicates of
