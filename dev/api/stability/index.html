@@ -16,7 +16,7 @@
         <link rel="prev" href="../margins/">
       
       
-        <link rel="next" href="../benchmarks/">
+        <link rel="next" href="../posteriors/">
       
       
         
@@ -415,6 +415,34 @@
     
   
     From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/schedule-posteriors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Posteriors to a Sampling Schedule
   
 
     
@@ -1895,6 +1923,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../posteriors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posterior Draws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../benchmarks/" class="md-nav__link">
         
   
@@ -2535,7 +2591,7 @@ are Monte Carlo estimates with standard errors. Worst-case regret is always foun
 from the corners. It includes ties at single weights, whichever way they are broken.</p>
 <p>Mark failed alternatives as infeasible instead of giving them a penalty score. When
 scores differ by a factor of more than about 1e10, roundoff can make the worst-case
-regret wrong.</p>
+regret wrong, and accuracy falls gradually as that ratio is approached.</p>
 <h2 id="replicates-and-bootstrap-draws">Replicates and bootstrap draws<a class="headerlink" href="#replicates-and-bootstrap-draws" title="Permanent link">&para;</a></h2>
 <p><code>replicate_stability</code> repeats the comparison for replicated tables with
 <code>design_point</code> and <code>rep</code> metadata. There are two questions it can answer:</p>
