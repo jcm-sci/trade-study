@@ -14,8 +14,8 @@
 Define factors, build parameter grids, run replicated study phases, and
 extract Pareto fronts using a simulator and scorer supplied by the caller.
 
-Release metadata is `0.9.1`, covering the public API audit and worked examples.
-The bounded fidelity and complete-cost interfaces were introduced in `0.9.0`. [Release documentation](https://jcm-sci.github.io/trade-study/latest/)
+Version `0.10.0` adds tools for checking how far a weighted decision can be trusted.
+[Release documentation](https://jcm-sci.github.io/trade-study/latest/)
 tracks the published package; [development documentation](https://jcm-sci.github.io/trade-study/dev/)
 follows public `main`. Use the version
 selector for an immutable numeric release and record a commit for source runs.
@@ -25,6 +25,7 @@ selector for an immutable numeric release and record a commit for source runs.
 | Task | Guide |
 | --- | --- |
 | Compare observation designs across the OP packages | [Model to observation design](https://jcm-sci.github.io/trade-study/dev/guide/model-to-decision/) |
+| Choose a sampling schedule from posteriors and test the choice | [Posteriors to a schedule](https://jcm-sci.github.io/trade-study/dev/guide/schedule-posteriors/) |
 | Plan a serosurvey or trial evidence purchase | [Serosurvey notebook](https://jcm-sci.github.io/trade-study/dev/guide/serosurvey/) and [trial-evidence notebook](https://jcm-sci.github.io/trade-study/dev/guide/trial-evidence/) |
 | Plan precision and compare paired replicates | [Proportion intervals](https://jcm-sci.github.io/trade-study/dev/guide/proportion-intervals/) and [paired comparisons](https://jcm-sci.github.io/trade-study/dev/api/paired/) |
 | Screen fidelities and retain complete costs | [Fidelity workflow](https://jcm-sci.github.io/trade-study/dev/guide/fidelity/) |
@@ -32,8 +33,7 @@ selector for an immutable numeric release and record a commit for source runs.
 
 The [capability index](https://jcm-sci.github.io/trade-study/dev/guide/capabilities/)
 maps public interfaces, extras, executable controls and limits. The connected
-OP example and adverse-fidelity panels are included in the 0.9.1 source; they
-do not rewrite the 0.9.0 archive or establish application calibration.
+OP example and adverse-fidelity panels do not establish application calibration.
 
 The experimental [Slurm launch layer](https://jcm-sci.github.io/trade-study/dev/guide/slurm/) runs explicit Python
 tasks from a frozen commit, with checked imports, task logs and guarded resume.
@@ -294,6 +294,12 @@ existing results table through a validated surrogate.
 
 ## Release compatibility
 
+Version 0.10.0 maps which alternative wins over the space of preferences
+(`preference_regions`), how close a choice is to changing (`decision_margins`), and
+how often and at what cost two score tables disagree (`decision_stability`,
+`replicate_stability`). It also scores importance-weighted ensembles and op_infer
+posterior snapshots. Existing calls keep their results.
+
 Version 0.9.0 adds explicit fidelity tasks, frozen promotion and final-validation
 plans, and complete declared-cost records around existing execution and cache
 mechanisms. Missing costs and failed attempts remain visible; see the
@@ -373,15 +379,15 @@ If you use this package in your research, please cite:
   title = {{trade-study}: Multi-Objective Trade-Study Orchestration},
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
-  version = {0.9.1},
+  version = {0.10.0},
   doi = {10.5281/zenodo.19599838},
 }
 ```
 
-The citation uses the concept DOI with version 0.9.1 until its version DOI is
+The citation uses the concept DOI with version 0.10.0 until its version DOI is
 minted after publication. Use the version DOI once available. The badge also
 uses the concept DOI, which identifies all versions; the historical
-[0.9.0 archive](https://doi.org/10.5281/zenodo.25059701) remains separate.
+[0.9.1 archive](https://doi.org/10.5281/zenodo.25136900) remains separate.
 
 See [CITATION.cff](https://github.com/jcm-sci/trade-study/blob/main/CITATION.cff) for machine-readable metadata.
 

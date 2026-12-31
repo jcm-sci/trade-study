@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
 - Accept member `weights` in `score` (CRPS, energy and coverage) and in
   `coverage_curve`, so weighted posteriors such as importance samples are scored
   against their target. Weights are validated and normalized per case; metrics
@@ -11,7 +13,6 @@ All notable changes to this project will be documented in this file.
 - Test the model-to-decision and Fisher examples against released op_system
   0.13.0 and op_engine 0.11.0 with op_infer 0.0.4, and the proposal-policy
   example against op_infer 0.0.4. The historical Fisher lane keeps its pins.
-
 - Add `decision_margins`, which reports the runner-up, margin and sup-norm
   stability radius of a weighted choice, and `margin_profile`, which reports the
   share of the preference space within a given margin of a change (exact for two
@@ -22,8 +23,6 @@ All notable changes to this project will be documented in this file.
   choices counted separately, and the regions where choices differ.
   `replicate_stability` repeats it over replicate or bootstrap draws, matching
   replicates by `rep`.
-- Keep every corner of a preference region when scores of very different size meet
-  among four or more objectives; some were dropped, which could shrink `cells`.
 - Add `load_posterior_draws` and `posterior_draws`, which score op_infer posteriors
   with their importance weights and give a record, including the snapshot checksum,
   for result bundles. op_infer is imported only when a snapshot is loaded. A new
@@ -33,7 +32,6 @@ All notable changes to this project will be documented in this file.
   `tied_selection` (exact ties and duplicates), both with paired or independent
   sampling, and `paired_schedules`, one set of trajectories observed under
   several schedules.
-
 - Add `preference_regions`, which decomposes the weight simplex, or a weight
   polytope such as ordinal restrictions (`WeightDomain`), into the regions where
   each alternative is optimal. It reports cell vertices and inequalities, cell
@@ -45,6 +43,8 @@ All notable changes to this project will be documented in this file.
   objectives; probabilities are exact for two or three objectives under the
   simplex and sphere laws and Monte Carlo with standard errors otherwise.
   Infeasible and non-finite alternatives are excluded, not penalised.
+- Publish release documentation from `main` after a release, because the documentation
+  site refuses deployments from tags.
 
 ## [0.9.1] - 2026-12-12
 

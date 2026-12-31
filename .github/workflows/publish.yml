@@ -46,10 +46,15 @@ jobs:
 
   docs:
     needs: publish
+    runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/docs.yml
-    with:
-      release-ref: ${{ github.event.release.tag_name }}
+      actions: write
+    steps:
+      # The github-pages environment accepts deployments from main only, so start
+      # the documentation workflow there instead of calling it from the tag.
+      - name: Start the release documentation build on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref main
+          -f release-ref="$GITHUB_REF_NAME"
