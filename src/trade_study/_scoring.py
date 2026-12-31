@@ -39,14 +39,16 @@ def score(
         weights: Optional nonnegative member weights for "crps", "energy" and
             "coverage", shape ``(members,)`` shared by all cases or
             ``(*cases, members)``. They are normalized per case; pass weights,
-            not log weights. Omit them for equally weighted members.
+            not log weights. Omit them for equally weighted members. Zero
+            weight does not hide a NaN member.
 
     Returns:
         Scalar score value.
 
     Raises:
         ValueError: If the metric name is not recognized, the metric does not
-            take ensemble members, or the weights are invalid.
+            take ensemble members, or the weights, the shapes they apply to
+            or a weighted coverage level are invalid.
 
     Examples:
         >>> predictions = np.array([1.0, 3.0])
@@ -139,7 +141,10 @@ def _weighted_score(
         *ensemble.shape[:axis],
         *ensemble.shape[ensemble.ndim + axis + 1 :],
     ):
-        msg = "weighted predictions and truth have incompatible shapes"
+        msg = (
+            "weighted predictions and truth have incompatible shapes "
+            f"{ensemble.shape} and {target.shape}"
+        )
         raise ValueError(msg)
     member = _member_weights(weights, ensemble.shape[:axis], ensemble.shape[axis])
     if metric == "coverage":
@@ -163,16 +168,25 @@ def _weighted_coverage(
 
     Returns:
         Fraction of covered cases at each level.
+
+    Raises:
+        ValueError: If a level is outside ``[0, 1]``.
     """
+    if not np.all((levels >= 0) & (levels <= 1)):
+        msg = "coverage levels must lie in [0, 1]"
+        raise ValueError(msg)
     order = np.argsort(ensemble, axis=-1)
     members = np.take_along_axis(ensemble, order, axis=-1)
-    mass = np.cumsum(np.take_along_axis(weights, order, axis=-1), axis=-1)
+    sorted_w = np.take_along_axis(weights, order, axis=-1)
+    mass = np.cumsum(sorted_w, axis=-1)
     undefined = np.isnan(ensemble).any(axis=-1)
     slack = 4 * np.finfo(np.float64).eps * members.shape[-1]
 
     def quantile(p: float) -> NDArray[np.float64]:
-        # mass > 0 skips leading zero-weight members when p is zero
-        first = np.argmax((mass >= p - slack) & (mass > 0), axis=-1)
+        if p >= 1:  # the last positive weight, however small
+            first = members.shape[-1] - 1 - np.argmax(sorted_w[..., ::-1] > 0, axis=-1)
+        else:  # mass > 0 skips leading zero-weight members when p is zero
+            first = np.argmax((mass >= p - slack) & (mass > 0), axis=-1)
         return np.take_along_axis(members, first[..., None], axis=-1)[..., 0]
 
     covered = []
@@ -390,7 +404,10 @@ def coverage_curve(
         ensemble = np.asarray(posteriors, dtype=np.float64)
         target = np.asarray(truth, dtype=np.float64)
         if ensemble.ndim < 1 or target.shape != ensemble.shape[:-1]:
-            msg = "weighted posteriors and truth have incompatible shapes"
+            msg = (
+                "weighted posteriors and truth have incompatible shapes "
+                f"{ensemble.shape} and {target.shape}"
+            )
             raise ValueError(msg)
         member = _member_weights(weights, target.shape, ensemble.shape[-1])
         return levels, np.array(

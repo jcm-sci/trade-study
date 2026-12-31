@@ -158,3 +158,56 @@ def test_documented_weighting_example() -> None:
     exec(block, names)  # ruff: ignore[exec-builtin] -- trusted repository page
     assert names["ignored"] > 0.98
     assert abs(names["weighted"] - 0.9) < 0.05
+
+
+@pytest.mark.parametrize("level", [95, 1 + 1e-9, -1e-9, np.nan])
+def test_weighted_coverage_refuses_levels_outside_unit_interval(level: float) -> None:
+    """A percentage passed as a level must not become a silent score."""
+    members, truth = np.array([[0.0, 1.0, 2.0]]), np.array([1.0])
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        score("coverage", members, truth, level=level, weights=np.ones(3))
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        coverage_curve(members, truth, np.array([0.5, level]), weights=np.ones(3))
+
+
+def test_full_level_keeps_tiny_positive_weights_at_both_ends() -> None:
+    """The 100% interval spans every member with positive weight."""
+    members = np.arange(5.0)[None]
+    weights = [0.0, 1e-18, 1.0, 1e-18, 0.0]
+    for truth, covered in ((0.0, 0), (1.0, 1), (3.0, 1), (4.0, 0)):
+        value = score(
+            "coverage", members, np.array([truth]), level=1.0, weights=weights
+        )
+        assert value == pytest.approx(covered)
+
+
+@pytest.mark.parametrize("metric", ["crps", "energy", "coverage"])
+def test_unequal_case_weights_match_cases_scored_alone(metric: str) -> None:
+    """Weights are normalized within each case, not across cases."""
+    rng = np.random.default_rng(4)
+    shape = (5, 6, 2) if metric == "energy" else (5, 6)
+    members = rng.normal(size=shape)
+    truth = rng.normal(size=shape[:1] + shape[2:])
+    counts = rng.integers(1, 40, size=(5, 6)) * np.array([[1], [2], [9], [30], [500]])
+    alone = [
+        score(metric, members[i], truth[i], level=0.6, weights=counts[i])
+        for i in range(5)
+    ]
+    together = score(metric, members, truth, level=0.6, weights=counts)
+    assert together == pytest.approx(np.mean(alone), rel=1e-12)
+
+
+def test_weights_near_the_float_limit_do_not_overflow() -> None:
+    """The sum of large valid weights exceeds the float range."""
+    members, truth = np.array([[0.0, 1.0, 5.0]]), np.array([2.0])
+    huge = score("crps", members, truth, weights=np.full(3, 1.7e308))
+    assert huge == pytest.approx(score("crps", members, truth, weights=np.ones(3)))
+
+
+def test_quantile_slack_is_only_roundoff() -> None:
+    """A cumulative weight short of the level by 1e-9 does not reach it."""
+    members = np.array([[0.0, 1.0, 2.0]])
+    weights = [0.25 - 1e-9, 0.5 + 2e-9, 0.25 - 1e-9]
+    assert score(
+        "coverage", members, np.array([0.0]), level=0.5, weights=weights
+    ) == pytest.approx(0.0)
