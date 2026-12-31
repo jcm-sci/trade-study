@@ -1795,6 +1795,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/margins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Margins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/sensitivity/" class="md-nav__link">
         
   
@@ -2433,6 +2461,11 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 <td>Map which alternative wins over the weight space</td>
 <td><code>preference_regions</code>, <code>WeightDomain</code></td>
 <td><a href="../../api/regions/">Preference regions</a>; exact cells, shared boundaries, near-optimal regions and dominance over a weight polytope; exact probabilities for two or three objectives, Monte Carlo with standard errors otherwise.</td>
+</tr>
+<tr>
+<td>Check how close a choice is to changing</td>
+<td><code>decision_margins</code>, <code>margin_profile</code></td>
+<td><a href="../../api/margins/">Decision margins</a>; runner-up, margin and stability radius at supplied weights, and the share of the weight space within a margin; a radius is not a probability of error.</td>
 </tr>
 <tr>
 <td>Chain study phases</td>

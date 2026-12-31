@@ -1,0 +1,3493 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/api/margins/">
+      
+      
+        <link rel="prev" href="../regions/">
+      
+      
+        <link rel="next" href="../sensitivity/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Decision Margins - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decision-margins" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decision Margins
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/worked-vignettes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked vignettes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/model-to-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Worked studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/replicated-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replicated Sample Means
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proposal-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complete Proposal Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision comparison and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision comparison and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preference Regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Margins
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Margins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#margins-and-radii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Margins and radii
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#margin-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Margin profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.decision_margins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        decision_margins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.DecisionMargins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DecisionMargins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.margin_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        margin_profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.MarginProfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarginProfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#margins-and-radii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Margins and radii
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#margin-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Margin profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.decision_margins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        decision_margins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.DecisionMargins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DecisionMargins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.margin_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        margin_profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.MarginProfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MarginProfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="decision-margins">Decision margins<a class="headerlink" href="#decision-margins" title="Permanent link">&para;</a></h1>
+<p>A weighted recommendation is easy to overturn when a second alternative scores
+almost as well. <code>decision_margins</code> reports how close the choice is at the weights
+you supply, and <code>margin_profile</code> reports how much of the weight space is close to
+a change:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">Direction</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">Observable</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">decision_margins</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">margin_profile</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">preference_regions</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">observables</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"delay"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">]</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.38</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]])</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">report</span> <span class="o">=</span> <span class="n">decision_margins</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">profile</span> <span class="o">=</span> <span class="n">margin_profile</span><span class="p">(</span><span class="n">preference_regions</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">observables</span><span class="p">),</span> <span class="p">[</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+</code></pre></div>
+<p>At equal weights alternative 3 is chosen with a stability radius of 0.005: score
+errors below 0.005 cannot change the choice, but larger ones might. When cost has
+four times the weight of delay, alternative 0 is chosen with a radius of 0.042.</p>
+<h2 id="margins-and-radii">Margins and radii<a class="headerlink" href="#margins-and-radii" title="Permanent link">&para;</a></h2>
+<p>Weights are scaled to sum to one, and maximized objectives enter with a minus
+sign, as for <a href="../regions/">preference regions</a>. The margin is the weighted loss of
+the runner-up minus that of the choice. Both are in weighted-loss units, so put
+the scores in comparable units first; no normalization is applied.</p>
+<p>The stability radius is half the margin, because an error can worsen the choice
+and improve the runner-up at the same time. It assumes the same error bound for
+every score. It says nothing about how likely such an error is: compare it with
+the uncertainty of your scores.</p>
+<p>A tie has margin 0, up to roundoff in the score differences. A single eligible
+alternative has an infinite margin and radius. With no eligible alternative the
+choice is -1 and the margin is NaN. Infeasible alternatives and those with
+non-finite scores are never the choice or the runner-up.</p>
+<p><code>PreferenceSweep.margins</code> gives the same margin for each preference in a
+<a href="../decision/">sweep</a>, in that sweep's normalized units.</p>
+<h2 id="margin-profile">Margin profile<a class="headerlink" href="#margin-profile" title="Permanent link">&para;</a></h2>
+<p><code>probability</code> is the share of the preference law with a margin of at most each
+threshold. It is exact for two and three objectives under the simplex and sphere
+laws, and a Monte Carlo estimate with standard errors otherwise. Pass the law in
+<code>measure</code>: the regions record only its name.</p>
+<p><code>tie_probability</code> is the share with a margin of exactly 0. It is positive only
+when duplicate alternatives are optimal.</p>
+<p><code>slope</code> is an asymptotic diagnostic: the rate at which the probability grows from
+<code>tie_probability</code> for very small thresholds, computed from the edges of the
+regions where another alternative ties with the choice. This includes ties at the
+edge of the weight domain, where one objective may have no weight. A large slope
+means that small score errors matter for many weights. Use <code>probability</code> for
+thresholds of practical size.</p>
+<p>A margin within roundoff of a threshold counts as reaching it. If all scores share
+a large offset, subtract it first, because it makes that roundoff larger.</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.decision_margins" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">decision_margins</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">feasible</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#trade_study.decision_margins" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Report the margin and stability radius of the choice at each weight.</p>
+<p>The weighted loss of an alternative is <code>w @ loss</code> with <code>w</code> scaled to sum
+to one; minimized objectives enter with a plus sign and maximized ones with
+a minus sign, as in :func:<code>preference_regions</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>scores</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-alternative objective values, shape <code>(N, K)</code>, in units
+the caller has made comparable. No normalization is applied.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Observable(name, direction, weight=1.0)
+
+  
+      dataclass
+   (trade_study.protocols.Observable)" href="../protocols/#trade_study.Observable">Observable</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Objectives with directions, one per column.
+<code>Observable.weight</code> is ignored.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>weights</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nonnegative weight vectors, shape <code>(K,)</code> or <code>(P, K)</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>feasible</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional boolean mask. Infeasible or non-finite alternatives
+are never the choice or the runner-up.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.DecisionMargins(observable_names, weights, eligible, choice, runner_up, margin, radius)
+
+  
+      dataclass
+   (trade_study.margins.DecisionMargins)" href="#trade_study.DecisionMargins">DecisionMargins</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Choice, runner-up, margin and stability radius for every weight vector.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>Invalid shapes or weights raise <code>ValueError</code>. Margins are accurate to
+roundoff in the score differences, so a tie between decimal scores can
+appear as a margin near <code>1e-16</code> rather than exactly 0.</p>
+<p>The radius bounds the error in every score at once (sup norm), after any
+rescaling the caller applied. An error of exactly the radius can create a
+tie, and therefore a different choice.</p>
+</details>
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Observable</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">report</span> <span class="o">=</span> <span class="n">decision_margins</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]],</span> <span class="n">obs</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">report</span><span class="o">.</span><span class="n">choice</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">report</span><span class="o">.</span><span class="n">margin</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">report</span><span class="o">.</span><span class="n">radius</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="go">([0], [0.5], [0.25])</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/margins.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#trade_study.decision_margins--source--__codelineno-0-198">198</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.decision_margins--source--__codelineno-0-135" name="trade_study.decision_margins--source--__codelineno-0-135"></a><span class="k">def</span><span class="w"> </span><span class="nf">decision_margins</span><span class="p">(</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-136" name="trade_study.decision_margins--source--__codelineno-0-136"></a>    <span class="n">scores</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-137" name="trade_study.decision_margins--source--__codelineno-0-137"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-138" name="trade_study.decision_margins--source--__codelineno-0-138"></a>    <span class="n">weights</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-139" name="trade_study.decision_margins--source--__codelineno-0-139"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-140" name="trade_study.decision_margins--source--__codelineno-0-140"></a>    <span class="n">feasible</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-141" name="trade_study.decision_margins--source--__codelineno-0-141"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DecisionMargins</span><span class="p">:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-142" name="trade_study.decision_margins--source--__codelineno-0-142"></a><span class="w">    </span><span class="sd">"""Report the margin and stability radius of the choice at each weight.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-143" name="trade_study.decision_margins--source--__codelineno-0-143"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-144" name="trade_study.decision_margins--source--__codelineno-0-144"></a><span class="sd">    The weighted loss of an alternative is ``w @ loss`` with ``w`` scaled to sum</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-145" name="trade_study.decision_margins--source--__codelineno-0-145"></a><span class="sd">    to one; minimized objectives enter with a plus sign and maximized ones with</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-146" name="trade_study.decision_margins--source--__codelineno-0-146"></a><span class="sd">    a minus sign, as in :func:`preference_regions`.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-147" name="trade_study.decision_margins--source--__codelineno-0-147"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-148" name="trade_study.decision_margins--source--__codelineno-0-148"></a><span class="sd">    Args:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-149" name="trade_study.decision_margins--source--__codelineno-0-149"></a><span class="sd">        scores: Per-alternative objective values, shape ``(N, K)``, in units</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-150" name="trade_study.decision_margins--source--__codelineno-0-150"></a><span class="sd">            the caller has made comparable. No normalization is applied.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-151" name="trade_study.decision_margins--source--__codelineno-0-151"></a><span class="sd">        observables: Objectives with directions, one per column.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-152" name="trade_study.decision_margins--source--__codelineno-0-152"></a><span class="sd">            ``Observable.weight`` is ignored.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-153" name="trade_study.decision_margins--source--__codelineno-0-153"></a><span class="sd">        weights: Nonnegative weight vectors, shape ``(K,)`` or ``(P, K)``.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-154" name="trade_study.decision_margins--source--__codelineno-0-154"></a><span class="sd">        feasible: Optional boolean mask. Infeasible or non-finite alternatives</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-155" name="trade_study.decision_margins--source--__codelineno-0-155"></a><span class="sd">            are never the choice or the runner-up.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-156" name="trade_study.decision_margins--source--__codelineno-0-156"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-157" name="trade_study.decision_margins--source--__codelineno-0-157"></a><span class="sd">    Returns:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-158" name="trade_study.decision_margins--source--__codelineno-0-158"></a><span class="sd">        Choice, runner-up, margin and stability radius for every weight vector.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-159" name="trade_study.decision_margins--source--__codelineno-0-159"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-160" name="trade_study.decision_margins--source--__codelineno-0-160"></a><span class="sd">    Notes:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-161" name="trade_study.decision_margins--source--__codelineno-0-161"></a><span class="sd">        Invalid shapes or weights raise ``ValueError``. Margins are accurate to</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-162" name="trade_study.decision_margins--source--__codelineno-0-162"></a><span class="sd">        roundoff in the score differences, so a tie between decimal scores can</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-163" name="trade_study.decision_margins--source--__codelineno-0-163"></a><span class="sd">        appear as a margin near ``1e-16`` rather than exactly 0.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-164" name="trade_study.decision_margins--source--__codelineno-0-164"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-165" name="trade_study.decision_margins--source--__codelineno-0-165"></a><span class="sd">        The radius bounds the error in every score at once (sup norm), after any</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-166" name="trade_study.decision_margins--source--__codelineno-0-166"></a><span class="sd">        rescaling the caller applied. An error of exactly the radius can create a</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-167" name="trade_study.decision_margins--source--__codelineno-0-167"></a><span class="sd">        tie, and therefore a different choice.</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-168" name="trade_study.decision_margins--source--__codelineno-0-168"></a>
+<a id="trade_study.decision_margins--source--__codelineno-0-169" name="trade_study.decision_margins--source--__codelineno-0-169"></a><span class="sd">    Examples:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-170" name="trade_study.decision_margins--source--__codelineno-0-170"></a><span class="sd">        &gt;&gt;&gt; from trade_study import Direction, Observable</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-171" name="trade_study.decision_margins--source--__codelineno-0-171"></a><span class="sd">        &gt;&gt;&gt; obs = [</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-172" name="trade_study.decision_margins--source--__codelineno-0-172"></a><span class="sd">        ...     Observable("a", Direction.MINIMIZE),</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-173" name="trade_study.decision_margins--source--__codelineno-0-173"></a><span class="sd">        ...     Observable("b", Direction.MINIMIZE),</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-174" name="trade_study.decision_margins--source--__codelineno-0-174"></a><span class="sd">        ... ]</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-175" name="trade_study.decision_margins--source--__codelineno-0-175"></a><span class="sd">        &gt;&gt;&gt; report = decision_margins([[0.0, 1.0], [1.0, 0.0]], obs, [3, 1])</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-176" name="trade_study.decision_margins--source--__codelineno-0-176"></a><span class="sd">        &gt;&gt;&gt; report.choice.tolist(), report.margin.tolist(), report.radius.tolist()</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-177" name="trade_study.decision_margins--source--__codelineno-0-177"></a><span class="sd">        ([0], [0.5], [0.25])</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-178" name="trade_study.decision_margins--source--__codelineno-0-178"></a><span class="sd">    """</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-179" name="trade_study.decision_margins--source--__codelineno-0-179"></a>    <span class="n">losses</span><span class="p">,</span> <span class="n">eligible</span> <span class="o">=</span> <span class="n">_losses</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">feasible</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-180" name="trade_study.decision_margins--source--__codelineno-0-180"></a>    <span class="n">w</span> <span class="o">=</span> <span class="n">_simplex_weights</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">losses</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-181" name="trade_study.decision_margins--source--__codelineno-0-181"></a>    <span class="n">index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">eligible</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-182" name="trade_study.decision_margins--source--__codelineno-0-182"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">):</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-183" name="trade_study.decision_margins--source--__codelineno-0-183"></a>        <span class="n">best</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">margin</span> <span class="o">=</span> <span class="n">_top_two</span><span class="p">(</span><span class="n">losses</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">w</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-184" name="trade_study.decision_margins--source--__codelineno-0-184"></a>        <span class="n">choice</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">best</span><span class="p">]</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-185" name="trade_study.decision_margins--source--__codelineno-0-185"></a>        <span class="n">runner_up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">second</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="p">[</span><span class="n">second</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-186" name="trade_study.decision_margins--source--__codelineno-0-186"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-187" name="trade_study.decision_margins--source--__codelineno-0-187"></a>        <span class="n">choice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-188" name="trade_study.decision_margins--source--__codelineno-0-188"></a>        <span class="n">runner_up</span> <span class="o">=</span> <span class="n">choice</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-189" name="trade_study.decision_margins--source--__codelineno-0-189"></a>        <span class="n">margin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-190" name="trade_study.decision_margins--source--__codelineno-0-190"></a>    <span class="k">return</span> <span class="n">DecisionMargins</span><span class="p">(</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-191" name="trade_study.decision_margins--source--__codelineno-0-191"></a>        <span class="n">observable_names</span><span class="o">=</span><span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">observables</span><span class="p">],</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-192" name="trade_study.decision_margins--source--__codelineno-0-192"></a>        <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-193" name="trade_study.decision_margins--source--__codelineno-0-193"></a>        <span class="n">eligible</span><span class="o">=</span><span class="n">eligible</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-194" name="trade_study.decision_margins--source--__codelineno-0-194"></a>        <span class="n">choice</span><span class="o">=</span><span class="n">choice</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-195" name="trade_study.decision_margins--source--__codelineno-0-195"></a>        <span class="n">runner_up</span><span class="o">=</span><span class="n">runner_up</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-196" name="trade_study.decision_margins--source--__codelineno-0-196"></a>        <span class="n">margin</span><span class="o">=</span><span class="n">margin</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-197" name="trade_study.decision_margins--source--__codelineno-0-197"></a>        <span class="n">radius</span><span class="o">=</span><span class="n">margin</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+<a id="trade_study.decision_margins--source--__codelineno-0-198" name="trade_study.decision_margins--source--__codelineno-0-198"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.DecisionMargins" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">DecisionMargins</span><span class="p">(</span><span class="n">observable_names</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">eligible</span><span class="p">,</span> <span class="n">choice</span><span class="p">,</span> <span class="n">runner_up</span><span class="p">,</span> <span class="n">margin</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.DecisionMargins" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Choice, runner-up and margin at each supplied weight vector.</p>
+<p>Margins and radii are in weighted-loss units for weights that sum to one,
+so thresholds are comparable between reports that use the same score units.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.observable_names">observable_names</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Objective names in column order.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.weights">weights</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Weight vectors scaled to sum to one, shape <code>(P, K)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.eligible">eligible</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.bool_">bool_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Feasible alternatives with finite scores, shape <code>(N,)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.choice">choice</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.int_">int_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Alternative with the smallest weighted loss, lowest index on
+ties; -1 when no alternative is eligible.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.runner_up">runner_up</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.int_">int_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Best other eligible alternative, lowest index on ties; -1
+when there is none.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.margin">margin</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Weighted loss of the runner-up minus that of the choice; 0 for a
+tie, infinite for a single eligible alternative and NaN for none.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.DecisionMargins.radius">radius</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Stability radius <code>margin / 2</code>. If every score changes by less
+than this amount, the choice does not change.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.margin_profile" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">margin_profile</span><span class="p">(</span><span class="n">regions</span><span class="p">,</span> <span class="n">thresholds</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">measure</span><span class="o">=</span><span class="s1">'simplex'</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">=</span><span class="mi">200000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+
+<a href="#trade_study.margin_profile" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Report how much of the preference space is close to a decision boundary.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>regions</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.PreferenceRegions(observable_names, losses, eligible, domain, domain_vertices, measure, exact, n_samples, probability, probability_strict, probability_weak, epsilon, near_optimal, standard_errors, cells, potentially_optimal, near_optimal_set, facets, duplicates, dominates, absolute_dominates, undominated)
+
+  
+      dataclass
+   (trade_study.regions.PreferenceRegions)" href="../regions/#trade_study.PreferenceRegions">PreferenceRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Result of :func:<code>preference_regions</code>, which fixes the scores,
+the eligible alternatives and the weight domain.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>thresholds</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nonnegative margins, in weighted-loss units.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>measure</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="numpy.typing.ArrayLike">ArrayLike</span> | <span title="trade_study.regions._WeightSampler">_WeightSampler</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Preference law on the domain, as in :func:<code>preference_regions</code>.
+Pass it again here: <code>regions</code> records only the name of its law.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;simplex&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_samples</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Accepted Monte Carlo weights when probabilities are not
+exact.</p>
+              </div>
+            </td>
+            <td>
+                  <code>200000</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>seed</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Monte Carlo seed.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.MarginProfile(thresholds, probability, standard_errors, measure, exact, n_samples, tie_probability, slope)
+
+  
+      dataclass
+   (trade_study.margins.MarginProfile)" href="#trade_study.MarginProfile">MarginProfile</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Probability of a margin of at most each threshold, with the probability</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.MarginProfile(thresholds, probability, standard_errors, measure, exact, n_samples, tie_probability, slope)
+
+  
+      dataclass
+   (trade_study.margins.MarginProfile)" href="#trade_study.MarginProfile">MarginProfile</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>of an exact tie and an asymptotic small-margin slope.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If no alternative is eligible or an argument is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>A margin within roundoff of a threshold counts as reaching it. A large
+offset shared by all scores makes that roundoff larger; subtract it first.</p>
+</details>
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Observable</span><span class="p">,</span> <span class="n">preference_regions</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">regions</span> <span class="o">=</span> <span class="n">preference_regions</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]],</span> <span class="n">obs</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">profile</span> <span class="o">=</span> <span class="n">margin_profile</span><span class="p">(</span><span class="n">regions</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">profile</span><span class="o">.</span><span class="n">probability</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">slope</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="go">([0.0, 0.1, 1.0], 1.0)</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/margins.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-368">368</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-369">369</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-370">370</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-371">371</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-372">372</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-373">373</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-374">374</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-375">375</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-376">376</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-377">377</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-378">378</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-379">379</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-380">380</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-381">381</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-382">382</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-383">383</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-384">384</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-385">385</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-386">386</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-387">387</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-388">388</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-389">389</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-390">390</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-391">391</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-392">392</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-393">393</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-394">394</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-395">395</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-396">396</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-397">397</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-398">398</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-399">399</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-400">400</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-401">401</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-402">402</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-403">403</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-404">404</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-405">405</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-406">406</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-407">407</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-408">408</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-409">409</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-410">410</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-411">411</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-412">412</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-413">413</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-414">414</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-415">415</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-416">416</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-417">417</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-418">418</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-419">419</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-420">420</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-421">421</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-422">422</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-423">423</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-424">424</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#trade_study.margin_profile--source--__codelineno-0-434">434</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.margin_profile--source--__codelineno-0-357" name="trade_study.margin_profile--source--__codelineno-0-357"></a><span class="k">def</span><span class="w"> </span><span class="nf">margin_profile</span><span class="p">(</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-358" name="trade_study.margin_profile--source--__codelineno-0-358"></a>    <span class="n">regions</span><span class="p">:</span> <span class="n">PreferenceRegions</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-359" name="trade_study.margin_profile--source--__codelineno-0-359"></a>    <span class="n">thresholds</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-360" name="trade_study.margin_profile--source--__codelineno-0-360"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-361" name="trade_study.margin_profile--source--__codelineno-0-361"></a>    <span class="n">measure</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="n">_WeightSampler</span> <span class="o">=</span> <span class="s2">"simplex"</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-362" name="trade_study.margin_profile--source--__codelineno-0-362"></a>    <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200_000</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-363" name="trade_study.margin_profile--source--__codelineno-0-363"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-364" name="trade_study.margin_profile--source--__codelineno-0-364"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MarginProfile</span><span class="p">:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-365" name="trade_study.margin_profile--source--__codelineno-0-365"></a><span class="w">    </span><span class="sd">"""Report how much of the preference space is close to a decision boundary.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-366" name="trade_study.margin_profile--source--__codelineno-0-366"></a>
+<a id="trade_study.margin_profile--source--__codelineno-0-367" name="trade_study.margin_profile--source--__codelineno-0-367"></a><span class="sd">    Args:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-368" name="trade_study.margin_profile--source--__codelineno-0-368"></a><span class="sd">        regions: Result of :func:`preference_regions`, which fixes the scores,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-369" name="trade_study.margin_profile--source--__codelineno-0-369"></a><span class="sd">            the eligible alternatives and the weight domain.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-370" name="trade_study.margin_profile--source--__codelineno-0-370"></a><span class="sd">        thresholds: Nonnegative margins, in weighted-loss units.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-371" name="trade_study.margin_profile--source--__codelineno-0-371"></a><span class="sd">        measure: Preference law on the domain, as in :func:`preference_regions`.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-372" name="trade_study.margin_profile--source--__codelineno-0-372"></a><span class="sd">            Pass it again here: ``regions`` records only the name of its law.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-373" name="trade_study.margin_profile--source--__codelineno-0-373"></a><span class="sd">        n_samples: Accepted Monte Carlo weights when probabilities are not</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-374" name="trade_study.margin_profile--source--__codelineno-0-374"></a><span class="sd">            exact.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-375" name="trade_study.margin_profile--source--__codelineno-0-375"></a><span class="sd">        seed: Monte Carlo seed.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-376" name="trade_study.margin_profile--source--__codelineno-0-376"></a>
+<a id="trade_study.margin_profile--source--__codelineno-0-377" name="trade_study.margin_profile--source--__codelineno-0-377"></a><span class="sd">    Returns:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-378" name="trade_study.margin_profile--source--__codelineno-0-378"></a><span class="sd">        Probability of a margin of at most each threshold, with the probability</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-379" name="trade_study.margin_profile--source--__codelineno-0-379"></a><span class="sd">        of an exact tie and an asymptotic small-margin slope.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-380" name="trade_study.margin_profile--source--__codelineno-0-380"></a>
+<a id="trade_study.margin_profile--source--__codelineno-0-381" name="trade_study.margin_profile--source--__codelineno-0-381"></a><span class="sd">    Raises:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-382" name="trade_study.margin_profile--source--__codelineno-0-382"></a><span class="sd">        ValueError: If no alternative is eligible or an argument is invalid.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-383" name="trade_study.margin_profile--source--__codelineno-0-383"></a>
+<a id="trade_study.margin_profile--source--__codelineno-0-384" name="trade_study.margin_profile--source--__codelineno-0-384"></a><span class="sd">    Notes:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-385" name="trade_study.margin_profile--source--__codelineno-0-385"></a><span class="sd">        A margin within roundoff of a threshold counts as reaching it. A large</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-386" name="trade_study.margin_profile--source--__codelineno-0-386"></a><span class="sd">        offset shared by all scores makes that roundoff larger; subtract it first.</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-387" name="trade_study.margin_profile--source--__codelineno-0-387"></a>
+<a id="trade_study.margin_profile--source--__codelineno-0-388" name="trade_study.margin_profile--source--__codelineno-0-388"></a><span class="sd">    Examples:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-389" name="trade_study.margin_profile--source--__codelineno-0-389"></a><span class="sd">        &gt;&gt;&gt; from trade_study import Direction, Observable, preference_regions</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-390" name="trade_study.margin_profile--source--__codelineno-0-390"></a><span class="sd">        &gt;&gt;&gt; obs = [</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-391" name="trade_study.margin_profile--source--__codelineno-0-391"></a><span class="sd">        ...     Observable("a", Direction.MINIMIZE),</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-392" name="trade_study.margin_profile--source--__codelineno-0-392"></a><span class="sd">        ...     Observable("b", Direction.MINIMIZE),</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-393" name="trade_study.margin_profile--source--__codelineno-0-393"></a><span class="sd">        ... ]</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-394" name="trade_study.margin_profile--source--__codelineno-0-394"></a><span class="sd">        &gt;&gt;&gt; regions = preference_regions([[0.0, 1.0], [1.0, 0.0]], obs)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-395" name="trade_study.margin_profile--source--__codelineno-0-395"></a><span class="sd">        &gt;&gt;&gt; profile = margin_profile(regions, [0.0, 0.1, 1.0])</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-396" name="trade_study.margin_profile--source--__codelineno-0-396"></a><span class="sd">        &gt;&gt;&gt; profile.probability.round(6).tolist(), round(profile.slope, 6)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-397" name="trade_study.margin_profile--source--__codelineno-0-397"></a><span class="sd">        ([0.0, 0.1, 1.0], 1.0)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-398" name="trade_study.margin_profile--source--__codelineno-0-398"></a><span class="sd">    """</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-399" name="trade_study.margin_profile--source--__codelineno-0-399"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">thresholds</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-400" name="trade_study.margin_profile--source--__codelineno-0-400"></a>    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">t</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-401" name="trade_study.margin_profile--source--__codelineno-0-401"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"thresholds must be finite nonnegative margins"</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-402" name="trade_study.margin_profile--source--__codelineno-0-402"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-403" name="trade_study.margin_profile--source--__codelineno-0-403"></a>    <span class="k">if</span> <span class="n">n_samples</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-404" name="trade_study.margin_profile--source--__codelineno-0-404"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"n_samples must be positive"</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-405" name="trade_study.margin_profile--source--__codelineno-0-405"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-406" name="trade_study.margin_profile--source--__codelineno-0-406"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">regions</span><span class="o">.</span><span class="n">eligible</span><span class="p">):</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-407" name="trade_study.margin_profile--source--__codelineno-0-407"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"A margin profile requires an eligible alternative"</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-408" name="trade_study.margin_profile--source--__codelineno-0-408"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-409" name="trade_study.margin_profile--source--__codelineno-0-409"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">regions</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-410" name="trade_study.margin_profile--source--__codelineno-0-410"></a>    <span class="n">law</span><span class="p">,</span> <span class="n">sampler</span> <span class="o">=</span> <span class="n">_sampler</span><span class="p">(</span><span class="n">measure</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-411" name="trade_study.margin_profile--source--__codelineno-0-411"></a>    <span class="n">exact</span> <span class="o">=</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">law</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"simplex"</span><span class="p">,</span> <span class="s2">"sphere"</span><span class="p">}</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-412" name="trade_study.margin_profile--source--__codelineno-0-412"></a>    <span class="n">at</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">t</span><span class="p">])</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-413" name="trade_study.margin_profile--source--__codelineno-0-413"></a>    <span class="k">if</span> <span class="n">exact</span><span class="p">:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-414" name="trade_study.margin_profile--source--__codelineno-0-414"></a>        <span class="n">share</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">_clear_share</span><span class="p">(</span><span class="n">regions</span><span class="p">,</span> <span class="n">law</span><span class="p">,</span> <span class="n">at</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-415" name="trade_study.margin_profile--source--__codelineno-0-415"></a>        <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-416" name="trade_study.margin_profile--source--__codelineno-0-416"></a>        <span class="n">accepted</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-417" name="trade_study.margin_profile--source--__codelineno-0-417"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-418" name="trade_study.margin_profile--source--__codelineno-0-418"></a>        <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">at</span><span class="p">))</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-419" name="trade_study.margin_profile--source--__codelineno-0-419"></a>        <span class="n">accepted</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-420" name="trade_study.margin_profile--source--__codelineno-0-420"></a>        <span class="k">for</span> <span class="n">margin</span> <span class="ow">in</span> <span class="n">_sampled_margins</span><span class="p">(</span><span class="n">regions</span><span class="p">,</span> <span class="n">sampler</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-421" name="trade_study.margin_profile--source--__codelineno-0-421"></a>            <span class="n">accepted</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">margin</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-422" name="trade_study.margin_profile--source--__codelineno-0-422"></a>            <span class="n">counts</span> <span class="o">+=</span> <span class="p">(</span><span class="n">margin</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">at</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-423" name="trade_study.margin_profile--source--__codelineno-0-423"></a>        <span class="n">share</span> <span class="o">=</span> <span class="n">counts</span> <span class="o">/</span> <span class="n">accepted</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-424" name="trade_study.margin_profile--source--__codelineno-0-424"></a>        <span class="n">errors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">share</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">share</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="n">accepted</span><span class="p">)</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-425" name="trade_study.margin_profile--source--__codelineno-0-425"></a>    <span class="k">return</span> <span class="n">MarginProfile</span><span class="p">(</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-426" name="trade_study.margin_profile--source--__codelineno-0-426"></a>        <span class="n">thresholds</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-427" name="trade_study.margin_profile--source--__codelineno-0-427"></a>        <span class="n">probability</span><span class="o">=</span><span class="n">share</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-428" name="trade_study.margin_profile--source--__codelineno-0-428"></a>        <span class="n">standard_errors</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-429" name="trade_study.margin_profile--source--__codelineno-0-429"></a>        <span class="n">measure</span><span class="o">=</span><span class="n">law</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-430" name="trade_study.margin_profile--source--__codelineno-0-430"></a>        <span class="n">exact</span><span class="o">=</span><span class="n">exact</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-431" name="trade_study.margin_profile--source--__codelineno-0-431"></a>        <span class="n">n_samples</span><span class="o">=</span><span class="n">accepted</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-432" name="trade_study.margin_profile--source--__codelineno-0-432"></a>        <span class="n">tie_probability</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">share</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">regions</span><span class="o">.</span><span class="n">duplicates</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-433" name="trade_study.margin_profile--source--__codelineno-0-433"></a>        <span class="n">slope</span><span class="o">=</span><span class="n">_small_margin_slope</span><span class="p">(</span><span class="n">regions</span><span class="p">,</span> <span class="n">law</span><span class="p">)</span> <span class="k">if</span> <span class="n">exact</span> <span class="k">else</span> <span class="n">math</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+<a id="trade_study.margin_profile--source--__codelineno-0-434" name="trade_study.margin_profile--source--__codelineno-0-434"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.MarginProfile" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">MarginProfile</span><span class="p">(</span><span class="n">thresholds</span><span class="p">,</span> <span class="n">probability</span><span class="p">,</span> <span class="n">standard_errors</span><span class="p">,</span> <span class="n">measure</span><span class="p">,</span> <span class="n">exact</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">tie_probability</span><span class="p">,</span> <span class="n">slope</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.MarginProfile" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Distribution of decision margins under a preference law.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.thresholds">thresholds</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Margins <code>t</code> at which the distribution is reported.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.probability">probability</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Preference probability of a margin of at most <code>t</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.standard_errors">standard_errors</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Monte Carlo standard errors (zeros when exact).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.measure">measure</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Preference law: <code>simplex</code>, <code>sphere</code>, <code>dirichlet</code> or
+<code>custom</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.exact">exact</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether probabilities are exact rather than Monte Carlo.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.n_samples">n_samples</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Accepted Monte Carlo weights (0 when exact).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.tie_probability">tie_probability</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Preference probability of a margin of exactly 0, which
+is positive only when duplicate alternatives are optimal.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.MarginProfile.slope">slope</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Asymptotic diagnostic: the rate at which <code>probability</code> grows
+above <code>tie_probability</code> as <code>t</code> tends to 0. NaN for more than
+three objectives and for other laws. It includes ties on the
+boundary of the weight domain. Do not extrapolate it to margins that
+are large compared with the differences between alternatives.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
