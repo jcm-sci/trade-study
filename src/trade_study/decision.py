@@ -76,6 +76,20 @@ class PreferenceSweep:
     paired: dict[str, list[PairedDifference]]
     policy: PreferencePolicy
 
+    @property
+    def margins(self) -> NDArray[np.float64]:
+        """Weighted-loss margin of the best design over the runner-up.
+
+        One value per preference, in the units of ``utilities``: 0 for tied
+        winners, infinite for a single feasible design and NaN for none.
+        """
+        losses = np.sort(self.utilities[:, self.feasible], axis=1)
+        if losses.shape[1] == 0:
+            return np.full(len(losses), np.nan)
+        if losses.shape[1] == 1:
+            return np.full(len(losses), np.inf)
+        return np.asarray(losses[:, 1] - losses[:, 0], dtype=np.float64)
+
 
 def _design_table(results: ResultsTable) -> ResultsTable:
     if results.metadata and len(results.metadata) != len(results.configs):

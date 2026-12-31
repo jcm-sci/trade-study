@@ -1,0 +1,362 @@
+"""How close a weighted choice is to changing.
+
+``decision_margins`` reports, for each weight vector, the chosen alternative,
+the runner-up, the margin between them and the largest score error that cannot
+change the choice. ``margin_profile`` reports how much of the preference space
+lies within a given margin of a decision boundary.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+from .regions import (
+    _domain_weights,
+    _dominance,
+    _exact_measure,
+    _halfspaces,
+    _losses,
+    _sampler,
+    _vertices,
+)
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    from numpy.typing import ArrayLike, NDArray
+
+    from .protocols import Observable
+    from .regions import PreferenceFacet, PreferenceRegions, _WeightSampler
+
+
+@dataclass(frozen=True)
+class DecisionMargins:
+    """Choice, runner-up and margin at each supplied weight vector.
+
+    Margins and radii are in weighted-loss units for weights that sum to one,
+    so thresholds are comparable between reports that use the same score units.
+
+    Attributes:
+        observable_names: Objective names in column order.
+        weights: Weight vectors scaled to sum to one, shape ``(P, K)``.
+        eligible: Feasible alternatives with finite scores, shape ``(N,)``.
+        choice: Alternative with the smallest weighted loss, lowest index on
+            ties; -1 when no alternative is eligible.
+        runner_up: Best other eligible alternative, lowest index on ties; -1
+            when there is none.
+        margin: Weighted loss of the runner-up minus that of the choice; 0 for a
+            tie, infinite for a single eligible alternative and NaN for none.
+        radius: Stability radius ``margin / 2``. If every score changes by less
+            than this amount, the choice does not change.
+    """
+
+    observable_names: list[str]
+    weights: NDArray[np.float64]
+    eligible: NDArray[np.bool_]
+    choice: NDArray[np.int_]
+    runner_up: NDArray[np.int_]
+    margin: NDArray[np.float64]
+    radius: NDArray[np.float64]
+
+
+@dataclass(frozen=True)
+class MarginProfile:
+    """Distribution of decision margins under a preference law.
+
+    Attributes:
+        thresholds: Margins ``t`` at which the distribution is reported.
+        probability: Preference probability of a margin of at most ``t``.
+        standard_errors: Monte Carlo standard errors (zeros when exact).
+        measure: Preference law: ``simplex``, ``sphere``, ``dirichlet`` or
+            ``custom``.
+        exact: Whether probabilities are exact rather than Monte Carlo.
+        n_samples: Accepted Monte Carlo weights (0 when exact).
+        tie_probability: Preference probability of a margin of exactly 0, which
+            is positive only when duplicate alternatives are optimal.
+        slope: Asymptotic diagnostic: the rate at which ``probability`` grows
+            above ``tie_probability`` as ``t`` tends to 0. NaN for more than
+            three objectives and for other laws. Do not extrapolate it to
+            margins that are large compared with the gaps between alternatives.
+    """
+
+    thresholds: NDArray[np.float64]
+    probability: NDArray[np.float64]
+    standard_errors: NDArray[np.float64]
+    measure: str
+    exact: bool
+    n_samples: int
+    tie_probability: float
+    slope: float
+
+
+def _simplex_weights(weights: ArrayLike, k: int) -> NDArray[np.float64]:
+    w = np.atleast_2d(np.asarray(weights, dtype=float))
+    if w.ndim != 2 or w.shape[1] != k or not len(w):
+        msg = "weights must have shape (K,) or (P, K) matching the observables"
+        raise ValueError(msg)
+    largest = w.max(axis=1, keepdims=True)
+    if not np.all(np.isfinite(w)) or np.any(w < 0) or np.any(largest <= 0):
+        msg = "Weights must be finite and nonnegative with a positive sum"
+        raise ValueError(msg)
+    # dividing by the largest first keeps the sum finite
+    w /= largest
+    return np.asarray(w / w.sum(axis=1, keepdims=True), dtype=float)
+
+
+def _top_two(
+    losses: NDArray[np.float64], w: NDArray[np.float64]
+) -> tuple[NDArray[np.int_], NDArray[np.int_], NDArray[np.float64]]:
+    """Best and second-best rows, comparing score differences before weighting.
+
+    Returns:
+        Choice, runner-up (-1 if none) and margin (infinite if none).
+    """
+    choice = np.zeros(len(w), dtype=int)
+    for j in range(1, len(losses)):
+        better = np.einsum("ij,ij->i", w, losses[j] - losses[choice]) < 0
+        choice[better] = j
+    runner_up = np.full(len(w), -1)
+    margin = np.full(len(w), np.inf)
+    for j in range(len(losses)):
+        gap = np.einsum("ij,ij->i", w, losses[j] - losses[choice])
+        closer = (gap < margin) & (choice != j)
+        runner_up[closer] = j
+        margin[closer] = gap[closer]
+    # sequential roundoff can leave a gap just below zero at a tie
+    return choice, runner_up, np.maximum(margin, 0.0)
+
+
+def decision_margins(
+    scores: ArrayLike,
+    observables: list[Observable],
+    weights: ArrayLike,
+    *,
+    feasible: ArrayLike | None = None,
+) -> DecisionMargins:
+    """Report the margin and stability radius of the choice at each weight.
+
+    The weighted loss of an alternative is ``w @ loss`` with ``w`` scaled to sum
+    to one; minimized objectives enter with a plus sign and maximized ones with
+    a minus sign, as in :func:`preference_regions`.
+
+    Args:
+        scores: Per-alternative objective values, shape ``(N, K)``, in units
+            the caller has made comparable. No normalization is applied.
+        observables: Objectives with directions, one per column.
+            ``Observable.weight`` is ignored.
+        weights: Nonnegative weight vectors, shape ``(K,)`` or ``(P, K)``.
+        feasible: Optional boolean mask. Infeasible or non-finite alternatives
+            are never the choice or the runner-up.
+
+    Returns:
+        Choice, runner-up, margin and stability radius for every weight vector.
+
+    Notes:
+        Invalid shapes or weights raise ``ValueError``.
+
+        The radius bounds the error in every score at once (sup norm), after any
+        rescaling the caller applied. An error of exactly the radius can create a
+        tie, and therefore a different choice.
+
+    Examples:
+        >>> from trade_study import Direction, Observable
+        >>> obs = [
+        ...     Observable("a", Direction.MINIMIZE),
+        ...     Observable("b", Direction.MINIMIZE),
+        ... ]
+        >>> report = decision_margins([[0.0, 1.0], [1.0, 0.0]], obs, [3, 1])
+        >>> report.choice.tolist(), report.margin.tolist(), report.radius.tolist()
+        ([0], [0.5], [0.25])
+    """
+    losses, eligible = _losses(scores, observables, feasible)
+    w = _simplex_weights(weights, losses.shape[1])
+    index = np.flatnonzero(eligible)
+    if len(index):
+        best, second, margin = _top_two(losses[index], w)
+        choice = index[best]
+        runner_up = np.where(second >= 0, index[second], -1)
+    else:
+        choice = np.full(len(w), -1)
+        runner_up = choice.copy()
+        margin = np.full(len(w), np.nan)
+    return DecisionMargins(
+        observable_names=[o.name for o in observables],
+        weights=w,
+        eligible=eligible,
+        choice=choice,
+        runner_up=runner_up,
+        margin=margin,
+        radius=margin / 2,
+    )
+
+
+def _clear_share(
+    regions: PreferenceRegions, law: str, thresholds: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Exact probability of a margin above each threshold, for ``K <= 3``.
+
+    An alternative wins by more than ``t`` on its cell with every comparison
+    tightened by ``t``. A comparison is dropped only when some third
+    alternative dominates it, because the runner-up may be dominated by the
+    choice itself.
+
+    Returns:
+        One probability per threshold.
+    """
+    total = _exact_measure(regions.domain_vertices, law)
+    certified = _dominance(regions.losses, regions.eligible, regions.domain_vertices)[1]
+    dominators = certified.sum(axis=0)
+    twinned = {i for group in regions.duplicates for i in group}
+    share = np.zeros(len(thresholds))
+    for i in np.flatnonzero(regions.potentially_optimal):
+        if int(i) in twinned:  # its margin is 0 wherever it is optimal
+            continue
+        implied = dominators - certified[i] > 0
+        others = np.flatnonzero(regions.eligible & ~implied)
+        others = others[others != i]
+        for row, t in enumerate(thresholds):
+            cell = _vertices(
+                *_halfspaces(
+                    regions.losses, regions.domain, int(i), others.tolist(), -float(t)
+                )
+            )
+            if len(cell):
+                share[row] += _exact_measure(cell, law) / total
+    return share
+
+
+def _facet_density(facet: PreferenceFacet, law: str) -> float:
+    """Integrate the unnormalised law over a facet, per unit of plane measure.
+
+    Returns:
+        Integral over the point (``K = 2``) or segment (``K = 3``).
+    """
+    points = facet.vertices
+    k = points.shape[1]
+    if k == 2:
+        start, end, nodes, node_weights = points[0], points[0], [0.0], [1.0]
+    else:
+        distance = np.linalg.norm(points[:, None] - points[None], axis=-1)
+        i, j = np.unravel_index(int(np.argmax(distance)), distance.shape)
+        start, end = points[i], points[j]
+        x, y = np.polynomial.legendre.leggauss(40)
+        nodes, node_weights = ((x + 1) / 2).tolist(), (y / 2).tolist()
+    if law == "simplex":
+        return facet.size
+    # solid angle per unit area of the plane sum(w) = 1 at distance |w|
+    values = [
+        q / (math.sqrt(k) * float(np.linalg.norm(start + s * (end - start))) ** k)
+        for s, q in zip(nodes, node_weights, strict=True)
+    ]
+    return facet.size * sum(values)
+
+
+def _small_margin_slope(regions: PreferenceRegions, law: str) -> float:
+    """Rate at which the margin distribution leaves its value at zero.
+
+    Returns:
+        Sum over boundaries of the band width per unit margin times the density.
+    """
+    shadow = {i for group in regions.duplicates for i in group[1:]}
+    twinned = {i for group in regions.duplicates for i in group}
+    total = _exact_measure(regions.domain_vertices, law)
+    slope = 0.0
+    for facet in regions.facets:
+        pair = (facet.first, facet.second)
+        if shadow.intersection(pair):
+            continue
+        # a duplicated side already has margin 0, so only the other side adds
+        sides = sum(i not in twinned for i in pair)
+        slope += sides * _facet_density(facet, law) / (facet.gap * total)
+    return slope
+
+
+def _sampled_margins(
+    regions: PreferenceRegions,
+    sampler: _WeightSampler,
+    n_samples: int,
+    seed: int,
+) -> Iterator[NDArray[np.float64]]:
+    losses = regions.losses[regions.eligible]
+    for w in _domain_weights(regions.domain, sampler, n_samples, seed):
+        yield _top_two(losses, w)[2]
+
+
+def margin_profile(
+    regions: PreferenceRegions,
+    thresholds: ArrayLike,
+    *,
+    measure: str | ArrayLike | _WeightSampler = "simplex",
+    n_samples: int = 200_000,
+    seed: int = 0,
+) -> MarginProfile:
+    """Report how much of the preference space is close to a decision boundary.
+
+    Args:
+        regions: Result of :func:`preference_regions`, which fixes the scores,
+            the eligible alternatives and the weight domain.
+        thresholds: Nonnegative margins, in weighted-loss units.
+        measure: Preference law on the domain, as in :func:`preference_regions`.
+            Pass it again here: ``regions`` records only the name of its law.
+        n_samples: Accepted Monte Carlo weights when probabilities are not
+            exact.
+        seed: Monte Carlo seed.
+
+    Returns:
+        Probability of a margin of at most each threshold, with the probability
+        of an exact tie and an asymptotic small-margin slope.
+
+    Raises:
+        ValueError: If no alternative is eligible or an argument is invalid.
+
+    Examples:
+        >>> from trade_study import Direction, Observable, preference_regions
+        >>> obs = [
+        ...     Observable("a", Direction.MINIMIZE),
+        ...     Observable("b", Direction.MINIMIZE),
+        ... ]
+        >>> regions = preference_regions([[0.0, 1.0], [1.0, 0.0]], obs)
+        >>> profile = margin_profile(regions, [0.0, 0.1, 1.0])
+        >>> profile.probability.round(6).tolist(), round(profile.slope, 6)
+        ([0.0, 0.1, 1.0], 1.0)
+    """
+    t = np.atleast_1d(np.asarray(thresholds, dtype=float))
+    if t.ndim != 1 or not len(t) or not np.all(np.isfinite(t)) or np.any(t < 0):
+        msg = "thresholds must be finite nonnegative margins"
+        raise ValueError(msg)
+    if n_samples < 1:
+        msg = "n_samples must be positive"
+        raise ValueError(msg)
+    if not np.any(regions.eligible):
+        msg = "A margin profile requires an eligible alternative"
+        raise ValueError(msg)
+    k = regions.losses.shape[1]
+    law, sampler = _sampler(measure, k)
+    exact = k <= 3 and law in {"simplex", "sphere"}
+    at = np.concatenate([[0.0], t])
+    if exact:
+        share = np.clip(1.0 - _clear_share(regions, law, at), 0.0, 1.0)
+        errors = np.zeros(len(t))
+        accepted = 0
+    else:
+        counts = np.zeros(len(at))
+        accepted = 0
+        for margin in _sampled_margins(regions, sampler, n_samples, seed):
+            accepted += len(margin)
+            counts += (margin[:, None] <= at).sum(axis=0)
+        share = counts / accepted
+        errors = np.sqrt(share[1:] * (1 - share[1:]) / accepted)
+    return MarginProfile(
+        thresholds=t,
+        probability=share[1:],
+        standard_errors=errors,
+        measure=law,
+        exact=exact,
+        n_samples=accepted,
+        tie_probability=float(share[0]) if regions.duplicates else 0.0,
+        slope=_small_margin_slope(regions, law) if exact else math.nan,
+    )

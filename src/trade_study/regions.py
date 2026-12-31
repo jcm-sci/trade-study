@@ -25,7 +25,7 @@ import numpy as np
 from .protocols import Direction
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterator, Sequence
 
     from numpy.typing import ArrayLike, NDArray
 
@@ -613,21 +613,19 @@ def _sample_comparisons(
     return winner, weak, near
 
 
-def _monte_carlo(
-    losses: NDArray[np.float64],
-    eligible: NDArray[np.bool_],
-    domain: WeightDomain,
-    sampler: _WeightSampler,
-    epsilon: float,
-    n_samples: int,
-    seed: int,
-) -> tuple[dict[str, NDArray[np.float64]], dict[str, NDArray[np.float64]], int]:
+def _domain_weights(
+    domain: WeightDomain, sampler: _WeightSampler, n_samples: int, seed: int
+) -> Iterator[NDArray[np.float64]]:
+    """Draw ``n_samples`` weights from a law conditioned on the domain.
+
+    Yields:
+        Nonempty batches of accepted weights.
+
+    Raises:
+        ValueError: If the sampler's shape is wrong or no weight is accepted.
+    """
     rng = np.random.default_rng(seed)
-    n, k = losses.shape
-    index = np.flatnonzero(eligible)
-    counts = {
-        key: np.zeros(n) for key in ("probability", "strict", "weak", "near_optimal")
-    }
+    k = domain.matrix.shape[1]
     accepted = 0
     attempts = 0
     while accepted < n_samples and attempts < 1000:
@@ -639,7 +637,31 @@ def _monte_carlo(
         w = w[_in_domain(w, domain)]
         w = w[: n_samples - accepted]
         accepted += len(w)
-        if not len(w) or not len(index):
+        if len(w):
+            yield w
+    if accepted == 0:
+        msg = "No sampled weights fell in the weight domain"
+        raise ValueError(msg)
+
+
+def _monte_carlo(
+    losses: NDArray[np.float64],
+    eligible: NDArray[np.bool_],
+    domain: WeightDomain,
+    sampler: _WeightSampler,
+    epsilon: float,
+    n_samples: int,
+    seed: int,
+) -> tuple[dict[str, NDArray[np.float64]], dict[str, NDArray[np.float64]], int]:
+    n = len(losses)
+    index = np.flatnonzero(eligible)
+    counts = {
+        key: np.zeros(n) for key in ("probability", "strict", "weak", "near_optimal")
+    }
+    accepted = 0
+    for w in _domain_weights(domain, sampler, n_samples, seed):
+        accepted += len(w)
+        if not len(index):
             continue
         winner, weak, near = _sample_comparisons(losses[index], w, epsilon)
         counts["weak"][index] += weak.sum(axis=0)
@@ -648,9 +670,6 @@ def _monte_carlo(
         )
         counts["probability"][index] += np.bincount(winner, minlength=len(index))
         counts["near_optimal"][index] += near.sum(axis=0)
-    if accepted == 0:
-        msg = "No sampled weights fell in the weight domain"
-        raise ValueError(msg)
     estimates = {key: value / accepted for key, value in counts.items()}
     errors = {key: np.sqrt(p * (1 - p) / accepted) for key, p in estimates.items()}
     return estimates, errors, accepted
