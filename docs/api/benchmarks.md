@@ -1,13 +1,14 @@
 # Benchmark fixtures
 
-These generators build small synthetic problems whose correct answers are known. Use them to test a selection rule, an interval or an allocation policy
-before applying it to a real simulator.
+These generators build small synthetic problems whose correct answers are known.
+Use them to test a selection rule, an interval or an allocation policy before
+applying it to a real simulator.
 
 ## Selecting among noisy alternatives
 
 `gaussian_selection` draws true means at random. `tied_selection` builds exact
-ties, duplicates and a point where several preference regions meet, which are the
-cases where interval methods most often fail. Both return a `SelectionFixture`:
+ties, duplicates and a point where several preference regions meet, where interval
+methods can fail. Both return a `SelectionFixture`:
 
 ```python
 import numpy as np
@@ -26,7 +27,8 @@ missed = int(np.sum(truth.pareto & np.array(dominated)))
 
 `missed` counts the true Pareto alternatives that the sample means place off the
 front. Repeat over many sampling seeds to estimate an error rate, and report its
-Monte Carlo error.
+Monte Carlo error. The sampling seed has its own random stream, so it may equal the
+generator's seed.
 
 `truth()` takes a weight domain and a tolerance, and returns the
 [preference regions](regions.md) of the true means. `regions.potentially_optimal`

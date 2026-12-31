@@ -10,6 +10,7 @@ by themselves show how a method behaves on a real simulator.
 
 from __future__ import annotations
 
+import operator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -26,6 +27,8 @@ if TYPE_CHECKING:
     from .regions import PreferenceRegions, WeightDomain
 
 _FEATURE_NAMES = ("onset", "growth_rate", "peak_level")
+# separates sampling noise from the generator's draws when both use one seed
+_SAMPLING_STREAM = 1
 
 
 @dataclass(frozen=True)
@@ -58,8 +61,9 @@ class SelectionFixture:
     Attributes:
         name: Identifier of the generator.
         observables: Objectives, all minimized.
-        means: True means, shape ``(N, K)``.
-        covariance: Noise covariance across objectives, shape ``(K, K)``.
+        means: True means, shape ``(N, K)``; read-only.
+        covariance: Noise covariance across objectives, shape ``(K, K)``;
+            read-only.
         alternative_correlation: Correlation between alternatives in paired
             sampling, in ``[0, 1]``.
         specification: Generator arguments that reproduce the fixture.
@@ -77,7 +81,9 @@ class SelectionFixture:
 
         Args:
             n_reps: Replicates per alternative.
-            seed: Seed of this draw, independent of the generator's seed.
+            seed: Seed of this draw. It uses a separate random stream, so the
+                noise is independent of the true means even when the generator
+                had the same seed.
             paired: Share random inputs across alternatives within a replicate.
                 Otherwise all rows are independent.
 
@@ -94,7 +100,7 @@ class SelectionFixture:
             msg = "n_reps must be positive"
             raise ValueError(msg)
         n, k = self.means.shape
-        rng = np.random.default_rng(seed)
+        rng = np.random.default_rng([_SAMPLING_STREAM, operator.index(seed)])
         shared = rng.standard_normal((n_reps, 1, k))
         own = rng.standard_normal((n_reps, n, k))
         rho = self.alternative_correlation if paired else 0.0
@@ -141,6 +147,10 @@ class SelectionFixture:
 class ScheduleFixture:
     """The same simulated trajectories observed under several schedules.
 
+    Arrays are read-only. Passing ``schedules``, ``n_trajectories`` (the length
+    of ``features``) and the recorded settings to :func:`paired_schedules`
+    rebuilds the fixture.
+
     Attributes:
         feature_names: Names of the true features, in column order.
         features: True features, shape ``(n_trajectories, 3)``.
@@ -152,7 +162,9 @@ class ScheduleFixture:
         costs: Number of samples per trajectory by schedule name.
         decay_rate: Rate of decline after the peak.
         noise_sd: Standard deviation of the observation noise.
-        seed: Seed that reproduces the fixture.
+        medians: Medians of onset, growth rate and peak level.
+        log_sds: Standard deviations of their logarithms.
+        seed: Seed of the features and noise.
     """
 
     feature_names: tuple[str, ...]
@@ -162,7 +174,20 @@ class ScheduleFixture:
     costs: dict[str, int]
     decay_rate: float
     noise_sd: float
+    medians: tuple[float, ...]
+    log_sds: tuple[float, ...]
     seed: int
+
+
+def _read_only(values: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Copy an array and lock it, so a record cannot drift from its settings.
+
+    Returns:
+        Read-only copy.
+    """
+    copy = np.array(values, dtype=np.float64)
+    copy.setflags(write=False)
+    return copy
 
 
 def _root(covariance: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -202,8 +227,8 @@ def _fixture(
         observables=tuple(
             Observable(f"objective_{j}", Direction.MINIMIZE) for j in range(k)
         ),
-        means=means,
-        covariance=noise_sd**2 * correlation,
+        means=_read_only(means),
+        covariance=_read_only(noise_sd**2 * correlation),
         alternative_correlation=float(alternative_correlation),
         specification={
             **specification,
@@ -251,6 +276,7 @@ def gaussian_selection(
     if n_alternatives < 1 or n_objectives < 2:
         msg = "Selection needs at least one alternative and two objectives"
         raise ValueError(msg)
+    seed = operator.index(seed)
     means = np.random.default_rng(seed).standard_normal((n_alternatives, n_objectives))
     return _fixture(
         "gaussian_selection",
@@ -331,10 +357,14 @@ def trajectory_level(
     Args:
         times: Evaluation times, shape ``(T,)``.
         features: Onset, growth rate and peak level, shape ``(3,)`` or ``(R, 3)``.
+            The growth rate must be positive and the peak level nonnegative.
         decay_rate: Positive rate of decline after the peak.
 
     Returns:
         Levels, shape ``(T,)`` or ``(R, T)``.
+
+    Raises:
+        ValueError: If a rate is not positive or a peak level is negative.
 
     Examples:
         >>> trajectory_level([0, 2, 4, 6, 9], [1, 2, 6], decay_rate=1.5).tolist()
@@ -344,6 +374,9 @@ def trajectory_level(
     onset, growth, peak = np.moveaxis(np.asarray(features, dtype=float), -1, 0)[
         ..., None
     ]
+    if not (decay_rate > 0 and np.all(growth > 0) and np.all(peak >= 0)):
+        msg = "Growth and decay rates must be positive and peak levels nonnegative"
+        raise ValueError(msg)
     rise = growth * (t - onset)
     fall = peak - decay_rate * (t - onset - peak / growth)
     return np.asarray(np.maximum(np.minimum(rise, fall), 0.0), dtype=np.float64)
@@ -403,7 +436,7 @@ def paired_schedules(
         >>> bool((sparse == dense[:, [0, 2, 4]]).all())
         True
     """
-    times = {name: np.asarray(value, dtype=float) for name, value in schedules.items()}
+    times = {name: _read_only(np.asarray(t, float)) for name, t in schedules.items()}
     if not times or any(
         t.ndim != 1
         or not len(t)
@@ -425,6 +458,7 @@ def paired_schedules(
     ):
         msg = "Trajectory counts, medians, spreads, noise or decay rate are invalid"
         raise ValueError(msg)
+    seed = operator.index(seed)
     rng = np.random.default_rng(seed)
     features = centre * np.exp(spread * rng.standard_normal((n_trajectories, size)))
     union = np.unique(np.concatenate(list(times.values())))
@@ -432,13 +466,16 @@ def paired_schedules(
     observed += noise_sd * rng.standard_normal(observed.shape)
     return ScheduleFixture(
         feature_names=_FEATURE_NAMES,
-        features=features,
+        features=_read_only(features),
         schedules=times,
         observations={
-            name: observed[:, np.searchsorted(union, t)] for name, t in times.items()
+            name: _read_only(observed[:, np.searchsorted(union, t)])
+            for name, t in times.items()
         },
         costs={name: len(t) for name, t in times.items()},
         decay_rate=float(decay_rate),
         noise_sd=float(noise_sd),
+        medians=tuple(centre.tolist()),
+        log_sds=tuple(spread.tolist()),
         seed=seed,
     )
