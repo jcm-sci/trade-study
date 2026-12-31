@@ -203,6 +203,85 @@ def test_a_table_without_choices_is_always_wrong() -> None:
         assert {c.other for c in report.changes} == {-1}
 
 
+def test_regret_is_averaged_over_feasible_choices_only() -> None:
+    """Finite regret is conditional when some choices are infeasible."""
+    reference = [[0, 1], [1, 0], [0.2, 0.2]]
+    other = [[0, 1], [3, 0], [0.7, 0.7]]
+    # the other table picks 1 below w0 = 0.7 / 3, excluded 2 up to 0.3, then 0;
+    # the reference picks 1 up to 0.5, so regret is 1 - 2 w0 on (0.3, 0.5)
+    infeasible = 0.3 - 0.7 / 3
+    exact, sampled = (
+        decision_stability(
+            reference,
+            other,
+            _minimize(2),
+            feasible=[True, True, False],
+            measure=measure,
+            n_samples=50_000,
+        )
+        for measure in ("simplex", [1.0, 1.0])
+    )
+    assert exact.infeasible_probability == pytest.approx(infeasible)
+    assert exact.change_probability == pytest.approx(0.2 + infeasible)
+    assert exact.feasible_mean_regret == pytest.approx(0.04 / (1 - infeasible))
+    assert exact.feasible_worst_regret == pytest.approx(0.4)
+    assert exact.mean_regret == exact.worst_regret == math.inf
+    finite = [c.regret for c in exact.changes if math.isfinite(c.regret)]
+    assert finite == [pytest.approx(0.04)]
+    for name, error in sampled.standard_errors.items():
+        assert abs(getattr(exact, name) - getattr(sampled, name)) < 4.5 * error
+
+
+def test_standard_errors_describe_repeated_sampling() -> None:
+    """Reported errors match the spread over independent seeds."""
+    runs = [
+        decision_stability(
+            [[0, 1], [1, 0], [0.2, 0.2]],
+            [[0, 1], [3, 0], [0.7, 0.7]],
+            _minimize(2),
+            feasible=[True, True, False],
+            measure=[1.0, 1.0],
+            n_samples=1000,
+            seed=seed,
+        )
+        for seed in range(400)
+    ]
+    for name in runs[0].standard_errors:
+        spread = np.std([getattr(run, name) for run in runs], ddof=1)
+        reported = np.mean([run.standard_errors[name] for run in runs])
+        assert spread == pytest.approx(reported, rel=0.15)
+
+
+@pytest.mark.parametrize("penalty", [1e6, 1e10, 1e12])
+def test_large_penalties_do_not_corrupt_the_worst_case(penalty: float) -> None:
+    """A huge score in one objective neither hides nor invents regret."""
+    hidden = decision_stability(
+        [[0, penalty], [0.5, 0]], [[9, 9], [0.5, 0]], _minimize(2)
+    )
+    assert hidden.worst_regret == pytest.approx(0.5)
+    np.testing.assert_allclose(hidden.worst_weights, [1, 0])
+    invented = decision_stability(
+        [[0, 0], [1, 1]],
+        [[0, 0], [0.05, penalty]],
+        _minimize(2),
+        feasible=[True, False],
+    )
+    assert invented.worst_regret == 0
+    assert invented.change_probability == 0
+
+
+def test_duplicates_share_one_choice() -> None:
+    """A duplicated winner is counted once, under its lowest index."""
+    report = decision_stability(
+        [[0, 1], [1, 0], [1, 0]], [[0, 1], [3, 0], [3, 0]], _minimize(2)
+    )
+    assert [(c.reference, c.other) for c in report.changes] == [(1, 0)]
+    assert report.change_probability == pytest.approx(0.25)
+    twin = decision_stability([[0, 1], [1, 0]], [[1, 1], [1, 1]], _minimize(2))
+    assert {c.other for c in twin.changes} == {0}
+    assert twin.change_probability == pytest.approx(0.5)
+
+
 def test_directions_and_table_order_matter() -> None:
     """Maximized objectives are oriented, and the reference judges regret."""
     observables = [
@@ -312,6 +391,41 @@ def test_incomplete_replicates_are_left_out_and_counted() -> None:
     assert report.design_points == [0, 1, 2]
 
 
+def test_errors_and_design_points_follow_their_definitions() -> None:
+    """Fixed scores follow sorted design points; errors are standard errors."""
+    draws = np.random.default_rng(12).normal(size=(5, 3, 2))
+    table = _table(draws)
+    renamed = ResultsTable(
+        configs=table.configs,
+        scores=table.scores,
+        observable_names=table.observable_names,
+        metadata=[
+            {**meta, "design_point": 30 - 10 * meta["design_point"]}
+            for meta in table.metadata
+        ],
+    )
+    report = replicate_stability(draws[0][::-1], renamed, _minimize(2))
+    assert report.design_points == [10, 20, 30]
+    assert report.comparisons[0].change_probability == 0
+    values = [c.change_probability for c in report.comparisons]
+    assert report.standard_errors["change_probability"] == pytest.approx(
+        np.std(values, ddof=1) / np.sqrt(5)
+    )
+
+
+def test_draws_use_independent_weight_samples() -> None:
+    """Identical replicates still differ through their Monte Carlo weights."""
+    # the choices differ for exactly a quarter of the weights
+    report = replicate_stability(
+        [[0, 1], [1, 0]],
+        _table(np.repeat([[[0.0, 1.0], [3.0, 0.0]]], 6, axis=0)),
+        _minimize(2),
+        measure=[1.0, 1.0],
+        n_samples=200,
+    )
+    assert len({c.change_probability for c in report.comparisons}) > 1
+
+
 def test_infinite_regret_does_not_hide_the_finite_draws() -> None:
     """Draws with infeasible choices are counted, and the rest are averaged."""
     draws = np.array([[[0, 1], [3, 0], [9, 9]], [[0, 1], [1, 0], [-9, -9]]], float)
@@ -362,10 +476,12 @@ def test_invalid_replicated_tables_are_refused() -> None:
     table = _table(draws)
     bare = ResultsTable(table.configs, table.scores, table.observable_names)
     repeated = _table(draws, reps=[0, 0])
+    mixed: Any = [0, "a"]
     unpaired = gaussian_selection(3, 2, seed=0).sample(4, seed=1, paired=False)
     cases: list[tuple[Any, ResultsTable, list[Observable], str]] = [
         (draws[0], bare, _minimize(2), "design_point and rep"),
         (draws[0], repeated, _minimize(2), "repeated"),
+        (draws[0], _table(draws, reps=mixed), _minimize(2), "sortable"),
         (draws[0], table, _minimize(3), "every observable"),
         (_table(np.zeros((2, 3, 2))), table, _minimize(2), "same design points"),
         (

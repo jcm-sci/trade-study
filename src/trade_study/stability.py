@@ -14,9 +14,10 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from .margins import _best, _clip, _roundoff
+from .margins import _best, _clip
 from .protocols import ResultsTable
 from .regions import (
+    _EPS,
     _FEASIBLE,
     WeightDomain,
     _affine_rank,
@@ -122,7 +123,7 @@ class ReplicateStability:
         paired: Whether the reference was replicated and matched by ``rep``.
         n_boot: Bootstrap draws; 0 when each draw is one replicate.
         comparisons: One comparison per draw.
-        n_infeasible: Draws in which some choice had infinite regret.
+        n_infeasible: Draws with a positive ``infeasible_probability``.
         estimates: Means over draws of ``change_probability``,
             ``infeasible_probability``, ``feasible_mean_regret`` and
             ``feasible_worst_regret``. Undefined regrets are left out; the mean
@@ -250,8 +251,9 @@ def _overlaps(
                 points = _clip(points, points @ difference)
                 if not len(points):
                     break
-            if _affine_rank(points) == k - 1:
-                yield i, j, _distinct(points)
+            points = _distinct(points)
+            if len(points) >= k and _affine_rank(points) == k - 1:
+                yield i, j, points
 
 
 def _exact_changes(
@@ -383,6 +385,23 @@ class _Average:
         )
 
 
+def _tie(differences: NDArray[np.float64], w: NDArray[np.float64]) -> NDArray[Any]:
+    """Bound the error of weighted differences at computed corners.
+
+    A corner solves equations scaled by their largest coefficient, so its error is
+    a few units in the last place of the largest score difference, even in an
+    objective that has no weight there.
+
+    Returns:
+        One tolerance per difference and corner.
+    """
+    size = np.abs(differences)
+    return np.asarray(
+        _FEASIBLE * (size @ w.T)
+        + 16 * _EPS * size.max(axis=1, initial=0.0, keepdims=True)
+    )
+
+
 def _worst(
     reference: _Table, other: _Table
 ) -> tuple[float, NDArray[np.float64], float]:
@@ -397,20 +416,25 @@ def _worst(
     worst, finite = -math.inf, math.nan
     where = reference.corners[0]
     for j, cell in other.cells:
+        w = np.where(cell > 4 * _EPS, cell, 0.0)
+        w /= w.sum(axis=1, keepdims=True)
+        # enumeration has a slack relative to the largest score, so very large
+        # scores can admit corners where this alternative does not win
+        rivals = other.rivals(j)
+        w = w[np.all(rivals @ w.T >= -_tie(rivals, w), axis=0)]
+        if not len(w):
+            continue
         if j < 0 or not reference.eligible[j]:
-            regret = np.full(len(cell), np.inf)
+            regret = np.full(len(w), np.inf)
         else:
-            rivals = -reference.rivals(j)
-            # corners are found to this accuracy, so smaller values mean a tie
-            noise = _roundoff(reference.losses[j], rivals)
-            noise += _FEASIBLE * np.abs(rivals).max(axis=1, initial=0, keepdims=True)
-            gaps = rivals @ cell.T
-            gaps[gaps <= noise @ cell.T] = 0.0
-            regret = gaps.max(axis=0, initial=0.0)
+            gaps = -reference.rivals(j)
+            values = gaps @ w.T
+            values[values <= _tie(gaps, w)] = 0.0
+            regret = values.max(axis=0, initial=0.0)
             finite = float(np.fmax(finite, regret.max()))
         top = int(regret.argmax())
         if regret[top] > worst:
-            worst, where = float(regret[top]), cell[top]
+            worst, where = float(regret[top]), w[top]
     return worst, where.copy(), finite
 
 
@@ -453,8 +477,9 @@ def decision_stability(  # ruff: ignore[too-many-arguments] -- keyword-only law 
         regions where the choices differ.
 
     Raises:
-        ValueError: If shapes, the domain or the law are invalid, or the
-            reference table has no eligible alternative.
+        ValueError: If shapes, the domain or the law are invalid, the reference
+            table has no eligible alternative, or there are too many alternatives
+            and objectives to enumerate the corners of the regions.
 
     Notes:
         Probabilities and mean regret come from the geometry for two or three
@@ -464,6 +489,11 @@ def decision_stability(  # ruff: ignore[too-many-arguments] -- keyword-only law 
 
         Alternatives with identical scores in a table share one choice, the
         lowest index.
+
+        Mark failed alternatives as infeasible instead of giving them a penalty
+        score. If one competitive alternative has scores more than about ``1e10``
+        times larger than others, the corners of its region are lost to roundoff
+        and the worst-case regret can be wrong.
 
     Examples:
         >>> from trade_study import Direction, Observable
@@ -527,8 +557,8 @@ def _by_rep(
         Design points in sorted order, and scores keyed by rep then design point.
 
     Raises:
-        ValueError: If identities are missing or repeated, or an observable is
-            absent.
+        ValueError: If identities are missing, repeated or not sortable, or an
+            observable is absent.
     """
     names = [o.name for o in observables]
     if len(table.metadata) != len(table.scores) or not all(
@@ -547,7 +577,13 @@ def _by_rep(
             msg = "A design point is repeated within one replicate"
             raise ValueError(msg)
         held[meta["design_point"]] = np.asarray(scores, dtype=float)[columns]
-    return sorted({p for held in rows.values() for p in held}), rows
+    try:
+        sorted(rows)
+        points = sorted({p for held in rows.values() for p in held})
+    except TypeError as error:
+        msg = "design_point and rep values must each be of one sortable type"
+        raise ValueError(msg) from error
+    return points, rows
 
 
 @dataclass(frozen=True)
@@ -670,6 +706,10 @@ def replicate_stability(  # ruff: ignore[too-many-arguments] -- keyword-only law
         they shrink with ``n_boot`` and are not the uncertainty from the number of
         replicates; the spread of ``comparisons`` shows that.
 
+        A score that is not finite excludes its alternative from every draw that
+        contains that replicate, so with ``n_boot`` one failed replicate can exclude
+        an alternative from most draws.
+
         When a noisy reference replicate judges the choices, its noise enters the
         regret. Pass fixed scores to judge against one table.
     """
@@ -707,7 +747,7 @@ def replicate_stability(  # ruff: ignore[too-many-arguments] -- keyword-only law
         paired=len(tables) > 1,
         n_boot=n_boot,
         comparisons=comparisons,
-        n_infeasible=sum(math.isinf(c.worst_regret) for c in comparisons),
+        n_infeasible=sum(c.infeasible_probability > 0 for c in comparisons),
         estimates=estimates,
         standard_errors=errors,
     )

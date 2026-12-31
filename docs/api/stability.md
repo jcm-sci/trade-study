@@ -43,6 +43,10 @@ the mean regret come from the geometry of the [preference regions](regions.md), 
 are Monte Carlo estimates with standard errors. Worst-case regret is always found
 from the corners. It includes ties at single weights, whichever way they are broken.
 
+Mark failed alternatives as infeasible instead of giving them a penalty score. When
+scores differ by a factor of more than about 1e10, roundoff can make the worst-case
+regret wrong.
+
 ## Replicates and bootstrap draws
 
 `replicate_stability` repeats the comparison for replicated tables with
