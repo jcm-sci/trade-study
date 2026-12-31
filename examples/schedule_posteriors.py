@@ -37,6 +37,7 @@ from op_infer.posterior import (
 from trade_study import (
     Direction,
     Observable,
+    __version__,
     decision_margins,
     decision_stability,
     load_posterior_draws,
@@ -88,8 +89,8 @@ def expected_provenance(
     prior = {"medians": fixture.medians, "log_sds": fixture.log_sds}
     data = {
         "times": fixture.schedules[schedule].tolist(),
-        "seed": fixture.seed,
-        "rep": rep,
+        # the values themselves, because a seed does not identify them alone
+        "levels": fixture.observations[schedule][rep].tolist(),
     }
     model = {"decay_rate": fixture.decay_rate, "noise_sd": fixture.noise_sd}
     target = reference({"prior": prior, "data": data, "model": model}, "target-v1")
@@ -98,7 +99,7 @@ def expected_provenance(
         schema_version=1,
         prior=reference(prior, "lognormal-prior-v1"),
         design=reference(data, "schedule-data-v1"),
-        simulator=reference(model, "logistic-trajectory-v1"),
+        simulator=reference(model, "piecewise-trajectory-v1"),
         target=LikelihoodTargetReference(
             kind="analytic",
             intended=target,
@@ -114,8 +115,12 @@ def expected_provenance(
         estimator_stage="importance_sampling",
         estimator_settings=reference({"n_draws": n_draws}, "prior-proposal-v1"),
         backend_versions=tuple(
-            BackendVersion(name=name, version=version(name))
-            for name in ("numpy", "op_infer")
+            BackendVersion(name=name, version=number)
+            for name, number in (
+                ("numpy", version("numpy")),
+                ("op_infer", version("op_infer")),
+                ("trade_study", __version__),
+            )
         ),
         commit=source,
     )
@@ -170,7 +175,11 @@ class ScheduleWorld:
 
 
 class SnapshotScorer:
-    """Score snapshots for recovery and coverage, and keep their identities."""
+    """Score snapshots for recovery and coverage, and keep their identities.
+
+    The records live in this object, so run the grid in one process. With
+    ``n_jobs > 1`` the workers' records would be lost.
+    """
 
     def __init__(self, fixture: ScheduleFixture) -> None:
         """Start without records."""

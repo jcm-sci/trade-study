@@ -65,7 +65,12 @@ save_result_bundle(
 ```
 
 The checksum identifies the file; it does not show that the posterior is right or
-adequately sampled.
+adequately sampled. A posterior adapted from memory has no checksum, and its
+provenance identity does not cover the draws. Write a snapshot when the record must
+identify them.
+
+The expected provenance only protects you if it identifies the data. Include the
+observations or their checksum, not just a seed.
 
 ::: trade_study.load_posterior_draws
 

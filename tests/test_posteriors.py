@@ -112,6 +112,17 @@ def test_nan_draws_are_not_hidden() -> None:
         assert adapted.score("coverage", "theta", 2.0) == 0
 
 
+def test_draws_and_weights_are_copied() -> None:
+    """Later changes to the caller's arrays do not change the scores or record."""
+    values, log_weights = np.arange(6.0).reshape(2, 3), np.zeros((2, 3))
+    adapted = posterior_draws(_posterior(theta=values), log_weights=log_weights)
+    record = adapted.provenance
+    values[:] = 99
+    log_weights[0] = 5
+    assert adapted.mean("theta") == pytest.approx(2.5)
+    assert adapted.provenance == record
+
+
 def test_unread_weights_are_refused() -> None:
     """A partial load cannot turn weighted draws into equally weighted ones."""
     unread = (("sample_stats", ("diverging", "log_weight")),)
@@ -185,6 +196,8 @@ def test_invalid_scores_are_refused() -> None:
         adapted.score("rmse", "theta", [0.0, 1.0])
     with pytest.raises(ValueError, match="Unknown posterior metric"):
         adapted.score("wis", "theta", 0.0)
+    with pytest.raises(ValueError, match="level"):
+        adapted.score("coverage", "theta", 0.0, level=-1)
 
 
 def test_core_import_does_not_load_op_infer(monkeypatch: pytest.MonkeyPatch) -> None:

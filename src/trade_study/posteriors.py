@@ -103,7 +103,7 @@ class PosteriorDraws:
         weight_source: ``none``, ``recorded`` in the posterior or ``supplied``.
         identity: Identity of the posterior's provenance.
         snapshot_sha256: Checksum of the snapshot file; None for a posterior
-            adapted from memory.
+            adapted from memory, whose draws are then not identified.
         unread: Recorded variables that a partial load did not read or verify, by
             group; empty for a complete posterior.
     """
@@ -197,9 +197,12 @@ class PosteriorDraws:
             not covered.
 
         Raises:
-            ValueError: If the metric or name is unknown or the truth has another
-                shape.
+            ValueError: If the metric or name is unknown, the truth has another
+                shape or the level is outside ``[0, 1]``.
         """
+        if not 0 <= level <= 1:
+            msg = "level must lie in [0, 1]"
+            raise ValueError(msg)
         values = np.asarray(self._values(name), dtype=np.float64)
         target = np.asarray(truth, dtype=np.float64)
         if target.shape != values.shape[1:]:
@@ -226,7 +229,7 @@ def _host(variable: PosteriorVariable, samples: tuple[int, int]) -> NDArray[Any]
     """Pool the sample axes of a host array.
 
     Returns:
-        Values of shape ``(members * draws, *event)``.
+        Copied values of shape ``(members * draws, *event)``.
 
     Raises:
         TypeError: If the values are not an unmasked NumPy array.
@@ -239,7 +242,7 @@ def _host(variable: PosteriorVariable, samples: tuple[int, int]) -> NDArray[Any]
     if values.shape[:2] != samples:
         msg = f"{variable.name!r} needs member and draw axes of shape {samples}"
         raise ValueError(msg)
-    return values.reshape(-1, *values.shape[2:])
+    return np.array(values.reshape(-1, *values.shape[2:]))
 
 
 def _recorded_weights(

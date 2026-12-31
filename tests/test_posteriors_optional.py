@@ -81,6 +81,25 @@ def test_partial_and_mismatched_snapshots(
         load_posterior_draws(path, expected=other)
 
 
+def test_expected_provenance_identifies_the_data(
+    example: ModuleType, tmp_path: Path
+) -> None:
+    """The same seed with other trajectories or schedules is another data set."""
+    base = paired_schedules(example.SCHEDULES, n_trajectories=4, seed=1)
+    more = paired_schedules(example.SCHEDULES, n_trajectories=5, seed=1)
+    wider = paired_schedules(
+        {**example.SCHEDULES, "late": [13, 14]}, n_trajectories=4, seed=1
+    )
+    expected = example.expected_provenance(base, "sparse", 1, 50)
+    for other in (more, wider):
+        world = example.ScheduleWorld(other, tmp_path, 50)
+        _, (path, actual) = world.generate({"schedule": "sparse"}, rep=1)
+        assert actual != expected
+        with pytest.raises(ValueError, match="Provenance mismatch"):
+            load_posterior_draws(path, expected=expected)
+        path.unlink()
+
+
 def test_a_file_changed_while_reading_is_refused(
     snapshot: tuple[Path, Any, np.ndarray], monkeypatch: pytest.MonkeyPatch
 ) -> None:
