@@ -1,0 +1,1210 @@
+[
+  {
+    "policy": "fixed",
+    "outer": 0,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.0167554530359983,
+      1.0064182409418694,
+      1.0223122081035758,
+      0.9385443822356823
+    ],
+    "construction_seconds": 0.003569571999832988,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.08882724400609732,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 1,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.051155242369545,
+      0.9878443205229961,
+      1.0171127674045823,
+      0.9941499872894509
+    ],
+    "construction_seconds": 0.002714116999413818,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.12826247001066804,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 2,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9798431669531293,
+      0.9918968134665899,
+      1.0287183617046816,
+      0.9984775890460603
+    ],
+    "construction_seconds": 0.0027134020056109875,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.07350969998515211,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 3,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.0577862827487552,
+      1.0062565951678648,
+      0.997665754206861,
+      0.9624749945086915
+    ],
+    "construction_seconds": 0.0030434140062425286,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.12105849999352358,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 4,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.04467168643743,
+      1.0145471811270759,
+      1.0198592347558773,
+      1.0840932543832458
+    ],
+    "construction_seconds": 0.0018695640028454363,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.10931572501431219,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 5,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9795282683289469,
+      0.9461998720383971,
+      1.0398568785517361,
+      1.0023555676775804
+    ],
+    "construction_seconds": 0.0022640989918727428,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.11079542699735612,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 6,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9425792734576057,
+      0.9760966579171024,
+      1.0044745770882868,
+      1.043280299757722
+    ],
+    "construction_seconds": 0.0019266159797552973,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.10822892197757028,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fixed",
+    "outer": 7,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9838584598075568,
+      1.014118241715736,
+      0.999892863018055,
+      0.9216630759024662
+    ],
+    "construction_seconds": 0.002348498994251713,
+    "construction_target_units": 0,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1024,
+    "total_seconds": 0.12032437199377455,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16384,
+      "component_observed_callbacks": 16384,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 0,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.009649335312931,
+      1.0304628713537707,
+      1.0015531311539358,
+      0.9843258488336171
+    ],
+    "construction_seconds": 0.05041433998849243,
+    "construction_target_units": 30,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1016,
+    "total_seconds": 0.304170103976503,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4094,
+      "component": 16256,
+      "component_observed_callbacks": 16256,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 1,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.0020668150991314,
+      1.0335511954296772,
+      0.9742223132905716,
+      0.9947063585805433
+    ],
+    "construction_seconds": 0.038369596004486084,
+    "construction_target_units": 30,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1016,
+    "total_seconds": 0.2412569840089418,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4094,
+      "component": 16256,
+      "component_observed_callbacks": 16256,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 2,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.985099777445827,
+      0.9861209892482387,
+      1.0056361906255578,
+      0.9900304862941429
+    ],
+    "construction_seconds": 0.03947335301199928,
+    "construction_target_units": 28,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.2197970660054125,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 3,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      1.0012245165344689,
+      0.9877310195712078,
+      0.9885027222935739,
+      0.9879282025737322
+    ],
+    "construction_seconds": 0.05065457601449452,
+    "construction_target_units": 28,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.3173141050210688,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 4,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9843294174870194,
+      0.9925828448650573,
+      0.9731696183595043,
+      0.9919908964756099
+    ],
+    "construction_seconds": 0.038962190999882296,
+    "construction_target_units": 26,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.21141324698692188,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4094,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 5,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9853039583740949,
+      1.0296497034688685,
+      0.9980583949436048,
+      1.0164546223660482
+    ],
+    "construction_seconds": 0.04468875299789943,
+    "construction_target_units": 28,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.3041307939856779,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 6,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9864392186629752,
+      0.9914605151325524,
+      1.0077041820356436,
+      0.9780090750641417
+    ],
+    "construction_seconds": 0.04163235999294557,
+    "construction_target_units": 28,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.2665025739988778,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "multistart",
+    "outer": 7,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9938025716213088,
+      1.0089098147784354,
+      0.9939871196093304,
+      1.035442601218114
+    ],
+    "construction_seconds": 0.03822692600078881,
+    "construction_target_units": 26,
+    "construction_component_units": 0,
+    "final_draws_per_bank": 1017,
+    "total_seconds": 0.27128114900551736,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4094,
+      "component": 16272,
+      "component_observed_callbacks": 16272,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 0,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9928893271086038,
+      1.0149600148917548,
+      0.9920983221051171,
+      1.0007884300911218
+    ],
+    "construction_seconds": 0.613183134002611,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.7428097389929462,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 1,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9964747322778429,
+      0.99389186206476,
+      1.0076653579132824,
+      1.000780648873351
+    ],
+    "construction_seconds": 0.4820867569942493,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.6046843829972204,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 2,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9994436653537684,
+      0.993125758708056,
+      0.9950730925660229,
+      0.9949227773611667
+    ],
+    "construction_seconds": 0.5180604739871342,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.6277221579803154,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 3,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9959148350494417,
+      0.9982688055755347,
+      0.9971138274681289,
+      1.0051458572656293
+    ],
+    "construction_seconds": 0.5164138649997767,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.626258592994418,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 4,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9972141761974417,
+      1.0059396569375492,
+      0.986221221314301,
+      0.9942993186061199
+    ],
+    "construction_seconds": 0.5290329170238692,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.6390260190237314,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 5,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9979349960039027,
+      1.0008915007566332,
+      1.0026712826395803,
+      0.9945577100272167
+    ],
+    "construction_seconds": 0.6783083780028392,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.7531857050198596,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 6,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9920047020234473,
+      0.9970592879617654,
+      1.0078510106265357,
+      0.996651101225095
+    ],
+    "construction_seconds": 0.30200750700896606,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.3990024770027958,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "fitted",
+    "outer": 7,
+    "status": "estimated",
+    "banks": [
+      "estimated",
+      "estimated",
+      "estimated",
+      "estimated"
+    ],
+    "estimates": [
+      0.9958712525100449,
+      1.005633045810174,
+      1.0033669326991517,
+      1.0066701867641383
+    ],
+    "construction_seconds": 0.34458084098878317,
+    "construction_target_units": 256,
+    "construction_component_units": 263936,
+    "final_draws_per_bank": 960,
+    "total_seconds": 0.4093831380014308,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 4096,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 4096,
+      "component": 279296,
+      "component_observed_callbacks": 16640,
+      "component_reserved_upper_bound": 262656,
+      "started": "monotonic process clock",
+      "refused_charges": []
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 0,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.005765057983808219,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.005771069001639262,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.003447246999712661
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.00451040398911573
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.005333404988050461
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 1,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.005633050022879615,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.005638307018671185,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.003119386004982516
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.004339826002251357
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.005213803000515327
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 2,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.01331417600158602,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.013323663006303832,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.00752767498488538
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.009953085012966767
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.012163259001681581
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 3,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.015100529009941965,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.015110254025785252,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.009032828005729243
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.01154766502440907
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.013813026016578078
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 4,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.013491164980223402,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.01350058100069873,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.006955769000342116
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.009491841978160664
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.012311914993915707
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 5,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.012855425011366606,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.012864169984823093,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.007238999009132385
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.009572025010129437
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.011729146994184703
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 6,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.007864021987188607,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.00786892298492603,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.005206286994507536
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.006553412997163832
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.007421037007588893
+        }
+      ]
+    }
+  },
+  {
+    "policy": "refusal_control",
+    "outer": 7,
+    "status": "construction_refused",
+    "banks": [
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction",
+      "blocked_by_construction"
+    ],
+    "estimates": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "construction_seconds": 0.014265401987358928,
+    "construction_target_units": 1,
+    "construction_component_units": 0,
+    "total_seconds": 0.01427620300091803,
+    "cost_scope": "policy setup through work/history persistence; final ledger/receipt writes and imports excluded",
+    "resources": {
+      "target_cap": 1,
+      "component_cap": 1000000,
+      "seconds_cap": 60.0,
+      "target": 1,
+      "component": 0,
+      "component_observed_callbacks": 0,
+      "component_reserved_upper_bound": 0,
+      "started": "monotonic process clock",
+      "refused_charges": [
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.00762864199350588
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.010030397010268643
+        },
+        {
+          "kind": "target",
+          "requested": 1,
+          "elapsed_seconds": 0.012468469009036198
+        }
+      ]
+    }
+  }
+]

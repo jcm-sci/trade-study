@@ -1,0 +1,50 @@
+{
+  "execution_status": "complete",
+  "campaign_seconds": 8.324972517992137,
+  "campaign_scope": "all setup, runner, policies and persistence before this receipt; imports excluded",
+  "software_control_gate": "passed",
+  "ordinary_outer_planned": 24,
+  "ordinary_outer_estimated": 24,
+  "ordinary_banks_planned": 96,
+  "ordinary_banks_estimated": 96,
+  "adverse_outer_planned": 8,
+  "adverse_construction_refused": 8,
+  "adverse_banks_planned": 32,
+  "adverse_banks_blocked": 32,
+  "outer_status_counts": {
+    "fixed": {
+      "construction_refused": 0,
+      "estimated": 8
+    },
+    "multistart": {
+      "construction_refused": 0,
+      "estimated": 8
+    },
+    "fitted": {
+      "construction_refused": 0,
+      "estimated": 8
+    },
+    "refusal_control": {
+      "construction_refused": 8,
+      "estimated": 0
+    }
+  },
+  "bank_status_counts": {
+    "fixed": {
+      "blocked_by_construction": 0,
+      "estimated": 32
+    },
+    "multistart": {
+      "blocked_by_construction": 0,
+      "estimated": 32
+    },
+    "fitted": {
+      "blocked_by_construction": 0,
+      "estimated": 32
+    },
+    "refusal_control": {
+      "blocked_by_construction": 32,
+      "estimated": 0
+    }
+  }
+}
