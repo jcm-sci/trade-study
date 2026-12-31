@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Accept member `weights` in `score` (CRPS, energy and coverage) and in
+  `coverage_curve`, so weighted posteriors such as importance samples are scored
+  against their target. Weights are validated and normalized per case; metrics
+  without ensemble members refuse them. Calls without weights are unchanged.
+
 - Add `preference_regions`, which decomposes the weight simplex, or a weight
   polytope such as ordinal restrictions (`WeightDomain`), into the regions where
   each alternative is optimal. It reports cell vertices and inequalities, cell

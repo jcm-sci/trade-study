@@ -95,6 +95,15 @@
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     },
     {
+      "path": "docs/api/scoring.md",
+      "block": 0,
+      "sha256": "c02c42ca62c0d7eaf80624ded8e60170e8740afa15810abc6ee5c1452270e04f",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_scoring_weights.py"
+      ]
+    },
+    {
       "path": "docs/api/session.md",
       "block": 0,
       "sha256": "1dd48f3a1701c5a49376aff33fcc7a25b7cfd51799c31c2bfbb5027879eefba3",
