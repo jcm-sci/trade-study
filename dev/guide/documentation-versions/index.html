@@ -2454,8 +2454,8 @@ the source commit, Python and dependency versions, command, precision/backend,
 inputs and raw outputs when reproducing an example. Development commits can share
 the same package version, so a version string alone is insufficient.</p>
 <h2 id="publishing-and-backfilling">Publishing and backfilling<a class="headerlink" href="#publishing-and-backfilling" title="Permanent link">&para;</a></h2>
-<p>The release workflow calls documentation deployment only after PyPI publication
-succeeds. Manual backfills use the Docs workflow on the default branch with an
+<p>The release workflow starts the Docs workflow on the default branch only after PyPI
+publication succeeds. Manual backfills use the Docs workflow on the default branch with an
 exact <code>v</code>-prefixed published tag. Deployment checks the release metadata, tag,
 published GitHub release and PyPI distribution before creating the numeric tree.
 An existing version is refused; development deployment cannot move <code>latest</code>.
