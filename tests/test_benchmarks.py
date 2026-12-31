@@ -142,7 +142,7 @@ def test_no_seed_pair_replays_the_means_as_noise() -> None:
     means = np.array([f.means[0] for f in fixtures])
     # full alternative correlation leaves only the shared draw
     noise = np.array([
-        fixtures[0].sample(1, seed=s).scores[0, 0] - fixtures[0].means[0]
+        fixtures[0].sample(1, seed=s).scores[0] - fixtures[0].means[0]
         for s in range(40)
     ])
     assert np.abs(means[:, None] - noise[None]).max(axis=-1).min() > 1e-6
