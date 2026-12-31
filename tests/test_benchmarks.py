@@ -134,6 +134,30 @@ def test_equal_seeds_do_not_tie_the_noise_to_the_means(*, paired: bool) -> None:
     assert np.all(np.abs(cross) < 4.5 / np.sqrt(3000))
 
 
+def test_no_seed_pair_replays_the_means_as_noise() -> None:
+    """The first noise draws never repeat the draws behind the means."""
+    fixtures = [
+        gaussian_selection(4, 2, seed=s, alternative_correlation=1.0) for s in range(40)
+    ]
+    means = np.array([f.means[0] for f in fixtures])
+    # full alternative correlation leaves only the shared draw
+    noise = np.array([
+        fixtures[0].sample(1, seed=s).scores[0, 0] - fixtures[0].means[0]
+        for s in range(40)
+    ])
+    assert np.abs(means[:, None] - noise[None]).max(axis=-1).min() > 1e-6
+
+
+def test_schedule_noise_does_not_replay_the_features() -> None:
+    """With as many times as features, noise and features stay uncorrelated."""
+    fixture = paired_schedules({"a": [6, 8, 10]}, n_trajectories=5000, seed=3)
+    noise = fixture.observations["a"] - trajectory_level(
+        fixture.schedules["a"], fixture.features, decay_rate=fixture.decay_rate
+    )
+    cross = np.corrcoef(np.log(fixture.features).T, noise.T)[:3, 3:]
+    assert np.all(np.abs(cross) < 4.5 / np.sqrt(5000))
+
+
 def test_records_are_read_only_and_seeds_are_integers() -> None:
     """A fixture cannot drift from the settings that describe it."""
     fixture = gaussian_selection(3, 2, seed=0)

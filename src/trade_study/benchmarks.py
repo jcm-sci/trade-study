@@ -27,8 +27,9 @@ if TYPE_CHECKING:
     from .regions import PreferenceRegions, WeightDomain
 
 _FEATURE_NAMES = ("onset", "growth_rate", "peak_level")
-# separates sampling noise from the generator's draws when both use one seed
-_SAMPLING_STREAM = 1
+# Separates sampling noise from the generator's draws. A spawn key is needed: NumPy
+# zero-pads seed lists, so default_rng([1, 0]) equals default_rng(1).
+_SAMPLING_STREAM = (1,)
 
 
 @dataclass(frozen=True)
@@ -100,7 +101,9 @@ class SelectionFixture:
             msg = "n_reps must be positive"
             raise ValueError(msg)
         n, k = self.means.shape
-        rng = np.random.default_rng([_SAMPLING_STREAM, operator.index(seed)])
+        rng = np.random.default_rng(
+            np.random.SeedSequence(operator.index(seed), spawn_key=_SAMPLING_STREAM)
+        )
         shared = rng.standard_normal((n_reps, 1, k))
         own = rng.standard_normal((n_reps, n, k))
         rho = self.alternative_correlation if paired else 0.0
