@@ -113,7 +113,9 @@ def expected_provenance(
         ),
         numerical=None,
         estimator_stage="importance_sampling",
-        estimator_settings=reference({"n_draws": n_draws}, "prior-proposal-v1"),
+        estimator_settings=reference(
+            {"n_draws": n_draws, "seed": [fixture.seed, rep, 1]}, "prior-proposal-v1"
+        ),
         backend_versions=tuple(
             BackendVersion(name=name, version=number)
             for name, number in (
