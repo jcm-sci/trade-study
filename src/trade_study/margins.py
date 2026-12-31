@@ -109,6 +109,19 @@ def _simplex_weights(weights: ArrayLike, k: int) -> NDArray[np.float64]:
     return np.asarray(scaled / scaled.sum(axis=1, keepdims=True), dtype=float)
 
 
+def _best(losses: NDArray[np.float64], w: NDArray[np.float64]) -> NDArray[np.int_]:
+    """Choose the row with the smallest weighted loss, lowest index on ties.
+
+    Returns:
+        One row index per weight vector.
+    """
+    choice = np.zeros(len(w), dtype=int)
+    for j in range(1, len(losses)):
+        better = np.einsum("ij,ij->i", w, losses[j] - losses[choice]) < 0
+        choice[better] = j
+    return choice
+
+
 def _top_two(
     losses: NDArray[np.float64], w: NDArray[np.float64]
 ) -> tuple[NDArray[np.int_], NDArray[np.int_], NDArray[np.float64]]:
@@ -117,10 +130,7 @@ def _top_two(
     Returns:
         Choice, runner-up (-1 if none) and margin (infinite if none).
     """
-    choice = np.zeros(len(w), dtype=int)
-    for j in range(1, len(losses)):
-        better = np.einsum("ij,ij->i", w, losses[j] - losses[choice]) < 0
-        choice[better] = j
+    choice = _best(losses, w)
     runner_up = np.full(len(w), -1)
     margin = np.full(len(w), np.inf)
     for j in range(len(losses)):

@@ -207,6 +207,27 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.DecisionChange",
+      "definition": "trade_study.stability.DecisionChange",
+      "fields": [
+        "other",
+        "probability",
+        "reference",
+        "regret",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.DecisionChange",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.DecisionMargins",
       "definition": "trade_study.margins.DecisionMargins",
       "fields": [
@@ -225,6 +246,35 @@
       ],
       "executed_by": [
         "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.DecisionStability",
+      "definition": "trade_study.stability.DecisionStability",
+      "fields": [
+        "change_probability",
+        "changes",
+        "exact",
+        "feasible_mean_regret",
+        "feasible_worst_regret",
+        "infeasible_probability",
+        "mean_regret",
+        "measure",
+        "n_samples",
+        "observable_names",
+        "standard_errors",
+        "worst_regret",
+        "worst_weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.DecisionStability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
       ],
       "scope": "core",
       "kind": "record/class"
@@ -1124,6 +1174,31 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.ReplicateStability",
+      "definition": "trade_study.stability.ReplicateStability",
+      "fields": [
+        "comparisons",
+        "design_points",
+        "estimates",
+        "n_boot",
+        "n_incomplete",
+        "n_infeasible",
+        "paired",
+        "reps",
+        "standard_errors"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.ReplicateStability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.ReplicationPolicy",
       "definition": "trade_study.sequential.ReplicationPolicy",
       "fields": [
@@ -1816,6 +1891,21 @@
       ],
       "executed_by": [
         "tests/test_margins.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.decision_stability",
+      "definition": "trade_study.stability.decision_stability",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.decision_stability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
       ],
       "scope": "core",
       "kind": "function or declaration"
@@ -2580,6 +2670,21 @@
         "tests/test_misclassification.py"
       ],
       "scope": "core; stats for uncertainty propagation operations",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.replicate_stability",
+      "definition": "trade_study.stability.replicate_stability",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.replicate_stability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -5379,6 +5484,111 @@
         "tests/test_slurm.py"
       ],
       "scope": "core;POSIX and controlled scheduler fixtures",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stability.DecisionChange",
+      "definition": "trade_study.stability.DecisionChange",
+      "fields": [
+        "other",
+        "probability",
+        "reference",
+        "regret",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.DecisionChange",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.stability.DecisionStability",
+      "definition": "trade_study.stability.DecisionStability",
+      "fields": [
+        "change_probability",
+        "changes",
+        "exact",
+        "feasible_mean_regret",
+        "feasible_worst_regret",
+        "infeasible_probability",
+        "mean_regret",
+        "measure",
+        "n_samples",
+        "observable_names",
+        "standard_errors",
+        "worst_regret",
+        "worst_weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.DecisionStability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.stability.ReplicateStability",
+      "definition": "trade_study.stability.ReplicateStability",
+      "fields": [
+        "comparisons",
+        "design_points",
+        "estimates",
+        "n_boot",
+        "n_incomplete",
+        "n_infeasible",
+        "paired",
+        "reps",
+        "standard_errors"
+      ],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.ReplicateStability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.stability.decision_stability",
+      "definition": "trade_study.stability.decision_stability",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.decision_stability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.stability.replicate_stability",
+      "definition": "trade_study.stability.replicate_stability",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/stability/index.html#trade_study.replicate_stability",
+      "workflows": [
+        "docs/api/stability.md"
+      ],
+      "executed_by": [
+        "tests/test_stability.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {

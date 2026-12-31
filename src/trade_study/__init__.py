@@ -134,6 +134,13 @@ from .slurm import (
     freeze_checkout,
     prepare_slurm_plan,
 )
+from .stability import (
+    DecisionChange,
+    DecisionStability,
+    ReplicateStability,
+    decision_stability,
+    replicate_stability,
+)
 from .stacking import ensemble_predict, stack_bayesian, stack_proportional, stack_scores
 from .study import (
     Phase,
@@ -178,7 +185,9 @@ __all__ = [
     "ConfusionTable",
     "Constraint",
     "CorrectedPrevalence",
+    "DecisionChange",
     "DecisionMargins",
+    "DecisionStability",
     "Direction",
     "EfficacyInterval",
     "EvaluationCache",
@@ -215,6 +224,7 @@ __all__ = [
     "ProportionInterval",
     "RateInterval",
     "RegimeSurrogate",
+    "ReplicateStability",
     "ReplicationPolicy",
     "ResultsBundle",
     "ResultsTable",
@@ -247,6 +257,7 @@ __all__ = [
     "coverage_curve",
     "critical_count",
     "decision_margins",
+    "decision_stability",
     "design_group_sequential",
     "efficacy_from_share",
     "efficacy_interval",
@@ -297,6 +308,7 @@ __all__ = [
     "recommend_per_regime",
     "reduce_factors",
     "repeated_test_accuracy",
+    "replicate_stability",
     "replicates_for_half_width",
     "require_compatible_fidelity",
     "run_adaptive",
