@@ -81,6 +81,26 @@
       ]
     },
     {
+      "path": "docs/api/posteriors.md",
+      "block": 0,
+      "sha256": "5eacb57aa2ecc49d8c0154af371b9d7f628cb4bb525ed2e023a5562c01f301a4",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_posteriors_optional.py"
+      ],
+      "scope": "Contextual recipe; the optional snapshot tests and the schedule example execute the same calls. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/posteriors.md",
+      "block": 1,
+      "sha256": "5db9a118d44cc0549354a9bbed45148b1ffd5b35e6cd475c984fdac0ff04da67",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_posteriors_optional.py"
+      ],
+      "scope": "Contextual recipe; the optional snapshot tests and the schedule example execute the same calls. Not a standalone executable block."
+    },
+    {
       "path": "docs/api/power.md",
       "block": 0,
       "sha256": "8835c5db40a518173def1718c49ebed4d90c7b66fcce05cf3a13eb2d7e5ebaba",

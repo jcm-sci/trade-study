@@ -938,6 +938,78 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.PosteriorDraws",
+      "definition": "trade_study.posteriors.PosteriorDraws",
+      "fields": [
+        "coordinates",
+        "dims",
+        "draws",
+        "identity",
+        "log_weights",
+        "sample_axis",
+        "snapshot_sha256",
+        "unread",
+        "weight_source"
+      ],
+      "owned_methods": [
+        "effective_sample_size",
+        "mean",
+        "provenance",
+        "score",
+        "weights"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorDraws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.PosteriorLike",
+      "definition": "trade_study.posteriors.PosteriorLike",
+      "fields": [],
+      "owned_methods": [
+        "coordinates",
+        "draws",
+        "provenance",
+        "sample_axis",
+        "sample_stats",
+        "selection"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorLike",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.PosteriorVariable",
+      "definition": "trade_study.posteriors.PosteriorVariable",
+      "fields": [],
+      "owned_methods": [
+        "dims",
+        "name",
+        "values"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorVariable",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.PowerCurve",
       "definition": "trade_study.power.PowerCurve",
       "fields": [
@@ -2203,6 +2275,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.load_posterior_draws",
+      "definition": "trade_study.posteriors.load_posterior_draws",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/posteriors/index.html#trade_study.load_posterior_draws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.load_result_bundle",
       "definition": "trade_study.artifacts.load_result_bundle",
       "fields": [],
@@ -2503,6 +2590,21 @@
         "tests/test_viz.py"
       ],
       "scope": "viz",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.posterior_draws",
+      "definition": "trade_study.posteriors.posterior_draws",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/posteriors/index.html#trade_study.posterior_draws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
       "kind": "function or declaration"
     },
     {
@@ -4446,6 +4548,108 @@
         "tests/test_paired.py"
       ],
       "scope": "core bootstrap; stats for t intervals",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.posteriors.PosteriorDraws",
+      "definition": "trade_study.posteriors.PosteriorDraws",
+      "fields": [
+        "coordinates",
+        "dims",
+        "draws",
+        "identity",
+        "log_weights",
+        "sample_axis",
+        "snapshot_sha256",
+        "unread",
+        "weight_source"
+      ],
+      "owned_methods": [
+        "effective_sample_size",
+        "mean",
+        "provenance",
+        "score",
+        "weights"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorDraws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.posteriors.PosteriorLike",
+      "definition": "trade_study.posteriors.PosteriorLike",
+      "fields": [],
+      "owned_methods": [
+        "coordinates",
+        "draws",
+        "provenance",
+        "sample_axis",
+        "sample_stats",
+        "selection"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorLike",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.posteriors.PosteriorVariable",
+      "definition": "trade_study.posteriors.PosteriorVariable",
+      "fields": [],
+      "owned_methods": [
+        "dims",
+        "name",
+        "values"
+      ],
+      "reference": "api/posteriors/index.html#trade_study.PosteriorVariable",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.posteriors.load_posterior_draws",
+      "definition": "trade_study.posteriors.load_posterior_draws",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/posteriors/index.html#trade_study.load_posterior_draws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.posteriors.posterior_draws",
+      "definition": "trade_study.posteriors.posterior_draws",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/posteriors/index.html#trade_study.posterior_draws",
+      "workflows": [
+        "docs/api/posteriors.md"
+      ],
+      "executed_by": [
+        "tests/test_posteriors.py"
+      ],
+      "scope": "core; op_infer[arviz] to read snapshots",
       "kind": "function or declaration"
     },
     {

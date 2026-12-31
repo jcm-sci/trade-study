@@ -70,6 +70,7 @@ nav:
   - Worked vignettes: guide/worked-vignettes.md
   - Capabilities and example checks: guide/capabilities.md
   - From Model to Observation Design: guide/model-to-decision.md
+  - From Posteriors to a Sampling Schedule: guide/schedule-posteriors.md
 - Worked studies:
   - Replicated Sample Means: guide/replicated-comparison.md
   - Complete Proposal Policies: guide/proposal-policy.md
@@ -113,6 +114,7 @@ nav:
   - Preference Regions: api/regions.md
   - Decision Margins: api/margins.md
   - Decision Stability: api/stability.md
+  - Posterior Draws: api/posteriors.md
   - Benchmark Fixtures: api/benchmarks.md
   - Post-hoc Sensitivity: api/sensitivity.md
   - Study: api/study.md

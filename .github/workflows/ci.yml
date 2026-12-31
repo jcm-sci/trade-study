@@ -29,7 +29,7 @@ jobs:
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
           examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
-          examples/proposal_policy.py examples/illustrate_proposal_policy.py
+          examples/proposal_policy.py examples/illustrate_proposal_policy.py examples/schedule_posteriors.py
       - name: Lint
         run: >-
           uv run ruff check --preview src tests scripts
@@ -38,7 +38,7 @@ jobs:
           examples/cstr_study.py examples/monitoring_study.py
           examples/replicated_study.py
           examples/illustration_artifacts.py examples/illustrate_replicated_study.py examples/frozen_slurm.py examples/fisher_op_stack.py examples/model_to_decision.py
-          examples/proposal_policy.py examples/illustrate_proposal_policy.py
+          examples/proposal_policy.py examples/illustrate_proposal_policy.py examples/schedule_posteriors.py
       - name: Type check (strict)
         run: uv run mypy --strict src
       - name: Build documentation (strict)
@@ -234,6 +234,28 @@ jobs:
           name: model-to-decision-current
           path: model-to-decision-current/
 
+  posterior-snapshots:
+    name: Posterior snapshots to a schedule (NumPy CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: '3.12'
+      - name: Install reviewed public inference source with snapshot support
+        run: |
+          uv venv
+          uv pip install -e . pytest \
+            'op-infer[arviz] @ git+https://github.com/ACCIDDA/op_infer@3321774914c5faa62d3f60ed573f2501e32bfe8d'  # v0.0.4
+      - name: Read real snapshots and run the documented study
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          uv run --no-sync python -c 'import op_infer.adapters.arviz, arviz_base, netCDF4'
+          uv run --no-sync python -m pytest tests/test_posteriors_optional.py
+
   proposal-policy:
     name: Complete proposal policies (${{ matrix.runtime }}, NumPy CPU)
     runs-on: ubuntu-latest
@@ -274,7 +296,7 @@ jobs:
   ci:
     name: ci
     if: always()
-    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older, model-to-decision-current, proposal-policy]
+    needs: [lint, test, examples, wheel, fisher-numpy-minimum, fisher-op-stack, sensitivity-older, model-to-decision-current, posterior-snapshots, proposal-policy]
     runs-on: ubuntu-latest
     steps:
       - name: Require every validation job to succeed
@@ -286,6 +308,7 @@ jobs:
           FISHER_RESULT: ${{ needs.fisher-op-stack.result }}
           FISHER_MINIMUM_RESULT: ${{ needs.fisher-numpy-minimum.result }}
           MODEL_DECISION_RESULT: ${{ needs.model-to-decision-current.result }}
+          POSTERIOR_RESULT: ${{ needs.posterior-snapshots.result }}
           PROPOSAL_POLICY_RESULT: ${{ needs.proposal-policy.result }}
           SENSITIVITY_OLDER_RESULT: ${{ needs.sensitivity-older.result }}
         run: |
@@ -297,4 +320,5 @@ jobs:
           test "$FISHER_MINIMUM_RESULT" = success
           test "$SENSITIVITY_OLDER_RESULT" = success
           test "$MODEL_DECISION_RESULT" = success
+          test "$POSTERIOR_RESULT" = success
           test "$PROPOSAL_POLICY_RESULT" = success
