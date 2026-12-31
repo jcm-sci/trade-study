@@ -209,7 +209,7 @@ jobs:
           path: model-to-decision/
 
   model-to-decision-current:
-    name: Model to decision (released cores, NumPy CPU)
+    name: Model to decision and Fisher (released stack, NumPy CPU)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -219,13 +219,15 @@ jobs:
       - name: Install released cores and reviewed public inference source
         run: |
           uv venv
-          uv pip install -e . 'op-system==0.12.0' 'op-engine==0.10.1' \
-            'op-infer @ git+https://github.com/ACCIDDA/op_infer@8a6518a5a5be6e7e1616e22fa139924ea7986ae6'
+          uv pip install -e . 'op-system==0.13.0' 'op-engine==0.11.0' \
+            'op-infer @ git+https://github.com/ACCIDDA/op_infer@3321774914c5faa62d3f60ed573f2501e32bfe8d'  # v0.0.4
       - name: Check the fixed independent observation-design bank
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: uv run --no-sync python examples/model_to_decision.py model-to-decision-current
+        run: |
+          uv run --no-sync python examples/fisher_op_stack.py
+          uv run --no-sync python examples/model_to_decision.py model-to-decision-current
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -251,7 +253,7 @@ jobs:
         run: |
           uv venv
           uv pip install -e . pytest \
-            'op-infer[study] @ git+https://github.com/ACCIDDA/op_infer@fa52f8d5eedd43a4f1da21c80afcf6f42f113f03'
+            'op-infer[study] @ git+https://github.com/ACCIDDA/op_infer@3321774914c5faa62d3f60ed573f2501e32bfe8d'  # v0.0.4
           if [ "$POLICY_RUNTIME" = minimum ]; then
             uv pip install 'numpy==2.0.0' 'scipy==1.13.0'
           fi

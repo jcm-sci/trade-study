@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file.
   `coverage_curve`, so weighted posteriors such as importance samples are scored
   against their target. Weights are validated and normalized per case; metrics
   without ensemble members refuse them. Calls without weights are unchanged.
+- Test the model-to-decision and Fisher examples against released op_system
+  0.13.0 and op_engine 0.11.0 with op_infer 0.0.4, and the proposal-policy
+  example against op_infer 0.0.4. The historical Fisher lane keeps its pins.
 
 - Add `preference_regions`, which decomposes the weight simplex, or a weight
   polytope such as ordinal restrictions (`WeightDomain`), into the regions where
