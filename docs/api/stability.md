@@ -45,7 +45,7 @@ from the corners. It includes ties at single weights, whichever way they are bro
 
 Mark failed alternatives as infeasible instead of giving them a penalty score. When
 scores differ by a factor of more than about 1e10, roundoff can make the worst-case
-regret wrong.
+regret wrong, and accuracy falls gradually as that ratio is approached.
 
 ## Replicates and bootstrap draws
 

@@ -78,6 +78,13 @@ from .misclassification import (
     tnd_observed_efficacy,
 )
 from .paired import PairedDifference, paired_difference, paired_rank
+from .posteriors import (
+    PosteriorDraws,
+    PosteriorLike,
+    PosteriorVariable,
+    load_posterior_draws,
+    posterior_draws,
+)
 from .power import AdequateDesign, PowerCurve, minimum_adequate, power_curve
 from .proportions import (
     ProportionInterval,
@@ -215,6 +222,9 @@ __all__ = [
     "PairedDifference",
     "PartialEvaluator",
     "Phase",
+    "PosteriorDraws",
+    "PosteriorLike",
+    "PosteriorVariable",
     "PowerCurve",
     "PredictionSupport",
     "PreferenceFacet",
@@ -277,6 +287,7 @@ __all__ = [
     "hypervolume",
     "igd_plus",
     "information_curve",
+    "load_posterior_draws",
     "load_result_bundle",
     "load_results",
     "margin_profile",
@@ -297,6 +308,7 @@ __all__ = [
     "plot_front",
     "plot_parallel",
     "plot_scores",
+    "posterior_draws",
     "power_curve",
     "preference_regions",
     "preference_sweep",

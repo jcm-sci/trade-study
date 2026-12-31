@@ -24,6 +24,11 @@ All notable changes to this project will be documented in this file.
   replicates by `rep`.
 - Keep every corner of a preference region when scores of very different size meet
   among four or more objectives; some were dropped, which could shrink `cells`.
+- Add `load_posterior_draws` and `posterior_draws`, which score op_infer posteriors
+  with their importance weights and give a record, including the snapshot checksum,
+  for result bundles. op_infer is imported only when a snapshot is loaded. A new
+  example goes from weighted posterior snapshots to a choice of sampling schedule and
+  its stability.
 - Add seeded problems whose answers are known: `gaussian_selection`,
   `tied_selection` (exact ties and duplicates), both with paired or independent
   sampling, and `paired_schedules`, one set of trajectories observed under
