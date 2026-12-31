@@ -252,15 +252,14 @@ def _clear_share(
     """
     total = _exact_measure(regions.domain_vertices, law)
     share = np.zeros(len(thresholds))
-    slack = _roundoff(regions)
-    for _, cell, differences in _full_cells(regions):
+    for i, cell, exact in _full_cells(regions):
+        # the slack excludes a margin that equals t throughout the cell
+        differences = exact - _roundoff(regions.losses[i], exact)
+        lowest = (differences @ cell.T).min(axis=1, initial=np.inf)
         for row, t in enumerate(thresholds):
             points = cell
-            # the slack excludes a margin that equals t throughout the cell
-            limit = float(t) + slack
-            lowest = (differences @ cell.T).min(axis=1)
-            for difference in differences[lowest < limit]:
-                points = _clip(points, points @ difference - limit)
+            for difference in differences[lowest < t]:
+                points = _clip(points, points @ difference - t)
                 if not len(points):
                     break
             if len(points):
@@ -268,14 +267,19 @@ def _clear_share(
     return share
 
 
-def _roundoff(regions: PreferenceRegions) -> float:
-    """Bound the roundoff in weighted loss differences.
+def _roundoff(
+    losses: NDArray[np.float64], differences: NDArray[np.float64]
+) -> NDArray[np.float64]:
+    """Bound the roundoff in the loss differences of one comparison.
+
+    Only the two alternatives compared matter, so an irrelevant alternative with
+    very large scores does not blur the others.
 
     Returns:
-        A few units in the last place of the largest eligible loss.
+        A few units in the last place per objective, to be weighted like the
+        differences.
     """
-    size = float(np.abs(regions.losses[regions.eligible]).max())
-    return 8 * float(np.finfo(float).eps) * size
+    return 8 * float(np.finfo(float).eps) * (np.abs(losses) + np.abs(differences))
 
 
 def _edge_density(
@@ -310,8 +314,8 @@ def _small_margin_slope(regions: PreferenceRegions, law: str) -> float:
     slope = 0.0
     for _, cell, differences in _full_cells(regions):
         in_plane = differences - differences.mean(axis=1, keepdims=True)
-        rate = np.linalg.norm(in_plane, axis=1)
         size = np.abs(differences).max(axis=1, initial=0.0)
+        rate = np.linalg.norm(in_plane, axis=1)
         varies = rate > 1e-12 * size
         scaled = np.abs(differences[varies] @ cell.T) / rate[varies, None]
         tied = scaled <= _ON_FACET
@@ -336,9 +340,18 @@ def _sampled_margins(
     n_samples: int,
     seed: int,
 ) -> Iterator[NDArray[np.float64]]:
+    """Sample margins, less the roundoff of each choice and runner-up.
+
+    Yields:
+        One reduced margin per accepted weight, infinite without a runner-up.
+    """
     losses = regions.losses[regions.eligible]
-    for w in _domain_weights(regions.domain, sampler, n_samples, seed):
-        yield _top_two(losses, w / w.sum(axis=1, keepdims=True))[2]
+    for sample in _domain_weights(regions.domain, sampler, n_samples, seed):
+        w = sample / sample.sum(axis=1, keepdims=True)
+        choice, runner_up, margin = _top_two(losses, w)
+        best = losses[choice]
+        slack = _roundoff(best, losses[runner_up] - best)
+        yield margin - np.einsum("ij,ij->i", w, slack)
 
 
 def margin_profile(
@@ -367,6 +380,10 @@ def margin_profile(
 
     Raises:
         ValueError: If no alternative is eligible or an argument is invalid.
+
+    Notes:
+        A margin within roundoff of a threshold counts as reaching it. A large
+        offset shared by all scores makes that roundoff larger; subtract it first.
 
     Examples:
         >>> from trade_study import Direction, Observable, preference_regions
@@ -399,11 +416,10 @@ def margin_profile(
         accepted = 0
     else:
         counts = np.zeros(len(at))
-        slack = _roundoff(regions)
         accepted = 0
         for margin in _sampled_margins(regions, sampler, n_samples, seed):
             accepted += len(margin)
-            counts += (margin[:, None] <= at + slack).sum(axis=0)
+            counts += (margin[:, None] <= at).sum(axis=0)
         share = counts / accepted
         errors = np.sqrt(share[1:] * (1 - share[1:]) / accepted)
     return MarginProfile(

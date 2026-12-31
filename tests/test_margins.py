@@ -173,6 +173,22 @@ def test_constant_margin_counts_at_its_own_threshold() -> None:
         assert profile.probability.tolist() == [0.0, 1.0]
 
 
+@pytest.mark.parametrize("penalty", [1e12, 1e16, 1e30])
+def test_an_irrelevant_huge_score_does_not_blur_the_profile(penalty: float) -> None:
+    """Roundoff is judged from the two alternatives compared, on both paths."""
+    regions = preference_regions(
+        [[0, 1], [1, 0], [penalty, penalty]], _minimize(2), n_samples=10
+    )
+    thresholds = [0, 0.1, 0.5]
+    exact = margin_profile(regions, thresholds)
+    np.testing.assert_allclose(exact.probability, thresholds, atol=1e-9)
+    assert exact.slope == pytest.approx(1.0)
+    sampled = margin_profile(
+        regions, thresholds, measure=_law("simplex", 2), n_samples=40_000
+    )
+    np.testing.assert_allclose(sampled.probability, thresholds, atol=0.012)
+
+
 def test_sampler_scale_does_not_scale_margins() -> None:
     """Weights from a custom sampler are used as proportions."""
     regions = preference_regions(np.eye(2), _minimize(2))

@@ -41,10 +41,10 @@ and improve the runner-up at the same time. It assumes the same error bound for
 every score. It says nothing about how likely such an error is: compare it with
 the uncertainty of your scores.
 
-A tie has margin 0, up to roundoff in the score differences. A single eligible alternative has an infinite margin and
-radius. With no eligible alternative the choice is -1 and the margin is NaN.
-Infeasible alternatives and those with non-finite scores are never the choice or
-the runner-up.
+A tie has margin 0, up to roundoff in the score differences. A single eligible
+alternative has an infinite margin and radius. With no eligible alternative the
+choice is -1 and the margin is NaN. Infeasible alternatives and those with
+non-finite scores are never the choice or the runner-up.
 
 `PreferenceSweep.margins` gives the same margin for each preference in a
 [sweep](decision.md), in that sweep's normalized units.
@@ -62,8 +62,12 @@ when duplicate alternatives are optimal.
 `slope` is an asymptotic diagnostic: the rate at which the probability grows from
 `tie_probability` for very small thresholds, computed from the edges of the
 regions where another alternative ties with the choice. This includes ties at the
-edge of the weight domain, where one objective may have no weight. A large slope means that small score errors matter for many
-weights. Use `probability` for thresholds of practical size.
+edge of the weight domain, where one objective may have no weight. A large slope
+means that small score errors matter for many weights. Use `probability` for
+thresholds of practical size.
+
+A margin within roundoff of a threshold counts as reaching it. If all scores share
+a large offset, subtract it first, because it makes that roundoff larger.
 
 ::: trade_study.decision_margins
 
