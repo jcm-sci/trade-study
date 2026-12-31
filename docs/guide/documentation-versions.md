@@ -13,8 +13,8 @@ the same package version, so a version string alone is insufficient.
 
 ## Publishing and backfilling
 
-The release workflow calls documentation deployment only after PyPI publication
-succeeds. Manual backfills use the Docs workflow on the default branch with an
+The release workflow starts the Docs workflow on the default branch only after PyPI
+publication succeeds. Manual backfills use the Docs workflow on the default branch with an
 exact `v`-prefixed published tag. Deployment checks the release metadata, tag,
 published GitHub release and PyPI distribution before creating the numeric tree.
 An existing version is refused; development deployment cannot move `latest`.
