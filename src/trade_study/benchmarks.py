@@ -1,0 +1,444 @@
+"""Seeded test problems with known answers for noisy multi-objective selection.
+
+Each selection fixture carries the true means and noise covariance, draws
+replicated scores as a :class:`~trade_study.ResultsTable`, and reports the true
+Pareto set and preference regions. ``paired_schedules`` instead simulates one set
+of trajectories observed under several sampling schedules, where the truth is a
+vector of trajectory features. The problems are synthetic; results on them do not
+by themselves show how a method behaves on a real simulator.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+
+import numpy as np
+
+from .protocols import Direction, Observable, ResultsTable
+from .regions import preference_regions
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from numpy.typing import ArrayLike, NDArray
+
+    from .regions import PreferenceRegions, WeightDomain
+
+_FEATURE_NAMES = ("onset", "growth_rate", "peak_level")
+
+
+@dataclass(frozen=True)
+class SelectionTruth:
+    """Ground truth of a selection fixture.
+
+    Attributes:
+        pareto: Alternatives not dominated in the true means. Every member of a
+            group of duplicates is kept.
+        regions: Preference regions of the true means over the weight domain:
+            cells, strict and weak probabilities, near-optimal regions, dominance
+            over the domain and duplicates. ``regions.potentially_optimal``
+            marks the alternatives optimal for some weight (the supported set).
+    """
+
+    pareto: NDArray[np.bool_]
+    regions: PreferenceRegions
+
+
+@dataclass(frozen=True)
+class SelectionFixture:
+    """Gaussian selection problem with known means and covariance.
+
+    Replicate ``r`` of alternative ``i`` is ``means[i]`` plus zero-mean Gaussian
+    noise. The noise has covariance ``covariance`` across objectives. In paired
+    sampling, noise in the same replicate has correlation
+    ``alternative_correlation`` between any two alternatives for the same
+    objective, as common random numbers would induce.
+
+    Attributes:
+        name: Identifier of the generator.
+        observables: Objectives, all minimized.
+        means: True means, shape ``(N, K)``.
+        covariance: Noise covariance across objectives, shape ``(K, K)``.
+        alternative_correlation: Correlation between alternatives in paired
+            sampling, in ``[0, 1]``.
+        specification: Generator arguments that reproduce the fixture.
+    """
+
+    name: str
+    observables: tuple[Observable, ...]
+    means: NDArray[np.float64]
+    covariance: NDArray[np.float64]
+    alternative_correlation: float
+    specification: dict[str, object]
+
+    def sample(self, n_reps: int, *, seed: int, paired: bool = True) -> ResultsTable:
+        """Draw replicated scores.
+
+        Args:
+            n_reps: Replicates per alternative.
+            seed: Seed of this draw, independent of the generator's seed.
+            paired: Share random inputs across alternatives within a replicate.
+                Otherwise all rows are independent.
+
+        Returns:
+            One row per alternative and replicate, with ``design_point`` and
+            ``rep`` metadata. Paired rows share ``rep`` across alternatives.
+            Independent rows have distinct ``rep`` values, so
+            :func:`~trade_study.paired_difference` refuses to pair them.
+
+        Raises:
+            ValueError: If ``n_reps`` is not positive.
+        """
+        if n_reps < 1:
+            msg = "n_reps must be positive"
+            raise ValueError(msg)
+        n, k = self.means.shape
+        rng = np.random.default_rng(seed)
+        shared = rng.standard_normal((n_reps, 1, k))
+        own = rng.standard_normal((n_reps, n, k))
+        rho = self.alternative_correlation if paired else 0.0
+        noise = (np.sqrt(rho) * shared + np.sqrt(1 - rho) * own) @ _root(
+            self.covariance
+        )
+        scores = (self.means + noise).transpose(1, 0, 2).reshape(n * n_reps, k)
+        return ResultsTable(
+            configs=[{"alternative": i} for i in range(n) for _ in range(n_reps)],
+            scores=scores,
+            observable_names=[o.name for o in self.observables],
+            metadata=[
+                {"design_point": i, "rep": r if paired else i * n_reps + r}
+                for i in range(n)
+                for r in range(n_reps)
+            ],
+        )
+
+    def truth(
+        self, *, domain: WeightDomain | None = None, epsilon: float = 0.0
+    ) -> SelectionTruth:
+        """Compute the true Pareto set and preference regions.
+
+        Args:
+            domain: Weight polytope; the whole simplex by default.
+            epsilon: Tolerance for near-optimal regions, in score units.
+
+        Returns:
+            Ground truth from the true means. Region geometry is exact;
+            probabilities are exact for two and three objectives and Monte Carlo
+            with standard errors otherwise.
+        """
+        no_worse = np.all(self.means[:, None] <= self.means[None], axis=2)
+        better = np.any(self.means[:, None] < self.means[None], axis=2)
+        return SelectionTruth(
+            pareto=~np.any(no_worse & better, axis=0),
+            regions=preference_regions(
+                self.means, list(self.observables), domain=domain, epsilon=epsilon
+            ),
+        )
+
+
+@dataclass(frozen=True)
+class ScheduleFixture:
+    """The same simulated trajectories observed under several schedules.
+
+    Attributes:
+        feature_names: Names of the true features, in column order.
+        features: True features, shape ``(n_trajectories, 3)``.
+        schedules: Sampling times by schedule name.
+        observations: Noisy levels by schedule name, shape
+            ``(n_trajectories, n_times)``. Row ``i`` is the same trajectory in
+            every schedule, and a time that two schedules share has the same
+            observed value in both.
+        costs: Number of samples per trajectory by schedule name.
+        decay_rate: Rate of decline after the peak.
+        noise_sd: Standard deviation of the observation noise.
+        seed: Seed that reproduces the fixture.
+    """
+
+    feature_names: tuple[str, ...]
+    features: NDArray[np.float64]
+    schedules: dict[str, NDArray[np.float64]]
+    observations: dict[str, NDArray[np.float64]]
+    costs: dict[str, int]
+    decay_rate: float
+    noise_sd: float
+    seed: int
+
+
+def _root(covariance: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Symmetric square root, which also exists for singular covariances.
+
+    Returns:
+        Matrix whose square is the covariance.
+    """
+    values, vectors = np.linalg.eigh(covariance)
+    root = (vectors * np.sqrt(np.clip(values, 0.0, None))) @ vectors.T
+    return np.asarray(root, dtype=np.float64)
+
+
+def _fixture(
+    name: str,
+    means: NDArray[np.float64],
+    *,
+    noise_sd: float,
+    objective_correlation: float,
+    alternative_correlation: float,
+    specification: dict[str, object],
+) -> SelectionFixture:
+    k = means.shape[1]
+    if not (np.isfinite(noise_sd) and noise_sd >= 0):
+        msg = "noise_sd must be finite and nonnegative"
+        raise ValueError(msg)
+    if not -1 / (k - 1) <= objective_correlation <= 1:
+        msg = f"objective_correlation must lie in [{-1 / (k - 1):.3g}, 1]"
+        raise ValueError(msg)
+    if not 0 <= alternative_correlation <= 1:
+        msg = "alternative_correlation must lie in [0, 1]"
+        raise ValueError(msg)
+    correlation = np.full((k, k), float(objective_correlation))
+    np.fill_diagonal(correlation, 1.0)
+    return SelectionFixture(
+        name=name,
+        observables=tuple(
+            Observable(f"objective_{j}", Direction.MINIMIZE) for j in range(k)
+        ),
+        means=means,
+        covariance=noise_sd**2 * correlation,
+        alternative_correlation=float(alternative_correlation),
+        specification={
+            **specification,
+            "noise_sd": noise_sd,
+            "objective_correlation": objective_correlation,
+            "alternative_correlation": alternative_correlation,
+        },
+    )
+
+
+def gaussian_selection(
+    n_alternatives: int,
+    n_objectives: int,
+    *,
+    seed: int,
+    noise_sd: float = 1.0,
+    objective_correlation: float = 0.0,
+    alternative_correlation: float = 0.5,
+) -> SelectionFixture:
+    """Generate a random Gaussian selection problem.
+
+    Args:
+        n_alternatives: Number of alternatives ``N``.
+        n_objectives: Number of objectives ``K``, at least two.
+        seed: Seed for the true means, which are independent standard normal.
+        noise_sd: Noise standard deviation of every objective.
+        objective_correlation: Noise correlation between any two objectives, in
+            ``[-1 / (K - 1), 1]``.
+        alternative_correlation: Noise correlation between alternatives in
+            paired sampling, in ``[0, 1]``.
+
+    Returns:
+        Fixture with the true means and covariance.
+
+    Raises:
+        ValueError: If a size, noise level or correlation is invalid.
+
+    Examples:
+        >>> fixture = gaussian_selection(6, 2, seed=0)
+        >>> fixture.sample(4, seed=1).scores.shape
+        (24, 2)
+        >>> bool(fixture.truth().regions.probability.sum().round(9) == 1)
+        True
+    """
+    if n_alternatives < 1 or n_objectives < 2:
+        msg = "Selection needs at least one alternative and two objectives"
+        raise ValueError(msg)
+    means = np.random.default_rng(seed).standard_normal((n_alternatives, n_objectives))
+    return _fixture(
+        "gaussian_selection",
+        means,
+        noise_sd=noise_sd,
+        objective_correlation=objective_correlation,
+        alternative_correlation=alternative_correlation,
+        specification={
+            "n_alternatives": n_alternatives,
+            "n_objectives": n_objectives,
+            "seed": seed,
+        },
+    )
+
+
+def tied_selection(
+    n_objectives: int,
+    *,
+    noise_sd: float = 1.0,
+    objective_correlation: float = 0.0,
+    alternative_correlation: float = 0.5,
+) -> SelectionFixture:
+    """Build a problem with exact ties, where interval methods can fail.
+
+    There are ``K + 3`` alternatives. Alternative ``j < K`` is best on every
+    objective except ``j``, where it is worst, so its cell is the set of weights
+    where ``w[j]`` is smallest. All ``K`` cells have probability ``1 / K`` under
+    the uniform simplex law and meet at equal weights. Alternative ``K`` is
+    optimal only at that point, ``K + 1`` duplicates alternative 0, and ``K + 2``
+    is dominated by every other alternative.
+
+    Args:
+        n_objectives: Number of objectives ``K``, at least two.
+        noise_sd: Noise standard deviation of every objective.
+        objective_correlation: Noise correlation between any two objectives, in
+            ``[-1 / (K - 1), 1]``.
+        alternative_correlation: Noise correlation between alternatives in
+            paired sampling, in ``[0, 1]``.
+
+    Returns:
+        Fixture whose ground truth contains the ties described above.
+
+    Raises:
+        ValueError: If a size, noise level or correlation is invalid.
+
+    Examples:
+        >>> truth = tied_selection(2).truth()
+        >>> truth.regions.duplicates, truth.pareto.tolist()
+        ([(0, 3)], [True, True, True, True, False])
+        >>> truth.regions.probability_weak.round(6).tolist()
+        [0.5, 0.5, 0.0, 0.5, 0.0]
+    """
+    k = n_objectives
+    if k < 2:
+        msg = "Selection needs at least two objectives"
+        raise ValueError(msg)
+    # integer losses keep the ties exact in floating point
+    corners = float(k) * np.eye(k)
+    means = np.vstack([corners, np.ones(k), corners[0], np.full(k, k + 1.0)])
+    return _fixture(
+        "tied_selection",
+        means,
+        noise_sd=noise_sd,
+        objective_correlation=objective_correlation,
+        alternative_correlation=alternative_correlation,
+        specification={"n_objectives": k},
+    )
+
+
+def trajectory_level(
+    times: ArrayLike, features: ArrayLike, *, decay_rate: float
+) -> NDArray[np.float64]:
+    """Evaluate the noise-free trajectory used by :func:`paired_schedules`.
+
+    The level is 0 until onset, rises linearly at the growth rate to the peak
+    level, then declines linearly at the decay rate until it returns to 0.
+
+    Args:
+        times: Evaluation times, shape ``(T,)``.
+        features: Onset, growth rate and peak level, shape ``(3,)`` or ``(R, 3)``.
+        decay_rate: Positive rate of decline after the peak.
+
+    Returns:
+        Levels, shape ``(T,)`` or ``(R, T)``.
+
+    Examples:
+        >>> trajectory_level([0, 2, 4, 6, 9], [1, 2, 6], decay_rate=1.5).tolist()
+        [0.0, 2.0, 6.0, 3.0, 0.0]
+    """
+    t = np.asarray(times, dtype=float)
+    onset, growth, peak = np.moveaxis(np.asarray(features, dtype=float), -1, 0)[
+        ..., None
+    ]
+    rise = growth * (t - onset)
+    fall = peak - decay_rate * (t - onset - peak / growth)
+    return np.asarray(np.maximum(np.minimum(rise, fall), 0.0), dtype=np.float64)
+
+
+def paired_schedules(
+    schedules: Mapping[str, ArrayLike],
+    *,
+    n_trajectories: int,
+    seed: int,
+    noise_sd: float = 0.5,
+    decay_rate: float = 0.7,
+    medians: tuple[float, float, float] = (5.0, 1.5, 6.0),
+    log_sds: tuple[float, float, float] = (0.2, 0.15, 0.1),
+) -> ScheduleFixture:
+    """Simulate trajectories once and observe them under every schedule.
+
+    Use it to compare sampling schedules, or estimators of trajectory features,
+    against known truth with common random numbers. Onset, growth rate and peak
+    level are independent and lognormal. Each trajectory has one noise value per
+    distinct sampling time, so schedules that share a time share the observation.
+
+    Args:
+        schedules: Sampling times by schedule name; finite and strictly
+            increasing.
+        n_trajectories: Number of simulated trajectories.
+        seed: Seed for features and noise. Features do not depend on the
+            schedules.
+        noise_sd: Standard deviation of the additive Gaussian noise.
+        decay_rate: Positive rate of decline after the peak.
+        medians: Medians of onset, growth rate and peak level.
+        log_sds: Standard deviations of their logarithms.
+
+    Returns:
+        True features and the observations and sample counts of each schedule.
+
+    Raises:
+        ValueError: If a schedule, size, scale or rate is invalid.
+
+    Notes:
+        Observations are not censored at 0, so noise can make them negative.
+        Adding or removing a schedule changes the noise, because it changes the
+        set of distinct times.
+
+    Examples:
+        >>> fixture = paired_schedules(
+        ...     {"sparse": [2, 6, 10], "dense": [2, 4, 6, 8, 10]},
+        ...     n_trajectories=3,
+        ...     seed=0,
+        ... )
+        >>> fixture.costs
+        {'sparse': 3, 'dense': 5}
+        >>> sparse, dense = (
+        ...     fixture.observations["sparse"],
+        ...     fixture.observations["dense"],
+        ... )
+        >>> bool((sparse == dense[:, [0, 2, 4]]).all())
+        True
+    """
+    times = {name: np.asarray(value, dtype=float) for name, value in schedules.items()}
+    if not times or any(
+        t.ndim != 1
+        or not len(t)
+        or not np.all(np.isfinite(t))
+        or np.any(np.diff(t) <= 0)
+        for t in times.values()
+    ):
+        msg = "Each schedule needs finite, strictly increasing sampling times"
+        raise ValueError(msg)
+    centre, spread = np.asarray(medians, float), np.asarray(log_sds, float)
+    size = len(_FEATURE_NAMES)
+    scales = np.array([noise_sd, *spread.ravel()])
+    rates = np.array([decay_rate, *centre.ravel()])
+    if (
+        n_trajectories < 1
+        or not centre.shape == spread.shape == (size,)
+        or not np.all(np.isfinite(scales) & (scales >= 0))
+        or not np.all(np.isfinite(rates) & (rates > 0))
+    ):
+        msg = "Trajectory counts, medians, spreads, noise or decay rate are invalid"
+        raise ValueError(msg)
+    rng = np.random.default_rng(seed)
+    features = centre * np.exp(spread * rng.standard_normal((n_trajectories, size)))
+    union = np.unique(np.concatenate(list(times.values())))
+    observed = trajectory_level(union, features, decay_rate=decay_rate)
+    observed += noise_sd * rng.standard_normal(observed.shape)
+    return ScheduleFixture(
+        feature_names=_FEATURE_NAMES,
+        features=features,
+        schedules=times,
+        observations={
+            name: observed[:, np.searchsorted(union, t)] for name, t in times.items()
+        },
+        costs={name: len(t) for name, t in times.items()},
+        decay_rate=float(decay_rate),
+        noise_sd=float(noise_sd),
+        seed=seed,
+    )

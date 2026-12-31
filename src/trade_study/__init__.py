@@ -12,6 +12,15 @@ from .artifacts import (
     publish_result_bundle,
     save_result_bundle,
 )
+from .benchmarks import (
+    ScheduleFixture,
+    SelectionFixture,
+    SelectionTruth,
+    gaussian_selection,
+    paired_schedules,
+    tied_selection,
+    trajectory_level,
+)
 from .cache import EvaluationCache
 from .confusion import ConfusionTable, confusion_table
 from .decision import PreferencePolicy, PreferenceSweep, preference_sweep
@@ -209,7 +218,10 @@ __all__ = [
     "ReplicationPolicy",
     "ResultsBundle",
     "ResultsTable",
+    "ScheduleFixture",
     "Scorer",
+    "SelectionFixture",
+    "SelectionTruth",
     "SequentialEvaluationError",
     "SequentialFailure",
     "SequentialResult",
@@ -250,6 +262,7 @@ __all__ = [
     "fit_regime_surrogate",
     "fit_surrogate",
     "freeze_checkout",
+    "gaussian_selection",
     "hypervolume",
     "igd_plus",
     "information_curve",
@@ -264,6 +277,7 @@ __all__ = [
     "operating_characteristics",
     "paired_difference",
     "paired_rank",
+    "paired_schedules",
     "pareto_rank",
     "periods_to_events",
     "person_time_for_events",
@@ -300,11 +314,13 @@ __all__ = [
     "stack_bayesian",
     "stack_proportional",
     "stack_scores",
+    "tied_selection",
     "tnd_cases_required",
     "tnd_efficacy_interval",
     "tnd_observed_efficacy",
     "tnd_power",
     "top_k_pareto_filter",
+    "trajectory_level",
     "trials_for_positives",
     "trials_for_relative_precision",
     "unconditional_power",
