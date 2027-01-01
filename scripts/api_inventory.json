@@ -2709,6 +2709,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.merge_grid_checkpoints",
+      "definition": "trade_study.runner.merge_grid_checkpoints",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.merge_grid_checkpoints",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_shards.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.minimum_adequate",
       "definition": "trade_study.power.minimum_adequate",
       "fields": [],
@@ -5959,6 +5974,21 @@
         "tests/test_runner.py"
       ],
       "scope": "annotation-only under TYPE_CHECKING; concrete callback contracts exercised by runner/study tests",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.runner.merge_grid_checkpoints",
+      "definition": "trade_study.runner.merge_grid_checkpoints",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/runner/index.html#trade_study.merge_grid_checkpoints",
+      "workflows": [
+        "docs/api/runner.md"
+      ],
+      "executed_by": [
+        "tests/test_shards.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {

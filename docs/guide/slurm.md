@@ -7,9 +7,10 @@ Git and a shared POSIX filesystem are required; Slurm commands are needed only
 when submitting or checking job dependencies. No Python dependency is added.
 
 This is a launch layer around existing runners. It does not add an `executor=`
-argument to `run_grid` or `run_adaptive`, distribute live Python evaluators, merge
-shard results, or choose an adaptive study's next trials. Each task calls the
-existing runner or persistent session explicitly. Keep the runner's original
+argument to `run_grid` or `run_adaptive`, distribute live Python evaluators, or
+choose an adaptive study's next trials. Each task calls the
+existing runner or persistent session explicitly; see
+[below](#split-one-grid-over-tasks) for the shards of one grid. Keep the runner's original
 replicate IDs, checkpoint keys and journal contracts within each task.
 
 ## Prepare a reviewable plan
@@ -68,6 +69,23 @@ identities still need the caller's immutable environment/data procedure and
 Package versions and hashes are compatibility checks, not publisher
 authentication or scientific validation. Untracked data and generated files are
 not added to Git by this API.
+
+## Split one grid over tasks
+
+In the plan above, each task evaluates one shard of the same grid. In
+`project.study`, pass the two options on to
+[`run_grid`](../api/runner.md#splitting-a-grid-over-jobs):
+
+```python
+run_grid(
+    world, scorer, grid, observables, n_reps=64, checkpoint_key="model-v1-data-v3",
+    checkpoint_path=f"/shared/results/shard-{args.shard}.sqlite",
+    shard=(args.shard, args.shards),
+)
+```
+
+The checkpoint can be the declared output of the task. A later plan, submitted with
+`after=`, can join the checkpoints with `merge_grid_checkpoints` and write the results.
 
 ## Execute and resume
 

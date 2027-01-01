@@ -24,6 +24,43 @@ between an external side effect and saving its result may require repeating
 that evaluation. Make side effects safe to repeat. Retry limits do not bound
 the number of explicit resume invocations.
 
+## Splitting a grid over jobs
+
+`shard=(index, count)` evaluates one of `count` disjoint parts of a grid, for example in
+one cluster job each. Every part is called with the complete grid, so configurations,
+`design_point` and `rep` are those of the undivided run, and so are the scores of a
+simulator whose randomness depends only on its configuration and `rep`. Evaluations are
+dealt in turn: with designs of different cost, a number of parts that divides `n_reps`
+gives each part the same number of replicates of every design.
+
+```python
+import sys
+
+from study import grid, observables, scorer, world  # your definitions
+
+from trade_study import merge_grid_checkpoints, run_grid
+
+paths = [f"shard-{i}.sqlite" for i in range(8)]
+options = {"n_reps": 64, "checkpoint_key": "model-v1-data-v3"}
+if sys.argv[1] == "merge":  # after the jobs
+    merged = merge_grid_checkpoints(paths, "grid.sqlite")
+    results = run_grid(world, scorer, grid, observables, checkpoint_path=merged, **options)
+else:
+    i = int(sys.argv[1])
+    run_grid(
+        world, scorer, grid, observables,
+        checkpoint_path=paths[i], shard=(i, len(paths)), **options,
+    )
+```
+
+Use one checkpoint for each part, because SQLite files are not safe for writes from
+several machines on network filesystems. A part that was interrupted resumes from its own
+checkpoint. The merge refuses missing evaluations, checkpoints of another definition and
+different scores for the same evaluation. The last `run_grid` call evaluates nothing; it
+builds the table. The definition includes the module of the simulator and scorer, so
+import them from the same module in every job, as above.
+See [Slurm](../guide/slurm.md#split-one-grid-over-tasks) for submission.
+
 ## Reusing identified evaluations
 
 Reuse is opt-in through an explicit cache:
@@ -65,6 +102,8 @@ more than once before either saves; reuse does not promise exactly-once effects.
 ::: trade_study.EvaluationCache
 
 ::: trade_study.run_grid
+
+::: trade_study.merge_grid_checkpoints
 
 ::: trade_study.run_adaptive
 

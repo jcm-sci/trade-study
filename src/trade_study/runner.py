@@ -9,11 +9,12 @@ from __future__ import annotations
 import inspect
 import time
 from copy import deepcopy
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ._recovery import _grid_identity, _GridLedger
+from ._recovery import _grid_identity, _GridLedger, _merge_ledgers
 from .cache import _bind_cache
 from .protocols import (
     Annotation,
@@ -26,8 +27,7 @@ from .protocols import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-    from pathlib import Path
+    from collections.abc import Callable, Sequence
 
     from .cache import EvaluationCache, _BoundCache
     from .design import Factor
@@ -180,8 +180,9 @@ def run_grid(  # ruff: ignore[too-many-arguments]
     max_retries: int = 0,
     cache: EvaluationCache | None = None,
     cache_bypass: bool = False,
+    shard: tuple[int, int] | None = None,
 ) -> ResultsTable:
-    """Run all configurations in a grid.
+    """Run all configurations in a grid, or one shard of them.
 
     Args:
         world: Simulator that generates (truth, observations).
@@ -217,19 +218,32 @@ def run_grid(  # ruff: ignore[too-many-arguments]
             Independent experiments must use different replicate namespaces.
         cache_bypass: Skip cache reads and writes. Completed checkpoint tasks
             still resume; use a new checkpoint path to re-evaluate them.
+        shard: Evaluate only part ``index`` of ``count`` parts, given as
+            ``(index, count)`` with ``0 <= index < count``, for example one part
+            per cluster job. Call every shard with the same ``grid`` and
+            ``n_reps``; the parts are disjoint and together complete. Evaluation
+            ``i`` of the order above belongs to part ``i % count``, and it keeps
+            its ``design_point`` and ``rep``. The callback and the returned table
+            cover the shard alone. Give each shard its own ``checkpoint_path``
+            and join them with :func:`merge_grid_checkpoints`.
 
     Returns:
         ResultsTable with scored results.
 
     Raises:
         ValueError: If ``n_reps`` is not positive, ``max_retries`` is negative,
-            or a checkpoint definition is incompatible or unverifiable.
+            ``shard`` is invalid, or a checkpoint definition is incompatible or
+            unverifiable.
     """
     if n_reps < 1:
         msg = f"run_grid: n_reps must be positive, got {n_reps}"
         raise ValueError(msg)
     if max_retries < 0:
         msg = "max_retries must be >= 0"
+        raise ValueError(msg)
+    part, parts = (0, 1) if shard is None else shard
+    if not 0 <= part < parts:
+        msg = f"shard must be (index, count) with 0 <= index < count, got {shard}"
         raise ValueError(msg)
     ledger = (
         _GridLedger(
@@ -252,7 +266,7 @@ def run_grid(  # ruff: ignore[too-many-arguments]
         (design_point, cfg, rep)
         for design_point, cfg in enumerate(grid)
         for rep in range(n_reps)
-    ]
+    ][part::parts]
     total = len(tasks)
 
     if n_jobs == 1:
@@ -312,6 +326,62 @@ def run_grid(  # ruff: ignore[too-many-arguments]
         annotation_names=ann_names,
         metadata=[{"wall_seconds": r.wall_seconds, **r.metadata} for r in results],
     )
+
+
+def merge_grid_checkpoints(
+    checkpoint_paths: Sequence[str | Path], destination: str | Path
+) -> Path:
+    """Join the checkpoints of the shards of one grid into a complete one.
+
+    Calling :func:`run_grid` with the same arguments, without ``shard`` and with
+    ``checkpoint_path=destination``, then returns the table of the whole grid and
+    evaluates nothing.
+
+    Args:
+        checkpoint_paths: Checkpoint of each shard. All must have the same
+            definition: simulator and scorer, grid, observables, annotations,
+            ``n_reps`` and ``checkpoint_key``. They are not changed.
+        destination: New checkpoint. It appears only once it is complete.
+
+    Returns:
+        Path of the new checkpoint.
+
+    Raises:
+        FileExistsError: If ``destination`` exists.
+        FileNotFoundError: If a checkpoint does not exist.
+        ValueError: If there are no checkpoints, one is not a grid checkpoint,
+            their definitions differ, two have different scores for the same
+            evaluation, or an evaluation is missing. Resume the shard with the
+            missing evaluation, then merge again.
+
+    Examples:
+        >>> import tempfile
+        >>> from trade_study import Direction, Observable
+        >>> class World:
+        ...     def generate(self, config, *, rep=0):
+        ...         return 0.0, config["x"] + rep
+        >>> class Scorer:
+        ...     def score(self, truth, observations, config):
+        ...         return {"error": observations - truth}
+        >>> study = (
+        ...     World(),
+        ...     Scorer(),
+        ...     [{"x": 1.0}, {"x": 5.0}],
+        ...     [Observable("error", Direction.MINIMIZE)],
+        ... )
+        >>> folder = Path(tempfile.mkdtemp())
+        >>> paths = [folder / f"shard-{i}.sqlite" for i in range(3)]
+        >>> for i, path in enumerate(paths):  # usually one job each
+        ...     part = run_grid(
+        ...         *study, n_reps=2, checkpoint_path=path, shard=(i, 3)
+        ...     )
+        >>> merged = merge_grid_checkpoints(paths, folder / "grid.sqlite")
+        >>> run_grid(
+        ...     *study, n_reps=2, checkpoint_path=merged
+        ... ).scores.ravel().tolist()
+        [1.0, 2.0, 5.0, 6.0]
+    """  # ruff: ignore[docstring-extraneous-exception]
+    return _merge_ledgers([Path(path) for path in checkpoint_paths], Path(destination))
 
 
 def run_adaptive(

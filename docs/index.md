@@ -59,7 +59,7 @@ design-of-experiments studies:
 |--------|-------------|
 | [Protocols](api/protocols.md) | Core types: `Observable`, `Direction`, `Scorer`, `Simulator`, etc. |
 | [Design](api/design.md) | `Factor`, `FactorConstraint`, `build_grid`, `screen`, `sobol_indices`, `reduce_factors` |
-| [Runner](api/runner.md) | `run_grid`, `run_adaptive`, `run_successive_halving`, `run_hyperband` |
+| [Runner](api/runner.md) | `run_grid`, `merge_grid_checkpoints`, `run_adaptive`, `run_successive_halving`, `run_hyperband` |
 | [Study](api/study.md) | `Phase`, `Study`, `top_k_pareto_filter`, `weighted_sum_filter`, `feasibility_filter` |
 | [Scoring](api/scoring.md) | `score`, `coverage_curve` |
 | [Pareto](api/pareto.md) | `extract_front`, `pareto_rank`, `hypervolume`, `igd_plus` |
