@@ -1994,6 +1994,54 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.TwoSourceFixture",
+      "definition": "trade_study.benchmarks.TwoSourceFixture",
+      "fields": [
+        "cheap",
+        "costs",
+        "noise_ratio",
+        "reference",
+        "source_correlation",
+        "specification"
+      ],
+      "owned_methods": [
+        "bias",
+        "sample",
+        "truth"
+      ],
+      "reference": "api/benchmarks/index.html#trade_study.TwoSourceFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.TwoSourceTruth",
+      "definition": "trade_study.benchmarks.TwoSourceTruth",
+      "fields": [
+        "adequate_cells",
+        "adequate_probability",
+        "cheap",
+        "reference",
+        "standard_error",
+        "worst_regret"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.TwoSourceTruth",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.WeightDomain",
       "definition": "trade_study.regions.WeightDomain",
       "fields": [
@@ -2025,6 +2073,21 @@
       ],
       "executed_by": [
         "tests/test_api_audit.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.add_cheap_source",
+      "definition": "trade_study.benchmarks.add_cheap_source",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.add_cheap_source",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
       ],
       "scope": "core",
       "kind": "function or declaration"
@@ -3700,6 +3763,69 @@
       ],
       "scope": "core",
       "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.TwoSourceFixture",
+      "definition": "trade_study.benchmarks.TwoSourceFixture",
+      "fields": [
+        "cheap",
+        "costs",
+        "noise_ratio",
+        "reference",
+        "source_correlation",
+        "specification"
+      ],
+      "owned_methods": [
+        "bias",
+        "sample",
+        "truth"
+      ],
+      "reference": "api/benchmarks/index.html#trade_study.TwoSourceFixture",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.TwoSourceTruth",
+      "definition": "trade_study.benchmarks.TwoSourceTruth",
+      "fields": [
+        "adequate_cells",
+        "adequate_probability",
+        "cheap",
+        "reference",
+        "standard_error",
+        "worst_regret"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.TwoSourceTruth",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.benchmarks.add_cheap_source",
+      "definition": "trade_study.benchmarks.add_cheap_source",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.add_cheap_source",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_benchmarks.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
     },
     {
       "import": "trade_study.benchmarks.gaussian_selection",

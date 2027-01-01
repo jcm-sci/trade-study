@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import itertools
 import re
 from pathlib import Path
@@ -12,6 +13,7 @@ import pytest
 
 from trade_study import (
     WeightDomain,
+    add_cheap_source,
     gaussian_selection,
     paired_difference,
     paired_schedules,
@@ -227,6 +229,168 @@ def test_invalid_sizes_are_refused() -> None:
         tied_selection(2).sample(0, seed=0)
 
 
+@pytest.mark.parametrize("k", [2, 3, 4])
+@pytest.mark.parametrize("ranked", [False, True])
+def test_two_source_truth_matches_brute_force(k: int, *, ranked: bool) -> None:
+    """Adequate weights and the largest regret agree with sampled weights."""
+    problem = gaussian_selection(8, k, seed=k)
+    # These seeds give sources that are adequate for a part of both domains.
+    fixture = add_cheap_source(problem, bias=2.5, seed={2: 1, 3: 6, 4: 6}[k])
+    domain = WeightDomain.ranked(list(range(k)), k) if ranked else None
+    truth = fixture.truth(domain=domain, epsilon=0.1)
+    w = np.random.default_rng(0).dirichlet(np.ones(k), size=200_000)
+    if ranked:
+        w = w[np.all(np.diff(w, axis=1) <= 0, axis=1)]
+    choice = (w @ fixture.cheap.means.T).argmin(axis=1)
+    losses = w @ fixture.reference.means.T
+    regret = losses[np.arange(len(w)), choice] - losses.min(axis=1)
+    share = np.mean(regret <= 0.1)
+    assert 0.05 < share < 0.95
+    error = 4 * np.hypot(np.sqrt(share * (1 - share) / len(w)), truth.standard_error)
+    assert abs(truth.adequate_probability - share) < error
+    assert (truth.standard_error == 0) is (k < 4)
+    assert regret.max() <= truth.worst_regret + 1e-12
+    assert regret.max() > 0.85 * truth.worst_regret
+    for i, vertices in enumerate(truth.adequate_cells):
+        assert (len(vertices) > 0) or np.mean((choice == i) & (regret <= 0.1)) < 1e-3
+        if len(vertices):
+            inside = vertices.mean(axis=0)
+            assert (fixture.cheap.means @ inside).argmin() == i
+            loss = fixture.reference.means @ inside
+            assert loss[i] - loss.min() <= 0.1 + 1e-12
+
+
+@pytest.mark.parametrize("k", [2, 3, 4])
+def test_cheap_source_without_differential_bias_is_always_adequate(k: int) -> None:
+    """A bias that all alternatives share changes no decision, also with ties."""
+    for problem in (gaussian_selection(7, k, seed=1), tied_selection(k)):
+        for bias in (0.0, np.full(problem.means.shape, 4.0)):
+            truth = add_cheap_source(problem, bias=bias).truth()
+            assert truth.adequate_probability == pytest.approx(1.0, abs=1e-12)
+            assert truth.worst_regret == pytest.approx(0.0, abs=1e-12)
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_bias_bounds_the_regret(seed: int) -> None:
+    """The bias is the largest contrast, which no regret can exceed."""
+    fixture = add_cheap_source(gaussian_selection(9, 3, seed=seed), bias=0.7, seed=seed)
+    assert np.ptp(fixture.bias, axis=0).max() == pytest.approx(0.7, abs=1e-12)
+    truth = fixture.truth(epsilon=0.7)
+    assert truth.worst_regret <= 0.7 + 1e-12
+    assert truth.adequate_probability == pytest.approx(1.0, abs=1e-12)
+
+
+def test_misleading_source_is_never_adequate() -> None:
+    """A source that reverses the order leads to the worst alternative."""
+    means = np.array([[0.0, 0.0], [1.0, 2.0]])
+    problem = dataclasses.replace(gaussian_selection(2, 2, seed=0), means=means)
+    fixture = add_cheap_source(problem, bias=means[::-1] - means)
+    for epsilon, share in ((0.5, 0.0), (1.25, 0.25), (2.0, 1.0)):
+        truth = fixture.truth(epsilon=epsilon)
+        assert truth.adequate_probability == pytest.approx(share)
+        assert truth.worst_regret == pytest.approx(2.0)
+        assert [len(v) for v in truth.adequate_cells] == [0, 2 if share else 0]
+
+
+@pytest.mark.parametrize("paired", [True, False])
+def test_two_source_noise_has_the_stated_correlations(*, paired: bool) -> None:
+    """Sources share noise for the same alternative and replicate."""
+    problem = gaussian_selection(
+        2,
+        2,
+        seed=0,
+        noise_sd=2.0,
+        objective_correlation=0.3,
+        alternative_correlation=0.6,
+    )
+    fixture = add_cheap_source(
+        problem, bias=1.0, source_correlation=-0.7, noise_ratio=1.5
+    )
+    n = 40_000
+    tables = fixture.sample(n, seed=3, paired=paired)
+    noise = [
+        (tables[name].scores.reshape(2, n, 2) - source.means[:, None])
+        .transpose(1, 0, 2)
+        .reshape(n, 4)
+        for name, source in (("reference", problem), ("cheap", fixture.cheap))
+    ]
+    across = np.array([[1.0, 0.6], [0.6, 1.0]]) if paired else np.eye(2)
+    block = np.kron(across, [[1.0, 0.3], [0.3, 1.0]])
+    expected = np.kron([[4.0, -0.7 * 6.0], [-0.7 * 6.0, 9.0]], block)
+    actual = np.cov(np.hstack(noise), rowvar=False)
+    np.testing.assert_allclose(actual, expected, atol=0.25)
+
+
+@pytest.mark.parametrize("paired", [True, False])
+def test_extra_cheap_rows_change_nothing_else(*, paired: bool) -> None:
+    """Rows are matched by alternative and replicate, and extra rows have no match."""
+    problem = gaussian_selection(3, 2, seed=0)
+    fixture = add_cheap_source(problem, bias=1.0)
+    plain = fixture.sample(4, seed=9, paired=paired)
+    more = fixture.sample(4, seed=9, extra_cheap=5, paired=paired)
+    alone = problem.sample(4, seed=9, paired=paired)
+    np.testing.assert_array_equal(more["reference"].scores, alone.scores)
+    np.testing.assert_array_equal(plain["reference"].scores, alone.scores)
+
+    def rows(table: Any) -> dict[tuple[int, int], list[float]]:
+        keys = [(m["design_point"], m["rep"]) for m in table.metadata]
+        assert len(set(keys)) == len(keys)
+        return dict(zip(keys, table.scores.tolist(), strict=True))
+
+    assert rows(plain["cheap"]).keys() == rows(plain["reference"]).keys()
+    assert rows(plain["cheap"]).items() <= rows(more["cheap"]).items()
+    extra = rows(more["cheap"]).keys() - rows(more["reference"]).keys()
+    assert len(extra) == 15
+    replicates = [r for _, r in rows(more["cheap"])]
+    assert len(set(replicates)) == (9 if paired else 27)
+    assert {m["source"] for m in more["cheap"].metadata} == {"cheap"}
+
+
+def test_two_source_fixture_rebuilds_from_its_record() -> None:
+    """The specification holds all arguments."""
+    problem = gaussian_selection(4, 3, seed=1)
+    for bias in (0.4, np.arange(12.0).reshape(4, 3)):
+        fixture = add_cheap_source(
+            problem, bias=bias, seed=6, noise_ratio=0.5, costs=(2.0, 7.0)
+        )
+        again = add_cheap_source(problem, **fixture.specification)  # type: ignore[arg-type]
+        np.testing.assert_array_equal(again.cheap.means, fixture.cheap.means)
+        assert again.costs == fixture.costs == {"cheap": 2.0, "reference": 7.0}
+        a, b = (f.sample(3, seed=0)["cheap"].scores for f in (fixture, again))
+        np.testing.assert_array_equal(a, b)
+    assert not np.array_equal(
+        add_cheap_source(problem, bias=1.0, seed=0).bias,
+        add_cheap_source(problem, bias=1.0, seed=1).bias,
+    )
+    single = add_cheap_source(gaussian_selection(1, 2, seed=0), bias=1.0)
+    np.testing.assert_array_equal(single.bias, 0.0)
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"bias": -1.0},
+        {"bias": np.inf},
+        {"bias": np.zeros(3)},
+        {"bias": np.full((3, 2), np.nan)},
+        {"source_correlation": 1.1},
+        {"source_correlation": np.nan},
+        {"noise_ratio": -0.1},
+        {"costs": (0.0, 1.0)},
+        {"costs": (1.0, np.inf)},
+    ],
+)
+def test_invalid_cheap_sources_are_refused(arguments: dict[str, Any]) -> None:
+    """Each setting is checked."""
+    problem = gaussian_selection(3, 2, seed=0)
+    with pytest.raises(ValueError, match=r"bias|correlation|ratio|costs"):
+        add_cheap_source(problem, **{"bias": 1.0, **arguments})
+    fixture = add_cheap_source(problem, bias=1.0)
+    for sizes in ({"n_reps": 0}, {"n_reps": 1, "extra_cheap": -1}):
+        with pytest.raises(ValueError, match="n_reps"):
+            fixture.sample(seed=0, **sizes)
+
+
 def test_trajectory_reaches_each_true_feature() -> None:
     """Onset, growth rate, peak and decline are where the features say."""
     onset, growth, peak, decay = 3.0, 1.25, 5.0, 0.5
@@ -350,6 +514,10 @@ def test_documented_workflow() -> None:
     for block in re.findall(r"```python\n(.*?)\n```", page.read_text(), re.DOTALL):
         exec(block, names)  # ruff: ignore[exec-builtin] -- trusted repository page
     assert 0 <= names["missed"] <= names["truth"].pareto.sum()
+    answer = names["answer"]
+    assert 0 < answer.adequate_probability <= 1
+    assert answer.worst_regret <= 0.6
+    assert names["spent"] == pytest.approx(8 * (220 * 1.0 + 20 * 10.0))
     errors = names["peak_error"]
     assert errors["around_peak"] < errors["weekly"]
     assert len(set(names["fixture"].costs.values())) == 1

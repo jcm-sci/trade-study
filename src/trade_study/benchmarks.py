@@ -2,8 +2,9 @@
 
 Each selection fixture carries the true means and noise covariance, draws
 replicated scores as a :class:`~trade_study.ResultsTable`, and reports the true
-Pareto set and preference regions. ``paired_schedules`` instead simulates one set
-of trajectories observed under several sampling schedules, where the truth is a
+Pareto set and preference regions. ``add_cheap_source`` adds a cheaper, biased
+source of the same scores. ``paired_schedules`` instead simulates one set of
+trajectories observed under several sampling schedules, where the truth is a
 vector of trajectory features. The problems are synthetic; results on them do not
 by themselves show how a method behaves on a real simulator.
 """
@@ -17,7 +18,16 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .protocols import Direction, Observable, ResultsTable
-from .regions import preference_regions
+from .regions import (
+    _affine_rank,
+    _domain_weights,
+    _exact_measure,
+    _halfspaces,
+    _sample_comparisons,
+    _sampler,
+    _vertices,
+    preference_regions,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -30,6 +40,9 @@ _FEATURE_NAMES = ("onset", "growth_rate", "peak_level")
 # Separates sampling noise from the generator's draws. A spawn key is needed: NumPy
 # zero-pads seed lists, so default_rng([1, 0]) equals default_rng(1).
 _SAMPLING_STREAM = (1,)
+_CHEAP_STREAM = (2,)
+_EXTRA_STREAM = (3,)
+_BIAS_STREAM = (4,)
 
 
 @dataclass(frozen=True)
@@ -100,27 +113,8 @@ class SelectionFixture:
         if n_reps < 1:
             msg = "n_reps must be positive"
             raise ValueError(msg)
-        n, k = self.means.shape
-        rng = np.random.default_rng(
-            np.random.SeedSequence(operator.index(seed), spawn_key=_SAMPLING_STREAM)
-        )
-        shared = rng.standard_normal((n_reps, 1, k))
-        own = rng.standard_normal((n_reps, n, k))
-        rho = self.alternative_correlation if paired else 0.0
-        noise = (np.sqrt(rho) * shared + np.sqrt(1 - rho) * own) @ _root(
-            self.covariance
-        )
-        scores = (self.means + noise).transpose(1, 0, 2).reshape(n * n_reps, k)
-        return ResultsTable(
-            configs=[{"alternative": i} for i in range(n) for _ in range(n_reps)],
-            scores=scores,
-            observable_names=[o.name for o in self.observables],
-            metadata=[
-                {"design_point": i, "rep": r if paired else i * n_reps + r}
-                for i in range(n)
-                for r in range(n_reps)
-            ],
-        )
+        noise = _noise(self, n_reps, seed, _SAMPLING_STREAM, paired=paired)
+        return _table(self, self.means + noise, paired=paired)
 
     def truth(
         self, *, domain: WeightDomain | None = None, epsilon: float = 0.0
@@ -144,6 +138,191 @@ class SelectionFixture:
                 self.means, list(self.observables), domain=domain, epsilon=epsilon
             ),
         )
+
+
+@dataclass(frozen=True)
+class TwoSourceTruth:
+    """Ground truth about choices made from a cheap source.
+
+    For each weight, the cheap choice is the alternative with the smallest weighted
+    loss in the true means of the cheap source, with ties broken towards the lowest
+    index. Its regret is its weighted loss in the reference means above the smallest
+    one.
+
+    Attributes:
+        cheap: True Pareto set and regions of the cheap source.
+        reference: True Pareto set and regions of the reference source.
+        adequate_cells: For each alternative, the vertices of the weights at which it
+            is the cheap choice with a regret of at most epsilon; empty if there are
+            none except at boundaries.
+        adequate_probability: Share of the weight domain where the cheap choice has a
+            regret of at most epsilon, under the uniform law.
+        standard_error: Monte Carlo standard error of ``adequate_probability``; 0 for
+            two and three objectives, where it is exact.
+        worst_regret: Largest regret of the cheap choice over the domain, apart from
+            weights where the cheap source has a tie.
+    """
+
+    cheap: SelectionTruth
+    reference: SelectionTruth
+    adequate_cells: list[NDArray[np.float64]]
+    adequate_probability: float
+    standard_error: float
+    worst_regret: float
+
+
+@dataclass(frozen=True)
+class TwoSourceFixture:
+    """A selection problem with a second, cheaper and biased source of scores.
+
+    Attributes:
+        reference: The problem to be decided.
+        cheap: The same problem as the cheap source sees it.
+        source_correlation: Correlation between the noise of both sources for the same
+            alternative, objective and replicate.
+        noise_ratio: Noise standard deviation of the cheap source divided by that of
+            the reference.
+        costs: Cost of one evaluation by source name, ``"cheap"`` and ``"reference"``.
+        specification: Arguments of :func:`add_cheap_source` that reproduce the
+            fixture from ``reference``.
+    """
+
+    reference: SelectionFixture
+    cheap: SelectionFixture
+    source_correlation: float
+    noise_ratio: float
+    costs: dict[str, float]
+    specification: dict[str, object]
+
+    @property
+    def bias(self) -> NDArray[np.float64]:
+        """True means of the cheap source minus those of the reference, ``(N, K)``."""
+        return self.cheap.means - self.reference.means
+
+    def sample(
+        self, n_reps: int, *, seed: int, extra_cheap: int = 0, paired: bool = True
+    ) -> dict[str, ResultsTable]:
+        """Draw replicated scores from both sources.
+
+        Args:
+            n_reps: Replicates per alternative that both sources evaluate.
+            seed: Seed of this draw.
+            extra_cheap: Further replicates per alternative of the cheap source only,
+                for example to estimate its mean for a control variate.
+            paired: Share random inputs across alternatives within a replicate. Both
+                sources share them for the same alternative and replicate in any case.
+
+        Returns:
+            Tables by source name. Rows with the same ``design_point`` and ``rep``
+            belong together, and ``source`` is in the metadata of each row. The
+            reference table has the scores of ``reference.sample`` with these
+            arguments, and neither table changes these rows when ``extra_cheap``
+            changes.
+
+        Raises:
+            ValueError: If ``n_reps`` is not positive or ``extra_cheap`` is negative.
+        """
+        if n_reps < 1 or extra_cheap < 0:
+            msg = "n_reps must be positive and extra_cheap nonnegative"
+            raise ValueError(msg)
+        first, second = self.reference, self.cheap
+        base = _noise(first, n_reps, seed, _SAMPLING_STREAM, paired=paired)
+        own = _noise(second, n_reps, seed, _CHEAP_STREAM, paired=paired)
+        rho = self.source_correlation
+        noise = self.noise_ratio * rho * base + np.sqrt(1 - rho**2) * own
+        if extra_cheap:
+            extra = _noise(second, extra_cheap, seed, _EXTRA_STREAM, paired=paired)
+            noise = np.concatenate([noise, extra])
+        return {
+            "cheap": _table(
+                second,
+                second.means + noise,
+                paired=paired,
+                extra=extra_cheap,
+                labels={"source": "cheap"},
+            ),
+            "reference": _table(
+                first, first.means + base, paired=paired, labels={"source": "reference"}
+            ),
+        }
+
+    def truth(
+        self, *, domain: WeightDomain | None = None, epsilon: float = 0.0
+    ) -> TwoSourceTruth:
+        """Compute for which weights the cheap source leads to a good choice.
+
+        Args:
+            domain: Weight polytope; the whole simplex by default.
+            epsilon: Largest regret that is acceptable, in units of the reference
+                scores. It also applies to the near-optimal regions of both sources.
+
+        Returns:
+            Ground truth from the true means of both sources.
+        """
+        cheap = self.cheap.truth(domain=domain, epsilon=epsilon)
+        reference = self.reference.truth(domain=domain, epsilon=epsilon)
+        regions = cheap.regions
+        adequate, worst = self._adequate_cells(regions, epsilon)
+        if regions.exact:
+            total = _exact_measure(regions.domain_vertices, "simplex")
+            share = sum(_exact_measure(v, "simplex") for v in adequate) / total
+            share, error = min(share, 1.0), 0.0
+        else:
+            share, error = self._sampled_adequacy(regions.domain, epsilon)
+        return TwoSourceTruth(
+            cheap=cheap,
+            reference=reference,
+            adequate_cells=adequate,
+            adequate_probability=float(share),
+            standard_error=float(error),
+            worst_regret=worst,
+        )
+
+    def _adequate_cells(
+        self, regions: PreferenceRegions, epsilon: float
+    ) -> tuple[list[NDArray[np.float64]], float]:
+        """Intersect each cell of the cheap source with a near-optimal region.
+
+        Returns:
+            Vertices by alternative, and the largest regret of all cheap choices.
+        """
+        means = self.reference.means
+        n, k = means.shape
+        later = {i for group in regions.duplicates for i in group[1:]}
+        adequate, worst = [np.zeros((0, k))] * n, 0.0
+        for i, cell in enumerate(regions.cells):
+            # A cell without volume lies on the boundary of others.
+            if i in later or _affine_rank(cell) < k - 1:
+                continue
+            # The regret is convex in the weights, so a vertex attains the maximum.
+            worst = max(worst, float(np.max((means[i] - means) @ cell.T)))
+            others = [j for j in range(n) if j != i]
+            a, b = _halfspaces(self.cheap.means, regions.domain, i, others, 0.0)
+            vertices = _vertices(
+                np.vstack([a, means[i] - means[others]]),
+                np.concatenate([b, np.full(n - 1, float(epsilon))]),
+            )
+            if _affine_rank(vertices) == k - 1:
+                adequate[i] = vertices
+        return adequate, worst
+
+    def _sampled_adequacy(
+        self, domain: WeightDomain, epsilon: float
+    ) -> tuple[float, float]:
+        """Estimate the adequate share for more than three objectives.
+
+        Returns:
+            Share and its standard error.
+        """
+        _, sampler = _sampler("simplex", self.reference.means.shape[1])
+        good = total = 0
+        for w in _domain_weights(domain, sampler, 200_000, 0):
+            choice, _, _ = _sample_comparisons(self.cheap.means, w, 0.0)
+            _, _, near = _sample_comparisons(self.reference.means, w, epsilon)
+            good += int(near[np.arange(len(w)), choice].sum())
+            total += len(w)
+        share = good / total
+        return share, float(np.sqrt(share * (1 - share) / total))
 
 
 @dataclass(frozen=True)
@@ -202,6 +381,64 @@ def _root(covariance: NDArray[np.float64]) -> NDArray[np.float64]:
     values, vectors = np.linalg.eigh(covariance)
     root = (vectors * np.sqrt(np.clip(values, 0.0, None))) @ vectors.T
     return np.asarray(root, dtype=np.float64)
+
+
+def _noise(
+    fixture: SelectionFixture,
+    n_reps: int,
+    seed: int,
+    stream: tuple[int, ...],
+    *,
+    paired: bool,
+) -> NDArray[np.float64]:
+    """Draw noise from one random stream.
+
+    Returns:
+        Noise, shape ``(n_reps, N, K)``.
+    """
+    n, k = fixture.means.shape
+    rng = np.random.default_rng(
+        np.random.SeedSequence(operator.index(seed), spawn_key=stream)
+    )
+    shared = rng.standard_normal((n_reps, 1, k))
+    own = rng.standard_normal((n_reps, n, k))
+    rho = fixture.alternative_correlation if paired else 0.0
+    mixed = np.sqrt(rho) * shared + np.sqrt(1 - rho) * own
+    return np.asarray(mixed @ _root(fixture.covariance), dtype=np.float64)
+
+
+def _table(
+    fixture: SelectionFixture,
+    scores: NDArray[np.float64],
+    *,
+    paired: bool,
+    extra: int = 0,
+    labels: dict[str, object] | None = None,
+) -> ResultsTable:
+    """Arrange scores by alternative; the last ``extra`` replicates are extra.
+
+    Returns:
+        One row per alternative and replicate.
+    """
+    n_reps, n, k = (int(size) for size in scores.shape)
+    main = n_reps - extra
+
+    def label(i: int, r: int) -> int:
+        if paired:
+            return r
+        # Extra replicates follow all others, so those keep their labels.
+        return i * main + r if r < main else n * main + i * extra + r - main
+
+    return ResultsTable(
+        configs=[{"alternative": i} for i in range(n) for _ in range(n_reps)],
+        scores=scores.transpose(1, 0, 2).reshape(n * n_reps, k),
+        observable_names=[o.name for o in fixture.observables],
+        metadata=[
+            {"design_point": i, "rep": label(i, r), **(labels or {})}
+            for i in range(n)
+            for r in range(n_reps)
+        ],
+    )
 
 
 def _fixture(
@@ -346,6 +583,97 @@ def tied_selection(
         objective_correlation=objective_correlation,
         alternative_correlation=alternative_correlation,
         specification={"n_objectives": k},
+    )
+
+
+def add_cheap_source(
+    reference: SelectionFixture,
+    *,
+    bias: float | ArrayLike,
+    seed: int = 0,
+    source_correlation: float = 0.8,
+    noise_ratio: float = 1.0,
+    costs: tuple[float, float] = (1.0, 10.0),
+) -> TwoSourceFixture:
+    """Add a cheaper, biased source of scores to a selection problem.
+
+    Only bias that differs between alternatives can change a decision. A number for
+    ``bias`` therefore sets its largest difference between two alternatives on any
+    objective, so a method that takes a bound on this difference has an exact one.
+
+    Args:
+        reference: The problem to be decided.
+        bias: Largest difference in bias between alternatives, or the bias of each
+            alternative and objective, shape ``(N, K)``.
+        seed: Seed of the random bias; unused if ``bias`` is an array.
+        source_correlation: Noise correlation between both sources for the same
+            alternative, objective and replicate, in ``[-1, 1]``.
+        noise_ratio: Noise standard deviation of the cheap source divided by that of
+            the reference.
+        costs: Cost of one evaluation of the cheap and of the reference source.
+
+    Returns:
+        Fixture with the true means of both sources.
+
+    Raises:
+        ValueError: If the bias, correlation, noise ratio or a cost is invalid.
+
+    Examples:
+        >>> problem = gaussian_selection(6, 2, seed=0)
+        >>> fixture = add_cheap_source(problem, bias=0.5)
+        >>> float(np.ptp(fixture.bias, axis=0).max().round(12))
+        0.5
+        >>> truth = fixture.truth(epsilon=0.5)
+        >>> round(truth.adequate_probability, 9), truth.worst_regret <= 0.5
+        (1.0, True)
+    """
+    shape = reference.means.shape
+    values = np.asarray(bias, dtype=float)
+    seed = operator.index(seed)
+    recorded: object = values.tolist()
+    if values.ndim == 0:
+        if not (np.isfinite(values) and values >= 0):
+            msg = "A single bias must be finite and nonnegative"
+            raise ValueError(msg)
+        rng = np.random.default_rng(
+            np.random.SeedSequence(seed, spawn_key=_BIAS_STREAM)
+        )
+        raw = rng.standard_normal(shape)
+        width = float(np.ptp(raw, axis=0).max())
+        values = raw * (float(values) / width) if width > 0 else np.zeros(shape)
+    if values.shape != shape or not np.all(np.isfinite(values)):
+        msg = f"bias must be a number or a finite array of shape {shape}"
+        raise ValueError(msg)
+    if not -1 <= source_correlation <= 1:
+        msg = "source_correlation must lie in [-1, 1]"
+        raise ValueError(msg)
+    if not (np.isfinite(noise_ratio) and noise_ratio >= 0):
+        msg = "noise_ratio must be finite and nonnegative"
+        raise ValueError(msg)
+    if len(costs) != 2 or not all(np.isfinite(c) and c > 0 for c in costs):
+        msg = "costs must be two finite positive numbers"
+        raise ValueError(msg)
+    specification: dict[str, object] = {
+        "bias": recorded,
+        "seed": seed,
+        "source_correlation": float(source_correlation),
+        "noise_ratio": float(noise_ratio),
+        "costs": (float(costs[0]), float(costs[1])),
+    }
+    return TwoSourceFixture(
+        reference=reference,
+        cheap=SelectionFixture(
+            name=f"{reference.name}_cheap",
+            observables=reference.observables,
+            means=_read_only(reference.means + values),
+            covariance=_read_only(noise_ratio**2 * reference.covariance),
+            alternative_correlation=reference.alternative_correlation,
+            specification={"reference": reference.specification, **specification},
+        ),
+        source_correlation=float(source_correlation),
+        noise_ratio=float(noise_ratio),
+        costs={"cheap": float(costs[0]), "reference": float(costs[1])},
+        specification=specification,
     )
 
 

@@ -3,24 +3,6 @@
   "scope": "Python fences in API and guide pages; included source executes through existing examples/test jobs; contextual fragments are not counted as complete executed blocks. Scheduler submission remains external.",
   "blocks": [
     {
-      "path": "docs/api/benchmarks.md",
-      "block": 0,
-      "sha256": "cc4d8abf502f2e6c0d6a8e8ef5eaef50e022f976afc0817a5e48bda256c74e31",
-      "classification": "complete_sequential_workflow",
-      "consumers": [
-        "tests/test_benchmarks.py"
-      ]
-    },
-    {
-      "path": "docs/api/benchmarks.md",
-      "block": 1,
-      "sha256": "5f5d9fc2138db0a31c8a237c7d36ff8e7ddf0721808dde1b817f841167692686",
-      "classification": "complete_sequential_workflow",
-      "consumers": [
-        "tests/test_benchmarks.py"
-      ]
-    },
-    {
       "path": "docs/api/confusion.md",
       "block": 0,
       "sha256": "926031350c4c13a57f4bc7479c1d2d6df501e2b9adbfbac62efe9621e50a1a76",
@@ -1116,6 +1098,33 @@
       "classification": "complete_sequential_workflow",
       "consumers": [
         "tests/test_targeted.py"
+      ]
+    },
+    {
+      "path": "docs/api/benchmarks.md",
+      "block": 0,
+      "sha256": "cc4d8abf502f2e6c0d6a8e8ef5eaef50e022f976afc0817a5e48bda256c74e31",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_benchmarks.py"
+      ]
+    },
+    {
+      "path": "docs/api/benchmarks.md",
+      "block": 1,
+      "sha256": "e16ac68d1ef5a71ac69e91a306358b0f8a02a627a39e1b88bdbd23e06bb35923",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_benchmarks.py"
+      ]
+    },
+    {
+      "path": "docs/api/benchmarks.md",
+      "block": 2,
+      "sha256": "5f5d9fc2138db0a31c8a237c7d36ff8e7ddf0721808dde1b817f841167692686",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_benchmarks.py"
       ]
     }
   ]
