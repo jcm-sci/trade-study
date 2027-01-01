@@ -565,6 +565,7 @@ def test_documented_workflow() -> None:
     assert 0 < answer.adequate_probability <= 1
     assert answer.worst_regret <= 0.6
     assert names["spent"] == pytest.approx(8 * (220 * 1.0 + 20 * 10.0))
+    assert names["optimal"] == [8, 18]
     errors = names["peak_error"]
     assert errors["around_peak"] < errors["weekly"]
     assert len(set(names["fixture"].costs.values())) == 1

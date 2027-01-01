@@ -91,12 +91,32 @@ estimator, used only to keep the example short. The comparison is paired: every
 row is the same trajectory in each schedule, and shared sampling times share the
 observed value.
 
+## Published instances
+
+`published_instance` rebuilds problems from publications. Each one records its source,
+the choices made to rebuild it, and how it compares with what the source reports:
+
+```python
+from trade_study import published_instance
+
+vaccines = published_instance("kone-2023-vaccines")
+optimal = np.flatnonzero(vaccines.fixture.truth().pareto).tolist()
+```
+
+| Name | Problem | Agreement with the source |
+| --- | --- | --- |
+| `kone-2023-vaccines` | 20 vaccine strategies, three immune responses ([Kone et al. 2023](https://arxiv.org/abs/2307.00424)) | Same number of Pareto-optimal strategies: two. |
+| `frazier-kazachkov-2011` | 20 random alternatives, two objectives, five weight vectors ([Frazier and Kazachkov 2011](https://www.informs-sim.org/wsc11papers/385.pdf)) | Settings as stated, but the published utilities (0.59 to 0.77) are far below what these settings give (1.70 to 1.84). |
+| `wang-you-2026-1`, `-2`, `-3` | Two sources with fixed bias; the cheap one is misleading in the second ([Wang and You 2026](https://arxiv.org/abs/2606.21889)) | Same best alternative in each source. Extended to two objectives here. |
+
+Published objectives are maximized, and the fixtures hold their negatives. Sample
+sizes and costs that the sources report for their procedures are not checked.
+
 ## Scope
 
 These fixtures are synthetic and Gaussian. Good performance on them does not show
 that a method suits a real simulator with skewed, heavy-tailed or
-input-dependent noise. Published reference instances are planned in
-[issue 280](https://github.com/jcm-sci/trade-study/issues/280).
+input-dependent noise.
 
 ::: trade_study.gaussian_selection
 
@@ -111,6 +131,10 @@ input-dependent noise. Published reference instances are planned in
 ::: trade_study.TwoSourceFixture
 
 ::: trade_study.TwoSourceTruth
+
+::: trade_study.published_instance
+
+::: trade_study.PublishedInstance
 
 ::: trade_study.paired_schedules
 
