@@ -20,6 +20,10 @@ All notable changes to this project will be documented in this file.
   that prevent a certificate. `contrast_bounds` supplies bounds on the differences of all
   pairs that hold at once and at every number of replicates, and
   `ContrastBounds.from_intervals` takes other intervals (#277).
+- Add `run_until_certified`, which replicates the alternatives in the comparison that
+  prevents a certificate, and stops when it holds for one alternative or for every cell of
+  the partition. It accepts costs, common random numbers and a region of weights that is
+  refined during the run (#278).
 
 ## [0.10.0] - 2026-12-31
 

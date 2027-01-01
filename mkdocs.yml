@@ -114,6 +114,7 @@ nav:
   - Decision Summaries: api/decision.md
   - Preference Regions: api/regions.md
   - Decision Certificates: api/certificates.md
+  - Sampling until Certified: api/targeted.md
   - Decision Margins: api/margins.md
   - Decision Stability: api/stability.md
   - Posterior Draws: api/posteriors.md

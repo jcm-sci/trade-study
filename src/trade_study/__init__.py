@@ -172,6 +172,12 @@ from .study import (
     weighted_sum_filter,
 )
 from .surrogate import PredictionSupport, SurrogateModel, fit_surrogate
+from .targeted import (
+    CertificationGoal,
+    CertifiedRun,
+    SamplingLook,
+    run_until_certified,
+)
 from .trials import (
     AccrualPlan,
     EfficacyInterval,
@@ -204,6 +210,8 @@ __all__ = [
     "AdequateDesign",
     "AdequateInformation",
     "Annotation",
+    "CertificationGoal",
+    "CertifiedRun",
     "ConfidenceSequence",
     "ConfusionTable",
     "Constraint",
@@ -258,6 +266,7 @@ __all__ = [
     "ReplicationPolicy",
     "ResultsBundle",
     "ResultsTable",
+    "SamplingLook",
     "ScheduleFixture",
     "Scorer",
     "SelectionFixture",
@@ -353,6 +362,7 @@ __all__ = [
     "run_hyperband",
     "run_sequential",
     "run_successive_halving",
+    "run_until_certified",
     "save_result_bundle",
     "save_results",
     "score",

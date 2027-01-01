@@ -44,7 +44,8 @@ class ContrastBounds:
         confidence: Probability that all bounds hold at once.
         anytime: Whether the bounds hold at every number of replicates at once.
             Otherwise the number must have been fixed before the study.
-        method: Method of :func:`contrast_bounds`, or ``"intervals"``.
+        method: Method of :func:`contrast_bounds` or of the sampled intervals, or
+            ``"intervals"``.
     """
 
     n_alternatives: int
@@ -56,6 +57,8 @@ class ContrastBounds:
     _pairs: dict[tuple[int, int], PairedContrast] = field(
         default_factory=dict, repr=False
     )
+    # Lower and upper bounds on first minus second, shape (2, N, N, K).
+    _contrasts: NDArray[np.float64] | None = field(default=None, repr=False)
 
     @classmethod
     def from_intervals(
@@ -119,6 +122,8 @@ class ContrastBounds:
         if self._intervals is not None:
             low, high = self._intervals
             ends = np.stack([low[first] - high[second], high[first] - low[second]])
+        elif self._contrasts is not None:
+            ends = self._contrasts[:, first, second]
         else:
             pair = self._pairs[min(first, second), max(first, second)]
             ends = np.stack([pair.lower, pair.upper]) * (1 if first < second else -1)
