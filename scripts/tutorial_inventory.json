@@ -1108,6 +1108,15 @@
       "consumers": [
         "tests/test_certificates.py"
       ]
+    },
+    {
+      "path": "docs/api/targeted.md",
+      "block": 0,
+      "sha256": "912154d103bb786fc30e7c64f44d6b887b3f42b48266f730262aff6c718a7081",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_targeted.py"
+      ]
     }
   ]
 }

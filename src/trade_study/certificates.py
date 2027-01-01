@@ -18,7 +18,7 @@ import numpy as np
 
 from .paired import PairedContrast, _ContrastMethod, paired_contrast
 from .protocols import Direction
-from .regions import WeightDomain, _vertices
+from .regions import WeightDomain, _EnumerationLimitError, _vertices
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -44,7 +44,8 @@ class ContrastBounds:
         confidence: Probability that all bounds hold at once.
         anytime: Whether the bounds hold at every number of replicates at once.
             Otherwise the number must have been fixed before the study.
-        method: Method of :func:`contrast_bounds`, or ``"intervals"``.
+        method: Method of :func:`contrast_bounds` or of the sampled intervals, or
+            ``"intervals"``.
     """
 
     n_alternatives: int
@@ -56,6 +57,8 @@ class ContrastBounds:
     _pairs: dict[tuple[int, int], PairedContrast] = field(
         default_factory=dict, repr=False
     )
+    # Lower and upper bounds on first minus second, shape (2, N, N, K).
+    _contrasts: NDArray[np.float64] | None = field(default=None, repr=False)
 
     @classmethod
     def from_intervals(
@@ -119,6 +122,8 @@ class ContrastBounds:
         if self._intervals is not None:
             low, high = self._intervals
             ends = np.stack([low[first] - high[second], high[first] - low[second]])
+        elif self._contrasts is not None:
+            ends = self._contrasts[:, first, second]
         else:
             pair = self._pairs[min(first, second), max(first, second)]
             ends = np.stack([pair.lower, pair.upper]) * (1 if first < second else -1)
@@ -385,24 +390,40 @@ def certify_regions(
         raise ValueError(msg)
     epsilon = regions.epsilon if epsilon is None else epsilon
     _check_epsilon(epsilon)
+    return _certify_cells(
+        bounds, signs, regions.cells, regions.domain, epsilon, regions.eligible
+    )
+
+
+def _certify_cells(
+    bounds: ContrastBounds,
+    signs: NDArray[np.float64],
+    regions: Sequence[NDArray[np.float64]],
+    domain: WeightDomain,
+    epsilon: float,
+    feasible: NDArray[np.bool_],
+) -> RegionCertificates:
+    """Certify each alternative on the cell with the given vertices.
+
+    Returns:
+        The certificates and the alternatives that are certified somewhere.
+    """
     cells = [
-        _certificate(bounds, signs, i, cell, epsilon, regions.eligible)
-        if len(cell)
-        else None
-        for i, cell in enumerate(regions.cells)
+        _certificate(bounds, signs, i, cell, epsilon, feasible) if len(cell) else None
+        for i, cell in enumerate(regions)
     ]
-    witnesses = np.full((n, len(signs)), np.nan)
-    for i in map(int, np.flatnonzero(regions.eligible)):
+    witnesses = np.full((len(cells), len(signs)), np.nan)
+    for i in map(int, np.flatnonzero(feasible)):
         candidates = [
-            _shared_weights(bounds, signs, i, regions, epsilon),
-            regions.cells[i],
+            _shared_weights(bounds, signs, i, domain, epsilon, feasible),
+            regions[i],
         ]
         for region in candidates:
             if not len(region):
                 continue
             centre = region.mean(axis=0)
             if _certificate(
-                bounds, signs, i, centre[None], epsilon, regions.eligible
+                bounds, signs, i, centre[None], epsilon, feasible
             ).certified:
                 witnesses[i] = centre
                 break
@@ -498,17 +519,19 @@ def _shared_weights(
     bounds: ContrastBounds,
     signs: NDArray[np.float64],
     alternative: int,
-    regions: PreferenceRegions,
+    domain: WeightDomain,
     epsilon: float,
+    feasible: NDArray[np.bool_],
 ) -> NDArray[np.float64]:
     """Find the weights at which the bounds of all objectives certify an alternative.
 
     Returns:
-        Vertices of the region of these weights, empty if there are none.
+        Vertices of the region of these weights. Empty if there are none, or if there
+        are too many comparisons to find them.
     """
     k = len(signs)
     rows = np.zeros((0, k))
-    others = [int(j) for j in np.flatnonzero(regions.eligible) if j != alternative]
+    others = [int(j) for j in np.flatnonzero(feasible) if j != alternative]
     if others:
         rows = np.array([
             bounds._per_objective(alternative, j, signs)  # ruff: ignore[private-member-access]
@@ -517,7 +540,10 @@ def _shared_weights(
     if not np.all(np.isfinite(rows)):
         return np.zeros((0, k))
     rows = rows[np.any(rows > epsilon, axis=1)]
-    return _vertices(
-        np.vstack([-np.eye(k), regions.domain.matrix, rows]),
-        np.concatenate([np.zeros(k), regions.domain.rhs, np.full(len(rows), epsilon)]),
-    )
+    try:
+        return _vertices(
+            np.vstack([-np.eye(k), domain.matrix, rows]),
+            np.concatenate([np.zeros(k), domain.rhs, np.full(len(rows), epsilon)]),
+        )
+    except _EnumerationLimitError:
+        return np.zeros((0, k))

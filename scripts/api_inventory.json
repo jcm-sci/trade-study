@@ -126,6 +126,59 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.CertificationGoal",
+      "definition": "trade_study.targeted.CertificationGoal",
+      "fields": [
+        "allocation",
+        "costs",
+        "domain",
+        "epsilon",
+        "joint_cost",
+        "refine",
+        "sampling",
+        "target"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.CertificationGoal",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.CertifiedRun",
+      "definition": "trade_study.targeted.CertifiedRun",
+      "fields": [
+        "bounds",
+        "certificate",
+        "certified",
+        "cost",
+        "domain",
+        "goal",
+        "looks",
+        "policy",
+        "regions",
+        "replicates",
+        "results",
+        "stopping_reason",
+        "summary"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.CertifiedRun",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.ConfidenceSequence",
       "definition": "trade_study.sequences.ConfidenceSequence",
       "fields": [
@@ -1465,6 +1518,30 @@
       ],
       "scope": "core;dataframe for to_dataframe",
       "field_contract": "api/record-fields/index.html#resultstable",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.SamplingLook",
+      "definition": "trade_study.targeted.SamplingLook",
+      "fields": [
+        "alternative",
+        "cost",
+        "domain",
+        "evaluations",
+        "limiting",
+        "limiting_weight",
+        "regret",
+        "replicates"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.SamplingLook",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
       "kind": "record/class"
     },
     {
@@ -3098,6 +3175,21 @@
         "tests/test_runner.py"
       ],
       "scope": "core;adaptive for run_adaptive",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.run_until_certified",
+      "definition": "trade_study.targeted.run_until_certified",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.run_until_certified",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -6450,6 +6542,98 @@
         "tests/test_surrogate.py"
       ],
       "scope": "surrogate",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.targeted.CertificationGoal",
+      "definition": "trade_study.targeted.CertificationGoal",
+      "fields": [
+        "allocation",
+        "costs",
+        "domain",
+        "epsilon",
+        "joint_cost",
+        "refine",
+        "sampling",
+        "target"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.CertificationGoal",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.targeted.CertifiedRun",
+      "definition": "trade_study.targeted.CertifiedRun",
+      "fields": [
+        "bounds",
+        "certificate",
+        "certified",
+        "cost",
+        "domain",
+        "goal",
+        "looks",
+        "policy",
+        "regions",
+        "replicates",
+        "results",
+        "stopping_reason",
+        "summary"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.CertifiedRun",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.targeted.SamplingLook",
+      "definition": "trade_study.targeted.SamplingLook",
+      "fields": [
+        "alternative",
+        "cost",
+        "domain",
+        "evaluations",
+        "limiting",
+        "limiting_weight",
+        "regret",
+        "replicates"
+      ],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.SamplingLook",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.targeted.run_until_certified",
+      "definition": "trade_study.targeted.run_until_certified",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/targeted/index.html#trade_study.run_until_certified",
+      "workflows": [
+        "docs/api/targeted.md"
+      ],
+      "executed_by": [
+        "tests/test_targeted.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {

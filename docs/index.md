@@ -69,6 +69,7 @@ design-of-experiments studies:
 | [Visualization](api/viz.md) | `plot_front`, `plot_parallel`, `plot_scores`, `plot_calibration` |
 | [I/O](api/io.md) | `load_results`, `save_results` |
 | [Decision certificates](api/certificates.md) | `contrast_bounds`, `certify_choice`, `certify_regions` |
+| [Sampling until certified](api/targeted.md) | `run_until_certified`, `CertificationGoal` |
 | [Paired comparisons](api/paired.md) | `paired_difference`, `paired_contrast`, `paired_rank` |
 | [Decision reports](api/decision.md) | `preference_sweep`, regret, practical equivalence |
 | [Proportion precision](api/proportions.md) | Wilson intervals and fixed-bank sizing |
