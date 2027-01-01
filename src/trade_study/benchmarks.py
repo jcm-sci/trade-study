@@ -21,8 +21,11 @@ from .protocols import Direction, Observable, ResultsTable
 from .regions import (
     _affine_rank,
     _domain_weights,
+    _dominance,
+    _duplicate_groups,
     _exact_measure,
     _halfspaces,
+    _keep_rows,
     _sample_comparisons,
     _sampler,
     _vertices,
@@ -157,10 +160,12 @@ class TwoSourceTruth:
             none except at boundaries.
         adequate_probability: Share of the weight domain where the cheap choice has a
             regret of at most epsilon, under the uniform law.
-        standard_error: Monte Carlo standard error of ``adequate_probability``; 0 for
-            two and three objectives, where it is exact.
-        worst_regret: Largest regret of the cheap choice over the domain, apart from
-            weights where the cheap source has a tie.
+        standard_error: Monte Carlo standard error of ``adequate_probability`` for
+            four and more objectives; 0 for two and three, where the share is exact.
+        worst_regret: Supremum of the regret of the cheap choice over the domain.
+            Boundaries between cells of the cheap source, where a tie-break could lead
+            to a larger regret at single weights, do not count. Duplicates in the cheap
+            source count with their lowest index.
     """
 
     cheap: SelectionTruth
@@ -217,7 +222,9 @@ class TwoSourceFixture:
             belong together, and ``source`` is in the metadata of each row. The
             reference table has the scores of ``reference.sample`` with these
             arguments, and neither table changes these rows when ``extra_cheap``
-            changes.
+            changes. The noise of extra rows is independent of all other rows. For
+            separate runs of ``cheap.sample`` use another seed, because the same seed
+            repeats the noise of the reference.
 
         Raises:
             ValueError: If ``n_reps`` is not positive or ``extra_cheap`` is negative.
@@ -258,6 +265,10 @@ class TwoSourceFixture:
 
         Returns:
             Ground truth from the true means of both sources.
+
+        Notes:
+            Very large problems are refused like those of ``preference_regions``, here
+            according to the alternatives that are undominated in either source.
         """
         cheap = self.cheap.truth(domain=domain, epsilon=epsilon)
         reference = self.reference.truth(domain=domain, epsilon=epsilon)
@@ -286,21 +297,22 @@ class TwoSourceFixture:
         Returns:
             Vertices by alternative, and the largest regret of all cheap choices.
         """
-        means = self.reference.means
-        n, k = means.shape
+        means, seen = self.reference.means, self.cheap.means
+        k = means.shape[1]
+        rivals = [_rivals(source, regions.domain_vertices) for source in (means, seen)]
         later = {i for group in regions.duplicates for i in group[1:]}
-        adequate, worst = [np.zeros((0, k))] * n, 0.0
+        adequate, worst = [np.zeros((0, k))] * len(means), 0.0
         for i, cell in enumerate(regions.cells):
             # A cell without volume lies on the boundary of others.
             if i in later or _affine_rank(cell) < k - 1:
                 continue
             # The regret is convex in the weights, so a vertex attains the maximum.
             worst = max(worst, float(np.max((means[i] - means) @ cell.T)))
-            others = [j for j in range(n) if j != i]
-            a, b = _halfspaces(self.cheap.means, regions.domain, i, others, 0.0)
+            near, best = ([j for j in group if j != i] for group in rivals)
+            a, b = _halfspaces(seen, regions.domain, i, best, 0.0)
             vertices = _vertices(
-                np.vstack([a, means[i] - means[others]]),
-                np.concatenate([b, np.full(n - 1, float(epsilon))]),
+                np.vstack([a, means[i] - means[near]]),
+                np.concatenate([b, np.full(len(near), float(epsilon))]),
             )
             if _affine_rank(vertices) == k - 1:
                 adequate[i] = vertices
@@ -381,6 +393,17 @@ def _root(covariance: NDArray[np.float64]) -> NDArray[np.float64]:
     values, vectors = np.linalg.eigh(covariance)
     root = (vectors * np.sqrt(np.clip(values, 0.0, None))) @ vectors.T
     return np.asarray(root, dtype=np.float64)
+
+
+def _rivals(means: NDArray[np.float64], corners: NDArray[np.float64]) -> list[int]:
+    """Find the alternatives that suffice to tell whether another is the best.
+
+    Returns:
+        Indices of alternatives that none dominates, one for each group of duplicates.
+    """
+    everything = np.ones(len(means), dtype=bool)
+    groups = _duplicate_groups(means, everything)
+    return _keep_rows(everything, _dominance(means, everything, corners)[1], groups)
 
 
 def _noise(
@@ -604,7 +627,9 @@ def add_cheap_source(
     Args:
         reference: The problem to be decided.
         bias: Largest difference in bias between alternatives, or the bias of each
-            alternative and objective, shape ``(N, K)``.
+            alternative and objective, shape ``(N, K)``. A number has no effect on a
+            single alternative. For exact ties in the cheap source, use values whose
+            sums with the reference means are not rounded, such as integers.
         seed: Seed of the random bias; unused if ``bias`` is an array.
         source_correlation: Noise correlation between both sources for the same
             alternative, objective and replicate, in ``[-1, 1]``.

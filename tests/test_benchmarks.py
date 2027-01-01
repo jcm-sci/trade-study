@@ -249,6 +249,9 @@ def test_two_source_truth_matches_brute_force(k: int, *, ranked: bool) -> None:
     error = 4 * np.hypot(np.sqrt(share * (1 - share) / len(w)), truth.standard_error)
     assert abs(truth.adequate_probability - share) < error
     assert (truth.standard_error == 0) is (k < 4)
+    if k == 4:
+        p = truth.adequate_probability
+        assert truth.standard_error == pytest.approx(np.sqrt(p * (1 - p) / 200_000))
     assert regret.max() <= truth.worst_regret + 1e-12
     assert regret.max() > 0.85 * truth.worst_regret
     for i, vertices in enumerate(truth.adequate_cells):
@@ -268,6 +271,34 @@ def test_cheap_source_without_differential_bias_is_always_adequate(k: int) -> No
             truth = add_cheap_source(problem, bias=bias).truth()
             assert truth.adequate_probability == pytest.approx(1.0, abs=1e-12)
             assert truth.worst_regret == pytest.approx(0.0, abs=1e-12)
+
+
+def test_duplicates_in_the_cheap_source_count_once_with_the_lowest_index() -> None:
+    """Their order matters, because they differ in the reference."""
+    reference = np.array([[0.0, 2.0], [2.0, 0.0], [3.0, 3.0]])
+    cheap = np.array([[1.0, 1.0], [1.0, 1.0], [5.0, 5.0]])
+    for order, chosen in (([0, 1, 2], [0.0, 2.0]), ([1, 0, 2], [2.0, 0.0])):
+        means = reference[order]
+        problem = dataclasses.replace(gaussian_selection(3, 2, seed=0), means=means)
+        fixture = add_cheap_source(problem, bias=cheap - means)
+        np.testing.assert_array_equal(fixture.bias, cheap - means)
+        truth = fixture.truth(epsilon=0.5)
+        assert truth.cheap.regions.duplicates == [(0, 1)]
+        # The first one is the best for half of the weights, with a margin of 0.5.
+        assert truth.adequate_probability == pytest.approx(0.625)
+        assert truth.worst_regret == pytest.approx(2.0)
+        assert [len(v) for v in truth.adequate_cells] == [2, 0, 0]
+        np.testing.assert_array_equal(means[0], chosen)
+        np.testing.assert_array_equal(truth.reference.pareto, [True, True, False])
+        for source in (truth.cheap, truth.reference):
+            assert source.regions.epsilon == pytest.approx(0.5)
+
+
+def test_dominated_alternatives_do_not_limit_the_size() -> None:
+    """Their comparisons are implied, so the truth stays within reach."""
+    problem = gaussian_selection(720, 3, seed=0)
+    truth = add_cheap_source(problem, bias=0.5).truth(epsilon=0.1)
+    assert 0.5 < truth.adequate_probability < 1
 
 
 @pytest.mark.parametrize("seed", range(8))
@@ -319,6 +350,21 @@ def test_two_source_noise_has_the_stated_correlations(*, paired: bool) -> None:
     expected = np.kron([[4.0, -0.7 * 6.0], [-0.7 * 6.0, 9.0]], block)
     actual = np.cov(np.hstack(noise), rowvar=False)
     np.testing.assert_allclose(actual, expected, atol=0.25)
+
+
+def test_extra_cheap_rows_are_independent_of_paired_rows() -> None:
+    """A mean estimated from them has no error in common with the paired rows."""
+    problem = gaussian_selection(2, 2, seed=0, alternative_correlation=0.0)
+    fixture = add_cheap_source(problem, bias=1.0, source_correlation=0.9)
+    n = 20_000
+    tables = fixture.sample(n, seed=3, extra_cheap=n)
+    cheap = tables["cheap"].scores.reshape(2, 2 * n, 2)
+    reference = tables["reference"].scores.reshape(2, n, 2)
+    for i in range(2):
+        for j in range(2):
+            extra = cheap[i, n:, j]
+            assert abs(np.corrcoef(extra, cheap[i, :n, j])[0, 1]) < 0.03
+            assert abs(np.corrcoef(extra, reference[i, :, j])[0, 1]) < 0.03
 
 
 @pytest.mark.parametrize("paired", [True, False])
@@ -378,6 +424,7 @@ def test_two_source_fixture_rebuilds_from_its_record() -> None:
         {"noise_ratio": -0.1},
         {"costs": (0.0, 1.0)},
         {"costs": (1.0, np.inf)},
+        {"costs": (1.0, 2.0, 3.0)},
     ],
 )
 def test_invalid_cheap_sources_are_refused(arguments: dict[str, Any]) -> None:
