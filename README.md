@@ -380,14 +380,12 @@ If you use this package in your research, please cite:
   year = {2026},
   url = {https://github.com/jcm-sci/trade-study},
   version = {0.10.0},
-  doi = {10.5281/zenodo.19599838},
+  doi = {10.5281/zenodo.25839057},
 }
 ```
 
-The citation uses the concept DOI with version 0.10.0 until its version DOI is
-minted after publication. Use the version DOI once available. The badge also
-uses the concept DOI, which identifies all versions; the historical
-[0.9.1 archive](https://doi.org/10.5281/zenodo.25136900) remains separate.
+The citation uses the DOI of version 0.10.0. The badge uses the DOI that
+identifies all versions.
 
 See [CITATION.cff](https://github.com/jcm-sci/trade-study/blob/main/CITATION.cff) for machine-readable metadata.
 
