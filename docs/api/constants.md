@@ -51,5 +51,5 @@ from trade_study import __version__
 from trade_study.paired import METHODS
 
 assert isinstance(__version__, str)
-assert METHODS == ("bootstrap", "t")
+assert METHODS == ("bootstrap", "t", "betting", "stitched", "gaussian")
 ```
