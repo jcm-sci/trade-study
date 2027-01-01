@@ -33,7 +33,7 @@
     {
       "path": "docs/api/constants.md",
       "block": 0,
-      "sha256": "bf21aa5ac92440514f1f67e6c5edcfaf498ecc590423f1523421671853ab5462",
+      "sha256": "38b89e43245c52a41f49548384eba6a0e1c40e5f61aac39ea4f0a4ce11e11780",
       "classification": "complete_sequential_workflow",
       "consumers": [
         "tests/test_api_audit.py"
@@ -1077,6 +1077,26 @@
       "classification": "contextual_fragment",
       "consumers": [
         "tests/test_sequences.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/paired.md",
+      "block": 0,
+      "sha256": "8eb257b5c4b95cd63566951013f12106b69b1ba0fd3783ef94d19e315a238ae0",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/paired.md",
+      "block": 1,
+      "sha256": "1d269cc93412fe22c2906f7b5312e7cc9cbad61736db728f170ed0d5d642cfd6",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_paired_sequences.py"
       ],
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     }

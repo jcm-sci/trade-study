@@ -21,6 +21,8 @@ SequenceMethod = Literal["betting", "stitched", "gaussian"]
 _GRID = np.linspace(0.0, 1.0, 1001)
 # Largest share of the capital that one bet can lose.
 _MAX_LOSS = 0.5
+# Relative differences below this can come from rounding.
+_ROUNDING = 1e-12
 
 
 @dataclass(frozen=True)
@@ -263,25 +265,105 @@ class _Betting(_Nested):
 
 
 class _Gaussian(_Nested):
-    def __init__(self, error: float) -> None:
-        super().__init__(-np.inf, np.inf)
-        self._error = error
-        self._count, self._mean, self._squares = 0, 0.0, 0.0
+    """Mixture t-test, or one projection of the mixture Hotelling test.
 
-    def add(self, value: float) -> tuple[float, float]:
+    The multivariate test has a normal prior on the mean with the covariance of the
+    data. Its Bayes factor is ``(n+1)^(-k/2) ((1+u)/(1+u/(n+1)))^(n/2)`` for ``k``
+    quantities, where ``u`` is ``n`` times the squared distance of the mean in units of
+    the scatter matrix. The means with a small factor are an ellipsoid. Its projection
+    on any weighting of the quantities needs only the weighted values and ``k``.
+    """
+
+    def __init__(self, error: float, *, dimension: int = 1, first: int = 1) -> None:
+        super().__init__(-np.inf, np.inf)
+        self._error, self._dimension, self._first = error, dimension, first
+        self._count, self._mean, self._squares, self._size = 0, 0.0, 0.0, 0.0
+
+    def add(self, value: float, size: float = 0.0) -> tuple[float, float]:
+        """Take one more value, which may be a sum of terms of the given size.
+
+        Returns:
+            The interval.
+        """
         self._count += 1
         n = self._count
         step = value - self._mean
         self._mean += step / n
         self._squares += step * (value - self._mean)
+        self._size = max(self._size, size, abs(value))
         # Equal values, such as rounded ones, say nothing about the variance.
-        if not self._squares:
+        if n < self._first or np.sqrt(self._squares) <= _ROUNDING * self._size:
             return self._interval
-        # The Bayes factor sqrt(1/(n+1)) ((1+u)/(1+u/(n+1)))^(n/2) with
-        # u = t^2/(n-1) is below 1/error for all means in the interval.
-        limit = ((n + 1) / self._error**2) ** (1.0 / n)
-        if limit >= n + 1:
+        # The Bayes factor is below 1/error for all means in the interval.
+        growth = np.log(n + 1)
+        log_limit = (self._dimension * growth - 2.0 * np.log(self._error)) / n
+        if log_limit >= growth:
             return self._interval
+        limit = np.exp(log_limit)
         u = (limit - 1.0) / (1.0 - limit / (n + 1))
         radius = np.sqrt(u * self._squares / n)
         return self._narrow(float(self._mean - radius), float(self._mean + radius))
+
+
+def _varied(values: NDArray[np.float64]) -> NDArray[np.bool_]:
+    """Find the columns whose values differ by more than rounding.
+
+    Returns:
+        One flag for each column.
+    """
+    deviations = np.abs(values - values[0]).max(axis=0)
+    varied: NDArray[np.bool_] = deviations > _ROUNDING * np.abs(values).max(axis=0)
+    return varied
+
+
+def _first_informative(values: NDArray[np.float64]) -> int:
+    """Find the first row at which no more weightings of the columns are constant.
+
+    Before it, a weighting is constant that varies later. Weightings close to it would
+    have very narrow intervals, although nothing is known about them.
+
+    Returns:
+        The number of rows at which the rank of the centered values is the final one.
+    """
+    scaled = (values - values[0])[:, _varied(values)]
+    scaled /= np.abs(scaled).max(axis=0)
+
+    def rank(rows: int) -> int:
+        part = scaled[:rows] - scaled[:rows].mean(axis=0)
+        singular = np.linalg.svd(part, compute_uv=False)
+        return int(np.sum(singular > 1e-9 * singular.max(initial=0.0)))
+
+    low, high = 1, len(values)
+    final = rank(high)
+    while low < high:
+        middle = (low + high) // 2
+        if rank(middle) < final:
+            low = middle + 1
+        else:
+            high = middle
+    return high
+
+
+def _weighted_interval(
+    values: NDArray[np.float64],
+    weights: NDArray[np.float64],
+    error: float,
+    *,
+    first: int,
+) -> tuple[float, float]:
+    """Project the ellipsoid for the means of normal columns on one weighting.
+
+    The bounds hold for all weightings and sample sizes at once. Rows before ``first``
+    give no bound of their own, which cannot add an error.
+
+    Returns:
+        Bounds of the weighted sum of the means after the last row.
+    """
+    scale = float(np.abs(weights).max())
+    unit = weights / scale
+    stream = _Gaussian(error, dimension=values.shape[1], first=first)
+    lower, upper = -np.inf, np.inf
+    sizes = np.abs(values) @ np.abs(unit)
+    for value, size in zip(values @ unit, sizes, strict=True):
+        lower, upper = stream.add(float(value), float(size))
+    return lower * scale, upper * scale

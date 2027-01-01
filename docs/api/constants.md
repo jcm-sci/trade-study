@@ -19,10 +19,10 @@ paired comparisons. Replicate alignment and target scope remain explicit in the
 
 <span id="trade_study.paired.METHODS"></span>
 
-`paired.METHODS` contains `("bootstrap", "t")`, the supported paired-interval
-method names. Their sampling assumptions and failure conditions are documented
-in the paired API. Neither method turns an incomplete pair into an independent
-replicate.
+`paired.METHODS` contains `"bootstrap"`, `"t"`, `"betting"`, `"stitched"` and
+`"gaussian"`, the supported interval methods of `paired_difference`. Their sampling
+assumptions and failure conditions are documented in the paired API. No method turns an
+incomplete pair into an independent replicate.
 
 <span id="trade_study.fisher.ScreenStatus"></span>
 
@@ -51,5 +51,5 @@ from trade_study import __version__
 from trade_study.paired import METHODS
 
 assert isinstance(__version__, str)
-assert METHODS == ("bootstrap", "t")
+assert METHODS == ("bootstrap", "t", "betting", "stitched", "gaussian")
 ```

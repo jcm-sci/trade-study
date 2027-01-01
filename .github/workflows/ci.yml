@@ -178,6 +178,7 @@ jobs:
       - name: Qualify the bounded core and complete guide
         run: >-
           uv run --no-sync python -m pytest tests/test_fisher.py
+          tests/test_sequences.py tests/test_paired_sequences.py
           tests/test_documentation.py::test_complete_fisher_guide_preserves_analytic_designs_and_denominators
 
   fisher-op-stack:
