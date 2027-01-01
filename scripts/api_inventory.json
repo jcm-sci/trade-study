@@ -126,6 +126,26 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.ConfidenceSequence",
+      "definition": "trade_study.sequences.ConfidenceSequence",
+      "fields": [
+        "confidence",
+        "lower",
+        "method",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/sequences/index.html#trade_study.ConfidenceSequence",
+      "workflows": [
+        "docs/api/sequences.md"
+      ],
+      "executed_by": [
+        "tests/test_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.ConfusionTable",
       "definition": "trade_study.confusion.ConfusionTable",
       "fields": [
@@ -1277,6 +1297,7 @@
         "allocation",
         "confidence",
         "equivalence",
+        "interval",
         "max_evaluations",
         "max_reps",
         "min_reps",
@@ -1890,6 +1911,21 @@
         "tests/test_trials.py"
       ],
       "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.confidence_sequence",
+      "definition": "trade_study.sequences.confidence_sequence",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/sequences/index.html#trade_study.confidence_sequence",
+      "workflows": [
+        "docs/api/sequences.md"
+      ],
+      "executed_by": [
+        "tests/test_sequences.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -5404,12 +5440,48 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.sequences.ConfidenceSequence",
+      "definition": "trade_study.sequences.ConfidenceSequence",
+      "fields": [
+        "confidence",
+        "lower",
+        "method",
+        "upper"
+      ],
+      "owned_methods": [],
+      "reference": "api/sequences/index.html#trade_study.ConfidenceSequence",
+      "workflows": [
+        "docs/api/sequences.md"
+      ],
+      "executed_by": [
+        "tests/test_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.sequences.confidence_sequence",
+      "definition": "trade_study.sequences.confidence_sequence",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/sequences/index.html#trade_study.confidence_sequence",
+      "workflows": [
+        "docs/api/sequences.md"
+      ],
+      "executed_by": [
+        "tests/test_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.sequential.ReplicationPolicy",
       "definition": "trade_study.sequential.ReplicationPolicy",
       "fields": [
         "allocation",
         "confidence",
         "equivalence",
+        "interval",
         "max_evaluations",
         "max_reps",
         "min_reps",

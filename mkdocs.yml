@@ -100,6 +100,7 @@ nav:
   - Runner: api/runner.md
   - Frozen Slurm Launch Plans: api/slurm.md
   - Adaptive Sessions: api/session.md
+  - Confidence Sequences: api/sequences.md
   - Paired Comparisons: api/paired.md
   - Proportion Intervals: api/proportions.md
   - Power Curves: api/power.md

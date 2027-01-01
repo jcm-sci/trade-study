@@ -125,6 +125,7 @@ from .regions import (
 )
 from .runner import run_adaptive, run_grid, run_hyperband, run_successive_halving
 from .sensitivity import TableSensitivity, sensitivity_from_table
+from .sequences import ConfidenceSequence, confidence_sequence
 from .sequential import (
     ReplicationPolicy,
     SequentialEvaluationError,
@@ -189,6 +190,7 @@ __all__ = [
     "AdequateDesign",
     "AdequateInformation",
     "Annotation",
+    "ConfidenceSequence",
     "ConfusionTable",
     "Constraint",
     "CorrectedPrevalence",
@@ -262,6 +264,7 @@ __all__ = [
     "alpha_spending",
     "build_grid",
     "conditional_power",
+    "confidence_sequence",
     "confusion_table",
     "corrected_prevalence",
     "coverage_curve",

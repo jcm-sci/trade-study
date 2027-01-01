@@ -79,7 +79,8 @@ design-of-experiments studies:
 | [Local information screens](api/fisher.md) | Declared directions, availability and bounded qualification |
 
 `run_sequential` and `ReplicationPolicy` supply fixed/adaptive replication with
-recorded bounds, counts and uncertainty assumptions. `EvaluationCache` and grid
+recorded bounds, counts and uncertainty assumptions, and
+[confidence sequences](api/sequences.md) hold at every sample size. `EvaluationCache` and grid
 checkpoints support revision-aware reuse and resume.
 
 See [capabilities and executable examples](guide/capabilities.md) for current interfaces,

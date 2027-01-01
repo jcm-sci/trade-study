@@ -1069,6 +1069,16 @@
         "tests/test_regime.py"
       ],
       "scope": "Contextual placeholders are not executed as simulations; complete quickstart and export continuation execute with the real source."
+    },
+    {
+      "path": "docs/api/sequences.md",
+      "block": 0,
+      "sha256": "5e867475bcb5ef225f99a7d3132ea4ca663e651341d373a6be7351982b0e458c",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_sequences.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     }
   ]
 }
