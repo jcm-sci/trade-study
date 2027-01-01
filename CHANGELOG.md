@@ -10,6 +10,10 @@ All notable changes to this project will be documented in this file.
   `run_sequential`, so a study can be monitored at any time and extended. Their recorded
   contract has `max_looks_per_stream: null`. The default,
   `"hoeffding"`, and its results are unchanged (#276).
+- `paired_difference` and `paired_rank` accept `"betting"`, `"stitched"` and `"gaussian"`,
+  which hold at every number of replicates. Add `paired_contrast`, which compares two
+  designs on several observables and bounds every weighted sum of the differences at once,
+  with an ellipsoid or one interval for each observable (#276).
 
 ## [0.10.0] - 2026-12-31
 

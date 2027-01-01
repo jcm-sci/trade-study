@@ -263,9 +263,20 @@ class _Betting(_Nested):
 
 
 class _Gaussian(_Nested):
-    def __init__(self, error: float) -> None:
+    """Mixture t-test, or one projection of the mixture Hotelling test.
+
+    The multivariate test has a normal prior on the mean with the covariance of the
+    data. Its Bayes factor is ``(n+1)^(-k/2) ((1+u)/(1+u/(n+1)))^(n/2)`` for ``k``
+    quantities, where ``u`` is ``n`` times the squared distance of the mean in units of
+    the scatter matrix. The means with a small factor are an ellipsoid. Its projection
+    on any weighting of the quantities needs only the weighted values and ``k``.
+    """
+
+    def __init__(
+        self, error: float, *, dimension: int = 1, smallest: float = 0.0
+    ) -> None:
         super().__init__(-np.inf, np.inf)
-        self._error = error
+        self._error, self._dimension, self._smallest = error, dimension, smallest
         self._count, self._mean, self._squares = 0, 0.0, 0.0
 
     def add(self, value: float) -> tuple[float, float]:
@@ -275,13 +286,31 @@ class _Gaussian(_Nested):
         self._mean += step / n
         self._squares += step * (value - self._mean)
         # Equal values, such as rounded ones, say nothing about the variance.
-        if not self._squares:
+        if self._squares <= self._smallest:
             return self._interval
-        # The Bayes factor sqrt(1/(n+1)) ((1+u)/(1+u/(n+1)))^(n/2) with
-        # u = t^2/(n-1) is below 1/error for all means in the interval.
-        limit = ((n + 1) / self._error**2) ** (1.0 / n)
+        # The Bayes factor is below 1/error for all means in the interval.
+        limit = ((n + 1) ** self._dimension / self._error**2) ** (1.0 / n)
         if limit >= n + 1:
             return self._interval
         u = (limit - 1.0) / (1.0 - limit / (n + 1))
         radius = np.sqrt(u * self._squares / n)
         return self._narrow(float(self._mean - radius), float(self._mean + radius))
+
+
+def _weighted_interval(
+    values: NDArray[np.float64], weights: NDArray[np.float64], error: float
+) -> tuple[float, float]:
+    """Project the ellipsoid for the means of normal columns on one weighting.
+
+    The bounds hold for all weightings and sample sizes at once.
+
+    Returns:
+        Bounds of the weighted sum of the means after the last row.
+    """
+    # Rounding of the sums must not look like a very small variance.
+    size = float(np.max(np.abs(values) @ np.abs(weights)))
+    stream = _Gaussian(error, dimension=values.shape[1], smallest=(1e-12 * size) ** 2)
+    interval = (-np.inf, np.inf)
+    for value in values @ weights:
+        interval = stream.add(float(value))
+    return interval

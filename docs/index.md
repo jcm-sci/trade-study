@@ -68,7 +68,7 @@ design-of-experiments studies:
 | [Regimes](api/regime.md) | Continuous-regime and bucketed configuration recommendations |
 | [Visualization](api/viz.md) | `plot_front`, `plot_parallel`, `plot_scores`, `plot_calibration` |
 | [I/O](api/io.md) | `load_results`, `save_results` |
-| [Paired comparisons](api/paired.md) | `paired_difference`, `paired_rank` |
+| [Paired comparisons](api/paired.md) | `paired_difference`, `paired_contrast`, `paired_rank` |
 | [Decision reports](api/decision.md) | `preference_sweep`, regret, practical equivalence |
 | [Proportion precision](api/proportions.md) | Wilson intervals and fixed-bank sizing |
 | [Event-driven trials](api/trials.md) | Exact event targets, group-sequential designs, accrual, person-time, test-negative designs |

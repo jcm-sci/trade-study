@@ -77,7 +77,13 @@ from .misclassification import (
     repeated_test_accuracy,
     tnd_observed_efficacy,
 )
-from .paired import PairedDifference, paired_difference, paired_rank
+from .paired import (
+    PairedContrast,
+    PairedDifference,
+    paired_contrast,
+    paired_difference,
+    paired_rank,
+)
 from .posteriors import (
     PosteriorDraws,
     PosteriorLike,
@@ -221,6 +227,7 @@ __all__ = [
     "Observable",
     "ObservedEfficacy",
     "OperatingCharacteristics",
+    "PairedContrast",
     "PairedDifference",
     "PartialEvaluator",
     "Phase",
@@ -300,6 +307,7 @@ __all__ = [
     "model_information",
     "observed_efficacy",
     "operating_characteristics",
+    "paired_contrast",
     "paired_difference",
     "paired_rank",
     "paired_schedules",
