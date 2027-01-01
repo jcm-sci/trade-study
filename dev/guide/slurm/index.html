@@ -1193,6 +1193,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#split-one-grid-over-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split one grid over tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#execute-and-resume" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2508,6 +2519,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#split-one-grid-over-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split one grid over tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#execute-and-resume" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2556,9 +2578,10 @@ Slurm node allocation. The same plan can run locally before submission.
 Git and a shared POSIX filesystem are required; Slurm commands are needed only
 when submitting or checking job dependencies. No Python dependency is added.</p>
 <p>This is a launch layer around existing runners. It does not add an <code>executor=</code>
-argument to <code>run_grid</code> or <code>run_adaptive</code>, distribute live Python evaluators, merge
-shard results, or choose an adaptive study's next trials. Each task calls the
-existing runner or persistent session explicitly. Keep the runner's original
+argument to <code>run_grid</code> or <code>run_adaptive</code>, distribute live Python evaluators, or
+choose an adaptive study's next trials. Each task calls the
+existing runner or persistent session explicitly; see
+<a href="#split-one-grid-over-tasks">below</a> for the shards of one grid. Keep the runner's original
 replicate IDs, checkpoint keys and journal contracts within each task.</p>
 <h2 id="prepare-a-reviewable-plan">Prepare a reviewable plan<a class="headerlink" href="#prepare-a-reviewable-plan" title="Permanent link">&para;</a></h2>
 <p>Resolve the source commit before submitting. Create the Python environment from
@@ -2611,11 +2634,26 @@ identities still need the caller's immutable environment/data procedure and
 Package versions and hashes are compatibility checks, not publisher
 authentication or scientific validation. Untracked data and generated files are
 not added to Git by this API.</p>
+<h2 id="split-one-grid-over-tasks">Split one grid over tasks<a class="headerlink" href="#split-one-grid-over-tasks" title="Permanent link">&para;</a></h2>
+<p>In the plan above, each task evaluates one shard of the same grid. In
+<code>project.study</code>, pass the two options on to
+<a href="../../api/runner/#splitting-a-grid-over-jobs"><code>run_grid</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">run_grid</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">n_reps</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">checkpoint_key</span><span class="o">=</span><span class="s2">"model-v1-data-v3"</span><span class="p">,</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">checkpoint_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">"/shared/results/shard-</span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">shard</span><span class="si">}</span><span class="s2">.sqlite"</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">shard</span><span class="o">=</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">shard</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">shards</span><span class="p">),</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>Define the simulator and scorer in a module that <code>project.study</code> imports. Classes in the
+module that <code>-m</code> runs belong to <code>__main__</code>, and another script then refuses the
+checkpoint as another definition.</p>
+<p>To declare the checkpoint as the output of the task, use its path in <code>outputs</code>. A later plan, submitted with
+<code>after=</code>, can join the checkpoints with <code>merge_grid_checkpoints</code> and write the results.</p>
 <h2 id="execute-and-resume">Execute and resume<a class="headerlink" href="#execute-and-resume" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">plan</span><span class="o">.</span><span class="n">run_local</span><span class="p">()</span>                 <span class="c1"># same copied launcher and worker guards</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">job</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>              <span class="c1"># explicit scheduler submission</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Both plans use the same connected cluster; after accepts numeric job IDs.</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">later_job</span> <span class="o">=</span> <span class="n">later_plan</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">after</span><span class="o">=</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">],))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">plan</span><span class="o">.</span><span class="n">run_local</span><span class="p">()</span>                 <span class="c1"># same copied launcher and worker guards</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">job</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>              <span class="c1"># explicit scheduler submission</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Both plans use the same connected cluster; after accepts numeric job IDs.</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">later_job</span> <span class="o">=</span> <span class="n">later_plan</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">after</span><span class="o">=</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">],))</span>
 </code></pre></div>
 <p>The plan requests one node and <code>width * cpus_per_task</code> CPUs. It runs at most
 <code>width</code> child Python processes at once. Each child gets the declared CPU count
@@ -2641,7 +2679,7 @@ resubmission that could create duplicate jobs. Consult the native
 <a href="https://slurm.schedmd.com/sbatch.html">dependency</a> and
 <a href="https://slurm.schedmd.com/job_exit_code.html">exit-code</a> documentation for site behavior.</p>
 <h2 id="run-the-complete-small-study">Run the complete small study<a class="headerlink" href="#run-the-complete-small-study" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>examples/frozen_slurm.py<span class="w"> </span>/tmp/frozen-normal-study
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>examples/frozen_slurm.py<span class="w"> </span>/tmp/frozen-normal-study
 </code></pre></div>
 <p>The example commits a small standalone normal-mean study, freezes its source,
 runs two tasks locally and prints a table comparing empirical squared error

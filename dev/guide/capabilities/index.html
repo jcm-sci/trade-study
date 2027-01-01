@@ -2574,8 +2574,8 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 <td>Full discrete factorial is core; sampled designs/sensitivity need <code>design</code>.</td>
 </tr>
 <tr>
-<td>Evaluate a fixed replicated grid</td>
-<td><code>run_grid</code>, <code>ResultsTable.aggregate_replicates</code></td>
+<td>Evaluate a fixed replicated grid, also split over jobs</td>
+<td><code>run_grid</code>, <code>merge_grid_checkpoints</code>, <code>ResultsTable.aggregate_replicates</code></td>
 <td>Core; optional <code>parallel</code> for workers. Supply <code>generate(..., rep=...)</code> to vary randomness.</td>
 </tr>
 <tr>
