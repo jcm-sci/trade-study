@@ -158,6 +158,46 @@ def test_an_incomplete_shard_is_reported_and_can_be_resumed(tmp_path: Path) -> N
     assert [m["attempts"] for m in table.metadata] == [1, 1, 1, 2] + [1] * 8
 
 
+def test_a_completed_evaluation_has_no_error(tmp_path: Path) -> None:
+    """Also if another checkpoint recorded a failure of it."""
+    failed, whole = tmp_path / "failed.sqlite", tmp_path / "whole.sqlite"
+    with pytest.raises(RuntimeError, match="requested"):
+        _run(World(fail=0), checkpoint_path=failed)
+    _run(checkpoint_path=whole)
+    for i, paths in enumerate(([failed, whole], [whole, failed])):
+        merged = merge_grid_checkpoints(paths, tmp_path / f"{i}.sqlite")
+        with closing(sqlite3.connect(merged)) as connection:
+            rows = connection.execute(
+                "SELECT attempts, last_error FROM trials"
+            ).fetchall()
+        assert rows == [(2, None)] + [(1, None)] * 11
+
+
+_CRASH = """
+import os, sqlite3, sys
+connection = sqlite3.connect(sys.argv[1], isolation_level=None)
+connection.execute("PRAGMA cache_size = 1")
+connection.execute("BEGIN")
+connection.execute("UPDATE trials SET payload = NULL, last_error = hex(zeroblob(9999))")
+os._exit(0)
+"""
+
+
+def test_an_interrupted_write_is_rolled_back(tmp_path: Path) -> None:
+    """A job can be killed in the middle of a write."""
+    paths = _shards(tmp_path, 2)
+    command = [sys.executable, "-c", _CRASH, str(paths[0])]
+    subprocess.run(command, check=True)
+    journal = tmp_path / "shard-0.sqlite-journal"
+    assert journal.stat().st_size > 0
+    merged = merge_grid_checkpoints(paths, tmp_path / "grid.sqlite")
+    _same(_run(checkpoint_path=merged), _run())
+    remains = tmp_path / "second.sqlite-journal"
+    remains.touch()
+    with pytest.raises(FileExistsError, match="remains of an interrupted"):
+        merge_grid_checkpoints(paths, tmp_path / "second.sqlite")
+
+
 def test_repeated_evaluations_must_agree(tmp_path: Path) -> None:
     """Equal scores are joined, NaN included; different scores are refused."""
     paths = _shards(tmp_path, 2)
@@ -192,6 +232,8 @@ def test_unusable_files_are_refused(tmp_path: Path) -> None:
     destination = tmp_path / "grid.sqlite"
     with pytest.raises(ValueError, match="at least one"):
         merge_grid_checkpoints([], destination)
+    with pytest.raises(ValueError, match="each only once"):
+        merge_grid_checkpoints([*paths, paths[0]], destination)
     with pytest.raises(FileNotFoundError, match="No grid checkpoint"):
         merge_grid_checkpoints([*paths, tmp_path / "absent.sqlite"], destination)
     text = tmp_path / "text.sqlite"

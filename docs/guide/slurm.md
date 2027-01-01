@@ -84,7 +84,11 @@ run_grid(
 )
 ```
 
-The checkpoint can be the declared output of the task. A later plan, submitted with
+Define the simulator and scorer in a module that `project.study` imports. Classes in the
+module that `-m` runs belong to `__main__`, and another script then refuses the
+checkpoint as another definition.
+
+To declare the checkpoint as the output of the task, use its path in `outputs`. A later plan, submitted with
 `after=`, can join the checkpoints with `merge_grid_checkpoints` and write the results.
 
 ## Execute and resume

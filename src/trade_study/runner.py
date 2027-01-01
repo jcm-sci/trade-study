@@ -224,8 +224,11 @@ def run_grid(  # ruff: ignore[too-many-arguments]
             ``n_reps``; the parts are disjoint and together complete. Evaluation
             ``i`` of the order above belongs to part ``i % count``, and it keeps
             its ``design_point`` and ``rep``. The callback and the returned table
-            cover the shard alone. Give each shard its own ``checkpoint_path``
-            and join them with :func:`merge_grid_checkpoints`.
+            cover the shard alone. The scores are those of the undivided run if
+            the randomness of the simulator depends only on the configuration and
+            ``rep``. A generator that the simulator keeps between calls starts
+            again in every shard and repeats its draws. Give each shard its own
+            ``checkpoint_path`` and join them with :func:`merge_grid_checkpoints`.
 
     Returns:
         ResultsTable with scored results.
@@ -340,19 +343,22 @@ def merge_grid_checkpoints(
     Args:
         checkpoint_paths: Checkpoint of each shard. All must have the same
             definition: simulator and scorer, grid, observables, annotations,
-            ``n_reps`` and ``checkpoint_key``. They are not changed.
+            ``n_reps`` and ``checkpoint_key``. Import the simulator and scorer
+            from the same module everywhere, because a class in the script that
+            is run belongs to the module ``__main__``. Completed evaluations in
+            these files are not changed.
         destination: New checkpoint. It appears only once it is complete.
 
     Returns:
         Path of the new checkpoint.
 
     Raises:
-        FileExistsError: If ``destination`` exists.
+        FileExistsError: If ``destination`` or a journal of it exists.
         FileNotFoundError: If a checkpoint does not exist.
-        ValueError: If there are no checkpoints, one is not a grid checkpoint,
-            their definitions differ, two have different scores for the same
-            evaluation, or an evaluation is missing. Resume the shard with the
-            missing evaluation, then merge again.
+        ValueError: If there are no checkpoints, one is given twice or is not a
+            grid checkpoint, their definitions differ, two have different scores
+            for the same evaluation, or an evaluation is missing. Resume the
+            shard with the missing evaluation, then merge again.
 
     Examples:
         >>> import tempfile

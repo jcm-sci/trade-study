@@ -153,14 +153,19 @@ def _merge_ledgers(paths: list[Path], destination: Path) -> Path:
         The destination.
 
     Raises:
-        FileExistsError: If the destination exists.
-        ValueError: If ledgers are absent, disagree or are incomplete together.
+        FileExistsError: If the destination or its journal exists.
+        ValueError: If ledgers are absent, repeated, different or incomplete.
     """
     if destination.exists():
         msg = f"Merged checkpoint already exists: {destination}"
         raise FileExistsError(msg)
-    if not paths:
-        msg = "Merging requires at least one grid checkpoint"
+    for suffix in ("-journal", "-wal"):
+        # SQLite would apply these remains of another file to the new one.
+        if destination.with_name(destination.name + suffix).exists():
+            msg = f"Delete the remains of an interrupted merge: {destination}{suffix}"
+            raise FileExistsError(msg)
+    if not paths or len({path.resolve() for path in paths}) != len(paths):
+        msg = "Merging requires at least one grid checkpoint, and each only once"
         raise ValueError(msg)
     identity = None
     merged: dict[tuple[int, int], tuple[int, str | None, str | None]] = {}
@@ -185,11 +190,10 @@ def _merge_ledgers(paths: list[Path], destination: Path) -> Path:
                     f"replicate {rep}: {path}"
                 )
                 raise ValueError(msg)
-            merged[task] = (
-                before + attempts,
-                payload if kept is None else kept,
-                last_error if error is None else error,
-            )
+            kept = payload if kept is None else kept
+            # As in one ledger, a completed evaluation has no error.
+            latest = None if kept is not None else error or last_error
+            merged[task] = before + attempts, kept, latest
     definition = json.loads(str(identity))
     missing = [
         (design_point, rep)
