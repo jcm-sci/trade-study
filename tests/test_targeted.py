@@ -288,6 +288,7 @@ def test_maximized_objectives_and_three_objectives() -> None:
     assert run.certified
     regret = _true_regret(MEANS, run.certificate.alternative, run.certificate.vertices)
     assert regret <= run.certificate.regret <= 0.25 + 1e-12
+    assert run.looks[-1].regret == pytest.approx(run.certificate.regret)
     three = np.column_stack([MEANS, MEANS[::-1, 0]])
     run = _run(three, epsilon=0.3, target="partition")
     assert run.certified
@@ -533,6 +534,12 @@ def test_refinement_may_return_the_same_region_at_every_look() -> None:
     assert run.certified
     np.testing.assert_array_equal(run.domain.matrix, region.matrix)
 
+    def rescaled(look: SamplingLook) -> WeightDomain:
+        size = float(look.evaluations)
+        return WeightDomain(region.matrix * size, region.rhs * size)
+
+    assert len(_run(three, refine=rescaled).domain.rhs) == len(region.rhs)
+
     def narrower(look: SamplingLook) -> WeightDomain:
         return WeightDomain(
             np.array([[1.0, 0.0, 0.0]]), np.array([0.5 + 1 / look.evaluations])
@@ -541,6 +548,26 @@ def test_refinement_may_return_the_same_region_at_every_look() -> None:
     run = _run(three, refine=narrower)
     assert len(run.looks) > 20
     assert len(run.domain.rhs) == 1
+
+
+@pytest.mark.parametrize("bound", [0.49, 0.5 - 1e-9])
+def test_refinement_by_a_similar_constraint_is_kept(bound: float) -> None:
+    """Only constraints that are the same up to rounding are left out."""
+    row = np.array([[1.0, 0.0]])
+    run = _run(
+        domain=WeightDomain(row, np.array([0.5])),
+        refine=lambda _look: WeightDomain(row, np.array([bound])),
+    )
+    assert run.certificate.vertices[:, 0].max() == pytest.approx(bound, abs=1e-12)
+
+
+def test_refinement_by_an_impossible_constant_constraint_is_refused() -> None:
+    """It differs from a constant constraint that holds, however small it is."""
+    zero, tiny = np.zeros((1, 2)), np.full((1, 2), 1e-13)
+    domain = WeightDomain(zero, np.array([0.0]))
+    assert _run(domain=domain, refine=lambda _look: domain).certified
+    with pytest.raises(ValueError, match="leaves no weights"):
+        _run(domain=domain, refine=lambda _look: WeightDomain(tiny, np.array([0.0])))
 
 
 def test_refinement_keeps_the_region_of_the_goal() -> None:

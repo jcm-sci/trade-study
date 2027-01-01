@@ -2076,6 +2076,21 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.certify_absolute_dominance",
+      "definition": "trade_study.certificates.certify_absolute_dominance",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_absolute_dominance",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.certify_choice",
       "definition": "trade_study.certificates.certify_choice",
       "fields": [],
@@ -3840,6 +3855,21 @@
       ],
       "scope": "core",
       "kind": "record/class"
+    },
+    {
+      "import": "trade_study.certificates.certify_absolute_dominance",
+      "definition": "trade_study.certificates.certify_absolute_dominance",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_absolute_dominance",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
     },
     {
       "import": "trade_study.certificates.certify_choice",

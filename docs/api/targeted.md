@@ -101,8 +101,9 @@ confidence allows 50%.
 `sampling="individual"` replicates one alternative at a time and has one interval for each
 mean. `"paired"` replicates the two alternatives of a comparison and has intervals for
 their differences. `"joint"` does the same and replicates all alternatives in each action;
-set `joint_cost` instead of `costs` if that is cheaper than separate runs. Paired and joint sampling need a
-simulator that gives all alternatives the same random inputs for the same `rep`.
+set `joint_cost` instead of `costs` if that is cheaper than separate runs. Paired and
+joint sampling need a simulator that gives all alternatives the same random inputs for the
+same `rep`.
 
 `costs` are the costs of a replicate of each alternative. They affect which alternative of
 the comparison is sampled next for `"individual"`. For `"paired"` both are sampled, so the
@@ -136,6 +137,9 @@ intervals. Joint sampling needs a low `joint_cost` to be worthwhile.
 ## Limits
 
 - Constraints are not supported. Leave out infeasible alternatives before the run.
+- The number of alternatives of a partition is limited, for four objectives to about 180.
+  Larger ones are refused before the run. Constraints that `refine` adds can also reach the
+  limit, which ends the run and loses its replicates.
 - Each alternative is sampled anew. Use [`run_sequential`](runner.md) to rank designs with
   constraints or practical equivalence.
 - The time for each look grows with the number of pairs for paired and joint sampling, and

@@ -68,7 +68,7 @@ design-of-experiments studies:
 | [Regimes](api/regime.md) | Continuous-regime and bucketed configuration recommendations |
 | [Visualization](api/viz.md) | `plot_front`, `plot_parallel`, `plot_scores`, `plot_calibration` |
 | [I/O](api/io.md) | `load_results`, `save_results` |
-| [Decision certificates](api/certificates.md) | `contrast_bounds`, `certify_choice`, `certify_regions` |
+| [Decision certificates](api/certificates.md) | `contrast_bounds`, `certify_choice`, `certify_regions`, `certify_absolute_dominance` |
 | [Sampling until certified](api/targeted.md) | `run_until_certified`, `CertificationGoal` |
 | [Paired comparisons](api/paired.md) | `paired_difference`, `paired_contrast`, `paired_rank` |
 | [Decision reports](api/decision.md) | `preference_sweep`, regret, practical equivalence |

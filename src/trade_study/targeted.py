@@ -480,8 +480,8 @@ class _Run:
         if further.matrix.shape[1] != len(self._observables):
             msg = "Weight domain columns must match the observables"
             raise ValueError(msg)
-        known = {row.tobytes() for row in _rows(self.domain)}
-        new = [i for i, row in enumerate(_rows(further)) if row.tobytes() not in known]
+        known = set(_keys(self.domain))
+        new = [i for i, key in enumerate(_keys(further)) if key not in known]
         if not new:
             return False
         domain = WeightDomain(
@@ -563,10 +563,20 @@ def _corners(domain: WeightDomain) -> NDArray[np.float64]:
     return corners
 
 
-def _rows(domain: WeightDomain) -> NDArray[np.float64]:
-    # Adding zero turns a negative zero into a positive one.
-    rows: NDArray[np.float64] = np.column_stack([domain.matrix, domain.rhs]) + 0.0
-    return rows
+def _keys(domain: WeightDomain) -> list[bytes]:
+    """Describe each constraint independently of its scale.
+
+    Returns:
+        Equal values for constraints that hold for the same weights.
+    """
+    keys = []
+    for i in range(len(domain.rhs)):
+        a, b, holds = _reduce(domain.matrix[[i]], domain.rhs[[i]])
+        # A constraint with equal coefficients holds for all weights or for none.
+        row = np.column_stack([a, b]) if len(a) else np.array([float(holds)])
+        # Adding zero turns a negative zero into a positive one.
+        keys.append((np.round(row, 12) + 0.0).tobytes())
+    return keys
 
 
 def _binding(domain: WeightDomain, corners: NDArray[np.float64]) -> WeightDomain:
