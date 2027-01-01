@@ -43,6 +43,10 @@ _MAX_SYSTEMS = 1_000_000
 _CHUNK = 50_000
 
 
+class _EnumerationLimitError(ValueError):
+    """Too many candidate vertices."""
+
+
 @dataclass(frozen=True)
 class WeightDomain:
     """Polytope of admissible weights inside the probability simplex.
@@ -262,7 +266,7 @@ def _vertices(
         Distinct vertices, shape ``(v, K)``; empty when infeasible.
 
     Raises:
-        ValueError: If enumeration exceeds the supported number of systems.
+        _EnumerationLimitError: If enumeration exceeds the supported number of systems.
     """
     k = matrix.shape[1]
     a, b, consistent = _reduce(matrix, rhs)
@@ -273,7 +277,7 @@ def _vertices(
             f"Vertex enumeration needs {math.comb(len(a), k - 1)} systems; reduce "
             f"the alternatives or objectives (limit {_MAX_SYSTEMS})."
         )
-        raise ValueError(msg)
+        raise _EnumerationLimitError(msg)
     combos = itertools.combinations(range(len(a)), k - 1)
     found = [np.zeros((0, k))]
     while chunk := list(itertools.islice(combos, _CHUNK)):

@@ -7,6 +7,7 @@ neither the choice of the next alternative nor the time of stopping invalidates 
 
 from __future__ import annotations
 
+import math
 import operator
 from copy import deepcopy
 from dataclasses import dataclass
@@ -19,12 +20,21 @@ from .certificates import (
     ContrastBounds,
     DecisionCertificate,
     RegionCertificates,
+    _certificate,
+    _certify_cells,
     _check_epsilon,
-    certify_choice,
-    certify_regions,
 )
 from .protocols import Direction
-from .regions import WeightDomain, _Geometry, _vertices, preference_regions
+from .regions import (
+    _MAX_SYSTEMS,
+    WeightDomain,
+    _cell_vertices,
+    _dominance,
+    _duplicate_groups,
+    _keep_rows,
+    _reduce,
+    _vertices,
+)
 from .runner import _generate_accepts_rep
 from .sequences import _interval_stream
 from .sequential import (
@@ -51,6 +61,8 @@ _Sampling = Literal["individual", "paired", "joint"]
 _Share = Literal["targeted", "equal"]
 # One action in this many goes to the alternative with the fewest replicates.
 _EXPLORE = 10
+# Looks this close to the tolerance, relative to the bounds, get a full certificate.
+_NEAR = 1e-9
 
 
 @dataclass(frozen=True)
@@ -97,11 +109,12 @@ class CertificationGoal:
         allocation: ``"targeted"`` samples the alternatives of the comparison with the
             largest bound. ``"equal"`` samples all alternatives in turn.
         costs: Cost of a replicate of each alternative; one by default.
-        joint_cost: Cost of an action of ``"joint"`` sampling. Default: the sum of
-            ``costs``.
+        joint_cost: Cost of an action of ``"joint"`` sampling, instead of ``costs``.
+            Default: the sum of ``costs``.
         refine: Optional function that is called after every look without a certificate.
             It may return a further region. Sampling continues for the weights that are
-            in both regions.
+            in both regions. An error in this function, or a region that leaves no
+            weights, ends the run and its replicates are lost.
     """
 
     epsilon: float
@@ -119,7 +132,9 @@ class CertifiedRun:
     """Replicates and the certificate that they support.
 
     Attributes:
-        results: One row for each replicate.
+        results: One row for each replicate. ``metadata["allocation"]`` is its reason:
+            ``"initial"``, ``"targeted"``, ``"exploration"``, ``"equal"`` or
+            ``"joint"``.
         summary: Mean scores of each alternative.
         bounds: Bounds on the differences. They may be used for other certificates at
             the same confidence.
@@ -281,7 +296,17 @@ class _Assessment:
     regret: float
     limiting: int
     weight: NDArray[np.float64]
+    near: bool
+
+
+@dataclass(frozen=True)
+class _Conclusion:
+    """What the run returns if it ends at a look."""
+
     certified: bool
+    bounds: ContrastBounds
+    certificate: DecisionCertificate
+    regions: RegionCertificates | None
 
 
 class _Run:
@@ -310,6 +335,8 @@ class _Run:
         )
         self.domain = WeightDomain.simplex(k) if goal.domain is None else goal.domain
         self._corners = _corners(self.domain)
+        self._cells = [self._corners] * n
+        self._sums = np.zeros((n, k))
         self.allocation = _Allocation(
             [[] for _ in grid], [""] * n, ["not_assessed"] * n, failure_capture=capture
         )
@@ -318,7 +345,7 @@ class _Run:
         self.cost = 0.0
         self.looks: list[SamplingLook] = []
 
-    def _sample(self, alternatives: Sequence[int]) -> None:
+    def _sample(self, alternatives: Sequence[int], reason: str) -> None:
         for index in alternatives:
             _evaluate(
                 self.allocation,
@@ -328,9 +355,9 @@ class _Run:
                 index,
                 self._policy,
             )
-            row = self.allocation.trials[index][-1].metadata
-            if row["allocation"] != "initial":
-                row["allocation"] = self._goal.allocation
+            trial = self.allocation.trials[index][-1]
+            self._sums[index] += [trial.scores[o.name] for o in self._observables]
+            trial.metadata["allocation"] = reason
             if not self._joint:
                 self.cost += float(self._costs[index])
         if self._joint:
@@ -346,18 +373,17 @@ class _Run:
         upper = (differences * self._signs).max(axis=0)
         if self._goal.target == "choice":
             return self._over(range(len(upper)), upper, [self._corners] * len(upper))
-        means = np.array([
-            [
-                np.mean([trial.scores[o.name] for trial in rows])
-                for o in self._observables
-            ]
-            for rows in self.allocation.trials
-        ])
-        cells = _Geometry.build(
-            means * self._signs, np.ones(len(means), dtype=bool), self.domain, 0.0
-        ).cells
-        owners = [i for i, cell in enumerate(cells) if len(cell)]
-        return self._over(owners, upper, [cells[i] for i in owners])
+        losses = self._sums / self.allocation.counts[:, None] * self._signs
+        everyone = np.ones(len(losses), dtype=bool)
+        twins = _duplicate_groups(losses, everyone)
+        strictly = _dominance(losses, everyone, self._corners)[1]
+        keep = _keep_rows(everyone, strictly, twins)
+        self._cells = [
+            _cell_vertices(losses, self.domain, i, keep, twins, 0.0)
+            for i in range(len(losses))
+        ]
+        owners = [i for i, cell in enumerate(self._cells) if len(cell)]
+        return self._over(owners, upper, [self._cells[i] for i in owners])
 
     def _over(
         self,
@@ -373,9 +399,34 @@ class _Run:
             found.append((float(values[row, other]), i, int(other), vertices[row]))
         pick = min if self._goal.target == "choice" else max
         value, i, other, weight = pick(found, key=operator.itemgetter(0))
+        margin = _NEAR * (1.0 + float(np.abs(upper).max()))
         return _Assessment(
-            i, max(value, 0.0), other, weight, value <= self._goal.epsilon
+            i, max(value, 0.0), other, weight, value <= self._goal.epsilon + margin
         )
+
+    def conclude(self) -> _Conclusion:
+        """Certify with the same bounds, cells and rules that are returned.
+
+        Returns:
+            The certificates, and whether they reach the goal.
+        """
+        bounds = self.intervals.bounds()
+        everyone = np.ones(len(self._grid), dtype=bool)
+        epsilon = self._goal.epsilon
+        certificate = min(
+            (
+                _certificate(bounds, self._signs, i, self._corners, epsilon, everyone)
+                for i in range(len(everyone))
+            ),
+            key=lambda c: (not c.certified, c.regret),
+        )
+        if self._goal.target == "choice":
+            return _Conclusion(certificate.certified, bounds, certificate, None)
+        regions = _certify_cells(
+            bounds, self._signs, self._cells, self.domain, epsilon, everyone
+        )
+        certified = all(cell is None or cell.certified for cell in regions.cells)
+        return _Conclusion(certified, bounds, certificate, regions)
 
     def look(self) -> bool:
         """Update the bounds and let the caller refine the region.
@@ -386,16 +437,17 @@ class _Run:
         differences = self.intervals.update()
         state = self._assess(differences)
         self._record(state)
-        if state.certified or self._goal.refine is None:
-            return state.certified
-        further = self._goal.refine(self.looks[-1])
-        if further is None:
+        if state.near and self.conclude().certified:
+            return True
+        further = (
+            None if self._goal.refine is None else self._goal.refine(self.looks[-1])
+        )
+        if further is None or not self._restrict(further):
             return False
-        self._restrict(further)
         state = self._assess(differences)
         self.looks.pop()
         self._record(state)
-        return state.certified
+        return state.near and self.conclude().certified
 
     def _record(self, state: _Assessment) -> None:
         self.state = state
@@ -412,48 +464,68 @@ class _Run:
             )
         )
 
-    def _restrict(self, further: WeightDomain) -> None:
+    def _restrict(self, further: WeightDomain) -> bool:
+        """Keep only the weights in the further region.
+
+        Returns:
+            Whether the region changed.
+
+        Raises:
+            TypeError: If it is not a region.
+            ValueError: If it has other objectives or leaves no weights.
+        """
         if not isinstance(further, WeightDomain):
             msg = "refine must return a WeightDomain or None"
             raise TypeError(msg)
         if further.matrix.shape[1] != len(self._observables):
             msg = "Weight domain columns must match the observables"
             raise ValueError(msg)
-        self.domain = WeightDomain(
-            np.vstack([self.domain.matrix, further.matrix]),
-            np.concatenate([self.domain.rhs, further.rhs]),
+        known = {row.tobytes() for row in _rows(self.domain)}
+        new = [i for i, row in enumerate(_rows(further)) if row.tobytes() not in known]
+        if not new:
+            return False
+        domain = WeightDomain(
+            np.vstack([self.domain.matrix, further.matrix[new]]),
+            np.concatenate([self.domain.rhs, further.rhs[new]]),
         )
         try:
-            self._corners = _corners(self.domain)
-        except ValueError as error:
+            corners = _corners(domain)
+        except _EmptyRegionError as error:
             msg = "The region returned by refine leaves no weights"
             raise ValueError(msg) from error
+        self.domain, self._corners = _binding(domain, corners), corners
+        if self._goal.target == "partition":
+            _check_size(self.domain, len(self._grid))
+        return True
 
-    def _next(self) -> list[int] | None:
+    def _next(self) -> tuple[list[int], str] | None:
         """Choose the alternatives of the next action.
 
         Returns:
-            Their indices, or None if all have the largest number of replicates.
+            Their indices and the reason, or None if all have the largest number of
+            replicates.
         """
         counts = self.allocation.counts
         open_ = [i for i, n in enumerate(counts) if n < self._policy.max_reps]
         if not open_:
             return None
         if self._joint:
-            return open_
+            return open_, "joint"
         fewest = [min(open_, key=lambda i: (counts[i], i))]
         # Without this, an alternative that is never compared might never be certified.
-        if self._goal.allocation == "equal" or len(self.looks) % _EXPLORE == 0:
-            return fewest
+        if self._goal.allocation == "equal":
+            return fewest, "equal"
+        if len(self.looks) % _EXPLORE == 0:
+            return fewest, "exploration"
         gains = self.intervals.choose(
             (self.state.alternative, self.state.limiting), self.state.weight
         )
         gains = {i: gain / self._costs[i] for i, gain in gains.items() if i in open_}
         if not gains:
-            return fewest
-        if self._goal.sampling == "paired":
-            return sorted(gains)
-        return [max(gains, key=lambda i: gains[i])]
+            return fewest, "exploration"
+        paired = self._goal.sampling == "paired"
+        best = sorted(gains) if paired else [max(gains, key=lambda i: gains[i])]
+        return best, "targeted"
 
     def run(self) -> Literal["certified", "max_reps", "budget_exhausted"]:
         """Sample until the goal is reached or the budget is used.
@@ -463,16 +535,20 @@ class _Run:
         """
         everyone = range(len(self._grid))
         for _ in range(self._policy.min_reps):
-            self._sample(everyone)
+            self._sample(everyone, "initial")
         while not self.look():
             action = self._next()
             if action is None:
                 return "max_reps"
             left = self._policy.max_evaluations - self.allocation.evaluations
-            if len(action) > left:
+            if len(action[0]) > left:
                 return "budget_exhausted"
-            self._sample(action)
+            self._sample(*action)
         return "certified"
+
+
+class _EmptyRegionError(ValueError):
+    """No weights satisfy the constraints."""
 
 
 def _corners(domain: WeightDomain) -> NDArray[np.float64]:
@@ -483,8 +559,46 @@ def _corners(domain: WeightDomain) -> NDArray[np.float64]:
     )
     if not len(corners):
         msg = "Weight domain is empty"
-        raise ValueError(msg)
+        raise _EmptyRegionError(msg)
     return corners
+
+
+def _rows(domain: WeightDomain) -> NDArray[np.float64]:
+    # Adding zero turns a negative zero into a positive one.
+    rows: NDArray[np.float64] = np.column_stack([domain.matrix, domain.rhs]) + 0.0
+    return rows
+
+
+def _binding(domain: WeightDomain, corners: NDArray[np.float64]) -> WeightDomain:
+    """Leave out the constraints that hold with a margin everywhere in the region.
+
+    Returns:
+        The same region. Without this, a long run with many refinements would have
+        more and more constraints.
+    """
+    keep = []
+    for i in range(len(domain.rhs)):
+        a, b, _ = _reduce(domain.matrix[[i]], domain.rhs[[i]])
+        if len(a) and float((corners @ a[0]).max()) >= b[0] - 1e-9:
+            keep.append(i)
+    return WeightDomain(domain.matrix[keep], domain.rhs[keep])
+
+
+def _check_size(domain: WeightDomain, n: int) -> None:
+    """Refuse a partition whose cells could not be computed at a later look.
+
+    Raises:
+        ValueError: If there are too many alternatives for this number of objectives.
+    """
+    k = domain.matrix.shape[1]
+    systems = math.comb(k + len(domain.rhs) + n - 1, k - 1)
+    if systems > _MAX_SYSTEMS:
+        msg = (
+            f"A partition of {n} alternatives with {k} objectives may need {systems} "
+            f"vertex systems (limit {_MAX_SYSTEMS}). Use fewer alternatives or "
+            "target='choice'"
+        )
+        raise ValueError(msg)
 
 
 def _check_goal(goal: CertificationGoal, n: int, k: int) -> CertificationGoal:
@@ -510,9 +624,15 @@ def _check_goal(goal: CertificationGoal, n: int, k: int) -> CertificationGoal:
         raise ValueError(msg)
     costs = None
     if goal.costs is not None:
-        costs = tuple(float(cost) for cost in goal.costs)
+        msg = "costs must be one positive finite number for each alternative"
+        if goal.joint_cost is not None:
+            msg = "Set costs or joint_cost, but not both"
+            raise ValueError(msg)
+        try:
+            costs = tuple(float(cost) for cost in goal.costs)
+        except (TypeError, ValueError) as error:
+            raise ValueError(msg) from error
         if len(costs) != n or not all(np.isfinite(c) and c > 0 for c in costs):
-            msg = "costs must be one positive finite number for each alternative"
             raise ValueError(msg)
     if goal.joint_cost is not None and (
         goal.sampling != "joint"
@@ -604,30 +724,19 @@ def run_until_certified(
         else None
     )
     run = _Run(world, scorer, grid, observables, policy, goal, capture)
+    if goal.target == "partition":
+        _check_size(run.domain, len(grid))
     reason = run.run()
-    bounds = run.intervals.bounds()
+    end = run.conclude()
     results = _raw_results(run.allocation, observables)
     summary = results.aggregate_replicates()
-    certificates = [
-        certify_choice(bounds, observables, i, domain=run.domain, epsilon=goal.epsilon)
-        for i in range(len(grid))
-    ]
-    regions = None
-    if goal.target == "partition":
-        regions = certify_regions(
-            bounds,
-            observables,
-            preference_regions(
-                summary.scores, observables, domain=run.domain, epsilon=goal.epsilon
-            ),
-        )
     return CertifiedRun(
         results=results,
         summary=summary,
-        bounds=bounds,
-        certificate=min(certificates, key=lambda c: c.regret),
-        regions=regions,
-        certified=reason == "certified",
+        bounds=end.bounds,
+        certificate=end.certificate,
+        regions=end.regions,
+        certified=end.certified,
         stopping_reason=reason,
         replicates=tuple(map(int, run.allocation.counts)),
         cost=run.cost,

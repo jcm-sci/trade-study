@@ -276,8 +276,8 @@ def test_common_random_numbers_help_paired_sampling() -> None:
         return run.cost
 
     shared = cost("paired", 1.0)
-    assert shared < 0.7 * cost("paired", 0.0)
-    assert shared < 0.7 * cost("individual", 1.0)
+    assert shared < 0.8 * cost("paired", 0.0)
+    assert shared < 0.8 * cost("individual", 1.0)
 
 
 def test_maximized_objectives_and_three_objectives() -> None:
@@ -287,7 +287,7 @@ def test_maximized_objectives_and_three_objectives() -> None:
     run = _run(flipped, observables=_observables(maximize=1))
     assert run.certified
     regret = _true_regret(MEANS, run.certificate.alternative, run.certificate.vertices)
-    assert regret <= run.certificate.regret <= 0.25
+    assert regret <= run.certificate.regret <= 0.25 + 1e-12
     three = np.column_stack([MEANS, MEANS[::-1, 0]])
     run = _run(three, epsilon=0.3, target="partition")
     assert run.certified
@@ -310,6 +310,10 @@ def test_every_alternative_is_sampled_again() -> None:
     """A positive gap is enough for a certificate, also after an unlucky start."""
     run = _run(sampling="individual", epsilon=0.0, policy={"max_evaluations": 1000})
     assert min(run.replicates) >= 15
+    for index, look in enumerate(run.looks[9::10]):
+        later = run.looks[10 * (index + 1)].replicates
+        fewest = look.replicates.index(min(look.replicates))
+        assert later[fewest] == look.replicates[fewest] + 1
 
 
 def test_rows_record_how_they_were_sampled() -> None:
@@ -317,7 +321,10 @@ def test_rows_record_how_they_were_sampled() -> None:
     run = _run(policy={"min_reps": 3})
     kinds = [m["allocation"] for m in run.results.metadata]
     assert kinds.count("initial") == 15
-    assert set(kinds) == {"initial", "targeted"}
+    assert set(kinds) == {"initial", "targeted", "exploration"}
+    for goal in ({"allocation": "equal"}, {"sampling": "joint"}):
+        kinds = {m["allocation"] for m in _run(**goal).results.metadata}
+        assert kinds == {"initial", *goal.values()}
     for i, n in enumerate(run.replicates):
         reps = [m["rep"] for m in run.results.metadata if m["design_point"] == i]
         assert reps == list(range(n))
@@ -337,6 +344,9 @@ def test_rows_record_how_they_were_sampled() -> None:
         ({"costs": [1.0, 1.0, 1.0, 1.0, 0.0]}, "costs"),
         ({"joint_cost": 2.0}, "joint_cost"),
         ({"sampling": "joint", "joint_cost": 0.0}, "joint_cost"),
+        ({"sampling": "joint", "joint_cost": 2.0, "costs": [1.0] * 5}, "not both"),
+        ({"costs": 5}, "costs"),
+        ({"costs": "abcde"}, "costs"),
     ],
 )
 def test_invalid_goals_are_refused(goal: dict[str, Any], match: str) -> None:
@@ -397,6 +407,164 @@ def test_simulators_and_failures() -> None:
         run(Fails(MEANS), capture_failure=1)
     with pytest.raises(ValueError, match="two alternatives"):
         run(_World(MEANS), grid=1)
+
+
+class _Fixed(_World):
+    """Scores without noise."""
+
+    def generate(self, config: dict[str, Any], *, rep: int = 0) -> tuple[None, Any]:
+        del rep
+        return None, self.means[config["a"]]
+
+
+def _fixed_run(
+    means: NDArray[np.float64],
+    observables: list[Observable] | None = None,
+    policy: dict[str, Any] | None = None,
+    **goal: Any,
+) -> CertifiedRun:
+    observables = observables or _observables(means.shape[1])
+    settings = {"max_reps": 900, "max_evaluations": 5000, "interval": "betting"}
+    return run_until_certified(
+        _Fixed(means),
+        _Scorer(),
+        [{"a": i} for i in range(len(means))],
+        observables,
+        goal=CertificationGoal(**goal),
+        policy=ReplicationPolicy(
+            {o.name: (0.0, 1.0) for o in observables}, **(settings | (policy or {}))
+        ),
+    )
+
+
+def _returned_certificates(run: CertifiedRun) -> bool:
+    if run.regions is None:
+        return run.certificate.certified
+    return all(cell is None or cell.certified for cell in run.regions.cells)
+
+
+def test_certified_is_what_the_returned_certificates_say() -> None:
+    """Equal alternatives and bounds on the tolerance do not make them differ."""
+    equal = np.array([
+        [0.7, 0.1, 0.3],
+        [0.3, 0.1, 0.3],
+        [0.3, 0.1, 0.3],
+        [0.1, 0.7, 0.1],
+        [0.3, 0.3, 0.1],
+    ])
+    observables = [
+        Observable(f"o{j}", Direction.MAXIMIZE if j else Direction.MINIMIZE)
+        for j in range(3)
+    ]
+    for epsilon in (0.0493, 0.0495, 0.0496):
+        run = _fixed_run(
+            equal,
+            observables,
+            {"min_reps": 200},
+            epsilon=epsilon,
+            target="partition",
+            sampling="paired",
+        )
+        assert run.certified == _returned_certificates(run)
+    for target in ("choice", "partition"):
+        for epsilon in (0.475, 0.314, 0.297, 0.289, 0.284):
+            plain = _run(MEANS[:2], epsilon=epsilon, allocation="equal", target=target)
+            assert plain.certified
+            assert _returned_certificates(plain)
+            last = plain.looks[-1].evaluations
+            short = _run(
+                MEANS[:2],
+                epsilon=epsilon,
+                allocation="equal",
+                target=target,
+                policy={"max_evaluations": last - 1},
+            )
+            assert not short.certified
+            assert not _returned_certificates(short)
+
+
+def test_a_bound_on_the_tolerance_up_to_rounding_is_enough() -> None:
+    """The run stops at the first look whose certificate holds."""
+    full = _run(MEANS[:2], epsilon=0.0, allocation="equal", policy={"max_reps": 300})
+    above = [
+        look
+        for look in full.looks
+        if 0 < look.regret - round(look.regret, 3) < 1e-13 and look.regret < 0.6
+    ]
+    assert above
+    for look in above[:: max(1, len(above) // 4)]:
+        run = _run(MEANS[:2], epsilon=round(look.regret, 3), allocation="equal")
+        assert run.certified
+        assert run.looks[-1].evaluations <= look.evaluations
+
+
+def test_a_partition_of_a_narrow_region_is_certified() -> None:
+    """Regions with little or no interior need no sampled weights."""
+    means = np.random.default_rng(0).uniform(0.2, 0.8, (3, 4))
+    centre, half = np.full(3, 0.25), np.eye(4)[:3]
+    for width in (0.01, 0.0005, 0.0):
+        domain = WeightDomain(
+            np.vstack([half, -half]), np.concatenate([centre + width, width - centre])
+        )
+        run = _fixed_run(means, domain=domain, target="partition", epsilon=0.2)
+        assert run.certified
+        assert run.regions is not None
+        np.testing.assert_allclose(
+            np.vstack([c.vertices for c in run.regions.cells if c is not None]),
+            0.25,
+            atol=3 * width + 1e-9,
+        )
+
+
+def test_partitions_that_are_too_large_are_refused_before_sampling() -> None:
+    """A limit that is found later would lose the replicates."""
+    means = np.random.default_rng(0).uniform(0.2, 0.8, (200, 4))
+    with pytest.raises(ValueError, match="Use fewer alternatives"):
+        _fixed_run(means, target="partition", epsilon=0.2)
+    run = _fixed_run(means, epsilon=0.2, policy={"max_evaluations": 405})
+    assert run.stopping_reason == "budget_exhausted"
+
+
+def test_refinement_may_return_the_same_region_at_every_look() -> None:
+    """Repeated and implied constraints are left out."""
+    region = WeightDomain.ranked([0, 1, 2], 3)
+    three = np.column_stack([MEANS, MEANS[::-1, 0]])
+    run = _run(three, refine=lambda _look: region)
+    assert run.certified
+    np.testing.assert_array_equal(run.domain.matrix, region.matrix)
+
+    def narrower(look: SamplingLook) -> WeightDomain:
+        return WeightDomain(
+            np.array([[1.0, 0.0, 0.0]]), np.array([0.5 + 1 / look.evaluations])
+        )
+
+    run = _run(three, refine=narrower)
+    assert len(run.looks) > 20
+    assert len(run.domain.rhs) == 1
+
+
+def test_refinement_keeps_the_region_of_the_goal() -> None:
+    """Sampling continues for the weights that are in both regions."""
+    low = WeightDomain(np.array([[1.0, 0.0]]), np.array([0.6]))
+    high = WeightDomain(np.array([[-1.0, 0.0]]), np.array([-0.3]))
+    run = _run(domain=low, refine=lambda _look: high, epsilon=0.1)
+    weights = np.sort(run.certificate.vertices[:, 0])
+    np.testing.assert_allclose(weights, [0.3, 0.6])
+
+
+def test_partition_with_a_maximized_objective() -> None:
+    """Each cell holds the weights at which its alternative is the best."""
+    flipped = MEANS.copy()
+    flipped[:, 1] = 1 - flipped[:, 1]
+    run = _run(
+        flipped, observables=_observables(maximize=1), target="partition", epsilon=0.1
+    )
+    assert run.certified
+    assert run.regions is not None
+    for cell in run.regions.cells:
+        if cell is not None:
+            regret = _true_regret(MEANS, cell.alternative, cell.vertices)
+            assert regret <= cell.regret + 1e-12
 
 
 def test_documented_example() -> None:

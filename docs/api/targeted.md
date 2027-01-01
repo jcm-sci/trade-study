@@ -68,17 +68,19 @@ most 0.1 worse than the best plan for all of these weights.
   weights. If no alternative is within `epsilon` of the best everywhere in the region, the
   run uses its whole budget. Use a smaller region, a larger tolerance or a partition then.
 - `target="partition"` stops when every cell of the
-  [partition by the mean scores](regions.md) is certified. This is always possible with
-  enough replicates if `epsilon` is above zero, so it does not need to be known in advance
-  whether a single alternative is good enough.
+  [partition by the mean scores](regions.md) is certified. Enough replicates always make
+  this possible with `interval="stitched"` and `epsilon` above zero, so you need not know
+  in advance whether a single alternative is good enough. `"betting"` needs fewer
+  replicates, but its intervals stop narrowing near 0.001 of the score range. Regrets
+  below about 0.002 of the range then cannot be certified.
 
 If the budget ends first, `certified` is false. `certificate.regret` is then the tolerance
 that the data support, `looks` shows how it changed, and `stopping_reason` names the limit.
 
 `refine` is called after each look without a certificate, and may return a further region,
 for example after a stakeholder ranks the objectives. Sampling then continues for the
-weights in both regions, with all earlier replicates. A region that leaves no weight is an
-error.
+weights in both regions, with all earlier replicates. An error in `refine`, or a region
+that leaves no weight, ends the run, and its replicates are lost.
 
 ## What the confidence covers
 
@@ -99,7 +101,7 @@ confidence allows 50%.
 `sampling="individual"` replicates one alternative at a time and has one interval for each
 mean. `"paired"` replicates the two alternatives of a comparison and has intervals for
 their differences. `"joint"` does the same and replicates all alternatives in each action;
-set `joint_cost` if that is cheaper than separate runs. Paired and joint sampling need a
+set `joint_cost` instead of `costs` if that is cheaper than separate runs. Paired and joint sampling need a
 simulator that gives all alternatives the same random inputs for the same `rep`.
 
 `costs` are the costs of a replicate of each alternative. They affect which alternative of
@@ -112,17 +114,17 @@ two objectives, uniform noise of ±0.25 and confidence 90%. It covers 30 runs, t
 of three sets of random means. For the partition `epsilon` is 0.1, and for a choice it is
 0.1 more than the regret of the best single choice. The correlation is that between
 alternatives in the same replicate. All runs were certified. "All intervals narrow" stops
-when the interval of every mean is at most 0.1 wide. That ensures a certificate for the
-partition, but does not look at the decision.
+when the interval of every mean is at most 0.1 wide. That is usually enough for a
+certificate of the partition, but does not look at the decision.
 
 | Sampling | Allocation | Choice, correlation 0 | Choice, 0.9 | Partition, 0 | Partition, 0.9 |
 | --- | --- | --- | --- | --- | --- |
 | individual | all intervals narrow | | | 910 | 910 |
 | individual | equal | 761 | 761 | 853 | 844 |
-| individual | targeted | 430 | 426 | 524 | 527 |
+| individual | targeted | 430 | 426 | 524 | 526 |
 | paired | equal | 706 | 639 | 810 | 738 |
-| paired | targeted | 472 | 419 | 606 | 562 |
-| joint | all | 709 | 641 | 813 | 740 |
+| paired | targeted | 472 | 419 | 604 | 561 |
+| joint | all | 709 | 641 | 812 | 740 |
 
 Targeted sampling needs 24% to 44% fewer replicates than equal sampling. Common random
 numbers help less than one may expect. The possible differences have twice the range of
