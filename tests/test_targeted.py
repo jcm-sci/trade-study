@@ -550,6 +550,26 @@ def test_refinement_may_return_the_same_region_at_every_look() -> None:
     assert len(run.domain.rhs) == 1
 
 
+@pytest.mark.parametrize("bound", [0.49, 0.5 - 1e-9])
+def test_refinement_by_a_similar_constraint_is_kept(bound: float) -> None:
+    """Only constraints that are the same up to rounding are left out."""
+    row = np.array([[1.0, 0.0]])
+    run = _run(
+        domain=WeightDomain(row, np.array([0.5])),
+        refine=lambda _look: WeightDomain(row, np.array([bound])),
+    )
+    assert run.certificate.vertices[:, 0].max() == pytest.approx(bound, abs=1e-12)
+
+
+def test_refinement_by_an_impossible_constant_constraint_is_refused() -> None:
+    """It differs from a constant constraint that holds, however small it is."""
+    zero, tiny = np.zeros((1, 2)), np.full((1, 2), 1e-13)
+    domain = WeightDomain(zero, np.array([0.0]))
+    assert _run(domain=domain, refine=lambda _look: domain).certified
+    with pytest.raises(ValueError, match="leaves no weights"):
+        _run(domain=domain, refine=lambda _look: WeightDomain(tiny, np.array([0.0])))
+
+
 def test_refinement_keeps_the_region_of_the_goal() -> None:
     """Sampling continues for the weights that are in both regions."""
     low = WeightDomain(np.array([[1.0, 0.0]]), np.array([0.6]))

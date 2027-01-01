@@ -571,12 +571,9 @@ def _keys(domain: WeightDomain) -> list[bytes]:
     """
     keys = []
     for i in range(len(domain.rhs)):
-        a, b, _ = _reduce(domain.matrix[[i]], domain.rhs[[i]])
-        row = (
-            np.column_stack([a, b])
-            if len(a)
-            else np.append(domain.matrix[i], domain.rhs[i])
-        )
+        a, b, holds = _reduce(domain.matrix[[i]], domain.rhs[[i]])
+        # A constraint with equal coefficients holds for all weights or for none.
+        row = np.column_stack([a, b]) if len(a) else np.array([float(holds)])
         # Adding zero turns a negative zero into a positive one.
         keys.append((np.round(row, 12) + 0.0).tobytes())
     return keys

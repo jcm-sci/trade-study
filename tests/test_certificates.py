@@ -341,7 +341,7 @@ def test_absolute_dominance_is_stronger_than_dominance() -> None:
     ]
 
 
-def test_absolute_dominance_uses_the_unfavourable_end_of_each_interval() -> None:
+def test_absolute_dominance_ignores_objectives_without_weight() -> None:
     """Infinite bounds matter only for objectives that have weight."""
     obs = [
         Observable("loss", Direction.MINIMIZE),
@@ -363,6 +363,43 @@ def test_absolute_dominance_uses_the_unfavourable_end_of_each_interval() -> None
     unknown = ContrastBounds.from_intervals(low, high, ["loss", "gain"], confidence=0.9)
     assert certify_absolute_dominance(unknown, obs, domain=only_loss)[0, 1]
     assert not certify_absolute_dominance(unknown, obs).any()
+
+
+def test_absolute_dominance_with_intervals_matches_a_brute_force() -> None:
+    """The unfavourable end depends on the direction of each objective."""
+    obs = [
+        Observable("loss", Direction.MINIMIZE),
+        Observable("gain", Direction.MAXIMIZE),
+    ]
+    names = ["loss", "gain"]
+    only_gain = WeightDomain(np.array([[1.0, 0.0]]), np.array([0.0]))
+    for low, high, expected in (
+        ([[0.0, 0.0], [0.0, 0.1]], [[0.1, 0.9], [0.1, 0.2]], False),
+        ([[0.0, 0.7], [0.0, 0.1]], [[0.1, 0.9], [0.1, 0.2]], True),
+    ):
+        bounds = ContrastBounds.from_intervals(
+            np.array(low), np.array(high), names, confidence=0.9
+        )
+        actual = certify_absolute_dominance(bounds, obs, domain=only_gain)
+        assert actual.tolist() == [[False, expected], [False, False]]
+    rng = np.random.default_rng(302)
+    found = 0
+    for _ in range(30):
+        lower = rng.uniform(size=(6, 2))
+        upper = lower + rng.uniform(0.0, 0.2, size=(6, 2))
+        ends = np.sort(rng.uniform(size=2))
+        domain = WeightDomain(
+            np.array([[1.0, 0.0], [-1.0, 0.0]]), np.array([ends[1], -ends[0]])
+        )
+        weights = np.stack([ends, 1 - ends])
+        worst = np.column_stack([upper[:, 0], -lower[:, 1]]) @ weights
+        best = np.column_stack([lower[:, 0], -upper[:, 1]]) @ weights
+        bounds = ContrastBounds.from_intervals(lower, upper, names, confidence=0.9)
+        actual = certify_absolute_dominance(bounds, obs, domain=domain)
+        expected = worst.max(axis=1)[:, None] < best.min(axis=1)[None]
+        np.testing.assert_array_equal(actual, expected)
+        found += actual.sum()
+    assert found > 50
 
 
 def test_absolute_dominance_is_rarely_wrong_for_regions_chosen_from_results() -> None:
