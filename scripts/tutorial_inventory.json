@@ -1099,6 +1099,15 @@
         "tests/test_paired_sequences.py"
       ],
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/certificates.md",
+      "block": 0,
+      "sha256": "30574b7dcc925759b764fad96a121fe38f8d76b866041e5bb34fc12f7b6b960b",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_certificates.py"
+      ]
     }
   ]
 }

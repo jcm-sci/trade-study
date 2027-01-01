@@ -15,6 +15,7 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 | Compare paired designs | `paired_difference`, `paired_rank` | Core bootstrap; t intervals need SciPy. Nonfinite pairs are excluded and `n_pairs` is reported. |
 | Allocate replication | `run_sequential`, `ReplicationPolicy` | Fixed or adaptive policy with recorded bounds, counts and assumptions; power is not automatically certified. |
 | Monitor a mean without fixed looks | `confidence_sequence`, `ReplicationPolicy(interval=...)` | [Confidence sequences](../api/sequences.md) for bounded or normal values; they hold at every sample size. |
+| State that a choice is within a tolerance of the best for a range of weights | `certify_choice`, `certify_regions` | [Certificates](../api/certificates.md) from bounds on paired differences; the alternative, tolerance and weights may be chosen after looking at the results. |
 | Compare two designs on several observables | `paired_contrast` | [Joint bounds](../api/paired.md#monitored-comparisons) for all weightings at every number of replicates; normal differences or bounded scores. |
 | Screen local information | `screen_fisher`, `FisherScreenPolicy`, `fisher_screen_counts` | Caller-qualified bounded host matrices, declared directions, existing constraints and retained unavailable outcomes; [scope and example](fisher.md). |
 | Plan fixed proportion precision | `proportion_interval`, `replicates_for_half_width` | [Proportions guide](proportion-intervals.md); Wilson precision is not a power calculation or sequential interval. |

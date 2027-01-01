@@ -264,6 +264,20 @@ class _Betting(_Nested):
         return self._narrow(lower, upper)
 
 
+def _gaussian_limit(n: int, dimension: int, error: float) -> float:
+    """Find the largest ``u`` in :class:`_Gaussian` with a factor below ``1/error``.
+
+    Returns:
+        The limit, infinite if the sample size is too small for any.
+    """
+    growth = np.log(n + 1)
+    log_limit = (dimension * growth - 2.0 * np.log(error)) / n
+    if log_limit >= growth:
+        return np.inf
+    limit = np.exp(log_limit)
+    return float((limit - 1.0) / (1.0 - limit / (n + 1)))
+
+
 class _Gaussian(_Nested):
     """Mixture t-test, or one projection of the mixture Hotelling test.
 
@@ -294,13 +308,9 @@ class _Gaussian(_Nested):
         # Equal values, such as rounded ones, say nothing about the variance.
         if n < self._first or np.sqrt(self._squares) <= _ROUNDING * self._size:
             return self._interval
-        # The Bayes factor is below 1/error for all means in the interval.
-        growth = np.log(n + 1)
-        log_limit = (self._dimension * growth - 2.0 * np.log(self._error)) / n
-        if log_limit >= growth:
+        u = _gaussian_limit(n, self._dimension, self._error)
+        if not np.isfinite(u):
             return self._interval
-        limit = np.exp(log_limit)
-        u = (limit - 1.0) / (1.0 - limit / (n + 1))
         radius = np.sqrt(u * self._squares / n)
         return self._narrow(float(self._mean - radius), float(self._mean + radius))
 
@@ -367,3 +377,41 @@ def _weighted_interval(
     for value, size in zip(values @ unit, sizes, strict=True):
         lower, upper = stream.add(float(value), float(size))
     return lower * scale, upper * scale
+
+
+def _largest_weighted(
+    values: NDArray[np.float64],
+    vertices: NDArray[np.float64],
+    error: float,
+    *,
+    first: int,
+) -> tuple[float, int]:
+    """Bound the weighted sum of the means for all weightings in a polytope.
+
+    At each sample size the bound of the ellipsoid is convex in the weights, so it is
+    largest at a vertex. The smallest of these maxima holds for the whole polytope.
+    The intersection of the intervals over the sample sizes is not convex, and its
+    values at the vertices would not be enough.
+
+    Returns:
+        The bound, and the vertex that attains it.
+    """
+    n, dimension = values.shape
+    used = np.any(vertices != 0, axis=0)
+    if not np.all(_varied(values)[used]):
+        return np.inf, 0
+    sums = values @ vertices.T
+    rounding = _ROUNDING * np.maximum.accumulate(np.abs(values) @ np.abs(vertices.T))
+    shifted = sums - sums[0]
+    counts = np.arange(1, n + 1)[:, None]
+    means = np.cumsum(shifted, axis=0) / counts
+    squares = np.maximum(np.cumsum(shifted**2, axis=0) - counts * means**2, 0.0)
+    limits = np.array([
+        _gaussian_limit(count, dimension, error) if count >= first else np.inf
+        for count in range(1, n + 1)
+    ])[:, None]
+    known = np.isfinite(limits) & (np.sqrt(squares) > rounding)
+    radii = np.sqrt(np.where(known, limits, 0.0) * squares / counts)
+    upper = np.where(known, sums[0] + means + radii, np.inf)
+    row = int(upper.max(axis=1).argmin())
+    return float(upper[row].max()), int(upper[row].argmax())

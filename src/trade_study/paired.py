@@ -19,6 +19,7 @@ import numpy as np
 from .sequences import (
     SequenceMethod,
     _first_informative,
+    _largest_weighted,
     _varied,
     _weighted_interval,
     confidence_sequence,
@@ -208,6 +209,16 @@ class PairedContrast:
         # An unused observable may have infinite bounds.
         ends = np.stack([self.lower, self.upper])[:, used] * vector[used]
         return float(ends.min(axis=0).sum()), float(ends.max(axis=0).sum())
+
+    def _largest(self, vertices: NDArray[np.float64]) -> tuple[float, int]:
+        """Bound the weighted sum over a polytope of weights with the ellipsoid.
+
+        Returns:
+            The upper bound, and the vertex that attains it.
+        """
+        return _largest_weighted(
+            self._differences, vertices, 1.0 - self.confidence, first=self._first
+        )
 
 
 def paired_contrast(

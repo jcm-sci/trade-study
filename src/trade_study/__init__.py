@@ -22,6 +22,14 @@ from .benchmarks import (
     trajectory_level,
 )
 from .cache import EvaluationCache
+from .certificates import (
+    ContrastBounds,
+    DecisionCertificate,
+    RegionCertificates,
+    certify_choice,
+    certify_regions,
+    contrast_bounds,
+)
 from .confusion import ConfusionTable, confusion_table
 from .decision import PreferencePolicy, PreferenceSweep, preference_sweep
 from .design import (
@@ -199,7 +207,9 @@ __all__ = [
     "ConfidenceSequence",
     "ConfusionTable",
     "Constraint",
+    "ContrastBounds",
     "CorrectedPrevalence",
+    "DecisionCertificate",
     "DecisionChange",
     "DecisionMargins",
     "DecisionStability",
@@ -243,6 +253,7 @@ __all__ = [
     "ProportionInterval",
     "RateInterval",
     "RegimeSurrogate",
+    "RegionCertificates",
     "ReplicateStability",
     "ReplicationPolicy",
     "ResultsBundle",
@@ -270,9 +281,12 @@ __all__ = [
     "aggregate_bucketed_config",
     "alpha_spending",
     "build_grid",
+    "certify_choice",
+    "certify_regions",
     "conditional_power",
     "confidence_sequence",
     "confusion_table",
+    "contrast_bounds",
     "corrected_prevalence",
     "coverage_curve",
     "critical_count",
