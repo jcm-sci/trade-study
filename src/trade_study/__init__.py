@@ -142,7 +142,13 @@ from .regions import (
     WeightDomain,
     preference_regions,
 )
-from .runner import run_adaptive, run_grid, run_hyperband, run_successive_halving
+from .runner import (
+    merge_grid_checkpoints,
+    run_adaptive,
+    run_grid,
+    run_hyperband,
+    run_successive_halving,
+)
 from .sensitivity import TableSensitivity, sensitivity_from_table
 from .sequences import ConfidenceSequence, confidence_sequence
 from .sequential import (
@@ -335,6 +341,7 @@ __all__ = [
     "load_results",
     "margin_profile",
     "max_events_for_power",
+    "merge_grid_checkpoints",
     "minimum_adequate",
     "minimum_adequate_information",
     "model_information",

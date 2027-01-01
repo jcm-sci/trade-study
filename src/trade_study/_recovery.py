@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import tempfile
 from contextlib import closing
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -116,3 +117,104 @@ class _GridLedger:
                     (payload, design_point, rep),
                 )
             return attempts
+
+
+def _read_ledger(path: Path) -> tuple[str, list[tuple[Any, ...]]]:
+    """Read a ledger without creating it.
+
+    Returns:
+        Identity and rows of the ledger.
+
+    Raises:
+        FileNotFoundError: If there is no file.
+        ValueError: If the file is not a grid checkpoint.
+    """
+    if not path.is_file():
+        msg = f"No grid checkpoint at {path}"
+        raise FileNotFoundError(msg)
+    # Not read-only: SQLite must be able to roll back an interrupted write.
+    uri = f"{path.absolute().as_uri()}?mode=rw"
+    try:
+        with closing(sqlite3.connect(uri, uri=True, timeout=30)) as connection:
+            (identity,) = connection.execute("SELECT value FROM identity").fetchone()
+            rows = connection.execute(
+                "SELECT design_point, rep, attempts, payload, last_error FROM trials"
+            ).fetchall()
+    except (sqlite3.DatabaseError, TypeError) as error:
+        msg = f"Not a readable grid checkpoint: {path}"
+        raise ValueError(msg) from error
+    return identity, rows
+
+
+def _merge_ledgers(paths: list[Path], destination: Path) -> Path:
+    """Join ledgers of one definition, requiring every evaluation.
+
+    Returns:
+        The destination.
+
+    Raises:
+        FileExistsError: If the destination or its journal exists.
+        ValueError: If ledgers are absent, repeated, different or incomplete.
+    """
+    if destination.exists():
+        msg = f"Merged checkpoint already exists: {destination}"
+        raise FileExistsError(msg)
+    for suffix in ("-journal", "-wal"):
+        # SQLite would apply these remains of another file to the new one.
+        if destination.with_name(destination.name + suffix).exists():
+            msg = f"Delete the remains of an interrupted merge: {destination}{suffix}"
+            raise FileExistsError(msg)
+    if not paths or len({path.resolve() for path in paths}) != len(paths):
+        msg = "Merging requires at least one grid checkpoint, and each only once"
+        raise ValueError(msg)
+    identity = None
+    merged: dict[tuple[int, int], tuple[int, str | None, str | None]] = {}
+    for path in paths:
+        found, rows = _read_ledger(path)
+        if identity not in {None, found}:
+            msg = f"Grid checkpoint has a different definition: {path}"
+            raise ValueError(msg)
+        identity = found
+        for design_point, rep, attempts, payload, error in rows:
+            task = design_point, rep
+            before, kept, last_error = merged.get(task, (0, None, None))
+            # Compared as text, so that NaN equals NaN.
+            if (
+                kept is not None
+                and payload is not None
+                and json.dumps(json.loads(kept)["scores"], sort_keys=True)
+                != json.dumps(json.loads(payload)["scores"], sort_keys=True)
+            ):
+                msg = (
+                    f"Different scores for design point {design_point}, "
+                    f"replicate {rep}: {path}"
+                )
+                raise ValueError(msg)
+            kept = payload if kept is None else kept
+            # As in one ledger, a completed evaluation has no error.
+            latest = None if kept is not None else error or last_error
+            merged[task] = before + attempts, kept, latest
+    definition = json.loads(str(identity))
+    missing = [
+        (design_point, rep)
+        for design_point in range(len(definition["grid"]))
+        for rep in range(definition["n_reps"])
+        if merged.get((design_point, rep), (0, None))[1] is None
+    ]
+    if missing:
+        msg = (
+            f"{len(missing)} evaluations are missing; the first is "
+            f"(design_point, rep) = {missing[0]}"
+        )
+        raise ValueError(msg)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
+        scratch = Path(folder) / destination.name
+        _GridLedger(scratch, str(identity))
+        with closing(sqlite3.connect(scratch)) as connection, connection:
+            connection.executemany(
+                "INSERT INTO trials VALUES (?, ?, ?, ?, ?)",
+                [(*task, *merged[task]) for task in sorted(merged)],
+            )
+        scratch.replace(destination)
+    return destination

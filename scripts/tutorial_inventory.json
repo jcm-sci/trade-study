@@ -104,6 +104,16 @@
     {
       "path": "docs/api/runner.md",
       "block": 0,
+      "sha256": "cfc1a38f5794b7b5b6e0df2ccbd840ff9a560989d8b4ea3e64f2538e32e827cd",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_shards.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/runner.md",
+      "block": 1,
       "sha256": "309701ebc1751d48359e2caa2588d5fb8010b9b5bc133978681a474c6f329883",
       "classification": "contextual_fragment",
       "consumers": [
@@ -114,7 +124,7 @@
     },
     {
       "path": "docs/api/runner.md",
-      "block": 1,
+      "block": 2,
       "sha256": "a6b3331142f93a0b1d2f382295563faf01fc3f11253f90bb6253bf64f2fe9ce0",
       "classification": "contextual_fragment",
       "consumers": [
@@ -923,6 +933,16 @@
     {
       "path": "docs/guide/slurm.md",
       "block": 1,
+      "sha256": "b1eccdf3ff7e2f7978497150fea90cbf22804d285cde9c0090da8770fe799635",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_shards.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/guide/slurm.md",
+      "block": 2,
       "sha256": "58cec4b9e8201adbc004e4fe58652ba408a9debc37605396fdf0f1acfed946a8",
       "classification": "contextual_fragment",
       "consumers": [

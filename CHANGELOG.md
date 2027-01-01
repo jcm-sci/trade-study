@@ -26,6 +26,10 @@ All notable changes to this project will be documented in this file.
   refined during the run (#278).
 - Add `certify_absolute_dominance`, which finds alternatives whose largest weighted loss in
   a region is certified to be below the smallest of another alternative (#300).
+- `run_grid(..., shard=(index, count))` evaluates one part of a grid, for example in one
+  cluster job, and `merge_grid_checkpoints` joins the checkpoints of the parts. The
+  result equals that of the undivided run if randomness depends only on the configuration
+  and `rep` (#174).
 - Add `add_cheap_source`, which gives a benchmark problem a second, cheaper source of scores
   with a controlled bias and correlated noise. Its truth is the set of weights at which
   choosing by the cheap source is good enough, and the largest regret of doing so (#280).
