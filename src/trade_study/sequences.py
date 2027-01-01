@@ -305,22 +305,33 @@ class _Gaussian(_Nested):
         return self._narrow(float(self._mean - radius), float(self._mean + radius))
 
 
-def _first_informative(values: NDArray[np.float64]) -> int:
-    """Find the first row after which every column has varied, and every sum of them.
+def _varied(values: NDArray[np.float64]) -> NDArray[np.bool_]:
+    """Find the columns whose values differ by more than rounding.
 
-    Before it, some weighting of the columns is constant. Weightings close to it would
+    Returns:
+        One flag for each column.
+    """
+    deviations = np.abs(values - values[0]).max(axis=0)
+    varied: NDArray[np.bool_] = deviations > _ROUNDING * np.abs(values).max(axis=0)
+    return varied
+
+
+def _first_informative(values: NDArray[np.float64]) -> int:
+    """Find the first row at which no more weightings of the columns are constant.
+
+    Before it, a weighting is constant that varies later. Weightings close to it would
     have very narrow intervals, although nothing is known about them.
 
     Returns:
         The number of rows at which the rank of the centered values is the final one.
     """
-    deviations = np.abs(values - values[0]).max(axis=0)
-    varied = deviations > _ROUNDING * np.abs(values).max(axis=0)
-    scaled = (values - values[0])[:, varied] / deviations[varied]
+    scaled = (values - values[0])[:, _varied(values)]
+    scaled /= np.abs(scaled).max(axis=0)
 
     def rank(rows: int) -> int:
         part = scaled[:rows] - scaled[:rows].mean(axis=0)
-        return int(np.linalg.matrix_rank(part, rtol=1e-9))
+        singular = np.linalg.svd(part, compute_uv=False)
+        return int(np.sum(singular > 1e-9 * singular.max(initial=0.0)))
 
     low, high = 1, len(values)
     final = rank(high)

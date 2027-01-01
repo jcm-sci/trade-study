@@ -19,6 +19,7 @@ import numpy as np
 from .sequences import (
     SequenceMethod,
     _first_informative,
+    _varied,
     _weighted_interval,
     confidence_sequence,
 )
@@ -198,6 +199,9 @@ class PairedContrast:
         if not used.any():
             return 0.0, 0.0
         if self.method == "ellipsoid":
+            # Nothing is known about an observable that has not varied yet.
+            if not np.all(_varied(self._differences)[used]):
+                return -np.inf, np.inf
             return _weighted_interval(
                 self._differences, vector, 1.0 - self.confidence, first=self._first
             )

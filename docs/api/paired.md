@@ -53,9 +53,12 @@ weight for an observable to be maximized.
 
 An observable whose difference is the same in every replicate, such as a fixed cost, has
 infinite bounds with the methods for normal differences: normal values are never constant.
-Leave it out and add its known difference to the bounds yourself. If an observable is
-constant only in the first replicates, the ellipsoid has no bounds until it varies. Its
-bounds can therefore become wider than at an earlier look. Differences that are mostly
+So has every weighted sum with it. Leave it out and add its known difference to the bounds
+yourself. If an observable is constant only in the first replicates, it has no bounds
+until it varies, and the ellipsoid then starts again. Its bounds for the other observables
+can therefore become wider than at an earlier look. The ellipsoid cannot tell two rare
+events that have only happened together from two observables that always agree, and then
+gives a narrow interval for their difference. Differences that are mostly
 zero are far from normal, so use bounds for them if you can.
 
 The methods with one interval for each observable divide the error among them. They are

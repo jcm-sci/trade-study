@@ -146,6 +146,8 @@ def test_rarely_changing_observable_gives_no_false_certainty() -> None:
     np.testing.assert_allclose(near, exact, atol=0.01)
     start = paired_contrast(_table(a[:20], np.zeros((20, 2))), 0, 1)
     assert start.weighted([0, 1]) == (-np.inf, np.inf)
+    assert start.weighted([0.001, 1]) == (-np.inf, np.inf)
+    assert np.all(np.isfinite(start.weighted([1, 0])))
 
 
 def test_constant_difference_with_rounding() -> None:
