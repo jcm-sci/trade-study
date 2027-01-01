@@ -76,6 +76,19 @@ Alternatives that are known to be infeasible are left out: `certify_regions` use
 `preference_regions`, and `certify_choice` takes a mask `feasible`. The mask must not depend
 on the results.
 
+## Dominance at different weights
+
+`dominates` of a certificate compares two alternatives at the same weight. If two people
+weigh the objectives differently, this does not say that the choice of one is better for
+them than the other alternative is for somebody else. `certify_absolute_dominance` does:
+entry `[i, j]` is true if the largest loss of `i` in the region is certified to be below
+the smallest loss of `j`. It corresponds to `absolute_dominates` of
+[`preference_regions`](regions.md) for known scores.
+
+This needs intervals for the mean of each alternative, from `ContrastBounds.from_intervals`
+or from [individual sampling](targeted.md). Bounds on paired differences are refused: they
+say nothing about one alternative at one weight and the other at another weight.
+
 ## Which bounds to use
 
 The table compares two methods of `contrast_bounds` for five alternatives with normal
@@ -110,6 +123,8 @@ looks, and confidence 60%, it was between 6% and 12%. It stays below the nominal
 ::: trade_study.certify_choice
 
 ::: trade_study.certify_regions
+
+::: trade_study.certify_absolute_dominance
 
 ::: trade_study.contrast_bounds
 

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pytest
+from scipy import stats
 
 from trade_study import (
     ContrastBounds,
@@ -16,6 +17,7 @@ from trade_study import (
     Observable,
     ResultsTable,
     WeightDomain,
+    certify_absolute_dominance,
     certify_choice,
     certify_regions,
     contrast_bounds,
@@ -300,6 +302,116 @@ def test_invalid_arguments() -> None:
         contrast_bounds(results, results.observable_names[:1])
     with pytest.raises(ValueError, match="confidence"):
         contrast_bounds(results, confidence=1.0)
+
+
+def test_absolute_dominance_of_known_scores_is_that_of_the_regions() -> None:
+    """Without uncertainty both functions answer the same question."""
+    rng = np.random.default_rng(300)
+    found = 0
+    for k in (2, 3, 4):
+        obs = [
+            Observable(f"o{j}", Direction.MAXIMIZE if j == 1 else Direction.MINIMIZE)
+            for j in range(k)
+        ]
+        names = [o.name for o in obs]
+        for domain in (None, WeightDomain.ranked(list(range(k)), k)):
+            scores = rng.uniform(size=(8, k)).round(1)
+            known = ContrastBounds.from_intervals(scores, scores, names, confidence=1.0)
+            actual = certify_absolute_dominance(known, obs, domain=domain)
+            regions = preference_regions(scores, obs, domain=domain)
+            np.testing.assert_array_equal(actual, regions.absolute_dominates)
+            found += actual.sum()
+            mask = np.arange(8) % 2 == 0
+            part = certify_absolute_dominance(known, obs, domain=domain, feasible=mask)
+            np.testing.assert_array_equal(part, actual & mask[:, None] & mask)
+    assert found > 10
+
+
+def test_absolute_dominance_is_stronger_than_dominance() -> None:
+    """An alternative can be better at every weight, but not at different weights."""
+    obs = [Observable(name, Direction.MINIMIZE) for name in ("a", "b")]
+    scores = np.array([[0.0, 2.0], [1.0, 3.0]])
+    known = ContrastBounds.from_intervals(scores, scores, ["a", "b"], confidence=1.0)
+    assert certify_choice(known, obs, 0).dominates[1]
+    assert not certify_absolute_dominance(known, obs).any()
+    narrow = WeightDomain(np.array([[1.0, 0.0], [-1.0, 0.0]]), np.array([0.6, -0.4]))
+    assert certify_absolute_dominance(known, obs, domain=narrow).tolist() == [
+        [False, True],
+        [False, False],
+    ]
+
+
+def test_absolute_dominance_uses_the_unfavourable_end_of_each_interval() -> None:
+    """Infinite bounds matter only for objectives that have weight."""
+    obs = [
+        Observable("loss", Direction.MINIMIZE),
+        Observable("gain", Direction.MAXIMIZE),
+    ]
+    low = np.array([[0.1, 0.8], [0.5, 0.1]])
+    high = np.array([[0.3, 0.9], [0.6, 0.4]])
+    only_loss = WeightDomain(np.array([[0.0, 1.0]]), np.array([0.0]))
+    for end, expected in ((high[0, 0], True), (0.5, False), (np.inf, False)):
+        upper = high.copy()
+        upper[0, 0] = end
+        bounds = ContrastBounds.from_intervals(
+            low, upper, ["loss", "gain"], confidence=0.9
+        )
+        actual = certify_absolute_dominance(bounds, obs, domain=only_loss)
+        assert bool(actual[0, 1]) is expected
+        assert not actual[1].any()
+    low[0, 1], high[1, 1] = -np.inf, np.inf
+    unknown = ContrastBounds.from_intervals(low, high, ["loss", "gain"], confidence=0.9)
+    assert certify_absolute_dominance(unknown, obs, domain=only_loss)[0, 1]
+    assert not certify_absolute_dominance(unknown, obs).any()
+
+
+def test_absolute_dominance_is_rarely_wrong_for_regions_chosen_from_results() -> None:
+    """The region with the most favourable estimates is chosen in every study."""
+    obs = [Observable(name, Direction.MINIMIZE) for name in ("a", "b")]
+    means = np.array([[0.5, 0.5], [0.5, 0.5], [0.52, 0.48]])
+    edges = np.linspace(0.0, 1.0, 11)
+    domains = [
+        WeightDomain(np.array([[1.0, 0.0], [-1.0, 0.0]]), np.array([b, -a]))
+        for a, b in pairwise(edges)
+    ]
+    sd, confidence = 0.1, 0.6
+    half = sd * stats.norm.isf((1 - confidence) / (2 * means.size))
+    rng = np.random.default_rng(3)
+    wrong = 0
+    for _ in range(300):
+        seen = rng.normal(means, sd)
+        bounds = ContrastBounds.from_intervals(
+            seen - half, seen + half, ["a", "b"], confidence=confidence
+        )
+        claims = [certify_absolute_dominance(bounds, obs, domain=d) for d in domains]
+        truths = [_truly_dominates(means, d) for d in domains]
+        wrong += any(np.any(c & ~t) for c, t in zip(claims, truths, strict=True))
+    assert 0 < wrong <= 0.4 * 300
+
+
+def _truly_dominates(
+    means: NDArray[np.float64], domain: WeightDomain
+) -> NDArray[np.bool_]:
+    weights = np.linspace(-domain.rhs[1], domain.rhs[0], 50)
+    losses = means @ np.stack([weights, 1 - weights])
+    return np.asarray(losses.max(axis=1)[:, None] < losses.min(axis=1)[None])
+
+
+def test_absolute_dominance_refuses_bounds_on_differences() -> None:
+    """These bounds do not compare alternatives at different weights."""
+    fixture = gaussian_selection(3, 2, seed=1)
+    obs = list(fixture.observables)
+    bounds = contrast_bounds(fixture.sample(20, seed=1))
+    with pytest.raises(ValueError, match="different weights"):
+        certify_absolute_dominance(bounds, obs)
+    scores = np.zeros((2, 2))
+    known = ContrastBounds.from_intervals(
+        scores, scores, [o.name for o in obs], confidence=1.0
+    )
+    with pytest.raises(ValueError, match="columns"):
+        certify_absolute_dominance(known, obs, domain=WeightDomain.simplex(3))
+    with pytest.raises(ValueError, match="feasible"):
+        certify_absolute_dominance(known, obs, feasible=[1, 0])
 
 
 def test_documented_example() -> None:

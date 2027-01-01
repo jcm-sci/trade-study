@@ -326,23 +326,9 @@ def certify_choice(
         (0.5, True)
     """
     signs = _signs(bounds, observables)
-    k = len(signs)
-    domain = WeightDomain.simplex(k) if domain is None else domain
-    if domain.matrix.shape[1] != k:
-        msg = "Weight domain columns must match the observables"
-        raise ValueError(msg)
-    vertices = _vertices(
-        np.vstack([-np.eye(k), domain.matrix]),
-        np.concatenate([np.zeros(k), domain.rhs]),
-    )
-    if not len(vertices):
-        msg = "Weight domain is empty"
-        raise ValueError(msg)
+    vertices = _domain_vertices(domain, len(signs))
     n = bounds.n_alternatives
-    mask = np.ones(n, dtype=bool) if feasible is None else np.asarray(feasible)
-    if mask.shape != (n,) or mask.dtype != bool:
-        msg = "feasible must be a boolean array with one entry per alternative"
-        raise ValueError(msg)
+    mask = _feasible_mask(feasible, n)
     index = operator.index(alternative)
     if not 0 <= index < n or not mask[index]:
         msg = f"alternative must be the index of a feasible one below {n}"
@@ -434,6 +420,106 @@ def _certify_cells(
         witnesses=witnesses,
         epsilon=epsilon,
     )
+
+
+def certify_absolute_dominance(
+    bounds: ContrastBounds,
+    observables: Sequence[Observable],
+    *,
+    domain: WeightDomain | None = None,
+    feasible: ArrayLike | None = None,
+) -> NDArray[np.bool_]:
+    """Find alternatives that are better than others even at different weights.
+
+    Alternative ``i`` dominates ``j`` absolutely if its largest weighted loss in the
+    domain is below the smallest of ``j``. This is stronger than ``dominates`` of a
+    certificate, which compares both at the same weight.
+
+    Args:
+        bounds: Bounds from :meth:`ContrastBounds.from_intervals`, or from
+            individual sampling with :func:`~trade_study.run_until_certified`.
+        observables: Objectives with directions, in the order of the columns of
+            ``domain``.
+        domain: Region of the weights; all nonnegative weights with sum one by default.
+        feasible: Optional boolean mask of the alternatives to compare. It must not
+            depend on the results.
+
+    Returns:
+        Matrix whose entry ``[i, j]`` is true if this is certified. All entries hold
+        together, at the confidence of ``bounds`` and for every choice of the domain.
+
+    Raises:
+        ValueError: If ``bounds`` holds only differences between alternatives, the
+            objectives do not match, or the domain or mask is invalid.
+
+    Examples:
+        >>> from trade_study import Direction, Observable
+        >>> obs = [
+        ...     Observable("cost", Direction.MINIMIZE),
+        ...     Observable("delay", Direction.MINIMIZE),
+        ... ]
+        >>> scores = [[1.0, 2.0], [3.0, 2.5], [1.5, 4.0]]
+        >>> known = ContrastBounds.from_intervals(
+        ...     scores, scores, ["cost", "delay"], confidence=1.0
+        ... )
+        >>> certify_absolute_dominance(known, obs).tolist()
+        [[False, True, False], [False, False, False], [False, False, False]]
+    """
+    signs = _signs(bounds, observables)
+    if bounds._intervals is None:  # ruff: ignore[private-member-access]
+        msg = (
+            "Absolute dominance compares alternatives at different weights, and bounds "
+            "on their differences do not limit that. Use intervals for the mean of "
+            "each alternative, as in ContrastBounds.from_intervals"
+        )
+        raise ValueError(msg)
+    vertices = _domain_vertices(domain, len(signs))
+    mask = _feasible_mask(feasible, bounds.n_alternatives)
+    losses = bounds._intervals * signs  # ruff: ignore[private-member-access]
+    used = vertices != 0
+
+    def weighted(ends: NDArray[np.float64]) -> NDArray[np.float64]:
+        # An objective without weight may have an infinite bound.
+        terms = np.where(used, ends[:, None], 0.0) * np.where(used, vertices, 0.0)
+        return np.asarray(terms.sum(axis=2))
+
+    worst = weighted(losses.max(axis=0)).max(axis=1)
+    best = weighted(losses.min(axis=0)).min(axis=1)
+    sizes = np.where(np.isfinite(losses), np.abs(losses), 0.0).max(axis=(0, 2))
+    slack = _SLACK * (sizes[:, None] + sizes[None])
+    dominates: NDArray[np.bool_] = worst[:, None] + slack < best[None]
+    return dominates & mask[:, None] & mask[None]
+
+
+def _domain_vertices(domain: WeightDomain | None, k: int) -> NDArray[np.float64]:
+    """Find the vertices of a domain, with exact zeros.
+
+    Returns:
+        One vertex in each row.
+
+    Raises:
+        ValueError: If the domain is empty or has other objectives.
+    """
+    domain = WeightDomain.simplex(k) if domain is None else domain
+    if domain.matrix.shape[1] != k:
+        msg = "Weight domain columns must match the observables"
+        raise ValueError(msg)
+    vertices = _vertices(
+        np.vstack([-np.eye(k), domain.matrix]),
+        np.concatenate([np.zeros(k), domain.rhs]),
+    )
+    if not len(vertices):
+        msg = "Weight domain is empty"
+        raise ValueError(msg)
+    return np.where(np.abs(vertices) <= _SLACK, 0.0, vertices)
+
+
+def _feasible_mask(feasible: ArrayLike | None, n: int) -> NDArray[np.bool_]:
+    mask = np.ones(n, dtype=bool) if feasible is None else np.asarray(feasible)
+    if mask.shape != (n,) or mask.dtype != bool:
+        msg = "feasible must be a boolean array with one entry per alternative"
+        raise ValueError(msg)
+    return mask
 
 
 def _check_epsilon(epsilon: float) -> None:

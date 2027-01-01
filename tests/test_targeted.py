@@ -288,6 +288,7 @@ def test_maximized_objectives_and_three_objectives() -> None:
     assert run.certified
     regret = _true_regret(MEANS, run.certificate.alternative, run.certificate.vertices)
     assert regret <= run.certificate.regret <= 0.25 + 1e-12
+    assert run.looks[-1].regret == pytest.approx(run.certificate.regret)
     three = np.column_stack([MEANS, MEANS[::-1, 0]])
     run = _run(three, epsilon=0.3, target="partition")
     assert run.certified
@@ -532,6 +533,12 @@ def test_refinement_may_return_the_same_region_at_every_look() -> None:
     run = _run(three, refine=lambda _look: region)
     assert run.certified
     np.testing.assert_array_equal(run.domain.matrix, region.matrix)
+
+    def rescaled(look: SamplingLook) -> WeightDomain:
+        size = float(look.evaluations)
+        return WeightDomain(region.matrix * size, region.rhs * size)
+
+    assert len(_run(three, refine=rescaled).domain.rhs) == len(region.rhs)
 
     def narrower(look: SamplingLook) -> WeightDomain:
         return WeightDomain(

@@ -24,6 +24,8 @@ All notable changes to this project will be documented in this file.
   prevents a certificate, and stops when it holds for one alternative or for every cell of
   the partition. It accepts costs, common random numbers and a region of weights that is
   refined during the run (#278).
+- Add `certify_absolute_dominance`, which finds alternatives whose largest weighted loss in
+  a region is certified to be below the smallest of another alternative (#300).
 
 ## [0.10.0] - 2026-12-31
 
