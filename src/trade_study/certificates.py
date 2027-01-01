@@ -9,6 +9,7 @@ tolerance may therefore be chosen after looking at the results.
 
 from __future__ import annotations
 
+import operator
 from dataclasses import dataclass, field
 from itertools import combinations
 from typing import TYPE_CHECKING
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
     from .protocols import Observable, ResultsTable
     from .regions import PreferenceRegions
 
-# Vertices of a region are exact to this relative error.
+# Vertices of a region are exact to this error.
 _SLACK = 1e-12
 
 
@@ -83,8 +84,8 @@ class ContrastBounds:
             Bounds on the differences.
 
         Raises:
-            ValueError: If the shapes do not agree, a bound is missing, a lower bound
-                is above the upper bound, or ``confidence`` is not in ``(0, 1]``.
+            ValueError: If the shapes do not agree, a bound is missing, an interval
+                contains no number, or ``confidence`` is not in ``(0, 1]``.
         """
         ends = np.stack([np.asarray(lower, float), np.asarray(upper, float)])
         names = tuple(observables)
@@ -94,8 +95,13 @@ class ContrastBounds:
         if len(set(names)) != len(names):
             msg = "observables must be different names"
             raise ValueError(msg)
-        if np.any(np.isnan(ends)) or np.any(ends[0] > ends[1]):
-            msg = "lower bounds must not be above upper bounds or missing"
+        if (
+            np.any(np.isnan(ends))
+            or np.any(ends[0] > ends[1])
+            or np.any(ends[0] == np.inf)
+            or np.any(ends[1] == -np.inf)
+        ):
+            msg = "each interval must contain a number and have no missing bound"
             raise ValueError(msg)
         if not 0 < confidence <= 1:
             msg = "confidence must be in (0, 1]"
@@ -218,8 +224,10 @@ class DecisionCertificate:
         regret: Certified upper bound on the regret. At least zero.
         certified: Whether the regret is at most ``epsilon``.
         contrasts: Upper bound on the weighted loss of the alternative minus that of
-            each other alternative, at the worst weight. Zero for itself.
-        limiting: The alternative with the largest of these bounds.
+            each other alternative, at the worst weight. Zero for itself, and NaN for
+            infeasible alternatives.
+        limiting: The alternative with the largest of these bounds, or ``None`` if no
+            other alternative is feasible.
         limiting_weight: The weight at which it is largest.
         unresolved: Alternatives with a bound above ``epsilon``, largest first. More
             replicates of these comparisons are needed for a certificate.
@@ -236,8 +244,8 @@ class DecisionCertificate:
     regret: float
     certified: bool
     contrasts: NDArray[np.float64]
-    limiting: int
-    limiting_weight: NDArray[np.float64]
+    limiting: int | None
+    limiting_weight: NDArray[np.float64] | None
     unresolved: tuple[int, ...]
     dominates: NDArray[np.bool_]
     vertices: NDArray[np.float64]
@@ -277,6 +285,7 @@ def certify_choice(
     *,
     domain: WeightDomain | None = None,
     epsilon: float = 0.0,
+    feasible: ArrayLike | None = None,
 ) -> DecisionCertificate:
     """Bound the regret of an alternative for every weight in a domain.
 
@@ -287,6 +296,8 @@ def certify_choice(
         alternative: Index of the chosen alternative.
         domain: Region of the weights; all nonnegative weights with sum one by default.
         epsilon: Tolerated regret, in weighted-loss units.
+        feasible: Optional boolean mask. The alternative is only compared with feasible
+            ones. The mask must not depend on the results.
 
     Returns:
         The certificate. ``certified`` is false if the bounds do not support it.
@@ -322,11 +333,17 @@ def certify_choice(
     if not len(vertices):
         msg = "Weight domain is empty"
         raise ValueError(msg)
-    if not 0 <= alternative < bounds.n_alternatives:
-        msg = f"alternative must be an index below {bounds.n_alternatives}"
+    n = bounds.n_alternatives
+    mask = np.ones(n, dtype=bool) if feasible is None else np.asarray(feasible)
+    if mask.shape != (n,) or mask.dtype != bool:
+        msg = "feasible must be a boolean array with one entry per alternative"
+        raise ValueError(msg)
+    index = operator.index(alternative)
+    if not 0 <= index < n or not mask[index]:
+        msg = f"alternative must be the index of a feasible one below {n}"
         raise ValueError(msg)
     _check_epsilon(epsilon)
-    return _certificate(bounds, signs, alternative, vertices, epsilon)
+    return _certificate(bounds, signs, index, vertices, epsilon, mask)
 
 
 def certify_regions(
@@ -339,6 +356,9 @@ def certify_regions(
     """Certify the alternative of each cell of a preference partition.
 
     The partition may come from the same results, for example from the mean scores.
+    Alternatives that it excludes as infeasible are not compared. A Pareto-optimal
+    alternative that no weighting selects has no cell, so nothing is certified about it
+    unless it is near-optimal.
 
     Args:
         bounds: Bounds on the differences between the alternatives.
@@ -366,17 +386,24 @@ def certify_regions(
     epsilon = regions.epsilon if epsilon is None else epsilon
     _check_epsilon(epsilon)
     cells = [
-        _certificate(bounds, signs, i, cell, epsilon) if len(cell) else None
+        _certificate(bounds, signs, i, cell, epsilon, regions.eligible)
+        if len(cell)
+        else None
         for i, cell in enumerate(regions.cells)
     ]
     witnesses = np.full((n, len(signs)), np.nan)
-    for i, cell in enumerate(regions.cells):
-        candidates = [_shared_weights(bounds, signs, i, regions.domain, epsilon), cell]
+    for i in map(int, np.flatnonzero(regions.eligible)):
+        candidates = [
+            _shared_weights(bounds, signs, i, regions, epsilon),
+            regions.cells[i],
+        ]
         for region in candidates:
             if not len(region):
                 continue
             centre = region.mean(axis=0)
-            if _certificate(bounds, signs, i, centre[None], epsilon).certified:
+            if _certificate(
+                bounds, signs, i, centre[None], epsilon, regions.eligible
+            ).certified:
                 witnesses[i] = centre
                 break
     return RegionCertificates(
@@ -420,6 +447,7 @@ def _certificate(
     alternative: int,
     vertices: NDArray[np.float64],
     epsilon: float,
+    feasible: NDArray[np.bool_],
 ) -> DecisionCertificate:
     """Bound the regret over the region with the given vertices.
 
@@ -429,18 +457,22 @@ def _certificate(
     Returns:
         The certificate.
     """
+    # A weight of zero with a rounding error would otherwise meet an infinite bound.
+    vertices = np.where(np.abs(vertices) <= _SLACK, 0.0, vertices)
+    used = np.any(vertices != 0, axis=0)
     n = bounds.n_alternatives
-    others = [j for j in range(n) if j != alternative]
-    contrasts = np.zeros(n)
+    others = [int(j) for j in np.flatnonzero(feasible) if j != alternative]
+    contrasts = np.full(n, np.nan)
+    contrasts[alternative] = 0.0
     at = np.zeros(n, dtype=np.intp)
     slack = np.zeros(n)
     for j in others:
         contrasts[j], at[j] = bounds._over_region(alternative, j, signs, vertices)  # ruff: ignore[private-member-access]
-        sizes = np.abs(bounds._per_objective(alternative, j, signs))  # ruff: ignore[private-member-access]
+        sizes = np.abs(bounds._per_objective(alternative, j, signs)[used])  # ruff: ignore[private-member-access]
         slack[j] = _SLACK * sizes[np.isfinite(sizes)].max(initial=0.0)
-    limiting = max(others, key=lambda j: contrasts[j])
+    limiting = max(others, key=lambda j: contrasts[j], default=None)
     unresolved = sorted(
-        (j for j in others if contrasts[j] > epsilon + slack[j]),
+        (j for j in others if not contrasts[j] <= epsilon + slack[j]),
         key=lambda j: -contrasts[j],
     )
     dominates = contrasts <= slack
@@ -448,11 +480,11 @@ def _certificate(
     return DecisionCertificate(
         alternative=alternative,
         epsilon=epsilon,
-        regret=max(float(contrasts[limiting]), 0.0),
+        regret=0.0 if limiting is None else max(float(contrasts[limiting]), 0.0),
         certified=not unresolved,
         contrasts=contrasts,
         limiting=limiting,
-        limiting_weight=vertices[at[limiting]],
+        limiting_weight=None if limiting is None else vertices[at[limiting]],
         unresolved=tuple(unresolved),
         dominates=dominates,
         vertices=vertices,
@@ -466,7 +498,7 @@ def _shared_weights(
     bounds: ContrastBounds,
     signs: NDArray[np.float64],
     alternative: int,
-    domain: WeightDomain,
+    regions: PreferenceRegions,
     epsilon: float,
 ) -> NDArray[np.float64]:
     """Find the weights at which the bounds of all objectives certify an alternative.
@@ -475,15 +507,17 @@ def _shared_weights(
         Vertices of the region of these weights, empty if there are none.
     """
     k = len(signs)
-    rows = np.array([
-        bounds._per_objective(alternative, j, signs)  # ruff: ignore[private-member-access]
-        for j in range(bounds.n_alternatives)
-        if j != alternative
-    ])
+    rows = np.zeros((0, k))
+    others = [int(j) for j in np.flatnonzero(regions.eligible) if j != alternative]
+    if others:
+        rows = np.array([
+            bounds._per_objective(alternative, j, signs)  # ruff: ignore[private-member-access]
+            for j in others
+        ])
     if not np.all(np.isfinite(rows)):
         return np.zeros((0, k))
     rows = rows[np.any(rows > epsilon, axis=1)]
     return _vertices(
-        np.vstack([-np.eye(k), domain.matrix, rows]),
-        np.concatenate([np.zeros(k), domain.rhs, np.full(len(rows), epsilon)]),
+        np.vstack([-np.eye(k), regions.domain.matrix, rows]),
+        np.concatenate([np.zeros(k), regions.domain.rhs, np.full(len(rows), epsilon)]),
     )

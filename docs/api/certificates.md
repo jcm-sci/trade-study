@@ -45,8 +45,8 @@ units.
 confidence, all of these bounds hold together and at every number of replicates. Every
 certificate from them then holds too. You may therefore look at the results first and
 then choose the alternative, the tolerance or the region, for example after a stakeholder
-ranks the objectives. You may also add replicates and certify again. `confidence` and
-`anytime` of the certificate record this.
+ranks the objectives. You may also add replicates with higher `rep` numbers and certify
+again. `confidence` and `anytime` of the certificate record this.
 
 This needs replicates that the alternatives share, and the assumptions of the chosen
 method of [`paired_contrast`](paired.md#monitored-comparisons). The error is divided among
@@ -69,7 +69,12 @@ only if they also hold at every number of replicates.
 to each other have a tie at their boundary, so a tolerance above zero is needed unless the
 scores are known. `near_optimal_set` holds the alternatives that are certified to be
 within the tolerance at some weight, with this weight in `witnesses`. An alternative that
-is missing there is not ruled out.
+is missing there is not ruled out. A Pareto-optimal alternative that no weighting selects
+has no cell, so nothing is certified about it unless it is near-optimal.
+
+Alternatives that are known to be infeasible are left out: `certify_regions` uses those of
+`preference_regions`, and `certify_choice` takes a mask `feasible`. The mask must not depend
+on the results.
 
 ## Which bounds to use
 
@@ -97,8 +102,10 @@ looking at the results.
 In 1,000 monitored studies with confidence 80%, the tolerance was missed by a very small
 amount, and the region was chosen from the results at each of four looks. A wrong
 certificate for the chosen region occurred in at most 0.1% of the studies, and one for a
-cell of the estimated partition in at most 0.5%. The certificates are conservative because
-a single wrong one requires errors in all objectives of a comparison.
+cell of the estimated partition in at most 0.5%. There, a wrong certificate needs errors in
+several objectives at once. The rate is higher for regions that reach a weight on a single
+objective: with two alternatives, a region and tolerance chosen from the results at five
+looks, and confidence 60%, it was between 6% and 12%. It stays below the nominal rate.
 
 ::: trade_study.certify_choice
 

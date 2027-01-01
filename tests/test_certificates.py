@@ -178,6 +178,78 @@ def test_false_certificates_while_monitoring(method: str) -> None:
     assert best > 0.8
 
 
+@pytest.mark.parametrize("method", ["ellipsoid", "gaussian"])
+def test_error_rate_when_one_objective_decides(method: str) -> None:
+    """A single wrong objective gives a false certificate, but not too often."""
+    fixture = dataclasses.replace(
+        gaussian_selection(2, 2, seed=0), means=np.array([[0.3, 0.3], [0.0, 0.0]])
+    )
+    observables = list(fixture.observables)
+    corners = [
+        WeightDomain(np.array([row]), np.zeros(1)) for row in ([1.0, 0.0], [0.0, 1.0])
+    ]
+    wrong = 0
+    runs = 150
+    for run in range(runs):
+        results = fixture.sample(60, seed=run)
+        found = [
+            certify_choice(
+                contrast_bounds(_rows(results, look), method=method, confidence=0.6),  # type: ignore[arg-type]
+                observables,
+                0,
+                domain=corner,
+                epsilon=0.3 - 1e-6,
+            ).certified
+            for look in (10, 20, 30, 45, 60)
+            for corner in corners
+        ]
+        wrong += any(found)
+    assert 0 < wrong / runs <= 0.4
+
+
+def test_rounded_zero_weight_with_an_infinite_bound() -> None:
+    """A weight of zero with a rounding error does not turn into certainty."""
+    domain = WeightDomain(
+        np.array([[0.1, 0, 0], [1.4, -0.6, 0.8], [0.5, 0.6, -1.8]]),
+        np.array([0, 0.3, 0.45]),
+    )
+    low = np.array([[-np.inf, 5.0, 5.0], [-np.inf, 0.0, 0.0]])
+    high = np.array([[np.inf, 5.0, 5.0], [np.inf, 0.0, 0.0]])
+    observables = [Observable(name, Direction.MINIMIZE) for name in NAMES]
+    bounds = ContrastBounds.from_intervals(low, high, NAMES, confidence=0.9)
+    found = certify_choice(bounds, observables, 0, domain=domain, epsilon=1.0)
+    assert found.regret == pytest.approx(5.0)
+    assert not found.certified
+    assert not found.dominates.any()
+
+
+def test_slack_ignores_objectives_without_weight() -> None:
+    """A huge difference in an excluded objective does not hide a real one."""
+    scores = np.array([[1e12, 0.5, 0.5], [0.0, 0.0, 0.0]])
+    observables = [Observable(name, Direction.MINIMIZE) for name in NAMES]
+    domain = WeightDomain(np.array([[1.0, 0.0, 0.0]]), np.zeros(1))
+    found = certify_choice(_known(scores), observables, 0, domain=domain, epsilon=0.1)
+    assert not found.certified
+
+
+def test_infeasible_alternatives_are_not_compared() -> None:
+    """An excluded alternative neither gets a certificate nor prevents one."""
+    scores = np.array([[0.0, 0.0, 9.0], [1.0, 2.0, 1.0], [2.0, 1.0, 1.0]])
+    mask = np.array([False, True, True])
+    regions = preference_regions(scores, MIXED, feasible=mask)
+    found = certify_regions(_known(scores), MIXED, regions)
+    np.testing.assert_array_equal(found.certified, mask)
+    np.testing.assert_array_equal(found.near_optimal_set, mask)
+    choice = certify_choice(_known(scores), MIXED, 1, feasible=mask, epsilon=1.0)
+    assert choice.certified
+    assert np.isnan(choice.contrasts[0])
+    alone = certify_choice(
+        _known(scores), MIXED, 1, feasible=mask & [False, True, False]
+    )
+    assert alone.certified
+    assert alone.limiting is None
+
+
 def test_constant_objective_is_never_certified() -> None:
     """Nothing is known about a difference that has not varied, if it has weight."""
     fixture = gaussian_selection(2, 3, seed=1)
@@ -198,6 +270,8 @@ def test_invalid_arguments() -> None:
     bounds = _known(scores)
     for kwargs, message in (
         ({"alternative": 3}, "below 3"),
+        ({"feasible": np.array([False, True, True])}, "feasible one"),
+        ({"feasible": [1, 1, 1]}, "boolean"),
         ({"alternative": -1}, "below 3"),
         ({"epsilon": -1.0}, "epsilon"),
         ({"epsilon": np.nan}, "epsilon"),
@@ -209,7 +283,9 @@ def test_invalid_arguments() -> None:
         with pytest.raises(ValueError, match=message):
             certify_choice(bounds, **arguments)  # type: ignore[arg-type]
     for args, message in (
-        ((scores, scores - 1, NAMES, 0.9), "above"),
+        ((scores, scores - 1, NAMES, 0.9), "contain a number"),
+        ((scores + np.inf, scores + np.inf, NAMES, 0.9), "contain a number"),
+        ((scores - np.inf, scores - np.inf, NAMES, 0.9), "contain a number"),
         ((scores * np.nan, scores, NAMES, 0.9), "missing"),
         ((scores, scores, NAMES[:2], 0.9), "shape"),
         ((scores, scores, ["a", "a", "b"], 0.9), "different"),
