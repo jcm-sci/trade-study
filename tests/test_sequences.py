@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import product
 from math import log, sqrt
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pytest
 
 from trade_study import (
+    Constraint,
     Direction,
     Observable,
     ReplicationPolicy,
@@ -36,7 +38,7 @@ def _reference_betting(values: list[float], error: float) -> tuple[float, float]
             below *= 1 - min(bet, 0.5 / (1 - mean) if mean < 1 else np.inf) * (
                 value - mean
             )
-            inside &= max(above, below) < 2 / error
+            inside = bool(inside and max(above, below) < 2 / error)
             total += value
             squares += (value - total / (t + 1)) ** 2
         if inside:
@@ -90,12 +92,13 @@ def test_gaussian_bound_is_where_the_bayes_factor_is_large() -> None:
 )
 def test_error_under_continuous_monitoring(method: Any, kind: str) -> None:
     """The share of runs that miss the mean at any sample size is below 10%."""
-    draw, mean = {
+    cases: dict[str, tuple[Any, float]] = {
         "coin": (lambda g: g.integers(0, 2, 200).astype(float), 0.5),
         "rare": (lambda g: (g.random(200) < 0.05).astype(float), 0.05),
         "beta": (lambda g: g.beta(2, 18, 200), 0.1),
         "normal": (lambda g: g.normal(0.0, 3.0, 200), 0.0),
-    }[kind]
+    }
+    draw, mean = cases[kind]
     bounds = None if method == "gaussian" else UNIT
     missed = 0
     for seed in range(150):
@@ -117,6 +120,19 @@ def test_interval_for_one_look_fails_under_continuous_monitoring() -> None:
     radius = np.sqrt(log(2 / 0.05) / (2 * count))
     assert np.mean(gap[:, -1] > radius[-1]) < 0.05
     assert np.mean(np.any(gap > radius, axis=1)) > 0.08
+
+
+@pytest.mark.parametrize("share", [0.1, 0.5])
+@pytest.mark.parametrize("method", ["betting", "stitched"])
+def test_exact_error_for_coin_tosses(method: Any, share: float) -> None:
+    """All sequences of eleven tosses together, weighted by their probability."""
+    missed = 0.0
+    for path in product([0.0, 1.0], repeat=11):
+        sequence = confidence_sequence(path, method=method, bounds=UNIT, confidence=0.7)
+        if np.any((sequence.lower > share) | (sequence.upper < share)):
+            heads = sum(path)
+            missed += share**heads * (1 - share) ** (11 - heads)
+    assert missed <= 0.3
 
 
 def test_columns_scale_and_nesting() -> None:
@@ -143,6 +159,25 @@ def test_constant_values_and_equal_bounds() -> None:
     assert fixed.lower.tolist() == fixed.upper.tolist() == [2.0, 2.0]
 
 
+@pytest.mark.parametrize("method", ["betting", "stitched"])
+@pytest.mark.parametrize("bounds", [(-1.0, -0.3), (-1.0, 0.2), (-0.9, 1.0), (0.1, 0.7)])
+def test_rounding_keeps_the_bounds(method: Any, bounds: tuple[float, float]) -> None:
+    """``-1.0 + (-0.3 - -1.0)`` is below -0.3, which excluded a mean of -0.3."""
+    for side in (0, 1):
+        values = [bounds[side]] * 50
+        sequence = confidence_sequence(values, method=method, bounds=bounds)
+        assert np.all(sequence.lower <= bounds[side])
+        assert np.all(sequence.upper >= bounds[side])
+
+
+def test_equal_first_values_do_not_fix_the_gaussian_interval() -> None:
+    """Five equal values gave a single point for all later sample sizes."""
+    later = np.random.default_rng(2).normal(5, 1, 100)
+    sequence = confidence_sequence([5.0] * 5 + later.tolist(), method="gaussian")
+    assert np.all(np.isinf(sequence.upper[:5]))
+    assert 4 < sequence.lower[-1] < 5 < sequence.upper[-1] < 6
+
+
 @pytest.mark.parametrize(
     ("values", "options", "message"),
     [
@@ -151,6 +186,7 @@ def test_constant_values_and_equal_bounds() -> None:
         ([2.0], {"method": "betting", "bounds": UNIT}, "within the bounds"),
         ([0.5], {"method": "stitched"}, "needs finite bounds"),
         ([0.5], {"method": "betting", "bounds": (1, 0)}, "above the highest"),
+        ([0.5], {"method": "betting", "bounds": (-1e308, 1e308)}, "too large"),
         ([0.5], {"method": "gaussian", "bounds": UNIT}, "no bounds"),
         ([0.5], {"method": "other", "bounds": UNIT}, "method must be"),
         ([0.5], {"method": "gaussian", "confidence": 1.0}, "strictly between"),
@@ -171,7 +207,9 @@ class _World:
 
 class _Scorer:
     @staticmethod
-    def score(truth: float, observations: float, config: dict[str, Any]) -> dict:
+    def score(
+        truth: float, observations: float, config: dict[str, Any]
+    ) -> dict[str, float]:
         del truth, config
         return {"loss": observations, "gain": 1 - observations}
 
@@ -227,6 +265,59 @@ def test_default_policy_is_unchanged_and_needs_more_replicates() -> None:
         _World(), _Scorer(), GRID, LOSS, policy=replace(policy, interval="betting")
     )
     assert sum(betting.allocations) < sum(default.allocations)
+
+
+@pytest.mark.parametrize("interval", ["hoeffding", "betting", "stitched"])
+def test_constraint_at_the_highest_score(interval: Any) -> None:
+    """A design whose scores are all at the limit is never infeasible."""
+
+    class Constant:
+        """Every score is the highest possible one."""
+
+        @staticmethod
+        def score(*_args: object) -> dict[str, float]:
+            return {"gain": -0.3}
+
+    policy = ReplicationPolicy(
+        {"gain": (-1.0, -0.3)}, max_reps=20, max_evaluations=20, interval=interval
+    )
+    result = run_sequential(
+        _World(),
+        cast("Any", Constant()),
+        GRID[:1],
+        [Observable("gain", Direction.MAXIMIZE)],
+        policy=policy,
+        constraints=[Constraint("gain", "gain", ">=", -0.3)],
+    )
+    assert result.feasibility == ["unknown"]
+
+
+def test_several_scores_with_a_constraint_and_tolerance() -> None:
+    """Intervals of both scores hold the true means, and the worst design stops."""
+    policy = ReplicationPolicy(
+        {"loss": UNIT, "gain": UNIT},
+        max_reps=300,
+        max_evaluations=900,
+        interval="betting",
+        equivalence={"loss": 0.01, "gain": 0.01},
+    )
+    result = run_sequential(
+        _World(),
+        _Scorer(),
+        GRID,
+        [*LOSS, Observable("gain", Direction.MAXIMIZE)],
+        policy=policy,
+        constraints=[Constraint("loss", "loss", "<=", 0.6)],
+    )
+    # The last design is worse in both scores, and may stop before it is infeasible.
+    assert result.feasibility[0] == "feasible"
+    assert result.feasibility[2] != "feasible"
+    assert result.allocations[2] < result.allocations[0] <= 300
+    for design, config in enumerate(GRID):
+        lower, upper = result.intervals["loss"][design]
+        assert lower < config["x"] < upper
+        lower, upper = result.intervals["gain"][design]
+        assert lower < 1 - config["x"] < upper
 
 
 def test_fixed_plan_and_unknown_interval() -> None:

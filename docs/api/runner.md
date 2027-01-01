@@ -148,7 +148,7 @@ primitive-JSON `replication_contract` with `schema_version=1`:
 | Allocation, bounds, objectives, constraints, confidence | The actual used policy; constraint requests use the joint policy intervals. |
 | Planned minimum, exact fixed-plan count or null, maximum and actual replicates | Counts of simulator/scorer evaluations, not individual observations inside one evaluation. |
 | Total budget and actual evaluations | All completed evaluations across the declared design family. |
-| Look horizon, multiplicity and per-look error | The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon. The horizon is null for a time-uniform interval. |
+| Look horizon, multiplicity and per-look error | The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon. For a time-uniform interval the horizon is null, and the per-look error is the error for all sample sizes together. |
 | Interval half-widths | Observed interval precision in raw score units, not gate power. |
 | Gate power / gate false-failure rate | Explicitly `not_assessed`, with null values. Interval coverage does not estimate either quantity. |
 | Decision status | `unresolved` for an exhausted adaptive budget/horizon, `resolved` for the existing retirement rules, or `not_assessed` for a fixed plan. This does not certify a statistical gate. |

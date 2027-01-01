@@ -52,7 +52,7 @@ not depend on the data.
 
 The Hoeffding interval for one look is narrower than `"stitched"`, but it holds only at
 that look. If it is computed after each of 2000 tosses of a fair coin, it misses the mean
-at some point in about 11% of the runs. The normal method is shown for its width only;
+at some point in about 12% of the runs. The normal method is shown for its width only;
 coins are not normal.
 
 Widths of the bounded methods are cut at the bounds, which is why the stitched intervals

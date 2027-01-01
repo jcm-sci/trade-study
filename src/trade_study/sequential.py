@@ -804,8 +804,8 @@ def run_sequential(
         through max_reps, permitting data-dependent allocation and stopping. With
         ``interval="betting"`` or ``"stitched"`` they are confidence sequences, which
         cover every sample size, with a union bound over designs and observables.
-        Fixed mode collects every planned replicate and uses one final look;
-        those intervals supply no interim-look guarantee. Independent clusters
+        Fixed mode collects every planned replicate. Its Hoeffding intervals use
+        one final look and supply no interim-look guarantee. Independent clusters
         can supply one score per replicate, without counting members separately.
         Gate power and false-failure rates are not assessed by these intervals.
         Missing/non-finite/out-of-bound scores abort rather than reduce the

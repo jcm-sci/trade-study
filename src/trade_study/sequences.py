@@ -78,8 +78,8 @@ def confidence_sequence(
         mixture t-test with a standard normal prior on the effect size (Wang and
         Ramdas, 2025, doi:10.1080/07474946.2024.2428245). It has no bound for the
         first few replicates, and is not valid for values that are far from normal.
-        It is a single point if all values are equal, so do not use it for rounded
-        values.
+        It has no bound while all values are equal, so that the first few rounded
+        values do not fix it.
 
     Examples:
         >>> import numpy as np
@@ -140,6 +140,10 @@ def _limits(
     if np.any(limits[:, 0] > limits[:, 1]):
         msg = "the lowest possible value is above the highest"
         raise ValueError(msg)
+    with np.errstate(over="ignore"):
+        if not np.all(np.isfinite(limits[:, 1] - limits[:, 0])):
+            msg = "the range between the bounds is too large"
+            raise ValueError(msg)
     if np.any(table < limits[:, 0]) or np.any(table > limits[:, 1]):
         msg = "values must be within the bounds"
         raise ValueError(msg)
@@ -166,7 +170,7 @@ def _interval_stream(
         return _Gaussian(error)
     lowest, highest = (float(limit) for limit in np.asarray(bounds, dtype=float))
     kind = _Betting if method == "betting" else _Stitched
-    return _Scaled(kind(error), lowest, highest - lowest)
+    return _Scaled(kind(error), lowest, highest)
 
 
 class _Nested:
@@ -188,18 +192,19 @@ class _Nested:
 class _Scaled:
     """Apply a method for values from zero to one to other bounds."""
 
-    def __init__(self, unit: _IntervalStream, lowest: float, width: float) -> None:
-        self._unit, self._lowest, self._width = unit, lowest, width
+    def __init__(self, unit: _IntervalStream, lowest: float, highest: float) -> None:
+        self._unit, self._lowest, self._highest = unit, lowest, highest
 
     def add(self, value: float) -> tuple[float, float]:
-        if not self._width:
-            return self._lowest, self._lowest
-        scaled = min(max((value - self._lowest) / self._width, 0.0), 1.0)
-        lower, upper = self._unit.add(scaled)
-        highest = self._lowest + self._width
+        lowest, highest = self._lowest, self._highest
+        width = highest - lowest
+        if not width:
+            return lowest, lowest
+        lower, upper = self._unit.add(min(max((value - lowest) / width, 0.0), 1.0))
+        # A mean can be exactly at a bound, so rounding must not exclude it.
         return (
-            max(self._lowest + lower * self._width, self._lowest),
-            min(self._lowest + upper * self._width, highest),
+            max(lowest + lower * width, lowest) if lower > 0 else lowest,
+            min(lowest + upper * width, highest) if upper < 1 else highest,
         )
 
 
@@ -269,7 +274,8 @@ class _Gaussian(_Nested):
         step = value - self._mean
         self._mean += step / n
         self._squares += step * (value - self._mean)
-        if n < 2:
+        # Equal values, such as rounded ones, say nothing about the variance.
+        if not self._squares:
             return self._interval
         # The Bayes factor sqrt(1/(n+1)) ((1+u)/(1+u/(n+1)))^(n/2) with
         # u = t^2/(n-1) is below 1/error for all means in the interval.
