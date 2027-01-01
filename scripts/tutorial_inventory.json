@@ -1126,6 +1126,15 @@
       "consumers": [
         "tests/test_benchmarks.py"
       ]
+    },
+    {
+      "path": "docs/api/benchmarks.md",
+      "block": 3,
+      "sha256": "61421c37175faec49cf0543e5987c6f40e03202081a71e9546566ffdd5164a5b",
+      "classification": "complete_sequential_workflow",
+      "consumers": [
+        "tests/test_benchmarks.py"
+      ]
     }
   ]
 }

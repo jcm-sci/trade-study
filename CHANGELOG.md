@@ -29,6 +29,8 @@ All notable changes to this project will be documented in this file.
 - Add `add_cheap_source`, which gives a benchmark problem a second, cheaper source of scores
   with a controlled bias and correlated noise. Its truth is the set of weights at which
   choosing by the cheap source is good enough, and the largest regret of doing so (#280).
+- Add `published_instance`, which rebuilds test problems of three publications and records
+  their source, reconstruction choices and agreement with published results (#280).
 
 ## [0.10.0] - 2026-12-31
 

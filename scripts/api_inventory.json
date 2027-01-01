@@ -1346,6 +1346,28 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.PublishedInstance",
+      "definition": "trade_study.published_instances.PublishedInstance",
+      "fields": [
+        "comparison",
+        "fixture",
+        "name",
+        "reconstruction",
+        "source",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.PublishedInstance",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_published_instances.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.RateInterval",
       "definition": "trade_study.rates.RateInterval",
       "fields": [
@@ -3045,6 +3067,21 @@
       ],
       "executed_by": [
         "tests/test_publication.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.published_instance",
+      "definition": "trade_study.published_instances.published_instance",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.published_instance",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_published_instances.py"
       ],
       "scope": "core",
       "kind": "function or declaration"
@@ -5585,6 +5622,43 @@
       "scope": "core;dataframe for to_dataframe",
       "field_contract": "api/record-fields/index.html#trialresult",
       "kind": "record/class"
+    },
+    {
+      "import": "trade_study.published_instances.PublishedInstance",
+      "definition": "trade_study.published_instances.PublishedInstance",
+      "fields": [
+        "comparison",
+        "fixture",
+        "name",
+        "reconstruction",
+        "source",
+        "weights"
+      ],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.PublishedInstance",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_published_instances.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.published_instances.published_instance",
+      "definition": "trade_study.published_instances.published_instance",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/benchmarks/index.html#trade_study.published_instance",
+      "workflows": [
+        "docs/api/benchmarks.md"
+      ],
+      "executed_by": [
+        "tests/test_published_instances.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
     },
     {
       "import": "trade_study.rates.RateInterval",

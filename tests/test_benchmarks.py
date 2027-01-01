@@ -284,6 +284,7 @@ def test_duplicates_in_the_cheap_source_count_once_with_the_lowest_index() -> No
         np.testing.assert_array_equal(fixture.bias, cheap - means)
         truth = fixture.truth(epsilon=0.5)
         assert truth.cheap.regions.duplicates == [(0, 1)]
+        assert truth.reference.regions.duplicates == []
         # The first one is the best for half of the weights, with a margin of 0.5.
         assert truth.adequate_probability == pytest.approx(0.625)
         assert truth.worst_regret == pytest.approx(2.0)
@@ -565,6 +566,7 @@ def test_documented_workflow() -> None:
     assert 0 < answer.adequate_probability <= 1
     assert answer.worst_regret <= 0.6
     assert names["spent"] == pytest.approx(8 * (220 * 1.0 + 20 * 10.0))
+    assert names["optimal"] == [8, 18]
     errors = names["peak_error"]
     assert errors["around_peak"] < errors["weekly"]
     assert len(set(names["fixture"].costs.values())) == 1

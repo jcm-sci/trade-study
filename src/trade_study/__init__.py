@@ -120,6 +120,7 @@ from .protocols import (
     Simulator,
     TrialResult,
 )
+from .published_instances import PublishedInstance, published_instance
 from .rates import (
     RateInterval,
     expected_relative_half_width,
@@ -263,6 +264,7 @@ __all__ = [
     "PreferenceRegions",
     "PreferenceSweep",
     "ProportionInterval",
+    "PublishedInstance",
     "RateInterval",
     "RegimeSurrogate",
     "RegionCertificates",
@@ -357,6 +359,7 @@ __all__ = [
     "prepare_slurm_plan",
     "proportion_interval",
     "publish_result_bundle",
+    "published_instance",
     "rate_interval",
     "recommend_bucketed_config",
     "recommend_per_regime",
