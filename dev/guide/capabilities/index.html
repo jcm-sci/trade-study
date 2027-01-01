@@ -1487,6 +1487,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/paired/" class="md-nav__link">
         
   
@@ -2508,6 +2536,11 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 <td>Allocate replication</td>
 <td><code>run_sequential</code>, <code>ReplicationPolicy</code></td>
 <td>Fixed or adaptive policy with recorded bounds, counts and assumptions; power is not automatically certified.</td>
+</tr>
+<tr>
+<td>Monitor a mean without fixed looks</td>
+<td><code>confidence_sequence</code>, <code>ReplicationPolicy(interval=...)</code></td>
+<td><a href="../../api/sequences/">Confidence sequences</a> for bounded or normal values; they hold at every sample size.</td>
 </tr>
 <tr>
 <td>Screen local information</td>

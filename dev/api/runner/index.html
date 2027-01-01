@@ -1456,6 +1456,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#which-looks-an-interval-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which looks an interval covers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed-plans-and-recorded-policy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1628,6 +1639,34 @@
     
   
     Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence Sequences
   
 
     
@@ -2645,6 +2684,17 @@
   
     <nav class="md-nav" aria-label="Sequential replication">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-looks-an-interval-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which looks an interval covers
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#fixed-plans-and-recorded-policy" class="md-nav__link">
@@ -4129,9 +4179,43 @@ numbers may correlate designs; the within-design replicate sequences must
 still satisfy those assumptions. Bounds must be known before inspecting data,
 not estimated from the observed minimum and maximum. Out-of-bounds/non-finite
 scores are errors. The bounds are conservative and may spend the entire budget
-on small gaps, even for a deterministic simulator with broad score bounds.
-For context on time-uniform inference and sharper approaches, see
-<a href="https://proceedings.mlr.press/v139/kuchibhotla21a.html">Kuchibhotla and Zheng (2021)</a>.</p>
+on small gaps, even for a deterministic simulator with broad score bounds.</p>
+<h3 id="which-looks-an-interval-covers">Which looks an interval covers<a class="headerlink" href="#which-looks-an-interval-covers" title="Permanent link">&para;</a></h3>
+<p><code>ReplicationPolicy(interval=...)</code> selects the method:</p>
+<table>
+<thead>
+<tr>
+<th><code>interval</code></th>
+<th>Holds at</th>
+<th>Error for each interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"hoeffding"</code> (default), adaptive</td>
+<td>Every sample size up to <code>max_reps</code>. Not beyond it.</td>
+<td>alpha/(D<em>M</em>H)</td>
+</tr>
+<tr>
+<td><code>"hoeffding"</code>, <code>allocation="fixed"</code></td>
+<td>The sample size <code>max_reps</code> only.</td>
+<td>alpha/(D*M)</td>
+</tr>
+<tr>
+<td><code>"betting"</code>, <code>"stitched"</code></td>
+<td>Every sample size, also beyond <code>max_reps</code>.</td>
+<td>alpha/(D*M)</td>
+</tr>
+</tbody>
+</table>
+<p>With the last two, you can look at the scores of a fixed plan before it is complete, and
+extend a study with more replicates of the same designs, scores and bounds: use
+<a href="../sequences/"><code>confidence_sequence</code></a> on all replicates of a design in order, with
+confidence <code>1 - alpha/(D*M)</code>. <code>"betting"</code> is usually much narrower than the default,
+because it adapts to the variance; see the <a href="../sequences/#width">comparison</a>. A narrower
+interval also retires designs earlier, so <code>allocations</code> change with the method. The
+recorded contract has the method <code>time_uniform_betting</code> or <code>time_uniform_stitched</code> and no
+number of looks (<code>max_looks_per_stream</code> is null).</p>
 <p><code>SequentialResult.results</code> preserves raw scores and design-point/replicate ids;
 <code>summary</code> contains design means and exportable allocation/stopping metadata.
 Use <code>intervals</code> and <code>feasibility</code> for the sequential decision. Ordinary
@@ -4144,8 +4228,8 @@ comparisons. Existing <code>run_grid(n_reps=...)</code> behavior is unchanged.</
 for <strong>every</strong> design, even when an early winner or infeasible design is apparent.
 The total budget must cover the entire plan before any simulator call. Feasibility
 is assessed only after completion, stopping reasons are <code>fixed_plan_complete</code>,
-and no winner is automatically selected. This mode uses the same bounded-mean
-Hoeffding method with one final look: replace H by 1 in the radius above.
+and no winner is automatically selected. With the default interval this
+mode uses the same Hoeffding method with one final look: replace H by 1 in the radius above.
 It does not repeatedly inspect fixed-sample Wilson/Clopper–Pearson intervals.
 <code>allocation="adaptive"</code> preserves the existing default behavior.</p>
 <p>The runner snapshots bounds/tolerances and the outer candidate/observable lists
@@ -4177,7 +4261,7 @@ primitive-JSON <code>replication_contract</code> with <code>schema_version=1</co
 </tr>
 <tr>
 <td>Look horizon, multiplicity and per-look error</td>
-<td>The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon.</td>
+<td>The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon. For a time-uniform interval the horizon is null, and the per-look error is the error for all sample sizes together.</td>
 </tr>
 <tr>
 <td>Interval half-widths</td>
@@ -4216,10 +4300,8 @@ power. Statistical qualification and gate operating characteristics remain
 separate obligations.</p>
 <p><a href="https://arxiv.org/abs/1810.08240">Howard et al. (2021)</a> and the authors'
 <a href="https://github.com/gostevehoward/confseq">confseq implementations</a> describe
-mixture, stitching and betting alternatives for tighter or unbounded-horizon
-inference. They need separate domain/tuning/numerical qualification; the current
-known finite horizon and generic bounded scores do not require replacing this
-NumPy-only baseline or introducing a compiled dependency.</p>
+these and further boundaries. Here they are written in NumPy, without a compiled
+dependency.</p>
 <h3 id="aborted-run-artifacts">Aborted-run artifacts<a class="headerlink" href="#aborted-run-artifacts" title="Permanent link">&para;</a></h3>
 <p>By default, evaluator and declared-score errors retain their existing exception
 behavior. With <code>capture_failure=True</code>, an ordinary evaluation or score-validation
@@ -4267,7 +4349,7 @@ or an available sequential decision.</p>
 
 
 <h2 id="trade_study.ReplicationPolicy" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">ReplicationPolicy</span><span class="p">(</span><span class="n">score_bounds</span><span class="p">,</span> <span class="n">min_reps</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_reps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_evaluations</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">equivalence</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">allocation</span><span class="o">=</span><span class="s1">'adaptive'</span><span class="p">,</span> <span class="n">replicate_unit</span><span class="o">=</span><span class="s1">'independent_replicate'</span><span class="p">)</span></code>
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">ReplicationPolicy</span><span class="p">(</span><span class="n">score_bounds</span><span class="p">,</span> <span class="n">min_reps</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_reps</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">max_evaluations</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">equivalence</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">allocation</span><span class="o">=</span><span class="s1">'adaptive'</span><span class="p">,</span> <span class="n">replicate_unit</span><span class="o">=</span><span class="s1">'independent_replicate'</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s1">'hoeffding'</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -4381,6 +4463,19 @@ exactly max_reps for every design before any inference look.</p>
               <div class="doc-md-description">
                 <p>Independent simulator/scorer evaluations, or independent
 cluster scores. Cluster members are not additional replicates.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.ReplicationPolicy.interval">interval</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;hoeffding&#39;, &#39;betting&#39;, &#39;stitched&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"hoeffding"</code> covers the planned looks, up to <code>max_reps</code>.
+<code>"betting"</code> and <code>"stitched"</code> cover every sample size, also beyond
+<code>max_reps</code>; see :func:<code>trade_study.confidence_sequence</code>.</p>
               </div>
             </td>
           </tr>
@@ -4555,7 +4650,7 @@ cluster scores. Cluster members are not additional replicates.</p>
           <tr class="doc-section-item">
             <td><code><span title="trade_study.SequentialFailure.policy">policy</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate')
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate', interval='hoeffding')
 
   
       dataclass
@@ -4716,13 +4811,7 @@ cluster scores. Cluster members are not additional replicates.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/trade_study/sequential.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102">102</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102">102</a></span>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-103">103</a></span>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-104">104</a></span>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-105">105</a></span>
@@ -4784,75 +4873,81 @@ cluster scores. Cluster members are not additional replicates.</p>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-161">161</a></span>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-162">162</a></span>
 <span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-163">163</a></span>
-<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164">164</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-96" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-97" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-97"></a><span class="w">    </span><span class="sd">"""Describe the abort for caller provenance in a result bundle.</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-98" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-98"></a>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-99" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-99"></a><span class="sd">    Returns:</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-100" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-100"></a><span class="sd">        Versioned diagnostic metadata. Designs must also satisfy the bundle</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-101" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-101"></a><span class="sd">        writer's primitive-JSON contract when persisted. Counts distinguish</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102"></a><span class="sd">        failed attempts from completed rows and unattempted capacity.</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-103" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-103"></a><span class="sd">    """</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-104" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-104"></a>    <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">index</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_design</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">))]</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-105" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-105"></a>    <span class="n">attempted</span> <span class="o">=</span> <span class="p">[</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-106" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-106"></a>        <span class="n">count</span> <span class="o">+</span> <span class="n">failures</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-107" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-107"></a>        <span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">failures</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">,</span> <span class="n">failed</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-108" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-108"></a>    <span class="p">]</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-109" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-109"></a>    <span class="k">return</span> <span class="p">{</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-110" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-110"></a>        <span class="s2">"schema_version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-111" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-111"></a>        <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"sequential_failure"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-112" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-112"></a>        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"aborted"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-113" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-113"></a>        <span class="s2">"evaluability"</span><span class="p">:</span> <span class="s2">"unavailable"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-114" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-114"></a>        <span class="s2">"decision_status"</span><span class="p">:</span> <span class="s2">"unavailable"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-115" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-115"></a>        <span class="s2">"inference"</span><span class="p">:</span> <span class="s2">"not_supplied"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-116" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-116"></a>        <span class="s2">"failure_policy"</span><span class="p">:</span> <span class="s2">"abort"</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-117" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-117"></a>        <span class="s2">"designs"</span><span class="p">:</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-118" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-118"></a>        <span class="s2">"completed_reps"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-119" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-119"></a>        <span class="s2">"attempted_reps"</span><span class="p">:</span> <span class="n">attempted</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-120" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-120"></a>        <span class="s2">"failed_reps"</span><span class="p">:</span> <span class="n">failed</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-121" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-121"></a>        <span class="s2">"actual_evaluations"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">attempted</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-122" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-122"></a>        <span class="s2">"completed_evaluations"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-123" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-123"></a>        <span class="s2">"failed_design"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_design</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-124" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-124"></a>        <span class="s2">"failed_rep"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_rep</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-125" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-125"></a>        <span class="s2">"failed_evaluation_index"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-126" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-126"></a>        <span class="s2">"stage"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-127" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-127"></a>        <span class="s2">"error_type"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">exception_type</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-128" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-128"></a>        <span class="s2">"error_message"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">exception_message</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-129" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-129"></a>        <span class="s2">"allocation_policy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">allocation</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-130" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-130"></a>        <span class="s2">"replicate_unit"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">replicate_unit</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-131" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-131"></a>        <span class="s2">"planned_min_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">min_reps</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-132" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-132"></a>        <span class="s2">"planned_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-133" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-133"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">allocation</span> <span class="o">==</span> <span class="s2">"fixed"</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-134" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-134"></a>        <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-135" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-135"></a>        <span class="s2">"max_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-136" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-136"></a>        <span class="s2">"max_evaluations"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_evaluations</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-137" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-137"></a>        <span class="s2">"unattempted_capacity"</span><span class="p">:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span> <span class="o">-</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">attempted</span><span class="p">],</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-138" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-138"></a>        <span class="s2">"requested_confidence"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-139" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-139"></a>        <span class="s2">"score_bounds"</span><span class="p">:</span> <span class="p">{</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-140" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-140"></a>            <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">]</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-141" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-141"></a>            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">score_bounds</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-142" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-142"></a>        <span class="p">},</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-143" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-143"></a>        <span class="s2">"equivalence"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">equivalence</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-144" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-144"></a>        <span class="s2">"observables"</span><span class="p">:</span> <span class="p">[</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-145" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-145"></a>            <span class="p">{</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-146" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-146"></a>                <span class="s2">"name"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-147" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-147"></a>                <span class="s2">"direction"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">direction</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-148" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-148"></a>                <span class="s2">"weight"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">weight</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-149" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-149"></a>            <span class="p">}</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-150" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-150"></a>            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">observables</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-151" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-151"></a>        <span class="p">],</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-152" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-152"></a>        <span class="s2">"constraints"</span><span class="p">:</span> <span class="p">[</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-153" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-153"></a>            <span class="p">{</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-154" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-154"></a>                <span class="s2">"name"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-155" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-155"></a>                <span class="s2">"observable"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">observable</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-156" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-156"></a>                <span class="s2">"op"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">op</span><span class="p">,</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-157" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-157"></a>                <span class="s2">"threshold"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">threshold</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-158" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-158"></a>                <span class="s2">"requested_confidence"</span><span class="p">:</span> <span class="kc">None</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-159" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-159"></a>                <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">confidence</span> <span class="ow">is</span> <span class="kc">None</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-160" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-160"></a>                <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">confidence</span><span class="p">),</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-161" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-161"></a>            <span class="p">}</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-162" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-162"></a>            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraints</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-163" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-163"></a>        <span class="p">],</span>
-<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164"></a>    <span class="p">}</span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#trade_study.SequentialFailure.to_metadata--source--__codelineno-0-170">170</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-102"></a><span class="k">def</span><span class="w"> </span><span class="nf">to_metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-103" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-103"></a><span class="w">    </span><span class="sd">"""Describe the abort for caller provenance in a result bundle.</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-104" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-104"></a>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-105" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-105"></a><span class="sd">    Returns:</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-106" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-106"></a><span class="sd">        Versioned diagnostic metadata. Designs must also satisfy the bundle</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-107" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-107"></a><span class="sd">        writer's primitive-JSON contract when persisted. Counts distinguish</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-108" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-108"></a><span class="sd">        failed attempts from completed rows and unattempted capacity.</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-109" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-109"></a><span class="sd">    """</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-110" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-110"></a>    <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">index</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_design</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">))]</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-111" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-111"></a>    <span class="n">attempted</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-112" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-112"></a>        <span class="n">count</span> <span class="o">+</span> <span class="n">failures</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-113" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-113"></a>        <span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">failures</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">,</span> <span class="n">failed</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-114" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-114"></a>    <span class="p">]</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-115" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-115"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-116" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-116"></a>        <span class="s2">"schema_version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-117" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-117"></a>        <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"sequential_failure"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-118" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-118"></a>        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"aborted"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-119" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-119"></a>        <span class="s2">"evaluability"</span><span class="p">:</span> <span class="s2">"unavailable"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-120" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-120"></a>        <span class="s2">"decision_status"</span><span class="p">:</span> <span class="s2">"unavailable"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-121" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-121"></a>        <span class="s2">"inference"</span><span class="p">:</span> <span class="s2">"not_supplied"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-122" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-122"></a>        <span class="s2">"failure_policy"</span><span class="p">:</span> <span class="s2">"abort"</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-123" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-123"></a>        <span class="s2">"designs"</span><span class="p">:</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-124" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-124"></a>        <span class="s2">"completed_reps"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-125" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-125"></a>        <span class="s2">"attempted_reps"</span><span class="p">:</span> <span class="n">attempted</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-126" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-126"></a>        <span class="s2">"failed_reps"</span><span class="p">:</span> <span class="n">failed</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-127" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-127"></a>        <span class="s2">"actual_evaluations"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">attempted</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-128" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-128"></a>        <span class="s2">"completed_evaluations"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-129" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-129"></a>        <span class="s2">"failed_design"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_design</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-130" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-130"></a>        <span class="s2">"failed_rep"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">failed_rep</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-131" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-131"></a>        <span class="s2">"failed_evaluation_index"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">completed_reps</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-132" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-132"></a>        <span class="s2">"stage"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">stage</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-133" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-133"></a>        <span class="s2">"error_type"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">exception_type</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-134" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-134"></a>        <span class="s2">"error_message"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">exception_message</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-135" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-135"></a>        <span class="s2">"allocation_policy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">allocation</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-136" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-136"></a>        <span class="s2">"replicate_unit"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">replicate_unit</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-137" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-137"></a>        <span class="s2">"planned_min_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">min_reps</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-138" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-138"></a>        <span class="s2">"planned_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-139" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-139"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">allocation</span> <span class="o">==</span> <span class="s2">"fixed"</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-140" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-140"></a>        <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-141" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-141"></a>        <span class="s2">"max_reps"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-142" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-142"></a>        <span class="s2">"max_evaluations"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_evaluations</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-143" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-143"></a>        <span class="s2">"unattempted_capacity"</span><span class="p">:</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span> <span class="o">-</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">attempted</span><span class="p">],</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-144" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-144"></a>        <span class="s2">"requested_confidence"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-145" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-145"></a>        <span class="s2">"score_bounds"</span><span class="p">:</span> <span class="p">{</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-146" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-146"></a>            <span class="n">name</span><span class="p">:</span> <span class="p">[</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">]</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-147" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-147"></a>            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">score_bounds</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-148" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-148"></a>        <span class="p">},</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-149" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-149"></a>        <span class="s2">"equivalence"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="o">.</span><span class="n">equivalence</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-150" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-150"></a>        <span class="s2">"observables"</span><span class="p">:</span> <span class="p">[</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-151" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-151"></a>            <span class="p">{</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-152" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-152"></a>                <span class="s2">"name"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-153" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-153"></a>                <span class="s2">"direction"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">direction</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-154" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-154"></a>                <span class="s2">"weight"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">weight</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-155" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-155"></a>            <span class="p">}</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-156" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-156"></a>            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">observables</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-157" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-157"></a>        <span class="p">],</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-158" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-158"></a>        <span class="s2">"constraints"</span><span class="p">:</span> <span class="p">[</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-159" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-159"></a>            <span class="p">{</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-160" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-160"></a>                <span class="s2">"name"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-161" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-161"></a>                <span class="s2">"observable"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">observable</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-162" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-162"></a>                <span class="s2">"op"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">op</span><span class="p">,</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-163" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-163"></a>                <span class="s2">"threshold"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">threshold</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-164"></a>                <span class="s2">"requested_confidence"</span><span class="p">:</span> <span class="kc">None</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-165" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-165"></a>                <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">confidence</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-166" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-166"></a>                <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">confidence</span><span class="p">),</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-167" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-167"></a>            <span class="p">}</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-168" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-168"></a>            <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraints</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-169" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-169"></a>        <span class="p">],</span>
+<a id="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-170" name="trade_study.SequentialFailure.to_metadata--source--__codelineno-0-170"></a>    <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4921,21 +5016,21 @@ summary feasibility or a completed sequential result.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/trade_study/sequential.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-175">175</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-176">176</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-177">177</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-178">178</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-179">179</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-180">180</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-181">181</a></span>
-<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-182">182</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.SequentialEvaluationError--source--__codelineno-0-175" name="trade_study.SequentialEvaluationError--source--__codelineno-0-175"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">failure</span><span class="p">:</span> <span class="n">SequentialFailure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-176" name="trade_study.SequentialEvaluationError--source--__codelineno-0-176"></a><span class="w">    </span><span class="sd">"""Store diagnostics for an explicitly requested failure capture."""</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-177" name="trade_study.SequentialEvaluationError--source--__codelineno-0-177"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">failure</span> <span class="o">=</span> <span class="n">failure</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-178" name="trade_study.SequentialEvaluationError--source--__codelineno-0-178"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-179" name="trade_study.SequentialEvaluationError--source--__codelineno-0-179"></a>        <span class="sa">f</span><span class="s2">"Sequential evaluation aborted at design </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">failed_design</span><span class="si">}</span><span class="s2">, "</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-180" name="trade_study.SequentialEvaluationError--source--__codelineno-0-180"></a>        <span class="sa">f</span><span class="s2">"replicate </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">failed_rep</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">exception_type</span><span class="si">}</span><span class="s2">: "</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-181" name="trade_study.SequentialEvaluationError--source--__codelineno-0-181"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">exception_message</span><span class="si">}</span><span class="s2">"</span>
-<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-182" name="trade_study.SequentialEvaluationError--source--__codelineno-0-182"></a>    <span class="p">)</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#trade_study.SequentialEvaluationError--source--__codelineno-0-188">188</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.SequentialEvaluationError--source--__codelineno-0-181" name="trade_study.SequentialEvaluationError--source--__codelineno-0-181"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">failure</span><span class="p">:</span> <span class="n">SequentialFailure</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-182" name="trade_study.SequentialEvaluationError--source--__codelineno-0-182"></a><span class="w">    </span><span class="sd">"""Store diagnostics for an explicitly requested failure capture."""</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-183" name="trade_study.SequentialEvaluationError--source--__codelineno-0-183"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">failure</span> <span class="o">=</span> <span class="n">failure</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-184" name="trade_study.SequentialEvaluationError--source--__codelineno-0-184"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-185" name="trade_study.SequentialEvaluationError--source--__codelineno-0-185"></a>        <span class="sa">f</span><span class="s2">"Sequential evaluation aborted at design </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">failed_design</span><span class="si">}</span><span class="s2">, "</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-186" name="trade_study.SequentialEvaluationError--source--__codelineno-0-186"></a>        <span class="sa">f</span><span class="s2">"replicate </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">failed_rep</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">exception_type</span><span class="si">}</span><span class="s2">: "</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-187" name="trade_study.SequentialEvaluationError--source--__codelineno-0-187"></a>        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">failure</span><span class="o">.</span><span class="n">exception_message</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.SequentialEvaluationError--source--__codelineno-0-188" name="trade_study.SequentialEvaluationError--source--__codelineno-0-188"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
                   </details>
 
@@ -5058,7 +5153,7 @@ summary feasibility or a completed sequential result.</p>
                 <code>policy</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate')
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate', interval='hoeffding')
 
   
       dataclass
@@ -5222,9 +5317,11 @@ an evaluation. Its failure record supplies no inferential result.</p>
 design and known almost-sure score bounds. Dependence across designs
 through common random numbers is allowed. Adaptive intervals use Hoeffding
 bounds and a union bound over all designs, observables and sample sizes
-through max_reps, permitting data-dependent allocation and stopping.
-Fixed mode collects every planned replicate and uses one final look;
-those intervals supply no interim-look guarantee. Independent clusters
+through max_reps, permitting data-dependent allocation and stopping. With
+<code>interval="betting"</code> or <code>"stitched"</code> they are confidence sequences, which
+cover every sample size, with a union bound over designs and observables.
+Fixed mode collects every planned replicate. Its Hoeffding intervals use
+one final look and supply no interim-look guarantee. Independent clusters
 can supply one score per replicate, without counting members separately.
 Gate power and false-failure rates are not assessed by these intervals.
 Missing/non-finite/out-of-bound scores abort rather than reduce the
@@ -5234,70 +5331,7 @@ ordinary post-selection paired intervals gain no sequential coverage.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/trade_study/sequential.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-700">700</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-701">701</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-702">702</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-703">703</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-704">704</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-705">705</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-706">706</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-707">707</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-708">708</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-709">709</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-710">710</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-711">711</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-712">712</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-713">713</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-714">714</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-715">715</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-716">716</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-717">717</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-718">718</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-719">719</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-720">720</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-721">721</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-722">722</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-723">723</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-724">724</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-725">725</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-726">726</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-727">727</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-728">728</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-729">729</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-730">730</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-731">731</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-732">732</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-733">733</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-734">734</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-735">735</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-736">736</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-737">737</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-738">738</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-739">739</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-740">740</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-741">741</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-742">742</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-743">743</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-744">744</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-745">745</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-746">746</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-747">747</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-748">748</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-749">749</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-750">750</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-751">751</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-752">752</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-753">753</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-754">754</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-755">755</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-756">756</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-757">757</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-758">758</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-759">759</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-760">760</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-761">761</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-762">762</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-763">763</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-763">763</a></span>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-764">764</a></span>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-765">765</a></span>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-766">766</a></span>
@@ -5328,101 +5362,168 @@ ordinary post-selection paired intervals gain no sequential coverage.</p>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-791">791</a></span>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-792">792</a></span>
 <span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-793">793</a></span>
-<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-794">794</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.run_sequential--source--__codelineno-0-700" name="trade_study.run_sequential--source--__codelineno-0-700"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_sequential</span><span class="p">(</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-701" name="trade_study.run_sequential--source--__codelineno-0-701"></a>    <span class="n">world</span><span class="p">:</span> <span class="n">Simulator</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-702" name="trade_study.run_sequential--source--__codelineno-0-702"></a>    <span class="n">scorer</span><span class="p">:</span> <span class="n">Scorer</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-703" name="trade_study.run_sequential--source--__codelineno-0-703"></a>    <span class="n">grid</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-704" name="trade_study.run_sequential--source--__codelineno-0-704"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-705" name="trade_study.run_sequential--source--__codelineno-0-705"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-706" name="trade_study.run_sequential--source--__codelineno-0-706"></a>    <span class="n">policy</span><span class="p">:</span> <span class="n">ReplicationPolicy</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-707" name="trade_study.run_sequential--source--__codelineno-0-707"></a>    <span class="n">constraints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Constraint</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-708" name="trade_study.run_sequential--source--__codelineno-0-708"></a>    <span class="n">capture_failure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-709" name="trade_study.run_sequential--source--__codelineno-0-709"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SequentialResult</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-710" name="trade_study.run_sequential--source--__codelineno-0-710"></a><span class="w">    </span><span class="sd">"""Allocate extra replicates to unresolved comparisons and constraints.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-711" name="trade_study.run_sequential--source--__codelineno-0-711"></a>
-<a id="trade_study.run_sequential--source--__codelineno-0-712" name="trade_study.run_sequential--source--__codelineno-0-712"></a><span class="sd">    Args:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-713" name="trade_study.run_sequential--source--__codelineno-0-713"></a><span class="sd">        world: Simulator, with optional replicate-id support as in run_grid.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-714" name="trade_study.run_sequential--source--__codelineno-0-714"></a><span class="sd">        scorer: Scorer returning finite values within declared score bounds.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-715" name="trade_study.run_sequential--source--__codelineno-0-715"></a><span class="sd">        grid: Fixed candidate designs; adaptive proposal selection is excluded.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-716" name="trade_study.run_sequential--source--__codelineno-0-716"></a><span class="sd">        observables: Objectives with directions; scores and bounds use raw units.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-717" name="trade_study.run_sequential--source--__codelineno-0-717"></a><span class="sd">        policy: Explicit budgets, bounds, confidence and adaptive/fixed allocation.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-718" name="trade_study.run_sequential--source--__codelineno-0-718"></a><span class="sd">            The validated used policy is snapshotted before simulator calls.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-719" name="trade_study.run_sequential--source--__codelineno-0-719"></a><span class="sd">        constraints: Monotone feasibility constraints on scored observables.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-720" name="trade_study.run_sequential--source--__codelineno-0-720"></a><span class="sd">            Simultaneous policy intervals replace normal standard-error bounds.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-721" name="trade_study.run_sequential--source--__codelineno-0-721"></a><span class="sd">        capture_failure: On ordinary evaluation/score-validation exceptions, raise</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-722" name="trade_study.run_sequential--source--__codelineno-0-722"></a><span class="sd">            SequentialEvaluationError with detached raw diagnostics and the</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-723" name="trade_study.run_sequential--source--__codelineno-0-723"></a><span class="sd">            original exception as its cause. No successful result is returned.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-724" name="trade_study.run_sequential--source--__codelineno-0-724"></a>
-<a id="trade_study.run_sequential--source--__codelineno-0-725" name="trade_study.run_sequential--source--__codelineno-0-725"></a><span class="sd">    Returns:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-726" name="trade_study.run_sequential--source--__codelineno-0-726"></a><span class="sd">        Raw per-replicate results, per-design means, simultaneous mean intervals,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-727" name="trade_study.run_sequential--source--__codelineno-0-727"></a><span class="sd">        allocations and stopping reasons. Unresolved cases retain unknown</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-728" name="trade_study.run_sequential--source--__codelineno-0-728"></a><span class="sd">        feasibility and stop at max_reps or the total evaluation budget.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-729" name="trade_study.run_sequential--source--__codelineno-0-729"></a>
-<a id="trade_study.run_sequential--source--__codelineno-0-730" name="trade_study.run_sequential--source--__codelineno-0-730"></a><span class="sd">    Raises:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-731" name="trade_study.run_sequential--source--__codelineno-0-731"></a><span class="sd">        ValueError: If definitions/budgets are invalid or a score violates bounds.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-732" name="trade_study.run_sequential--source--__codelineno-0-732"></a><span class="sd">        TypeError: If capture_failure is not boolean.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-733" name="trade_study.run_sequential--source--__codelineno-0-733"></a><span class="sd">        SequentialEvaluationError: If explicitly requested failure capture aborts</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-734" name="trade_study.run_sequential--source--__codelineno-0-734"></a><span class="sd">            an evaluation. Its failure record supplies no inferential result.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-735" name="trade_study.run_sequential--source--__codelineno-0-735"></a>
-<a id="trade_study.run_sequential--source--__codelineno-0-736" name="trade_study.run_sequential--source--__codelineno-0-736"></a><span class="sd">    Notes:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-737" name="trade_study.run_sequential--source--__codelineno-0-737"></a><span class="sd">        Coverage requires independent replicates with a fixed mean within each</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-738" name="trade_study.run_sequential--source--__codelineno-0-738"></a><span class="sd">        design and known almost-sure score bounds. Dependence across designs</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-739" name="trade_study.run_sequential--source--__codelineno-0-739"></a><span class="sd">        through common random numbers is allowed. Adaptive intervals use Hoeffding</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-740" name="trade_study.run_sequential--source--__codelineno-0-740"></a><span class="sd">        bounds and a union bound over all designs, observables and sample sizes</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-741" name="trade_study.run_sequential--source--__codelineno-0-741"></a><span class="sd">        through max_reps, permitting data-dependent allocation and stopping.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-742" name="trade_study.run_sequential--source--__codelineno-0-742"></a><span class="sd">        Fixed mode collects every planned replicate and uses one final look;</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-743" name="trade_study.run_sequential--source--__codelineno-0-743"></a><span class="sd">        those intervals supply no interim-look guarantee. Independent clusters</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-744" name="trade_study.run_sequential--source--__codelineno-0-744"></a><span class="sd">        can supply one score per replicate, without counting members separately.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-745" name="trade_study.run_sequential--source--__codelineno-0-745"></a><span class="sd">        Gate power and false-failure rates are not assessed by these intervals.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-746" name="trade_study.run_sequential--source--__codelineno-0-746"></a><span class="sd">        Missing/non-finite/out-of-bound scores abort rather than reduce the</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-747" name="trade_study.run_sequential--source--__codelineno-0-747"></a><span class="sd">        denominator. Returned metadata records the used policy and actual counts;</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-748" name="trade_study.run_sequential--source--__codelineno-0-748"></a><span class="sd">        ordinary post-selection paired intervals gain no sequential coverage.</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-749" name="trade_study.run_sequential--source--__codelineno-0-749"></a><span class="sd">    """</span>  <span class="c1"># ruff: ignore[docstring-extraneous-exception] -- helper propagates error</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-750" name="trade_study.run_sequential--source--__codelineno-0-750"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">capture_failure</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-751" name="trade_study.run_sequential--source--__codelineno-0-751"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"capture_failure must be boolean"</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-752" name="trade_study.run_sequential--source--__codelineno-0-752"></a>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-753" name="trade_study.run_sequential--source--__codelineno-0-753"></a>    <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">observables</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-754" name="trade_study.run_sequential--source--__codelineno-0-754"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">grid</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-755" name="trade_study.run_sequential--source--__codelineno-0-755"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Sequential replication requires at least one design"</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-756" name="trade_study.run_sequential--source--__codelineno-0-756"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-757" name="trade_study.run_sequential--source--__codelineno-0-757"></a>    <span class="n">constraints</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">constraints</span> <span class="ow">or</span> <span class="p">[])</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-758" name="trade_study.run_sequential--source--__codelineno-0-758"></a>    <span class="n">_validate</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-759" name="trade_study.run_sequential--source--__codelineno-0-759"></a>    <span class="n">policy</span> <span class="o">=</span> <span class="n">_snapshot_policy</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-760" name="trade_study.run_sequential--source--__codelineno-0-760"></a>    <span class="n">capture</span> <span class="o">=</span> <span class="p">(</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-761" name="trade_study.run_sequential--source--__codelineno-0-761"></a>        <span class="n">_FailureCapture</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">observables</span><span class="p">),</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">constraints</span><span class="p">))</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-762" name="trade_study.run_sequential--source--__codelineno-0-762"></a>        <span class="k">if</span> <span class="n">capture_failure</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-763" name="trade_study.run_sequential--source--__codelineno-0-763"></a>        <span class="k">else</span> <span class="kc">None</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-764" name="trade_study.run_sequential--source--__codelineno-0-764"></a>    <span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-765" name="trade_study.run_sequential--source--__codelineno-0-765"></a>    <span class="k">if</span> <span class="n">policy</span><span class="o">.</span><span class="n">allocation</span> <span class="o">==</span> <span class="s2">"fixed"</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-766" name="trade_study.run_sequential--source--__codelineno-0-766"></a>        <span class="k">return</span> <span class="n">_run_fixed</span><span class="p">(</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-767" name="trade_study.run_sequential--source--__codelineno-0-767"></a>            <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">capture</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-768" name="trade_study.run_sequential--source--__codelineno-0-768"></a>        <span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-769" name="trade_study.run_sequential--source--__codelineno-0-769"></a>    <span class="n">allocation</span> <span class="o">=</span> <span class="n">_Allocation</span><span class="p">(</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-770" name="trade_study.run_sequential--source--__codelineno-0-770"></a>        <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">],</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-771" name="trade_study.run_sequential--source--__codelineno-0-771"></a>        <span class="p">[</span><span class="s2">""</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-772" name="trade_study.run_sequential--source--__codelineno-0-772"></a>        <span class="p">[</span><span class="s2">"unknown"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-773" name="trade_study.run_sequential--source--__codelineno-0-773"></a>        <span class="n">failure_capture</span><span class="o">=</span><span class="n">capture</span><span class="p">,</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-774" name="trade_study.run_sequential--source--__codelineno-0-774"></a>    <span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-775" name="trade_study.run_sequential--source--__codelineno-0-775"></a>    <span class="k">for</span> <span class="n">_rep</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">min_reps</span><span class="p">):</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-776" name="trade_study.run_sequential--source--__codelineno-0-776"></a>        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">config</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-777" name="trade_study.run_sequential--source--__codelineno-0-777"></a>            <span class="n">_evaluate</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-778" name="trade_study.run_sequential--source--__codelineno-0-778"></a>    <span class="n">intervals</span> <span class="o">=</span> <span class="n">_intervals</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-779" name="trade_study.run_sequential--source--__codelineno-0-779"></a>    <span class="n">active</span> <span class="o">=</span> <span class="n">_classify</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-780" name="trade_study.run_sequential--source--__codelineno-0-780"></a>    <span class="k">while</span> <span class="n">active</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-781" name="trade_study.run_sequential--source--__codelineno-0-781"></a>        <span class="n">eligible</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">active</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span><span class="p">]</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-782" name="trade_study.run_sequential--source--__codelineno-0-782"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">eligible</span> <span class="ow">or</span> <span class="n">allocation</span><span class="o">.</span><span class="n">evaluations</span> <span class="o">&gt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_evaluations</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-783" name="trade_study.run_sequential--source--__codelineno-0-783"></a>            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">active</span><span class="p">:</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-784" name="trade_study.run_sequential--source--__codelineno-0-784"></a>                <span class="n">allocation</span><span class="o">.</span><span class="n">reasons</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-785" name="trade_study.run_sequential--source--__codelineno-0-785"></a>                    <span class="s2">"max_reps"</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-786" name="trade_study.run_sequential--source--__codelineno-0-786"></a>                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">index</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-787" name="trade_study.run_sequential--source--__codelineno-0-787"></a>                    <span class="k">else</span> <span class="s2">"budget_exhausted"</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-788" name="trade_study.run_sequential--source--__codelineno-0-788"></a>                <span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-789" name="trade_study.run_sequential--source--__codelineno-0-789"></a>            <span class="k">break</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-790" name="trade_study.run_sequential--source--__codelineno-0-790"></a>        <span class="n">index</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">eligible</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">i</span><span class="p">))</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-791" name="trade_study.run_sequential--source--__codelineno-0-791"></a>        <span class="n">_evaluate</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">index</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-792" name="trade_study.run_sequential--source--__codelineno-0-792"></a>        <span class="n">intervals</span> <span class="o">=</span> <span class="n">_intervals</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-793" name="trade_study.run_sequential--source--__codelineno-0-793"></a>        <span class="n">active</span> <span class="o">=</span> <span class="n">_classify</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
-<a id="trade_study.run_sequential--source--__codelineno-0-794" name="trade_study.run_sequential--source--__codelineno-0-794"></a>    <span class="k">return</span> <span class="n">_result</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-794">794</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-795">795</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-796">796</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-797">797</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-798">798</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-799">799</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-800">800</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-801">801</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-802">802</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-803">803</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-804">804</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-805">805</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-806">806</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-807">807</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-808">808</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-809">809</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-810">810</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-811">811</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-812">812</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-813">813</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-814">814</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-815">815</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-816">816</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-817">817</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-818">818</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-819">819</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-820">820</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-821">821</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-822">822</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-823">823</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-824">824</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-825">825</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-826">826</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-827">827</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-828">828</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-829">829</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-830">830</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-831">831</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-832">832</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-833">833</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-834">834</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-835">835</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-836">836</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-837">837</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-838">838</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-839">839</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-840">840</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-841">841</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-842">842</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-843">843</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-844">844</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-845">845</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-846">846</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-847">847</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-848">848</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-849">849</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-850">850</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-851">851</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-852">852</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-853">853</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-854">854</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-855">855</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-856">856</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-857">857</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-858">858</a></span>
+<span class="normal"><a href="#trade_study.run_sequential--source--__codelineno-0-859">859</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.run_sequential--source--__codelineno-0-763" name="trade_study.run_sequential--source--__codelineno-0-763"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_sequential</span><span class="p">(</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-764" name="trade_study.run_sequential--source--__codelineno-0-764"></a>    <span class="n">world</span><span class="p">:</span> <span class="n">Simulator</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-765" name="trade_study.run_sequential--source--__codelineno-0-765"></a>    <span class="n">scorer</span><span class="p">:</span> <span class="n">Scorer</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-766" name="trade_study.run_sequential--source--__codelineno-0-766"></a>    <span class="n">grid</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-767" name="trade_study.run_sequential--source--__codelineno-0-767"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-768" name="trade_study.run_sequential--source--__codelineno-0-768"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-769" name="trade_study.run_sequential--source--__codelineno-0-769"></a>    <span class="n">policy</span><span class="p">:</span> <span class="n">ReplicationPolicy</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-770" name="trade_study.run_sequential--source--__codelineno-0-770"></a>    <span class="n">constraints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Constraint</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-771" name="trade_study.run_sequential--source--__codelineno-0-771"></a>    <span class="n">capture_failure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-772" name="trade_study.run_sequential--source--__codelineno-0-772"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SequentialResult</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-773" name="trade_study.run_sequential--source--__codelineno-0-773"></a><span class="w">    </span><span class="sd">"""Allocate extra replicates to unresolved comparisons and constraints.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-774" name="trade_study.run_sequential--source--__codelineno-0-774"></a>
+<a id="trade_study.run_sequential--source--__codelineno-0-775" name="trade_study.run_sequential--source--__codelineno-0-775"></a><span class="sd">    Args:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-776" name="trade_study.run_sequential--source--__codelineno-0-776"></a><span class="sd">        world: Simulator, with optional replicate-id support as in run_grid.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-777" name="trade_study.run_sequential--source--__codelineno-0-777"></a><span class="sd">        scorer: Scorer returning finite values within declared score bounds.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-778" name="trade_study.run_sequential--source--__codelineno-0-778"></a><span class="sd">        grid: Fixed candidate designs; adaptive proposal selection is excluded.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-779" name="trade_study.run_sequential--source--__codelineno-0-779"></a><span class="sd">        observables: Objectives with directions; scores and bounds use raw units.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-780" name="trade_study.run_sequential--source--__codelineno-0-780"></a><span class="sd">        policy: Explicit budgets, bounds, confidence and adaptive/fixed allocation.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-781" name="trade_study.run_sequential--source--__codelineno-0-781"></a><span class="sd">            The validated used policy is snapshotted before simulator calls.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-782" name="trade_study.run_sequential--source--__codelineno-0-782"></a><span class="sd">        constraints: Monotone feasibility constraints on scored observables.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-783" name="trade_study.run_sequential--source--__codelineno-0-783"></a><span class="sd">            Simultaneous policy intervals replace normal standard-error bounds.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-784" name="trade_study.run_sequential--source--__codelineno-0-784"></a><span class="sd">        capture_failure: On ordinary evaluation/score-validation exceptions, raise</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-785" name="trade_study.run_sequential--source--__codelineno-0-785"></a><span class="sd">            SequentialEvaluationError with detached raw diagnostics and the</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-786" name="trade_study.run_sequential--source--__codelineno-0-786"></a><span class="sd">            original exception as its cause. No successful result is returned.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-787" name="trade_study.run_sequential--source--__codelineno-0-787"></a>
+<a id="trade_study.run_sequential--source--__codelineno-0-788" name="trade_study.run_sequential--source--__codelineno-0-788"></a><span class="sd">    Returns:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-789" name="trade_study.run_sequential--source--__codelineno-0-789"></a><span class="sd">        Raw per-replicate results, per-design means, simultaneous mean intervals,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-790" name="trade_study.run_sequential--source--__codelineno-0-790"></a><span class="sd">        allocations and stopping reasons. Unresolved cases retain unknown</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-791" name="trade_study.run_sequential--source--__codelineno-0-791"></a><span class="sd">        feasibility and stop at max_reps or the total evaluation budget.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-792" name="trade_study.run_sequential--source--__codelineno-0-792"></a>
+<a id="trade_study.run_sequential--source--__codelineno-0-793" name="trade_study.run_sequential--source--__codelineno-0-793"></a><span class="sd">    Raises:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-794" name="trade_study.run_sequential--source--__codelineno-0-794"></a><span class="sd">        ValueError: If definitions/budgets are invalid or a score violates bounds.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-795" name="trade_study.run_sequential--source--__codelineno-0-795"></a><span class="sd">        TypeError: If capture_failure is not boolean.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-796" name="trade_study.run_sequential--source--__codelineno-0-796"></a><span class="sd">        SequentialEvaluationError: If explicitly requested failure capture aborts</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-797" name="trade_study.run_sequential--source--__codelineno-0-797"></a><span class="sd">            an evaluation. Its failure record supplies no inferential result.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-798" name="trade_study.run_sequential--source--__codelineno-0-798"></a>
+<a id="trade_study.run_sequential--source--__codelineno-0-799" name="trade_study.run_sequential--source--__codelineno-0-799"></a><span class="sd">    Notes:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-800" name="trade_study.run_sequential--source--__codelineno-0-800"></a><span class="sd">        Coverage requires independent replicates with a fixed mean within each</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-801" name="trade_study.run_sequential--source--__codelineno-0-801"></a><span class="sd">        design and known almost-sure score bounds. Dependence across designs</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-802" name="trade_study.run_sequential--source--__codelineno-0-802"></a><span class="sd">        through common random numbers is allowed. Adaptive intervals use Hoeffding</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-803" name="trade_study.run_sequential--source--__codelineno-0-803"></a><span class="sd">        bounds and a union bound over all designs, observables and sample sizes</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-804" name="trade_study.run_sequential--source--__codelineno-0-804"></a><span class="sd">        through max_reps, permitting data-dependent allocation and stopping. With</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-805" name="trade_study.run_sequential--source--__codelineno-0-805"></a><span class="sd">        ``interval="betting"`` or ``"stitched"`` they are confidence sequences, which</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-806" name="trade_study.run_sequential--source--__codelineno-0-806"></a><span class="sd">        cover every sample size, with a union bound over designs and observables.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-807" name="trade_study.run_sequential--source--__codelineno-0-807"></a><span class="sd">        Fixed mode collects every planned replicate. Its Hoeffding intervals use</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-808" name="trade_study.run_sequential--source--__codelineno-0-808"></a><span class="sd">        one final look and supply no interim-look guarantee. Independent clusters</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-809" name="trade_study.run_sequential--source--__codelineno-0-809"></a><span class="sd">        can supply one score per replicate, without counting members separately.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-810" name="trade_study.run_sequential--source--__codelineno-0-810"></a><span class="sd">        Gate power and false-failure rates are not assessed by these intervals.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-811" name="trade_study.run_sequential--source--__codelineno-0-811"></a><span class="sd">        Missing/non-finite/out-of-bound scores abort rather than reduce the</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-812" name="trade_study.run_sequential--source--__codelineno-0-812"></a><span class="sd">        denominator. Returned metadata records the used policy and actual counts;</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-813" name="trade_study.run_sequential--source--__codelineno-0-813"></a><span class="sd">        ordinary post-selection paired intervals gain no sequential coverage.</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-814" name="trade_study.run_sequential--source--__codelineno-0-814"></a><span class="sd">    """</span>  <span class="c1"># ruff: ignore[docstring-extraneous-exception] -- helper propagates error</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-815" name="trade_study.run_sequential--source--__codelineno-0-815"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">capture_failure</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-816" name="trade_study.run_sequential--source--__codelineno-0-816"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"capture_failure must be boolean"</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-817" name="trade_study.run_sequential--source--__codelineno-0-817"></a>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-818" name="trade_study.run_sequential--source--__codelineno-0-818"></a>    <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-819" name="trade_study.run_sequential--source--__codelineno-0-819"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">grid</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-820" name="trade_study.run_sequential--source--__codelineno-0-820"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Sequential replication requires at least one design"</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-821" name="trade_study.run_sequential--source--__codelineno-0-821"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-822" name="trade_study.run_sequential--source--__codelineno-0-822"></a>    <span class="n">constraints</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">constraints</span> <span class="ow">or</span> <span class="p">[])</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-823" name="trade_study.run_sequential--source--__codelineno-0-823"></a>    <span class="n">_validate</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-824" name="trade_study.run_sequential--source--__codelineno-0-824"></a>    <span class="n">policy</span> <span class="o">=</span> <span class="n">_snapshot_policy</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-825" name="trade_study.run_sequential--source--__codelineno-0-825"></a>    <span class="n">capture</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-826" name="trade_study.run_sequential--source--__codelineno-0-826"></a>        <span class="n">_FailureCapture</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">observables</span><span class="p">),</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">constraints</span><span class="p">))</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-827" name="trade_study.run_sequential--source--__codelineno-0-827"></a>        <span class="k">if</span> <span class="n">capture_failure</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-828" name="trade_study.run_sequential--source--__codelineno-0-828"></a>        <span class="k">else</span> <span class="kc">None</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-829" name="trade_study.run_sequential--source--__codelineno-0-829"></a>    <span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-830" name="trade_study.run_sequential--source--__codelineno-0-830"></a>    <span class="k">if</span> <span class="n">policy</span><span class="o">.</span><span class="n">allocation</span> <span class="o">==</span> <span class="s2">"fixed"</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-831" name="trade_study.run_sequential--source--__codelineno-0-831"></a>        <span class="k">return</span> <span class="n">_run_fixed</span><span class="p">(</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-832" name="trade_study.run_sequential--source--__codelineno-0-832"></a>            <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">capture</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-833" name="trade_study.run_sequential--source--__codelineno-0-833"></a>        <span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-834" name="trade_study.run_sequential--source--__codelineno-0-834"></a>    <span class="n">allocation</span> <span class="o">=</span> <span class="n">_Allocation</span><span class="p">(</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-835" name="trade_study.run_sequential--source--__codelineno-0-835"></a>        <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">],</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-836" name="trade_study.run_sequential--source--__codelineno-0-836"></a>        <span class="p">[</span><span class="s2">""</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-837" name="trade_study.run_sequential--source--__codelineno-0-837"></a>        <span class="p">[</span><span class="s2">"unknown"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-838" name="trade_study.run_sequential--source--__codelineno-0-838"></a>        <span class="n">failure_capture</span><span class="o">=</span><span class="n">capture</span><span class="p">,</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-839" name="trade_study.run_sequential--source--__codelineno-0-839"></a>    <span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-840" name="trade_study.run_sequential--source--__codelineno-0-840"></a>    <span class="k">for</span> <span class="n">_rep</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">policy</span><span class="o">.</span><span class="n">min_reps</span><span class="p">):</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-841" name="trade_study.run_sequential--source--__codelineno-0-841"></a>        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">config</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-842" name="trade_study.run_sequential--source--__codelineno-0-842"></a>            <span class="n">_evaluate</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-843" name="trade_study.run_sequential--source--__codelineno-0-843"></a>    <span class="n">intervals</span> <span class="o">=</span> <span class="n">_intervals</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-844" name="trade_study.run_sequential--source--__codelineno-0-844"></a>    <span class="n">active</span> <span class="o">=</span> <span class="n">_classify</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-845" name="trade_study.run_sequential--source--__codelineno-0-845"></a>    <span class="k">while</span> <span class="n">active</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-846" name="trade_study.run_sequential--source--__codelineno-0-846"></a>        <span class="n">eligible</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">active</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span><span class="p">]</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-847" name="trade_study.run_sequential--source--__codelineno-0-847"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">eligible</span> <span class="ow">or</span> <span class="n">allocation</span><span class="o">.</span><span class="n">evaluations</span> <span class="o">&gt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_evaluations</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-848" name="trade_study.run_sequential--source--__codelineno-0-848"></a>            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">active</span><span class="p">:</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-849" name="trade_study.run_sequential--source--__codelineno-0-849"></a>                <span class="n">allocation</span><span class="o">.</span><span class="n">reasons</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-850" name="trade_study.run_sequential--source--__codelineno-0-850"></a>                    <span class="s2">"max_reps"</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-851" name="trade_study.run_sequential--source--__codelineno-0-851"></a>                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">index</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">policy</span><span class="o">.</span><span class="n">max_reps</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-852" name="trade_study.run_sequential--source--__codelineno-0-852"></a>                    <span class="k">else</span> <span class="s2">"budget_exhausted"</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-853" name="trade_study.run_sequential--source--__codelineno-0-853"></a>                <span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-854" name="trade_study.run_sequential--source--__codelineno-0-854"></a>            <span class="k">break</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-855" name="trade_study.run_sequential--source--__codelineno-0-855"></a>        <span class="n">index</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">eligible</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">allocation</span><span class="o">.</span><span class="n">trials</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">i</span><span class="p">))</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-856" name="trade_study.run_sequential--source--__codelineno-0-856"></a>        <span class="n">_evaluate</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">index</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-857" name="trade_study.run_sequential--source--__codelineno-0-857"></a>        <span class="n">intervals</span> <span class="o">=</span> <span class="n">_intervals</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-858" name="trade_study.run_sequential--source--__codelineno-0-858"></a>        <span class="n">active</span> <span class="o">=</span> <span class="n">_classify</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">constraints</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_sequential--source--__codelineno-0-859" name="trade_study.run_sequential--source--__codelineno-0-859"></a>    <span class="k">return</span> <span class="n">_result</span><span class="p">(</span><span class="n">allocation</span><span class="p">,</span> <span class="n">intervals</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
