@@ -15,6 +15,12 @@ All notable changes to this project will be documented in this file.
   designs on several observables and bounds every weighted sum of the differences at once,
   with an ellipsoid or one interval for each observable (#276).
 
+- Add `certify_choice` and `certify_regions`, which bound the regret of an alternative for
+  every weight in a region, or of each alternative on its cell, and list the comparisons
+  that prevent a certificate. `contrast_bounds` supplies bounds on the differences of all
+  pairs that hold at once and at every number of replicates, and
+  `ContrastBounds.from_intervals` takes other intervals (#277).
+
 ## [0.10.0] - 2026-12-31
 
 - Accept member `weights` in `score` (CRPS, energy and coverage) and in

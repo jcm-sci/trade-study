@@ -200,6 +200,29 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.ContrastBounds",
+      "definition": "trade_study.certificates.ContrastBounds",
+      "fields": [
+        "anytime",
+        "confidence",
+        "method",
+        "n_alternatives",
+        "observables"
+      ],
+      "owned_methods": [
+        "from_intervals"
+      ],
+      "reference": "api/certificates/index.html#trade_study.ContrastBounds",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.CorrectedPrevalence",
       "definition": "trade_study.misclassification.CorrectedPrevalence",
       "fields": [
@@ -224,6 +247,35 @@
         "tests/test_misclassification.py"
       ],
       "scope": "core; stats for uncertainty propagation operations",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.DecisionCertificate",
+      "definition": "trade_study.certificates.DecisionCertificate",
+      "fields": [
+        "alternative",
+        "anytime",
+        "certified",
+        "confidence",
+        "contrasts",
+        "dominates",
+        "epsilon",
+        "limiting",
+        "limiting_weight",
+        "method",
+        "regret",
+        "unresolved",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.DecisionCertificate",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
       "kind": "record/class"
     },
     {
@@ -1293,6 +1345,27 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.RegionCertificates",
+      "definition": "trade_study.certificates.RegionCertificates",
+      "fields": [
+        "cells",
+        "certified",
+        "epsilon",
+        "near_optimal_set",
+        "witnesses"
+      ],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.RegionCertificates",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.ReplicateStability",
       "definition": "trade_study.stability.ReplicateStability",
       "fields": [
@@ -1926,6 +1999,36 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.certify_choice",
+      "definition": "trade_study.certificates.certify_choice",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_choice",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.certify_regions",
+      "definition": "trade_study.certificates.certify_regions",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_regions",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
       "import": "trade_study.conditional_power",
       "definition": "trade_study.trials.conditional_power",
       "fields": [],
@@ -1966,6 +2069,21 @@
       ],
       "executed_by": [
         "tests/test_confusion.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.contrast_bounds",
+      "definition": "trade_study.certificates.contrast_bounds",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.contrast_bounds",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
       ],
       "scope": "core",
       "kind": "function or declaration"
@@ -3557,6 +3675,124 @@
       ],
       "scope": "core",
       "kind": "record/class"
+    },
+    {
+      "import": "trade_study.certificates.ContrastBounds",
+      "definition": "trade_study.certificates.ContrastBounds",
+      "fields": [
+        "anytime",
+        "confidence",
+        "method",
+        "n_alternatives",
+        "observables"
+      ],
+      "owned_methods": [
+        "from_intervals"
+      ],
+      "reference": "api/certificates/index.html#trade_study.ContrastBounds",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.certificates.DecisionCertificate",
+      "definition": "trade_study.certificates.DecisionCertificate",
+      "fields": [
+        "alternative",
+        "anytime",
+        "certified",
+        "confidence",
+        "contrasts",
+        "dominates",
+        "epsilon",
+        "limiting",
+        "limiting_weight",
+        "method",
+        "regret",
+        "unresolved",
+        "vertices"
+      ],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.DecisionCertificate",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.certificates.RegionCertificates",
+      "definition": "trade_study.certificates.RegionCertificates",
+      "fields": [
+        "cells",
+        "certified",
+        "epsilon",
+        "near_optimal_set",
+        "witnesses"
+      ],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.RegionCertificates",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
+      "import": "trade_study.certificates.certify_choice",
+      "definition": "trade_study.certificates.certify_choice",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_choice",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.certificates.certify_regions",
+      "definition": "trade_study.certificates.certify_regions",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.certify_regions",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.certificates.contrast_bounds",
+      "definition": "trade_study.certificates.contrast_bounds",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/certificates/index.html#trade_study.contrast_bounds",
+      "workflows": [
+        "docs/api/certificates.md"
+      ],
+      "executed_by": [
+        "tests/test_certificates.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
     },
     {
       "import": "trade_study.confusion.ConfusionTable",
