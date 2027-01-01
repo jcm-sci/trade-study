@@ -105,12 +105,14 @@ optimal = np.flatnonzero(vaccines.fixture.truth().pareto).tolist()
 
 | Name | Problem | Agreement with the source |
 | --- | --- | --- |
-| `kone-2023-vaccines` | 20 vaccine strategies, three immune responses ([Kone et al. 2023](https://arxiv.org/abs/2307.00424)) | Same number of Pareto-optimal strategies: two. |
-| `frazier-kazachkov-2011` | 20 random alternatives, two objectives, five weight vectors ([Frazier and Kazachkov 2011](https://www.informs-sim.org/wsc11papers/385.pdf)) | Settings as stated, but the published utilities (0.59 to 0.77) are far below what these settings give (1.70 to 1.84). |
-| `wang-you-2026-1`, `-2`, `-3` | Two sources with fixed bias; the cheap one is misleading in the second ([Wang and You 2026](https://arxiv.org/abs/2606.21889)) | Same best alternative in each source. Extended to two objectives here. |
+| `kone-2023-vaccines` | 20 vaccine strategies, three immune responses ([Kone et al. 2023](https://arxiv.org/abs/2307.00424)) | Same two Pareto-optimal strategies. |
+| `frazier-kazachkov-2011` | 20 random alternatives, two objectives, five weight vectors ([Frazier and Kazachkov 2011](https://www.informs-sim.org/wsc11papers/385.pdf)) | Settings as stated, but not reproduced: the published utilities of equal allocation are 0.59 to 0.77, and these settings give 1.70 to 1.84. Means of variance 1/5 instead of 1 would explain the figure. |
+| `wang-you-2026-1`, `-2`, `-3` | Two sources with fixed bias; the cheap one is misleading in the second ([Wang and You 2026](https://arxiv.org/abs/2606.21889)) | Best alternative of each source as published. Extended to two objectives here. |
 
 Published objectives are maximized, and the fixtures hold their negatives. Sample
-sizes and costs that the sources report for their procedures are not checked.
+sizes and costs that the sources report for their procedures are not checked. An
+inventory problem and a problem with four fidelities are still missing
+([issue 280](https://github.com/jcm-sci/trade-study/issues/280)).
 
 ## Scope
 

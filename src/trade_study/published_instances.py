@@ -50,11 +50,12 @@ _VACCINE_MEANS = (
 # Table 5: pooled variances.
 _VACCINE_VARIANCES = (0.70, 0.83, 1.54)
 
-# Wang and You (2026), section 4.2: cheap means, reference means, costs.
+# Wang and You (2026), section 4.2: cheap means, reference means, costs and
+# the bound on the bias.
 _FIDELITY = {
-    1: ((0.4, 0.4, 0.4, 0.4, 0.5), (0.5, 0.5, 0.5, 0.5, 0.6), (0.5, 5.0)),
-    2: ((0.9, 0.4, 0.4, 0.3), (0.5, 0.6, 0.7, 0.85), (0.1, 5.0)),
-    3: ((0.15, 0.25, 0.55, 0.85), (0.1, 0.2, 0.6, 0.8), (0.5, 5.0)),
+    1: ((0.4, 0.4, 0.4, 0.4, 0.5), (0.5, 0.5, 0.5, 0.5, 0.6), (0.5, 5.0), 0.1),
+    2: ((0.9, 0.4, 0.4, 0.3), (0.5, 0.6, 0.7, 0.85), (0.1, 5.0), 0.55),
+    3: ((0.15, 0.25, 0.55, 0.85), (0.1, 0.2, 0.6, 0.8), (0.5, 5.0), 0.1),
 }
 
 
@@ -117,8 +118,8 @@ def _vaccines() -> PublishedInstance:
         ),
         reconstruction=(_NEGATED,),
         comparison=(
-            "The source reports two Pareto-optimal strategies. The fixture has two: 8 "
-            "and 18, the m1273 booster after either pair of first doses."
+            "The source reports two Pareto-optimal strategies, the m1273 booster after "
+            "either pair of first doses. The fixture has the same ones, 8 and 18."
         ),
     )
 
@@ -147,21 +148,25 @@ def _quarter_circle(seed: int) -> PublishedInstance:
             (
                 "The preference vectors have unit length on the quarter circle. Here "
                 "they are scaled to sum to one, which changes no choice. Multiply the "
-                "weighted score by 1 / norm(weights) to get the published utility."
+                "weighted loss by -1 / norm(weights) to get the published utility."
             ),
         ),
         comparison=(
             "Not reproduced. With equal allocation, the published utility rises from "
             "about 0.59 after 100 samples to 0.77 after 600. The stated settings give "
-            "1.70 and 1.84, and 1.87 with known means. Use the problem to compare "
-            "methods with each other, not with the published curve."
+            "1.70 and 1.84, and 1.87 with known means. Both published figures agree "
+            "with means of variance 1/5 instead of 1, for which equal allocation gives "
+            "0.59 and 0.77. The source does not say this, and this record follows its "
+            "text. Use the problem to compare methods with each other, not with the "
+            "published curve."
         ),
         weights=_read_only(directions / directions.sum(axis=1, keepdims=True)),
     )
 
 
 def _two_fidelities(number: int) -> PublishedInstance:
-    cheap, reference, costs = (np.array(x) for x in _FIDELITY[number])
+    *values, bound = _FIDELITY[number]
+    cheap, reference, costs = (np.array(x) for x in values)
     name = f"wang-you-2026-{number}"
     means = np.column_stack([reference, reference[::-1]])
     fixture = add_cheap_source(
@@ -193,7 +198,15 @@ def _two_fidelities(number: int) -> PublishedInstance:
                 "means in reverse order of the alternatives, in both sources. With all "
                 "weight on the first objective, this is the published problem."
             ),
-            "Noise of both sources is independent, which the source does not state.",
+            (
+                "The noise of the second objective has variance 1 and is independent "
+                "of the first."
+            ),
+            (
+                "The noise of both sources is independent, as in the model of the "
+                "publication, which samples one of them at a time."
+            ),
+            f"The publication states a bound of {bound} on the absolute bias.",
         ),
         comparison=(
             f"With all weight on the first objective, the cheap source {agrees} the "
