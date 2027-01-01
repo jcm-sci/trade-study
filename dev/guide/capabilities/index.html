@@ -1879,6 +1879,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../api/targeted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sampling until Certified
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api/margins/" class="md-nav__link">
         
   
@@ -2574,6 +2602,11 @@ scoring, optimization and plotting; statistical estimators belong to the caller.
 <td>State that a choice is within a tolerance of the best for a range of weights</td>
 <td><code>certify_choice</code>, <code>certify_regions</code></td>
 <td><a href="../../api/certificates/">Certificates</a> from bounds on paired differences; the alternative, tolerance and weights may be chosen after looking at the results.</td>
+</tr>
+<tr>
+<td>Replicate only until such a statement holds</td>
+<td><code>run_until_certified</code>, <code>CertificationGoal</code></td>
+<td><a href="../../api/targeted/">Targeted sampling</a> for scores with known bounds, with optional costs, common random numbers and a region that is refined during the run; no constraints.</td>
 </tr>
 <tr>
 <td>Compare two designs on several observables</td>

@@ -1,0 +1,3918 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Multi-objective trade-study orchestration">
+      
+      
+      
+        <link rel="canonical" href="https://jcm-sci.github.io/trade-study/dev/api/targeted/">
+      
+      
+        <link rel="prev" href="../certificates/">
+      
+      
+        <link rel="next" href="../margins/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Sampling until Certified - trade-study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/reference.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sampling-until-certified" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="trade-study" class="md-header__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trade-study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sampling until Certified
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="trade-study" class="md-nav__button md-logo" aria-label="trade-study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trade-study
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/jcm-sci/trade-study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    jcm-sci/trade-study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/worked-vignettes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked vignettes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/capabilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capabilities and example checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/model-to-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Model to Observation Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/schedule-posteriors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Posteriors to a Sampling Schedule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Worked studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/replicated-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replicated Sample Means
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proposal-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complete Proposal Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/serosurvey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serosurvey Design (IVAC Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/trial-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence for a Trial Decision (Notebook)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/cstr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reactor Design (CSTR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/sklearn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyperparameter Sweep (sklearn)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/assay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assay Costs and Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Station Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/coastal-observation-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coastal Observation Design (Hypothetical)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/bayesian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Model Criticism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precision comparison and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precision comparison and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/proportion-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixed-sample Proportions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/rare-event-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning Rare-Event Studies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity and Complete Costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/table-sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional Table Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Ensemble Weights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and artifacts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execution and artifacts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/result-bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version, constants and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../record-fields/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returned record fields
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frozen Slurm Launch Plans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidence Sequences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paired/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired Comparisons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proportions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proportion Intervals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Curves
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event-Driven Trials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rare-Event Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../misclassification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imperfect Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../confusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confusion Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Information
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Information Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fidelity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fidelity Records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Summaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preference Regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sampling until Certified
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sampling until Certified
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-certify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to certify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-confidence-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the confidence covers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to sample
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.run_until_certified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_until_certified
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.CertificationGoal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CertificationGoal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.CertifiedRun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CertifiedRun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.SamplingLook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SamplingLook
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../margins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Margins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision Stability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../posteriors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posterior Draws
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark Fixtures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sensitivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-hoc Sensitivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pareto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pareto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stacking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surrogate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regime Surrogate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../viz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/api-coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public API and executed workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/execution-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution and Integration Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-certify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to certify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-confidence-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the confidence covers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to sample
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.run_until_certified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_until_certified
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.CertificationGoal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CertificationGoal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.CertifiedRun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CertifiedRun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.SamplingLook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SamplingLook
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sampling-until-certified">Sampling until certified<a class="headerlink" href="#sampling-until-certified" title="Permanent link">&para;</a></h1>
+<p><code>run_until_certified</code> replicates a simulator until a <a href="../certificates/">decision certificate</a>
+holds, and then stops. After each action it finds the comparison that prevents the
+certificate, and replicates the alternatives in it. Alternatives that do not affect the
+decision get few replicates.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">CertificationGoal</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">Direction</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">Observable</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">ReplicationPolicy</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">WeightDomain</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">run_until_certified</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">MEANS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.42</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.62</span><span class="p">,</span> <span class="mf">0.38</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.62</span><span class="p">]])</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">class</span><span class="w"> </span><span class="nc">Service</span><span class="p">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="sd">"""Delay and cost of a plan, as fractions of their limits."""</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rep</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="n">shared</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">rep</span><span class="p">])</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        <span class="n">own</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="n">rep</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]])</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">MEANS</span><span class="p">[</span><span class="n">config</span><span class="p">[</span><span class="s2">"plan"</span><span class="p">]]</span> <span class="o">+</span> <span class="n">shared</span> <span class="o">+</span> <span class="n">own</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="k">class</span><span class="w"> </span><span class="nc">Losses</span><span class="p">:</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">truth</span><span class="p">,</span> <span class="n">observations</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">"delay"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">observations</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"cost"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">observations</span><span class="p">[</span><span class="mi">1</span><span class="p">])}</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="n">observables</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"delay"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="p">]</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="n">run</span> <span class="o">=</span> <span class="n">run_until_certified</span><span class="p">(</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">Service</span><span class="p">(),</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="n">Losses</span><span class="p">(),</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="p">[{</span><span class="s2">"plan"</span><span class="p">:</span> <span class="n">i</span><span class="p">}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)],</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="n">observables</span><span class="p">,</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    <span class="n">goal</span><span class="o">=</span><span class="n">CertificationGoal</span><span class="p">(</span><span class="n">epsilon</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">WeightDomain</span><span class="o">.</span><span class="n">ranked</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">2</span><span class="p">)),</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    <span class="n">policy</span><span class="o">=</span><span class="n">ReplicationPolicy</span><span class="p">(</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>        <span class="n">score_bounds</span><span class="o">=</span><span class="p">{</span><span class="s2">"delay"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="s2">"cost"</span><span class="p">:</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)},</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>        <span class="n">max_reps</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>        <span class="n">max_evaluations</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>        <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>        <span class="n">interval</span><span class="o">=</span><span class="s2">"betting"</span><span class="p">,</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    <span class="p">),</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="p">)</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="n">decision</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    <span class="s2">"certified"</span><span class="p">:</span> <span class="n">run</span><span class="o">.</span><span class="n">certified</span><span class="p">,</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>    <span class="s2">"plan"</span><span class="p">:</span> <span class="n">run</span><span class="o">.</span><span class="n">certificate</span><span class="o">.</span><span class="n">alternative</span><span class="p">,</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>    <span class="s2">"replicates"</span><span class="p">:</span> <span class="n">run</span><span class="o">.</span><span class="n">replicates</span><span class="p">,</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="p">}</span>
+</code></pre></div>
+<p>Here the cost matters at least as much as the delay. The run certifies plan 1, which is at
+most 0.1 worse than the best plan for all of these weights.</p>
+<h2 id="what-to-certify">What to certify<a class="headerlink" href="#what-to-certify" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>target="choice"</code> stops when one alternative is certified for the whole region of
+  weights. If no alternative is within <code>epsilon</code> of the best everywhere in the region, the
+  run uses its whole budget. Use a smaller region, a larger tolerance or a partition then.</li>
+<li><code>target="partition"</code> stops when every cell of the
+  <a href="../regions/">partition by the mean scores</a> is certified. Enough replicates always make
+  this possible with <code>interval="stitched"</code> and <code>epsilon</code> above zero, so you need not know
+  in advance whether a single alternative is good enough. <code>"betting"</code> needs fewer
+  replicates, but its intervals stop narrowing near 0.001 of the score range. Regrets
+  below about 0.002 of the range then cannot be certified.</li>
+</ul>
+<p>If the budget ends first, <code>certified</code> is false. <code>certificate.regret</code> is then the tolerance
+that the data support, <code>looks</code> shows how it changed, and <code>stopping_reason</code> names the limit.</p>
+<p><code>refine</code> is called after each look without a certificate, and may return a further region,
+for example after a stakeholder ranks the objectives. Sampling then continues for the
+weights in both regions, with all earlier replicates. An error in <code>refine</code>, or a region
+that leaves no weight, ends the run, and its replicates are lost.</p>
+<h2 id="what-the-confidence-covers">What the confidence covers<a class="headerlink" href="#what-the-confidence-covers" title="Permanent link">&para;</a></h2>
+<p>All bounds hold together at every number of replicates, at the stated confidence. This is
+why the run may use the results to choose the next alternative, the time to stop and the
+region. It needs independent replicates with a fixed mean, and scores within the declared
+bounds. <code>interval</code> must be <code>"betting"</code> or <code>"stitched"</code>.</p>
+<p>We tested this at confidence 50% with two alternatives and scores of zero or one. Each
+alternative is worse than the other by slightly more than the tolerance for one of the
+objectives, so every certificate for the whole region is wrong. Of 300 runs, 4% gave a
+wrong certificate with individual sampling and 14% with paired sampling. When the results
+were also used to choose a smaller region during the run, it was 4% and 12%. The
+confidence allows 50%.</p>
+<h2 id="how-to-sample">How to sample<a class="headerlink" href="#how-to-sample" title="Permanent link">&para;</a></h2>
+<p><code>sampling="individual"</code> replicates one alternative at a time and has one interval for each
+mean. <code>"paired"</code> replicates the two alternatives of a comparison and has intervals for
+their differences. <code>"joint"</code> does the same and replicates all alternatives in each action;
+set <code>joint_cost</code> instead of <code>costs</code> if that is cheaper than separate runs. Paired and joint sampling need a
+simulator that gives all alternatives the same random inputs for the same <code>rep</code>.</p>
+<p><code>costs</code> are the costs of a replicate of each alternative. They affect which alternative of
+the comparison is sampled next for <code>"individual"</code>. For <code>"paired"</code> both are sampled, so the
+costs are only added up. One action in ten goes to the alternative with the fewest
+replicates, so that no alternative is left out because of a few unusual results.</p>
+<p>The table shows the mean number of replicates until the certificate, for six alternatives,
+two objectives, uniform noise of ±0.25 and confidence 90%. It covers 30 runs, ten for each
+of three sets of random means. For the partition <code>epsilon</code> is 0.1, and for a choice it is
+0.1 more than the regret of the best single choice. The correlation is that between
+alternatives in the same replicate. All runs were certified. "All intervals narrow" stops
+when the interval of every mean is at most 0.1 wide. That is usually enough for a
+certificate of the partition, but does not look at the decision.</p>
+<table>
+<thead>
+<tr>
+<th>Sampling</th>
+<th>Allocation</th>
+<th>Choice, correlation 0</th>
+<th>Choice, 0.9</th>
+<th>Partition, 0</th>
+<th>Partition, 0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>individual</td>
+<td>all intervals narrow</td>
+<td></td>
+<td></td>
+<td>910</td>
+<td>910</td>
+</tr>
+<tr>
+<td>individual</td>
+<td>equal</td>
+<td>761</td>
+<td>761</td>
+<td>853</td>
+<td>844</td>
+</tr>
+<tr>
+<td>individual</td>
+<td>targeted</td>
+<td>430</td>
+<td>426</td>
+<td>524</td>
+<td>526</td>
+</tr>
+<tr>
+<td>paired</td>
+<td>equal</td>
+<td>706</td>
+<td>639</td>
+<td>810</td>
+<td>738</td>
+</tr>
+<tr>
+<td>paired</td>
+<td>targeted</td>
+<td>472</td>
+<td>419</td>
+<td>604</td>
+<td>561</td>
+</tr>
+<tr>
+<td>joint</td>
+<td>all</td>
+<td>709</td>
+<td>641</td>
+<td>812</td>
+<td>740</td>
+</tr>
+</tbody>
+</table>
+<p>Targeted sampling needs 24% to 44% fewer replicates than equal sampling. Common random
+numbers help less than one may expect. The possible differences have twice the range of
+the scores, and there are more pairs than alternatives, so the intervals start wider.
+Paired sampling is clearly better when the noise is large compared with the tolerance and
+mostly shared. With individual sampling, common random numbers have no effect on the
+intervals. Joint sampling needs a low <code>joint_cost</code> to be worthwhile.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Constraints are not supported. Leave out infeasible alternatives before the run.</li>
+<li>Each alternative is sampled anew. Use <a href="../runner/"><code>run_sequential</code></a> to rank designs with
+  constraints or practical equivalence.</li>
+<li>The time for each look grows with the number of pairs for paired and joint sampling, and
+  the partition is computed again at each look. This is small compared with a simulator
+  that takes a second, but not compared with one that takes a microsecond.</li>
+</ul>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.run_until_certified" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">run_until_certified</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">goal</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">capture_failure</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+<a href="#trade_study.run_until_certified" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Replicate the alternatives that matter until a decision is certified.</p>
+<p>After every action the bounds of all comparisons are updated. If the goal is not
+reached, the next replicate goes to the comparison with the largest bound. One
+action in ten goes to the alternative with the fewest replicates.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>world</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.Simulator (trade_study.protocols.Simulator)" href="../protocols/#trade_study.Simulator">Simulator</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Simulator, as in :func:<code>~trade_study.run_sequential</code>. For <code>"paired"</code>
+and <code>"joint"</code> sampling it must accept <code>rep</code> and give all alternatives
+the same random inputs for the same <code>rep</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scorer</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.Scorer (trade_study.protocols.Scorer)" href="../protocols/#trade_study.Scorer">Scorer</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scorer with finite values within the declared bounds.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>grid</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Alternatives.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="trade_study.Observable(name, direction, weight=1.0)
+
+  
+      dataclass
+   (trade_study.protocols.Observable)" href="../protocols/#trade_study.Observable">Observable</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Objectives with directions; <code>Observable.weight</code> is ignored.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>goal</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.CertificationGoal(epsilon, domain=None, target='choice', sampling='individual', allocation='targeted', costs=None, joint_cost=None, refine=None)
+
+  
+      dataclass
+   (trade_study.targeted.CertificationGoal)" href="#trade_study.CertificationGoal">CertificationGoal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>What to certify, and how to sample.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>policy</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate', interval='hoeffding')
+
+  
+      dataclass
+   (trade_study.sequential.ReplicationPolicy)" href="../runner/#trade_study.ReplicationPolicy">ReplicationPolicy</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Score bounds, budget and confidence. <code>interval</code> must be <code>"betting"</code>
+or <code>"stitched"</code>, because sampling stops at a time that depends on the
+results. <code>equivalence</code> and fixed allocation have no meaning here.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>capture_failure</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>As in :func:<code>~trade_study.run_sequential</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.CertifiedRun(results, summary, bounds, certificate, regions, certified, stopping_reason, replicates, cost, domain, looks, goal, policy)
+
+  
+      dataclass
+   (trade_study.targeted.CertifiedRun)" href="#trade_study.CertifiedRun">CertifiedRun</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The replicates, the bounds and the certificate. If the budget is used first,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.CertifiedRun(results, summary, bounds, certificate, regions, certified, stopping_reason, replicates, cost, domain, looks, goal, policy)
+
+  
+      dataclass
+   (trade_study.targeted.CertifiedRun)" href="#trade_study.CertifiedRun">CertifiedRun</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>certified</code> is false, and the certificate has the regret that was reached.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the goal, the policy or a score is invalid.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>capture_failure</code> is not boolean.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p>At the stated confidence, all bounds hold at all looks together, for every
+weight. This needs independent replicates with a fixed mean, and the declared
+score bounds. It does not depend on the rules for sampling and stopping or on
+<code>refine</code>, which may all use the results.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/targeted.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-655">655</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-656">656</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-657">657</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-658">658</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-659">659</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-660">660</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-661">661</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-662">662</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-663">663</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-664">664</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-665">665</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-666">666</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-667">667</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-668">668</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-669">669</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-670">670</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-671">671</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-672">672</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-673">673</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-674">674</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-675">675</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-676">676</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-677">677</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-678">678</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-679">679</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-680">680</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-681">681</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-682">682</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-683">683</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-684">684</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-685">685</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-686">686</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-687">687</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-688">688</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-689">689</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-690">690</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-691">691</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-692">692</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-693">693</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-694">694</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-695">695</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-696">696</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-697">697</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-698">698</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-699">699</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-700">700</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-701">701</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-702">702</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-703">703</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-704">704</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-705">705</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-706">706</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-707">707</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-708">708</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-709">709</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-710">710</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-711">711</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-712">712</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-713">713</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-714">714</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-715">715</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-716">716</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-717">717</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-718">718</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-719">719</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-720">720</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-721">721</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-722">722</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-723">723</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-724">724</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-725">725</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-726">726</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-727">727</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-728">728</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-729">729</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-730">730</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-731">731</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-732">732</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-733">733</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-734">734</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-735">735</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-736">736</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-737">737</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-738">738</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-739">739</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-740">740</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-741">741</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-742">742</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-743">743</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-744">744</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-745">745</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-746">746</a></span>
+<span class="normal"><a href="#trade_study.run_until_certified--source--__codelineno-0-747">747</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.run_until_certified--source--__codelineno-0-655" name="trade_study.run_until_certified--source--__codelineno-0-655"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_until_certified</span><span class="p">(</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-656" name="trade_study.run_until_certified--source--__codelineno-0-656"></a>    <span class="n">world</span><span class="p">:</span> <span class="n">Simulator</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-657" name="trade_study.run_until_certified--source--__codelineno-0-657"></a>    <span class="n">scorer</span><span class="p">:</span> <span class="n">Scorer</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-658" name="trade_study.run_until_certified--source--__codelineno-0-658"></a>    <span class="n">grid</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-659" name="trade_study.run_until_certified--source--__codelineno-0-659"></a>    <span class="n">observables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-660" name="trade_study.run_until_certified--source--__codelineno-0-660"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-661" name="trade_study.run_until_certified--source--__codelineno-0-661"></a>    <span class="n">goal</span><span class="p">:</span> <span class="n">CertificationGoal</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-662" name="trade_study.run_until_certified--source--__codelineno-0-662"></a>    <span class="n">policy</span><span class="p">:</span> <span class="n">ReplicationPolicy</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-663" name="trade_study.run_until_certified--source--__codelineno-0-663"></a>    <span class="n">capture_failure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-664" name="trade_study.run_until_certified--source--__codelineno-0-664"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CertifiedRun</span><span class="p">:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-665" name="trade_study.run_until_certified--source--__codelineno-0-665"></a><span class="w">    </span><span class="sd">"""Replicate the alternatives that matter until a decision is certified.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-666" name="trade_study.run_until_certified--source--__codelineno-0-666"></a>
+<a id="trade_study.run_until_certified--source--__codelineno-0-667" name="trade_study.run_until_certified--source--__codelineno-0-667"></a><span class="sd">    After every action the bounds of all comparisons are updated. If the goal is not</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-668" name="trade_study.run_until_certified--source--__codelineno-0-668"></a><span class="sd">    reached, the next replicate goes to the comparison with the largest bound. One</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-669" name="trade_study.run_until_certified--source--__codelineno-0-669"></a><span class="sd">    action in ten goes to the alternative with the fewest replicates.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-670" name="trade_study.run_until_certified--source--__codelineno-0-670"></a>
+<a id="trade_study.run_until_certified--source--__codelineno-0-671" name="trade_study.run_until_certified--source--__codelineno-0-671"></a><span class="sd">    Args:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-672" name="trade_study.run_until_certified--source--__codelineno-0-672"></a><span class="sd">        world: Simulator, as in :func:`~trade_study.run_sequential`. For ``"paired"``</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-673" name="trade_study.run_until_certified--source--__codelineno-0-673"></a><span class="sd">            and ``"joint"`` sampling it must accept ``rep`` and give all alternatives</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-674" name="trade_study.run_until_certified--source--__codelineno-0-674"></a><span class="sd">            the same random inputs for the same ``rep``.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-675" name="trade_study.run_until_certified--source--__codelineno-0-675"></a><span class="sd">        scorer: Scorer with finite values within the declared bounds.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-676" name="trade_study.run_until_certified--source--__codelineno-0-676"></a><span class="sd">        grid: Alternatives.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-677" name="trade_study.run_until_certified--source--__codelineno-0-677"></a><span class="sd">        observables: Objectives with directions; ``Observable.weight`` is ignored.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-678" name="trade_study.run_until_certified--source--__codelineno-0-678"></a><span class="sd">        goal: What to certify, and how to sample.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-679" name="trade_study.run_until_certified--source--__codelineno-0-679"></a><span class="sd">        policy: Score bounds, budget and confidence. ``interval`` must be ``"betting"``</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-680" name="trade_study.run_until_certified--source--__codelineno-0-680"></a><span class="sd">            or ``"stitched"``, because sampling stops at a time that depends on the</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-681" name="trade_study.run_until_certified--source--__codelineno-0-681"></a><span class="sd">            results. ``equivalence`` and fixed allocation have no meaning here.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-682" name="trade_study.run_until_certified--source--__codelineno-0-682"></a><span class="sd">        capture_failure: As in :func:`~trade_study.run_sequential`.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-683" name="trade_study.run_until_certified--source--__codelineno-0-683"></a>
+<a id="trade_study.run_until_certified--source--__codelineno-0-684" name="trade_study.run_until_certified--source--__codelineno-0-684"></a><span class="sd">    Returns:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-685" name="trade_study.run_until_certified--source--__codelineno-0-685"></a><span class="sd">        The replicates, the bounds and the certificate. If the budget is used first,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-686" name="trade_study.run_until_certified--source--__codelineno-0-686"></a><span class="sd">        ``certified`` is false, and the certificate has the regret that was reached.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-687" name="trade_study.run_until_certified--source--__codelineno-0-687"></a>
+<a id="trade_study.run_until_certified--source--__codelineno-0-688" name="trade_study.run_until_certified--source--__codelineno-0-688"></a><span class="sd">    Raises:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-689" name="trade_study.run_until_certified--source--__codelineno-0-689"></a><span class="sd">        ValueError: If the goal, the policy or a score is invalid.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-690" name="trade_study.run_until_certified--source--__codelineno-0-690"></a><span class="sd">        TypeError: If ``capture_failure`` is not boolean.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-691" name="trade_study.run_until_certified--source--__codelineno-0-691"></a>
+<a id="trade_study.run_until_certified--source--__codelineno-0-692" name="trade_study.run_until_certified--source--__codelineno-0-692"></a><span class="sd">    Notes:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-693" name="trade_study.run_until_certified--source--__codelineno-0-693"></a><span class="sd">        At the stated confidence, all bounds hold at all looks together, for every</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-694" name="trade_study.run_until_certified--source--__codelineno-0-694"></a><span class="sd">        weight. This needs independent replicates with a fixed mean, and the declared</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-695" name="trade_study.run_until_certified--source--__codelineno-0-695"></a><span class="sd">        score bounds. It does not depend on the rules for sampling and stopping or on</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-696" name="trade_study.run_until_certified--source--__codelineno-0-696"></a><span class="sd">        ``refine``, which may all use the results.</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-697" name="trade_study.run_until_certified--source--__codelineno-0-697"></a><span class="sd">    """</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-698" name="trade_study.run_until_certified--source--__codelineno-0-698"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">capture_failure</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-699" name="trade_study.run_until_certified--source--__codelineno-0-699"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"capture_failure must be boolean"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-700" name="trade_study.run_until_certified--source--__codelineno-0-700"></a>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-701" name="trade_study.run_until_certified--source--__codelineno-0-701"></a>    <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-702" name="trade_study.run_until_certified--source--__codelineno-0-702"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">observables</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-703" name="trade_study.run_until_certified--source--__codelineno-0-703"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"A certificate needs at least two alternatives and two observables"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-704" name="trade_study.run_until_certified--source--__codelineno-0-704"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-705" name="trade_study.run_until_certified--source--__codelineno-0-705"></a>    <span class="n">_validate</span><span class="p">(</span><span class="n">policy</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="p">[],</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-706" name="trade_study.run_until_certified--source--__codelineno-0-706"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-707" name="trade_study.run_until_certified--source--__codelineno-0-707"></a>        <span class="n">policy</span><span class="o">.</span><span class="n">interval</span> <span class="o">==</span> <span class="s2">"hoeffding"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-708" name="trade_study.run_until_certified--source--__codelineno-0-708"></a>        <span class="ow">or</span> <span class="n">policy</span><span class="o">.</span><span class="n">allocation</span> <span class="o">==</span> <span class="s2">"fixed"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-709" name="trade_study.run_until_certified--source--__codelineno-0-709"></a>        <span class="ow">or</span> <span class="n">policy</span><span class="o">.</span><span class="n">equivalence</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-710" name="trade_study.run_until_certified--source--__codelineno-0-710"></a>    <span class="p">):</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-711" name="trade_study.run_until_certified--source--__codelineno-0-711"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-712" name="trade_study.run_until_certified--source--__codelineno-0-712"></a>            <span class="s2">"Sampling for a certificate needs interval='betting' or 'stitched', "</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-713" name="trade_study.run_until_certified--source--__codelineno-0-713"></a>            <span class="s2">"adaptive allocation and no equivalence"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-714" name="trade_study.run_until_certified--source--__codelineno-0-714"></a>        <span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-715" name="trade_study.run_until_certified--source--__codelineno-0-715"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-716" name="trade_study.run_until_certified--source--__codelineno-0-716"></a>    <span class="n">policy</span> <span class="o">=</span> <span class="n">_snapshot_policy</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-717" name="trade_study.run_until_certified--source--__codelineno-0-717"></a>    <span class="n">goal</span> <span class="o">=</span> <span class="n">_check_goal</span><span class="p">(</span><span class="n">goal</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">observables</span><span class="p">))</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-718" name="trade_study.run_until_certified--source--__codelineno-0-718"></a>    <span class="k">if</span> <span class="n">goal</span><span class="o">.</span><span class="n">sampling</span> <span class="o">!=</span> <span class="s2">"individual"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_generate_accepts_rep</span><span class="p">(</span><span class="n">world</span><span class="p">):</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-719" name="trade_study.run_until_certified--source--__codelineno-0-719"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">goal</span><span class="o">.</span><span class="n">sampling</span><span class="si">}</span><span class="s2"> sampling needs a simulator that accepts rep"</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-720" name="trade_study.run_until_certified--source--__codelineno-0-720"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-721" name="trade_study.run_until_certified--source--__codelineno-0-721"></a>    <span class="n">capture</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-722" name="trade_study.run_until_certified--source--__codelineno-0-722"></a>        <span class="n">_FailureCapture</span><span class="p">(</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">observables</span><span class="p">),</span> <span class="p">[])</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-723" name="trade_study.run_until_certified--source--__codelineno-0-723"></a>        <span class="k">if</span> <span class="n">capture_failure</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-724" name="trade_study.run_until_certified--source--__codelineno-0-724"></a>        <span class="k">else</span> <span class="kc">None</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-725" name="trade_study.run_until_certified--source--__codelineno-0-725"></a>    <span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-726" name="trade_study.run_until_certified--source--__codelineno-0-726"></a>    <span class="n">run</span> <span class="o">=</span> <span class="n">_Run</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">scorer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">policy</span><span class="p">,</span> <span class="n">goal</span><span class="p">,</span> <span class="n">capture</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-727" name="trade_study.run_until_certified--source--__codelineno-0-727"></a>    <span class="k">if</span> <span class="n">goal</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="s2">"partition"</span><span class="p">:</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-728" name="trade_study.run_until_certified--source--__codelineno-0-728"></a>        <span class="n">_check_size</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-729" name="trade_study.run_until_certified--source--__codelineno-0-729"></a>    <span class="n">reason</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-730" name="trade_study.run_until_certified--source--__codelineno-0-730"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">conclude</span><span class="p">()</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-731" name="trade_study.run_until_certified--source--__codelineno-0-731"></a>    <span class="n">results</span> <span class="o">=</span> <span class="n">_raw_results</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">allocation</span><span class="p">,</span> <span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-732" name="trade_study.run_until_certified--source--__codelineno-0-732"></a>    <span class="n">summary</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">aggregate_replicates</span><span class="p">()</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-733" name="trade_study.run_until_certified--source--__codelineno-0-733"></a>    <span class="k">return</span> <span class="n">CertifiedRun</span><span class="p">(</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-734" name="trade_study.run_until_certified--source--__codelineno-0-734"></a>        <span class="n">results</span><span class="o">=</span><span class="n">results</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-735" name="trade_study.run_until_certified--source--__codelineno-0-735"></a>        <span class="n">summary</span><span class="o">=</span><span class="n">summary</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-736" name="trade_study.run_until_certified--source--__codelineno-0-736"></a>        <span class="n">bounds</span><span class="o">=</span><span class="n">end</span><span class="o">.</span><span class="n">bounds</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-737" name="trade_study.run_until_certified--source--__codelineno-0-737"></a>        <span class="n">certificate</span><span class="o">=</span><span class="n">end</span><span class="o">.</span><span class="n">certificate</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-738" name="trade_study.run_until_certified--source--__codelineno-0-738"></a>        <span class="n">regions</span><span class="o">=</span><span class="n">end</span><span class="o">.</span><span class="n">regions</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-739" name="trade_study.run_until_certified--source--__codelineno-0-739"></a>        <span class="n">certified</span><span class="o">=</span><span class="n">end</span><span class="o">.</span><span class="n">certified</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-740" name="trade_study.run_until_certified--source--__codelineno-0-740"></a>        <span class="n">stopping_reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-741" name="trade_study.run_until_certified--source--__codelineno-0-741"></a>        <span class="n">replicates</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">allocation</span><span class="o">.</span><span class="n">counts</span><span class="p">)),</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-742" name="trade_study.run_until_certified--source--__codelineno-0-742"></a>        <span class="n">cost</span><span class="o">=</span><span class="n">run</span><span class="o">.</span><span class="n">cost</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-743" name="trade_study.run_until_certified--source--__codelineno-0-743"></a>        <span class="n">domain</span><span class="o">=</span><span class="n">run</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-744" name="trade_study.run_until_certified--source--__codelineno-0-744"></a>        <span class="n">looks</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">looks</span><span class="p">),</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-745" name="trade_study.run_until_certified--source--__codelineno-0-745"></a>        <span class="n">goal</span><span class="o">=</span><span class="n">goal</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-746" name="trade_study.run_until_certified--source--__codelineno-0-746"></a>        <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">,</span>
+<a id="trade_study.run_until_certified--source--__codelineno-0-747" name="trade_study.run_until_certified--source--__codelineno-0-747"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.CertificationGoal" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">CertificationGoal</span><span class="p">(</span><span class="n">epsilon</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'choice'</span><span class="p">,</span> <span class="n">sampling</span><span class="o">=</span><span class="s1">'individual'</span><span class="p">,</span> <span class="n">allocation</span><span class="o">=</span><span class="s1">'targeted'</span><span class="p">,</span> <span class="n">costs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">joint_cost</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">refine</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.CertificationGoal" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>What to certify, and how to sample for it.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.epsilon">epsilon</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tolerated regret, in weighted-loss units.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.domain">domain</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.WeightDomain(matrix, rhs)
+
+  
+      dataclass
+   (trade_study.regions.WeightDomain)" href="../regions/#trade_study.WeightDomain">WeightDomain</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Region of the weights; all weights by default.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.target">target</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;choice&#39;, &#39;partition&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"choice"</code> stops when one alternative is certified for the whole
+region. <code>"partition"</code> stops when every cell of the partition by the mean
+scores is certified.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.sampling">sampling</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;individual&#39;, &#39;paired&#39;, &#39;joint&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"individual"</code> uses an interval for the mean of each alternative.
+<code>"paired"</code> uses intervals for the differences between alternatives on
+the same replicates; this is better if the simulator gives alternatives the
+same random inputs in the same replicate. <code>"joint"</code> does the same, and
+every action replicates all alternatives.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.allocation">allocation</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;targeted&#39;, &#39;equal&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"targeted"</code> samples the alternatives of the comparison with the
+largest bound. <code>"equal"</code> samples all alternatives in turn.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.costs">costs</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="float">float</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cost of a replicate of each alternative; one by default.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.joint_cost">joint_cost</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cost of an action of <code>"joint"</code> sampling, instead of <code>costs</code>.
+Default: the sum of <code>costs</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertificationGoal.refine">refine</span></code></td>
+            <td>
+                  <code><span title="collections.abc.Callable">Callable</span>[[<a class="autorefs autorefs-internal" title="trade_study.SamplingLook(evaluations, cost, replicates, alternative, regret, limiting, limiting_weight, domain)
+
+  
+      dataclass
+   (trade_study.targeted.SamplingLook)" href="#trade_study.SamplingLook">SamplingLook</a>], <a class="autorefs autorefs-internal" title="trade_study.WeightDomain(matrix, rhs)
+
+  
+      dataclass
+   (trade_study.regions.WeightDomain)" href="../regions/#trade_study.WeightDomain">WeightDomain</a> | None] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional function that is called after every look without a certificate.
+It may return a further region. Sampling continues for the weights that are
+in both regions. An error in this function, or a region that leaves no
+weights, ends the run and its replicates are lost.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.CertifiedRun" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">CertifiedRun</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">summary</span><span class="p">,</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">certificate</span><span class="p">,</span> <span class="n">regions</span><span class="p">,</span> <span class="n">certified</span><span class="p">,</span> <span class="n">stopping_reason</span><span class="p">,</span> <span class="n">replicates</span><span class="p">,</span> <span class="n">cost</span><span class="p">,</span> <span class="n">domain</span><span class="p">,</span> <span class="n">looks</span><span class="p">,</span> <span class="n">goal</span><span class="p">,</span> <span class="n">policy</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.CertifiedRun" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Replicates and the certificate that they support.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.results">results</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="../protocols/#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One row for each replicate. <code>metadata["allocation"]</code> is its reason:
+<code>"initial"</code>, <code>"targeted"</code>, <code>"exploration"</code>, <code>"equal"</code> or
+<code>"joint"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.summary">summary</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="../protocols/#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mean scores of each alternative.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.bounds">bounds</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ContrastBounds(n_alternatives, observables, confidence, anytime, method, _intervals=None, _pairs=dict(), _contrasts=None)
+
+  
+      dataclass
+   (trade_study.certificates.ContrastBounds)" href="../certificates/#trade_study.ContrastBounds">ContrastBounds</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounds on the differences. They may be used for other certificates at
+the same confidence.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.certificate">certificate</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.DecisionCertificate(alternative, epsilon, regret, certified, contrasts, limiting, limiting_weight, unresolved, dominates, vertices, confidence, anytime, method)
+
+  
+      dataclass
+   (trade_study.certificates.DecisionCertificate)" href="../certificates/#trade_study.DecisionCertificate">DecisionCertificate</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Certificate of the alternative with the smallest certified regret
+over the final region.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.regions">regions</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.RegionCertificates(cells, certified, near_optimal_set, witnesses, epsilon)
+
+  
+      dataclass
+   (trade_study.certificates.RegionCertificates)" href="../certificates/#trade_study.RegionCertificates">RegionCertificates</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For the target <code>"partition"</code>, the certificates of its cells.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.certified">certified</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether the goal was reached.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.stopping_reason">stopping_reason</span></code></td>
+            <td>
+                  <code><span title="typing.Literal">Literal</span>[&#39;certified&#39;, &#39;max_reps&#39;, &#39;budget_exhausted&#39;]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"certified"</code>, <code>"max_reps"</code> or <code>"budget_exhausted"</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.replicates">replicates</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="int">int</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replicates of each alternative.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.cost">cost</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cost of all replicates.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.domain">domain</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.WeightDomain(matrix, rhs)
+
+  
+      dataclass
+   (trade_study.regions.WeightDomain)" href="../regions/#trade_study.WeightDomain">WeightDomain</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Final region of the weights.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.looks">looks</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="trade_study.SamplingLook(evaluations, cost, replicates, alternative, regret, limiting, limiting_weight, domain)
+
+  
+      dataclass
+   (trade_study.targeted.SamplingLook)" href="#trade_study.SamplingLook">SamplingLook</a>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>State after every action.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.goal">goal</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.CertificationGoal(epsilon, domain=None, target='choice', sampling='individual', allocation='targeted', costs=None, joint_cost=None, refine=None)
+
+  
+      dataclass
+   (trade_study.targeted.CertificationGoal)" href="#trade_study.CertificationGoal">CertificationGoal</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Goal of the run.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.CertifiedRun.policy">policy</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ReplicationPolicy(score_bounds, min_reps=2, max_reps=100, max_evaluations=1000, confidence=0.95, equivalence=dict(), allocation='adaptive', replicate_unit='independent_replicate', interval='hoeffding')
+
+  
+      dataclass
+   (trade_study.sequential.ReplicationPolicy)" href="../runner/#trade_study.ReplicationPolicy">ReplicationPolicy</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Policy of the run.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.SamplingLook" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">SamplingLook</span><span class="p">(</span><span class="n">evaluations</span><span class="p">,</span> <span class="n">cost</span><span class="p">,</span> <span class="n">replicates</span><span class="p">,</span> <span class="n">alternative</span><span class="p">,</span> <span class="n">regret</span><span class="p">,</span> <span class="n">limiting</span><span class="p">,</span> <span class="n">limiting_weight</span><span class="p">,</span> <span class="n">domain</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.SamplingLook" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>State of a run after an action, before the next one is chosen.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.evaluations">evaluations</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Simulator evaluations so far.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.cost">cost</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cost of these evaluations.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.replicates">replicates</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="int">int</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replicates of each alternative.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.alternative">alternative</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>For the target <code>"choice"</code>, the alternative with the smallest
+certified regret. For <code>"partition"</code>, the one whose cell has the largest.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.regret">regret</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>This regret.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.limiting">limiting</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The alternative with the largest bound in the comparison.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.limiting_weight">limiting_weight</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The weight at which the bound is largest.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.SamplingLook.domain">domain</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.WeightDomain(matrix, rhs)
+
+  
+      dataclass
+   (trade_study.regions.WeightDomain)" href="../regions/#trade_study.WeightDomain">WeightDomain</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Region of the weights.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../javascripts/katex.js"></script>
+      
+    
+  </body>
+</html>
