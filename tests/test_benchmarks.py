@@ -284,6 +284,7 @@ def test_duplicates_in_the_cheap_source_count_once_with_the_lowest_index() -> No
         np.testing.assert_array_equal(fixture.bias, cheap - means)
         truth = fixture.truth(epsilon=0.5)
         assert truth.cheap.regions.duplicates == [(0, 1)]
+        assert truth.reference.regions.duplicates == []
         # The first one is the best for half of the weights, with a margin of 0.5.
         assert truth.adequate_probability == pytest.approx(0.625)
         assert truth.worst_regret == pytest.approx(2.0)
