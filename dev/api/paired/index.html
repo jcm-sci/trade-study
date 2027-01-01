@@ -1495,6 +1495,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#monitored-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitored comparisons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trade_study.PairedDifference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1510,6 +1521,45 @@
     <span class="md-ellipsis">
       
         paired_difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.PairedContrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PairedContrast
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PairedContrast">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.PairedContrast.weighted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weighted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.paired_contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        paired_contrast
       
     </span>
   </a>
@@ -2441,6 +2491,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#monitored-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitored comparisons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trade_study.PairedDifference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2456,6 +2517,45 @@
     <span class="md-ellipsis">
       
         paired_difference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.PairedContrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PairedContrast
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PairedContrast">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trade_study.PairedContrast.weighted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weighted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.paired_contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        paired_contrast
       
     </span>
   </a>
@@ -2502,6 +2602,187 @@ results for these comparisons; aggregated means cannot recover paired draws.</p>
 paired-t interval. <code>paired_rank()</code> compares designs with a reference and applies
 Bonferroni adjustment by default. These comparisons address one observable;
 they do not replace multi-objective Pareto analysis.</p>
+<h2 id="monitored-comparisons">Monitored comparisons<a class="headerlink" href="#monitored-comparisons" title="Permanent link">&para;</a></h2>
+<p>The bootstrap and the t interval hold for a number of replicates that was fixed before the
+study. They miss the difference too often if you look at them while replicates are added.
+The methods of <a href="../sequences/"><code>confidence_sequence</code></a> hold at every number of replicates at
+once:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="n">paired_contrast</span><span class="p">,</span> <span class="n">paired_difference</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">difference</span> <span class="o">=</span> <span class="n">paired_difference</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">results</span><span class="p">,</span> <span class="p">{</span><span class="s2">"samples"</span><span class="p">:</span> <span class="mi">32</span><span class="p">},</span> <span class="p">{</span><span class="s2">"samples"</span><span class="p">:</span> <span class="mi">8</span><span class="p">},</span> <span class="s2">"loss"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"betting"</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+</code></pre></div>
+<p><code>bounds</code> are the lowest and highest possible score of a design. <code>paired_rank()</code> takes the
+same arguments.</p>
+<p>These methods use the replicates in the order of <code>rep</code>. If you extend a study, give new
+replicates higher numbers. With parallel runs, look at the results only when no lower
+number is missing. Otherwise a later look is not a continuation of an earlier one, and the
+bounds miss too often. Use integers, because text sorts <code>"10"</code> before <code>"2"</code>.</p>
+<p><code>paired_contrast()</code> compares two designs on several observables. Its bounds also hold for
+every weighted sum of the differences at once, so you can choose the weights after looking
+at the results:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">contrast</span> <span class="o">=</span> <span class="n">paired_contrast</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="p">{</span><span class="s2">"samples"</span><span class="p">:</span> <span class="mi">32</span><span class="p">},</span> <span class="p">{</span><span class="s2">"samples"</span><span class="p">:</span> <span class="mi">8</span><span class="p">},</span> <span class="p">[</span><span class="s2">"loss"</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">])</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">contrast</span><span class="o">.</span><span class="n">weighted</span><span class="p">({</span><span class="s2">"loss"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"cost"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">})</span>
+</code></pre></div>
+<p>If <code>upper</code> is below zero, the first design has the lower weighted mean. Use a negative
+weight for an observable to be maximized.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Region</th>
+<th>Assumes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"ellipsoid"</code></td>
+<td>One ellipsoid with the estimated covariance</td>
+<td>Normal differences</td>
+</tr>
+<tr>
+<td><code>"gaussian"</code></td>
+<td>One interval for each observable</td>
+<td>Normal differences</td>
+</tr>
+<tr>
+<td><code>"betting"</code>, <code>"stitched"</code></td>
+<td>One interval for each observable</td>
+<td>Scores within <code>bounds</code></td>
+</tr>
+</tbody>
+</table>
+<p>An observable whose difference is the same in every replicate, such as a fixed cost, has
+infinite bounds with the methods for normal differences: normal values are never constant.
+So has every weighted sum with it. Leave it out and add its known difference to the bounds
+yourself. If an observable is constant only in the first replicates, it has no bounds
+until it varies, and the ellipsoid then starts again. Its bounds for the other observables
+can therefore become wider than at an earlier look. The ellipsoid cannot tell two rare
+events that have only happened together from two observables that always agree, and then
+gives a narrow interval for their difference. Differences that are mostly
+zero are far from normal, so use bounds for them if you can.</p>
+<p>The methods with one interval for each observable divide the error among them. They are
+narrower for single observables, and for weightings that are dominated by one. The
+ellipsoid is narrower if the weighted sum varies less than its parts, as for sums of
+independent differences, or for the difference of two that are positively correlated. Half of the average interval width with
+95% confidence, for differences with variance one and the given correlation (200 simulated
+runs). Each cell has the width for one observable and for the mean of all:</p>
+<table>
+<thead>
+<tr>
+<th>Observables</th>
+<th>Correlation</th>
+<th>Method</th>
+<th>n = 20</th>
+<th>n = 100</th>
+<th>n = 500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.0</td>
+<td><code>"gaussian"</code></td>
+<td>0.78, 0.77</td>
+<td>0.32, 0.32</td>
+<td>0.15, 0.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.0</td>
+<td><code>"ellipsoid"</code></td>
+<td>0.87, 0.61</td>
+<td>0.37, 0.26</td>
+<td>0.18, 0.13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.5</td>
+<td><code>"gaussian"</code></td>
+<td>0.79, 0.78</td>
+<td>0.32, 0.32</td>
+<td>0.15, 0.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.5</td>
+<td><code>"ellipsoid"</code></td>
+<td>0.88, 0.75</td>
+<td>0.37, 0.32</td>
+<td>0.18, 0.16</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.9</td>
+<td><code>"gaussian"</code></td>
+<td>0.77, 0.77</td>
+<td>0.32, 0.32</td>
+<td>0.15, 0.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.9</td>
+<td><code>"ellipsoid"</code></td>
+<td>0.86, 0.83</td>
+<td>0.37, 0.36</td>
+<td>0.18, 0.17</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.0</td>
+<td><code>"gaussian"</code></td>
+<td>0.84, 0.85</td>
+<td>0.34, 0.34</td>
+<td>0.16, 0.16</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.0</td>
+<td><code>"ellipsoid"</code></td>
+<td>1.18, 0.60</td>
+<td>0.50, 0.25</td>
+<td>0.24, 0.12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.5</td>
+<td><code>"gaussian"</code></td>
+<td>0.87, 0.86</td>
+<td>0.34, 0.34</td>
+<td>0.16, 0.16</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.5</td>
+<td><code>"ellipsoid"</code></td>
+<td>1.24, 0.97</td>
+<td>0.50, 0.39</td>
+<td>0.24, 0.19</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.9</td>
+<td><code>"gaussian"</code></td>
+<td>0.85, 0.86</td>
+<td>0.35, 0.34</td>
+<td>0.16, 0.16</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.9</td>
+<td><code>"ellipsoid"</code></td>
+<td>1.21, 1.17</td>
+<td>0.50, 0.48</td>
+<td>0.24, 0.23</td>
+</tr>
+</tbody>
+</table>
+<p>The ellipsoid missed the true differences for some weighting, at one of 400 looks, in 3% to
+4% of 1500 simulated runs, for one, two and four observables, with shared and with
+independent noise. The nominal error was 5%.</p>
+<p>Pairing is not required for these bounds. Independent noise in the two designs only makes
+the differences vary more.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -2630,7 +2911,8 @@ they do not replace multi-objective Pareto analysis.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>"bootstrap"</code> (percentile) or <code>"t"</code> (paired t).</p>
+                <p><code>"bootstrap"</code> (percentile), <code>"t"</code> (paired t), or a method of
+:func:<code>~trade_study.confidence_sequence</code>.</p>
               </div>
             </td>
           </tr>
@@ -2670,7 +2952,7 @@ they do not replace multi-objective Pareto analysis.</p>
 
 
 <h2 id="trade_study.paired_difference" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">paired_difference</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'bootstrap'</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">paired_difference</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'bootstrap'</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
 
 <a href="#trade_study.paired_difference" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -2770,11 +3052,33 @@ point or as its <code>metadata["design_point"]</code> index.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>"bootstrap"</code> for a percentile bootstrap over replicates,
-or <code>"t"</code> for a paired t interval (requires scipy).</p>
+or <code>"t"</code> for a paired t interval (requires scipy). Both hold for a
+number of replicates that was fixed before the study. <code>"betting"</code>,
+<code>"stitched"</code> and <code>"gaussian"</code> hold at every number of replicates at
+once, so the study may be monitored and extended. See
+:func:<code>~trade_study.confidence_sequence</code>. Replicates are used in the
+order of <code>rep</code>, so new ones need higher numbers.</p>
               </div>
             </td>
             <td>
                   <code>&#39;bootstrap&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>bounds</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lowest and highest possible score of a design, for <code>"betting"</code> and
+<code>"stitched"</code> only.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -2900,8 +3204,8 @@ or <code>"t"</code> for a paired t interval (requires scipy).</p>
             <td>
               <div class="doc-md-description">
                 <p>If the designs' replicate sets differ, a design repeats a
-replicate, fewer than two finite pairs remain, or <code>method</code> is
-unknown.</p>
+replicate, fewer than two finite pairs remain, <code>method</code> is
+unknown, or <code>bounds</code> do not fit to the method or the scores.</p>
               </div>
             </td>
           </tr>
@@ -2911,19 +3215,7 @@ unknown.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/trade_study/paired.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-55"> 55</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-56"> 56</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-57"> 57</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-58"> 58</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-59"> 59</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-60"> 60</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-61"> 61</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-62"> 62</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-63"> 63</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-64"> 64</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-65"> 65</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-66"> 66</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-67"> 67</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-67"> 67</a></span>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-68"> 68</a></span>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-69"> 69</a></span>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-70"> 70</a></span>
@@ -2971,67 +3263,868 @@ unknown.</p>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-112">112</a></span>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-113">113</a></span>
 <span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-114">114</a></span>
-<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-115">115</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.paired_difference--source--__codelineno-0-55" name="trade_study.paired_difference--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">paired_difference</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-56" name="trade_study.paired_difference--source--__codelineno-0-56"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-57" name="trade_study.paired_difference--source--__codelineno-0-57"></a>    <span class="n">design_a</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-58" name="trade_study.paired_difference--source--__codelineno-0-58"></a>    <span class="n">design_b</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-59" name="trade_study.paired_difference--source--__codelineno-0-59"></a>    <span class="n">observable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-60" name="trade_study.paired_difference--source--__codelineno-0-60"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-61" name="trade_study.paired_difference--source--__codelineno-0-61"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bootstrap"</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-62" name="trade_study.paired_difference--source--__codelineno-0-62"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-63" name="trade_study.paired_difference--source--__codelineno-0-63"></a>    <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-64" name="trade_study.paired_difference--source--__codelineno-0-64"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-65" name="trade_study.paired_difference--source--__codelineno-0-65"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PairedDifference</span><span class="p">:</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-66" name="trade_study.paired_difference--source--__codelineno-0-66"></a><span class="w">    </span><span class="sd">"""Estimate the mean difference ``a - b`` over shared replicates.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-67" name="trade_study.paired_difference--source--__codelineno-0-67"></a>
-<a id="trade_study.paired_difference--source--__codelineno-0-68" name="trade_study.paired_difference--source--__codelineno-0-68"></a><span class="sd">    Args:</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-69" name="trade_study.paired_difference--source--__codelineno-0-69"></a><span class="sd">        results: Per-replicate results; every row needs ``metadata["rep"]``.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-70" name="trade_study.paired_difference--source--__codelineno-0-70"></a><span class="sd">        design_a: First design, as a config subset that identifies one design</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-71" name="trade_study.paired_difference--source--__codelineno-0-71"></a><span class="sd">            point or as its ``metadata["design_point"]`` index.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-72" name="trade_study.paired_difference--source--__codelineno-0-72"></a><span class="sd">        design_b: Second design, specified the same way.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-73" name="trade_study.paired_difference--source--__codelineno-0-73"></a><span class="sd">        observable: Name of the observable to compare.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-74" name="trade_study.paired_difference--source--__codelineno-0-74"></a><span class="sd">        method: ``"bootstrap"`` for a percentile bootstrap over replicates,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-75" name="trade_study.paired_difference--source--__codelineno-0-75"></a><span class="sd">            or ``"t"`` for a paired t interval (requires scipy).</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-76" name="trade_study.paired_difference--source--__codelineno-0-76"></a><span class="sd">        confidence: Two-sided confidence level.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-77" name="trade_study.paired_difference--source--__codelineno-0-77"></a><span class="sd">        n_boot: Bootstrap resamples.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-78" name="trade_study.paired_difference--source--__codelineno-0-78"></a><span class="sd">        seed: Bootstrap seed.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-79" name="trade_study.paired_difference--source--__codelineno-0-79"></a>
-<a id="trade_study.paired_difference--source--__codelineno-0-80" name="trade_study.paired_difference--source--__codelineno-0-80"></a><span class="sd">    Returns:</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-81" name="trade_study.paired_difference--source--__codelineno-0-81"></a><span class="sd">        The paired difference and its interval. Replicates where either</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-82" name="trade_study.paired_difference--source--__codelineno-0-82"></a><span class="sd">        design's value is non-finite are dropped and not counted in</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-83" name="trade_study.paired_difference--source--__codelineno-0-83"></a><span class="sd">        ``n_pairs``.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-84" name="trade_study.paired_difference--source--__codelineno-0-84"></a>
-<a id="trade_study.paired_difference--source--__codelineno-0-85" name="trade_study.paired_difference--source--__codelineno-0-85"></a><span class="sd">    Raises:</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-86" name="trade_study.paired_difference--source--__codelineno-0-86"></a><span class="sd">        ValueError: If the designs' replicate sets differ, a design repeats a</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-87" name="trade_study.paired_difference--source--__codelineno-0-87"></a><span class="sd">            replicate, fewer than two finite pairs remain, or ``method`` is</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-88" name="trade_study.paired_difference--source--__codelineno-0-88"></a><span class="sd">            unknown.</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-89" name="trade_study.paired_difference--source--__codelineno-0-89"></a><span class="sd">    """</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-90" name="trade_study.paired_difference--source--__codelineno-0-90"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-91" name="trade_study.paired_difference--source--__codelineno-0-91"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">METHODS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">"</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-92" name="trade_study.paired_difference--source--__codelineno-0-92"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-93" name="trade_study.paired_difference--source--__codelineno-0-93"></a>    <span class="n">rows_a</span><span class="p">,</span> <span class="n">config_a</span> <span class="o">=</span> <span class="n">_select</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-94" name="trade_study.paired_difference--source--__codelineno-0-94"></a>    <span class="n">rows_b</span><span class="p">,</span> <span class="n">config_b</span> <span class="o">=</span> <span class="n">_select</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_b</span><span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-95" name="trade_study.paired_difference--source--__codelineno-0-95"></a>    <span class="n">diff</span> <span class="o">=</span> <span class="n">_paired_differences</span><span class="p">(</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-96" name="trade_study.paired_difference--source--__codelineno-0-96"></a>        <span class="n">_column</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">observable</span><span class="p">),</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-97" name="trade_study.paired_difference--source--__codelineno-0-97"></a>        <span class="n">_by_rep</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">rows_a</span><span class="p">,</span> <span class="n">config_a</span><span class="p">),</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-98" name="trade_study.paired_difference--source--__codelineno-0-98"></a>        <span class="n">_by_rep</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">rows_b</span><span class="p">,</span> <span class="n">config_b</span><span class="p">),</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-99" name="trade_study.paired_difference--source--__codelineno-0-99"></a>    <span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-100" name="trade_study.paired_difference--source--__codelineno-0-100"></a>    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="p">(</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-101" name="trade_study.paired_difference--source--__codelineno-0-101"></a>        <span class="n">_bootstrap_interval</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-102" name="trade_study.paired_difference--source--__codelineno-0-102"></a>        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"bootstrap"</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-103" name="trade_study.paired_difference--source--__codelineno-0-103"></a>        <span class="k">else</span> <span class="n">_t_interval</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="n">confidence</span><span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-104" name="trade_study.paired_difference--source--__codelineno-0-104"></a>    <span class="p">)</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-105" name="trade_study.paired_difference--source--__codelineno-0-105"></a>    <span class="k">return</span> <span class="n">PairedDifference</span><span class="p">(</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-106" name="trade_study.paired_difference--source--__codelineno-0-106"></a>        <span class="n">design_a</span><span class="o">=</span><span class="n">config_a</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-107" name="trade_study.paired_difference--source--__codelineno-0-107"></a>        <span class="n">design_b</span><span class="o">=</span><span class="n">config_b</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-108" name="trade_study.paired_difference--source--__codelineno-0-108"></a>        <span class="n">observable</span><span class="o">=</span><span class="n">observable</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-109" name="trade_study.paired_difference--source--__codelineno-0-109"></a>        <span class="n">mean</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-110" name="trade_study.paired_difference--source--__codelineno-0-110"></a>        <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-111" name="trade_study.paired_difference--source--__codelineno-0-111"></a>        <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-112" name="trade_study.paired_difference--source--__codelineno-0-112"></a>        <span class="n">n_pairs</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">diff</span><span class="p">),</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-113" name="trade_study.paired_difference--source--__codelineno-0-113"></a>        <span class="n">confidence</span><span class="o">=</span><span class="n">confidence</span><span class="p">,</span>
-<a id="trade_study.paired_difference--source--__codelineno-0-114" name="trade_study.paired_difference--source--__codelineno-0-114"></a>        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#trade_study.paired_difference--source--__codelineno-0-138">138</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.paired_difference--source--__codelineno-0-67" name="trade_study.paired_difference--source--__codelineno-0-67"></a><span class="k">def</span><span class="w"> </span><span class="nf">paired_difference</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-68" name="trade_study.paired_difference--source--__codelineno-0-68"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-69" name="trade_study.paired_difference--source--__codelineno-0-69"></a>    <span class="n">design_a</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-70" name="trade_study.paired_difference--source--__codelineno-0-70"></a>    <span class="n">design_b</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-71" name="trade_study.paired_difference--source--__codelineno-0-71"></a>    <span class="n">observable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-72" name="trade_study.paired_difference--source--__codelineno-0-72"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-73" name="trade_study.paired_difference--source--__codelineno-0-73"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bootstrap"</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-74" name="trade_study.paired_difference--source--__codelineno-0-74"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-75" name="trade_study.paired_difference--source--__codelineno-0-75"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-76" name="trade_study.paired_difference--source--__codelineno-0-76"></a>    <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-77" name="trade_study.paired_difference--source--__codelineno-0-77"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-78" name="trade_study.paired_difference--source--__codelineno-0-78"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PairedDifference</span><span class="p">:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-79" name="trade_study.paired_difference--source--__codelineno-0-79"></a><span class="w">    </span><span class="sd">"""Estimate the mean difference ``a - b`` over shared replicates.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-80" name="trade_study.paired_difference--source--__codelineno-0-80"></a>
+<a id="trade_study.paired_difference--source--__codelineno-0-81" name="trade_study.paired_difference--source--__codelineno-0-81"></a><span class="sd">    Args:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-82" name="trade_study.paired_difference--source--__codelineno-0-82"></a><span class="sd">        results: Per-replicate results; every row needs ``metadata["rep"]``.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-83" name="trade_study.paired_difference--source--__codelineno-0-83"></a><span class="sd">        design_a: First design, as a config subset that identifies one design</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-84" name="trade_study.paired_difference--source--__codelineno-0-84"></a><span class="sd">            point or as its ``metadata["design_point"]`` index.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-85" name="trade_study.paired_difference--source--__codelineno-0-85"></a><span class="sd">        design_b: Second design, specified the same way.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-86" name="trade_study.paired_difference--source--__codelineno-0-86"></a><span class="sd">        observable: Name of the observable to compare.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-87" name="trade_study.paired_difference--source--__codelineno-0-87"></a><span class="sd">        method: ``"bootstrap"`` for a percentile bootstrap over replicates,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-88" name="trade_study.paired_difference--source--__codelineno-0-88"></a><span class="sd">            or ``"t"`` for a paired t interval (requires scipy). Both hold for a</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-89" name="trade_study.paired_difference--source--__codelineno-0-89"></a><span class="sd">            number of replicates that was fixed before the study. ``"betting"``,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-90" name="trade_study.paired_difference--source--__codelineno-0-90"></a><span class="sd">            ``"stitched"`` and ``"gaussian"`` hold at every number of replicates at</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-91" name="trade_study.paired_difference--source--__codelineno-0-91"></a><span class="sd">            once, so the study may be monitored and extended. See</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-92" name="trade_study.paired_difference--source--__codelineno-0-92"></a><span class="sd">            :func:`~trade_study.confidence_sequence`. Replicates are used in the</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-93" name="trade_study.paired_difference--source--__codelineno-0-93"></a><span class="sd">            order of ``rep``, so new ones need higher numbers.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-94" name="trade_study.paired_difference--source--__codelineno-0-94"></a><span class="sd">        bounds: Lowest and highest possible score of a design, for ``"betting"`` and</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-95" name="trade_study.paired_difference--source--__codelineno-0-95"></a><span class="sd">            ``"stitched"`` only.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-96" name="trade_study.paired_difference--source--__codelineno-0-96"></a><span class="sd">        confidence: Two-sided confidence level.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-97" name="trade_study.paired_difference--source--__codelineno-0-97"></a><span class="sd">        n_boot: Bootstrap resamples.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-98" name="trade_study.paired_difference--source--__codelineno-0-98"></a><span class="sd">        seed: Bootstrap seed.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-99" name="trade_study.paired_difference--source--__codelineno-0-99"></a>
+<a id="trade_study.paired_difference--source--__codelineno-0-100" name="trade_study.paired_difference--source--__codelineno-0-100"></a><span class="sd">    Returns:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-101" name="trade_study.paired_difference--source--__codelineno-0-101"></a><span class="sd">        The paired difference and its interval. Replicates where either</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-102" name="trade_study.paired_difference--source--__codelineno-0-102"></a><span class="sd">        design's value is non-finite are dropped and not counted in</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-103" name="trade_study.paired_difference--source--__codelineno-0-103"></a><span class="sd">        ``n_pairs``.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-104" name="trade_study.paired_difference--source--__codelineno-0-104"></a>
+<a id="trade_study.paired_difference--source--__codelineno-0-105" name="trade_study.paired_difference--source--__codelineno-0-105"></a><span class="sd">    Raises:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-106" name="trade_study.paired_difference--source--__codelineno-0-106"></a><span class="sd">        ValueError: If the designs' replicate sets differ, a design repeats a</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-107" name="trade_study.paired_difference--source--__codelineno-0-107"></a><span class="sd">            replicate, fewer than two finite pairs remain, ``method`` is</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-108" name="trade_study.paired_difference--source--__codelineno-0-108"></a><span class="sd">            unknown, or ``bounds`` do not fit to the method or the scores.</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-109" name="trade_study.paired_difference--source--__codelineno-0-109"></a><span class="sd">    """</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-110" name="trade_study.paired_difference--source--__codelineno-0-110"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-111" name="trade_study.paired_difference--source--__codelineno-0-111"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">METHODS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">"</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-112" name="trade_study.paired_difference--source--__codelineno-0-112"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-113" name="trade_study.paired_difference--source--__codelineno-0-113"></a>    <span class="n">config_a</span><span class="p">,</span> <span class="n">config_b</span><span class="p">,</span> <span class="n">scores_a</span><span class="p">,</span> <span class="n">scores_b</span> <span class="o">=</span> <span class="n">_pairs</span><span class="p">(</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-114" name="trade_study.paired_difference--source--__codelineno-0-114"></a>        <span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="p">[</span><span class="n">observable</span><span class="p">]</span>
 <a id="trade_study.paired_difference--source--__codelineno-0-115" name="trade_study.paired_difference--source--__codelineno-0-115"></a>    <span class="p">)</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-116" name="trade_study.paired_difference--source--__codelineno-0-116"></a>    <span class="n">diff</span> <span class="o">=</span> <span class="p">(</span><span class="n">scores_a</span> <span class="o">-</span> <span class="n">scores_b</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-117" name="trade_study.paired_difference--source--__codelineno-0-117"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">get_args</span><span class="p">(</span><span class="n">SequenceMethod</span><span class="p">):</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-118" name="trade_study.paired_difference--source--__codelineno-0-118"></a>        <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">_sequence_intervals</span><span class="p">(</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-119" name="trade_study.paired_difference--source--__codelineno-0-119"></a>            <span class="n">scores_a</span><span class="p">,</span> <span class="n">scores_b</span><span class="p">,</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"SequenceMethod"</span><span class="p">,</span> <span class="n">method</span><span class="p">),</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">confidence</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-120" name="trade_study.paired_difference--source--__codelineno-0-120"></a>        <span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-121" name="trade_study.paired_difference--source--__codelineno-0-121"></a>    <span class="k">elif</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-122" name="trade_study.paired_difference--source--__codelineno-0-122"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> method has no bounds"</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-123" name="trade_study.paired_difference--source--__codelineno-0-123"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-124" name="trade_study.paired_difference--source--__codelineno-0-124"></a>    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"bootstrap"</span><span class="p">:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-125" name="trade_study.paired_difference--source--__codelineno-0-125"></a>        <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">_bootstrap_interval</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-126" name="trade_study.paired_difference--source--__codelineno-0-126"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-127" name="trade_study.paired_difference--source--__codelineno-0-127"></a>        <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">_t_interval</span><span class="p">(</span><span class="n">diff</span><span class="p">,</span> <span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-128" name="trade_study.paired_difference--source--__codelineno-0-128"></a>    <span class="k">return</span> <span class="n">PairedDifference</span><span class="p">(</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-129" name="trade_study.paired_difference--source--__codelineno-0-129"></a>        <span class="n">design_a</span><span class="o">=</span><span class="n">config_a</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-130" name="trade_study.paired_difference--source--__codelineno-0-130"></a>        <span class="n">design_b</span><span class="o">=</span><span class="n">config_b</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-131" name="trade_study.paired_difference--source--__codelineno-0-131"></a>        <span class="n">observable</span><span class="o">=</span><span class="n">observable</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-132" name="trade_study.paired_difference--source--__codelineno-0-132"></a>        <span class="n">mean</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-133" name="trade_study.paired_difference--source--__codelineno-0-133"></a>        <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-134" name="trade_study.paired_difference--source--__codelineno-0-134"></a>        <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-135" name="trade_study.paired_difference--source--__codelineno-0-135"></a>        <span class="n">n_pairs</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">diff</span><span class="p">),</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-136" name="trade_study.paired_difference--source--__codelineno-0-136"></a>        <span class="n">confidence</span><span class="o">=</span><span class="n">confidence</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-137" name="trade_study.paired_difference--source--__codelineno-0-137"></a>        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<a id="trade_study.paired_difference--source--__codelineno-0-138" name="trade_study.paired_difference--source--__codelineno-0-138"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="trade_study.PairedContrast" class="doc doc-heading">
+              <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">PairedContrast</span><span class="p">(</span><span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">n_pairs</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">_differences</span><span class="p">,</span> <span class="n">_first</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#trade_study.PairedContrast" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+
+
+        <p>Mean differences <code>a - b</code> of several observables with a joint region.</p>
+<p>The region holds at every number of replicates at once.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.design_a">design_a</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Config of the first design.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.design_b">design_b</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Config of the second design.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.observables">observables</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observables compared.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.mean">mean</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mean difference of each observable.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.lower">lower</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lower bound for each observable.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.upper">upper</span></code></td>
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper bound for each observable.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.n_pairs">n_pairs</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Replicates with finite values of all observables for both designs.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.confidence">confidence</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Joint confidence of all bounds, including those of <code>weighted</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="trade_study.PairedContrast.method">method</span></code></td>
+            <td>
+                  <code><span title="trade_study.paired._ContrastMethod">_ContrastMethod</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Method of the region.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="trade_study.PairedContrast.weighted" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">weighted</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span></code>
+
+<a href="#trade_study.PairedContrast.weighted" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Bound the weighted sum of the mean differences.</p>
+<p>The bounds of all weightings hold at once, so the weights may be chosen after
+looking at the results.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>weights</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="float">float</span>] | <span title="collections.abc.Sequence">Sequence</span>[<span title="float">float</span>] | <span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.float64">float64</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One weight for each observable, by name or in order. Weights may
+be negative, for example for an observable to be maximized.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lower and upper bound.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a weight is missing, unknown or not finite.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/paired.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#trade_study.PairedContrast.weighted--source--__codelineno-0-210">210</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.PairedContrast.weighted--source--__codelineno-0-171" name="trade_study.PairedContrast.weighted--source--__codelineno-0-171"></a><span class="k">def</span><span class="w"> </span><span class="nf">weighted</span><span class="p">(</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-172" name="trade_study.PairedContrast.weighted--source--__codelineno-0-172"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-173" name="trade_study.PairedContrast.weighted--source--__codelineno-0-173"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-174" name="trade_study.PairedContrast.weighted--source--__codelineno-0-174"></a><span class="w">    </span><span class="sd">"""Bound the weighted sum of the mean differences.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-175" name="trade_study.PairedContrast.weighted--source--__codelineno-0-175"></a>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-176" name="trade_study.PairedContrast.weighted--source--__codelineno-0-176"></a><span class="sd">    The bounds of all weightings hold at once, so the weights may be chosen after</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-177" name="trade_study.PairedContrast.weighted--source--__codelineno-0-177"></a><span class="sd">    looking at the results.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-178" name="trade_study.PairedContrast.weighted--source--__codelineno-0-178"></a>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-179" name="trade_study.PairedContrast.weighted--source--__codelineno-0-179"></a><span class="sd">    Args:</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-180" name="trade_study.PairedContrast.weighted--source--__codelineno-0-180"></a><span class="sd">        weights: One weight for each observable, by name or in order. Weights may</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-181" name="trade_study.PairedContrast.weighted--source--__codelineno-0-181"></a><span class="sd">            be negative, for example for an observable to be maximized.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-182" name="trade_study.PairedContrast.weighted--source--__codelineno-0-182"></a>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-183" name="trade_study.PairedContrast.weighted--source--__codelineno-0-183"></a><span class="sd">    Returns:</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-184" name="trade_study.PairedContrast.weighted--source--__codelineno-0-184"></a><span class="sd">        Lower and upper bound.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-185" name="trade_study.PairedContrast.weighted--source--__codelineno-0-185"></a>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-186" name="trade_study.PairedContrast.weighted--source--__codelineno-0-186"></a><span class="sd">    Raises:</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-187" name="trade_study.PairedContrast.weighted--source--__codelineno-0-187"></a><span class="sd">        ValueError: If a weight is missing, unknown or not finite.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-188" name="trade_study.PairedContrast.weighted--source--__codelineno-0-188"></a><span class="sd">    """</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-189" name="trade_study.PairedContrast.weighted--source--__codelineno-0-189"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-190" name="trade_study.PairedContrast.weighted--source--__codelineno-0-190"></a>        <span class="k">if</span> <span class="n">weights</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observables</span><span class="p">):</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-191" name="trade_study.PairedContrast.weighted--source--__codelineno-0-191"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"weights must have the keys </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">observables</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-192" name="trade_study.PairedContrast.weighted--source--__codelineno-0-192"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-193" name="trade_study.PairedContrast.weighted--source--__codelineno-0-193"></a>        <span class="n">weights</span> <span class="o">=</span> <span class="p">[</span><span class="n">weights</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">observables</span><span class="p">]</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-194" name="trade_study.PairedContrast.weighted--source--__codelineno-0-194"></a>    <span class="n">vector</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-195" name="trade_study.PairedContrast.weighted--source--__codelineno-0-195"></a>    <span class="k">if</span> <span class="n">vector</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observables</span><span class="p">),)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">vector</span><span class="p">)):</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-196" name="trade_study.PairedContrast.weighted--source--__codelineno-0-196"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"weights must be </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observables</span><span class="p">)</span><span class="si">}</span><span class="s2"> finite numbers"</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-197" name="trade_study.PairedContrast.weighted--source--__codelineno-0-197"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-198" name="trade_study.PairedContrast.weighted--source--__codelineno-0-198"></a>    <span class="n">used</span> <span class="o">=</span> <span class="n">vector</span> <span class="o">!=</span> <span class="mi">0</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-199" name="trade_study.PairedContrast.weighted--source--__codelineno-0-199"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">used</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-200" name="trade_study.PairedContrast.weighted--source--__codelineno-0-200"></a>        <span class="k">return</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-201" name="trade_study.PairedContrast.weighted--source--__codelineno-0-201"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"ellipsoid"</span><span class="p">:</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-202" name="trade_study.PairedContrast.weighted--source--__codelineno-0-202"></a>        <span class="c1"># Nothing is known about an observable that has not varied yet.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-203" name="trade_study.PairedContrast.weighted--source--__codelineno-0-203"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">_varied</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_differences</span><span class="p">)[</span><span class="n">used</span><span class="p">]):</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-204" name="trade_study.PairedContrast.weighted--source--__codelineno-0-204"></a>            <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-205" name="trade_study.PairedContrast.weighted--source--__codelineno-0-205"></a>        <span class="k">return</span> <span class="n">_weighted_interval</span><span class="p">(</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-206" name="trade_study.PairedContrast.weighted--source--__codelineno-0-206"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_differences</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">confidence</span><span class="p">,</span> <span class="n">first</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_first</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-207" name="trade_study.PairedContrast.weighted--source--__codelineno-0-207"></a>        <span class="p">)</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-208" name="trade_study.PairedContrast.weighted--source--__codelineno-0-208"></a>    <span class="c1"># An unused observable may have infinite bounds.</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-209" name="trade_study.PairedContrast.weighted--source--__codelineno-0-209"></a>    <span class="n">ends</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">lower</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">upper</span><span class="p">])[:,</span> <span class="n">used</span><span class="p">]</span> <span class="o">*</span> <span class="n">vector</span><span class="p">[</span><span class="n">used</span><span class="p">]</span>
+<a id="trade_study.PairedContrast.weighted--source--__codelineno-0-210" name="trade_study.PairedContrast.weighted--source--__codelineno-0-210"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">ends</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">ends</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.paired_contrast" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">paired_contrast</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="n">observables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'ellipsoid'</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">)</span></code>
+
+<a href="#trade_study.paired_contrast" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Compare two designs on several observables at once, at any time.</p>
+<p>The result bounds the mean difference <code>a - b</code> of every observable and of every
+weighted sum of them, at every number of replicates at once. A study may therefore
+be monitored and extended, and the weights may depend on the results. Replicates are
+used in the order of <code>rep</code>, so new ones need higher numbers.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>results</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ResultsTable(configs, scores, observable_names, annotations=None, annotation_names=list(), metadata=list())
+
+  
+      dataclass
+   (trade_study.protocols.ResultsTable)" href="../protocols/#trade_study.ResultsTable">ResultsTable</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-replicate results; every row needs <code>metadata["rep"]</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>design_a</code>
+            </td>
+            <td>
+                  <code><span title="trade_study.paired.Design">Design</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First design, as a config subset or design-point index.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>design_b</code>
+            </td>
+            <td>
+                  <code><span title="trade_study.paired.Design">Design</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Second design, specified the same way.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observables to compare. Default: all.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>method</code>
+            </td>
+            <td>
+                  <code><span title="trade_study.paired._ContrastMethod">_ContrastMethod</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"ellipsoid"</code> for normal differences with an unknown covariance, or
+one interval for each observable with the error divided among them:
+<code>"betting"</code> or <code>"stitched"</code> for bounded scores, <code>"gaussian"</code> for
+normal differences.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;ellipsoid&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>bounds</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="tuple">tuple</span>[<span title="float">float</span>, <span title="float">float</span>]] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lowest and highest possible score of each observable, for
+<code>"betting"</code> and <code>"stitched"</code> only.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>confidence</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Joint confidence.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.PairedContrast(design_a, design_b, observables, mean, lower, upper, n_pairs, confidence, method, _differences, _first)
+
+  
+      dataclass
+   (trade_study.paired.PairedContrast)" href="#trade_study.PairedContrast">PairedContrast</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The mean differences and their region. Replicates with a non-finite value are</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.PairedContrast(design_a, design_b, observables, mean, lower, upper, n_pairs, confidence, method, _differences, _first)
+
+  
+      dataclass
+   (trade_study.paired.PairedContrast)" href="#trade_study.PairedContrast">PairedContrast</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>dropped for all observables. An observable with a constant difference has</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.PairedContrast(design_a, design_b, observables, mean, lower, upper, n_pairs, confidence, method, _differences, _first)
+
+  
+      dataclass
+   (trade_study.paired.PairedContrast)" href="#trade_study.PairedContrast">PairedContrast</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>infinite bounds, because normal values are never constant.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an argument is invalid, the designs' replicate sets differ, or
+fewer than two finite pairs remain.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="notes" open>
+  <summary>Notes</summary>
+  <p><code>"ellipsoid"</code> inverts a Bayes factor for the mean of multivariate normal
+values with a normal prior that has the covariance of the values. This
+factor does not depend on the covariance, and is the mixture t-test of
+<code>"gaussian"</code> for one observable.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/paired.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-217">217</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-218">218</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-219">219</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-220">220</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-221">221</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-222">222</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-223">223</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-224">224</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-225">225</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-226">226</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-227">227</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-228">228</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-229">229</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-230">230</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-231">231</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-232">232</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-233">233</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-234">234</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-235">235</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-236">236</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-237">237</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-238">238</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-239">239</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-240">240</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-241">241</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-242">242</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-243">243</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-244">244</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-245">245</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-246">246</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-247">247</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-248">248</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-249">249</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-250">250</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-251">251</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-252">252</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-253">253</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-254">254</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-255">255</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-256">256</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-257">257</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-258">258</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-259">259</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-260">260</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-261">261</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-262">262</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-263">263</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-264">264</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-265">265</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-266">266</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-267">267</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-268">268</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-269">269</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-270">270</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-271">271</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-272">272</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-273">273</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-274">274</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-275">275</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-276">276</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-277">277</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-278">278</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-279">279</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-280">280</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-281">281</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-282">282</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-283">283</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-284">284</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-285">285</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-286">286</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-287">287</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-288">288</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-289">289</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-290">290</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-291">291</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-292">292</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-293">293</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-294">294</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-295">295</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#trade_study.paired_contrast--source--__codelineno-0-300">300</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.paired_contrast--source--__codelineno-0-213" name="trade_study.paired_contrast--source--__codelineno-0-213"></a><span class="k">def</span><span class="w"> </span><span class="nf">paired_contrast</span><span class="p">(</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-214" name="trade_study.paired_contrast--source--__codelineno-0-214"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-215" name="trade_study.paired_contrast--source--__codelineno-0-215"></a>    <span class="n">design_a</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-216" name="trade_study.paired_contrast--source--__codelineno-0-216"></a>    <span class="n">design_b</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-217" name="trade_study.paired_contrast--source--__codelineno-0-217"></a>    <span class="n">observables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-218" name="trade_study.paired_contrast--source--__codelineno-0-218"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-219" name="trade_study.paired_contrast--source--__codelineno-0-219"></a>    <span class="n">method</span><span class="p">:</span> <span class="n">_ContrastMethod</span> <span class="o">=</span> <span class="s2">"ellipsoid"</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-220" name="trade_study.paired_contrast--source--__codelineno-0-220"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-221" name="trade_study.paired_contrast--source--__codelineno-0-221"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-222" name="trade_study.paired_contrast--source--__codelineno-0-222"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PairedContrast</span><span class="p">:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-223" name="trade_study.paired_contrast--source--__codelineno-0-223"></a><span class="w">    </span><span class="sd">"""Compare two designs on several observables at once, at any time.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-224" name="trade_study.paired_contrast--source--__codelineno-0-224"></a>
+<a id="trade_study.paired_contrast--source--__codelineno-0-225" name="trade_study.paired_contrast--source--__codelineno-0-225"></a><span class="sd">    The result bounds the mean difference ``a - b`` of every observable and of every</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-226" name="trade_study.paired_contrast--source--__codelineno-0-226"></a><span class="sd">    weighted sum of them, at every number of replicates at once. A study may therefore</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-227" name="trade_study.paired_contrast--source--__codelineno-0-227"></a><span class="sd">    be monitored and extended, and the weights may depend on the results. Replicates are</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-228" name="trade_study.paired_contrast--source--__codelineno-0-228"></a><span class="sd">    used in the order of ``rep``, so new ones need higher numbers.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-229" name="trade_study.paired_contrast--source--__codelineno-0-229"></a>
+<a id="trade_study.paired_contrast--source--__codelineno-0-230" name="trade_study.paired_contrast--source--__codelineno-0-230"></a><span class="sd">    Args:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-231" name="trade_study.paired_contrast--source--__codelineno-0-231"></a><span class="sd">        results: Per-replicate results; every row needs ``metadata["rep"]``.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-232" name="trade_study.paired_contrast--source--__codelineno-0-232"></a><span class="sd">        design_a: First design, as a config subset or design-point index.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-233" name="trade_study.paired_contrast--source--__codelineno-0-233"></a><span class="sd">        design_b: Second design, specified the same way.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-234" name="trade_study.paired_contrast--source--__codelineno-0-234"></a><span class="sd">        observables: Observables to compare. Default: all.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-235" name="trade_study.paired_contrast--source--__codelineno-0-235"></a><span class="sd">        method: ``"ellipsoid"`` for normal differences with an unknown covariance, or</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-236" name="trade_study.paired_contrast--source--__codelineno-0-236"></a><span class="sd">            one interval for each observable with the error divided among them:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-237" name="trade_study.paired_contrast--source--__codelineno-0-237"></a><span class="sd">            ``"betting"`` or ``"stitched"`` for bounded scores, ``"gaussian"`` for</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-238" name="trade_study.paired_contrast--source--__codelineno-0-238"></a><span class="sd">            normal differences.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-239" name="trade_study.paired_contrast--source--__codelineno-0-239"></a><span class="sd">        bounds: Lowest and highest possible score of each observable, for</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-240" name="trade_study.paired_contrast--source--__codelineno-0-240"></a><span class="sd">            ``"betting"`` and ``"stitched"`` only.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-241" name="trade_study.paired_contrast--source--__codelineno-0-241"></a><span class="sd">        confidence: Joint confidence.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-242" name="trade_study.paired_contrast--source--__codelineno-0-242"></a>
+<a id="trade_study.paired_contrast--source--__codelineno-0-243" name="trade_study.paired_contrast--source--__codelineno-0-243"></a><span class="sd">    Returns:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-244" name="trade_study.paired_contrast--source--__codelineno-0-244"></a><span class="sd">        The mean differences and their region. Replicates with a non-finite value are</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-245" name="trade_study.paired_contrast--source--__codelineno-0-245"></a><span class="sd">        dropped for all observables. An observable with a constant difference has</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-246" name="trade_study.paired_contrast--source--__codelineno-0-246"></a><span class="sd">        infinite bounds, because normal values are never constant.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-247" name="trade_study.paired_contrast--source--__codelineno-0-247"></a>
+<a id="trade_study.paired_contrast--source--__codelineno-0-248" name="trade_study.paired_contrast--source--__codelineno-0-248"></a><span class="sd">    Raises:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-249" name="trade_study.paired_contrast--source--__codelineno-0-249"></a><span class="sd">        ValueError: If an argument is invalid, the designs' replicate sets differ, or</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-250" name="trade_study.paired_contrast--source--__codelineno-0-250"></a><span class="sd">            fewer than two finite pairs remain.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-251" name="trade_study.paired_contrast--source--__codelineno-0-251"></a>
+<a id="trade_study.paired_contrast--source--__codelineno-0-252" name="trade_study.paired_contrast--source--__codelineno-0-252"></a><span class="sd">    Notes:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-253" name="trade_study.paired_contrast--source--__codelineno-0-253"></a><span class="sd">        ``"ellipsoid"`` inverts a Bayes factor for the mean of multivariate normal</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-254" name="trade_study.paired_contrast--source--__codelineno-0-254"></a><span class="sd">        values with a normal prior that has the covariance of the values. This</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-255" name="trade_study.paired_contrast--source--__codelineno-0-255"></a><span class="sd">        factor does not depend on the covariance, and is the mixture t-test of</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-256" name="trade_study.paired_contrast--source--__codelineno-0-256"></a><span class="sd">        ``"gaussian"`` for one observable.</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-257" name="trade_study.paired_contrast--source--__codelineno-0-257"></a><span class="sd">    """</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-258" name="trade_study.paired_contrast--source--__codelineno-0-258"></a>    <span class="n">names</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">observable_names</span> <span class="k">if</span> <span class="n">observables</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-259" name="trade_study.paired_contrast--source--__codelineno-0-259"></a>    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">observables</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">names</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-260" name="trade_study.paired_contrast--source--__codelineno-0-260"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"observables must be a list of different names"</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-261" name="trade_study.paired_contrast--source--__codelineno-0-261"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-262" name="trade_study.paired_contrast--source--__codelineno-0-262"></a>    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">get_args</span><span class="p">(</span><span class="n">_ContrastMethod</span><span class="p">):</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-263" name="trade_study.paired_contrast--source--__codelineno-0-263"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">get_args</span><span class="p">(</span><span class="n">_ContrastMethod</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">"</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-264" name="trade_study.paired_contrast--source--__codelineno-0-264"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-265" name="trade_study.paired_contrast--source--__codelineno-0-265"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">confidence</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-266" name="trade_study.paired_contrast--source--__codelineno-0-266"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"confidence must be strictly between zero and one"</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-267" name="trade_study.paired_contrast--source--__codelineno-0-267"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-268" name="trade_study.paired_contrast--source--__codelineno-0-268"></a>    <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-269" name="trade_study.paired_contrast--source--__codelineno-0-269"></a>        <span class="nb">isinstance</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">and</span> <span class="n">bounds</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-270" name="trade_study.paired_contrast--source--__codelineno-0-270"></a>    <span class="p">):</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-271" name="trade_study.paired_contrast--source--__codelineno-0-271"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"bounds must be a mapping with the keys </span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-272" name="trade_study.paired_contrast--source--__codelineno-0-272"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-273" name="trade_study.paired_contrast--source--__codelineno-0-273"></a>    <span class="n">config_a</span><span class="p">,</span> <span class="n">config_b</span><span class="p">,</span> <span class="n">scores_a</span><span class="p">,</span> <span class="n">scores_b</span> <span class="o">=</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">design_a</span><span class="p">,</span> <span class="n">design_b</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-274" name="trade_study.paired_contrast--source--__codelineno-0-274"></a>    <span class="n">differences</span> <span class="o">=</span> <span class="n">scores_a</span> <span class="o">-</span> <span class="n">scores_b</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-275" name="trade_study.paired_contrast--source--__codelineno-0-275"></a>    <span class="n">first</span> <span class="o">=</span> <span class="n">_first_informative</span><span class="p">(</span><span class="n">differences</span><span class="p">)</span> <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"ellipsoid"</span> <span class="k">else</span> <span class="mi">1</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-276" name="trade_study.paired_contrast--source--__codelineno-0-276"></a>    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"ellipsoid"</span><span class="p">:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-277" name="trade_study.paired_contrast--source--__codelineno-0-277"></a>        <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-278" name="trade_study.paired_contrast--source--__codelineno-0-278"></a>            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the ellipsoid method has no bounds"</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-279" name="trade_study.paired_contrast--source--__codelineno-0-279"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-280" name="trade_study.paired_contrast--source--__codelineno-0-280"></a>        <span class="n">intervals</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-281" name="trade_study.paired_contrast--source--__codelineno-0-281"></a>            <span class="n">_weighted_interval</span><span class="p">(</span><span class="n">differences</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">first</span><span class="o">=</span><span class="n">first</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-282" name="trade_study.paired_contrast--source--__codelineno-0-282"></a>            <span class="k">for</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-283" name="trade_study.paired_contrast--source--__codelineno-0-283"></a>        <span class="p">]</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-284" name="trade_study.paired_contrast--source--__codelineno-0-284"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-285" name="trade_study.paired_contrast--source--__codelineno-0-285"></a>        <span class="n">limits</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">bounds</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">bounds</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-286" name="trade_study.paired_contrast--source--__codelineno-0-286"></a>        <span class="n">intervals</span> <span class="o">=</span> <span class="n">_sequence_intervals</span><span class="p">(</span><span class="n">scores_a</span><span class="p">,</span> <span class="n">scores_b</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">confidence</span><span class="p">)</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-287" name="trade_study.paired_contrast--source--__codelineno-0-287"></a>    <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">intervals</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-288" name="trade_study.paired_contrast--source--__codelineno-0-288"></a>    <span class="k">return</span> <span class="n">PairedContrast</span><span class="p">(</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-289" name="trade_study.paired_contrast--source--__codelineno-0-289"></a>        <span class="n">design_a</span><span class="o">=</span><span class="n">config_a</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-290" name="trade_study.paired_contrast--source--__codelineno-0-290"></a>        <span class="n">design_b</span><span class="o">=</span><span class="n">config_b</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-291" name="trade_study.paired_contrast--source--__codelineno-0-291"></a>        <span class="n">observables</span><span class="o">=</span><span class="n">names</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-292" name="trade_study.paired_contrast--source--__codelineno-0-292"></a>        <span class="n">mean</span><span class="o">=</span><span class="n">differences</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-293" name="trade_study.paired_contrast--source--__codelineno-0-293"></a>        <span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-294" name="trade_study.paired_contrast--source--__codelineno-0-294"></a>        <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-295" name="trade_study.paired_contrast--source--__codelineno-0-295"></a>        <span class="n">n_pairs</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">differences</span><span class="p">),</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-296" name="trade_study.paired_contrast--source--__codelineno-0-296"></a>        <span class="n">confidence</span><span class="o">=</span><span class="n">confidence</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-297" name="trade_study.paired_contrast--source--__codelineno-0-297"></a>        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-298" name="trade_study.paired_contrast--source--__codelineno-0-298"></a>        <span class="n">_differences</span><span class="o">=</span><span class="n">differences</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-299" name="trade_study.paired_contrast--source--__codelineno-0-299"></a>        <span class="n">_first</span><span class="o">=</span><span class="n">first</span><span class="p">,</span>
+<a id="trade_study.paired_contrast--source--__codelineno-0-300" name="trade_study.paired_contrast--source--__codelineno-0-300"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3042,7 +4135,7 @@ unknown.</p>
 
 
 <h2 id="trade_study.paired_rank" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">paired_rank</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">maximize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="s1">'bonferroni'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'bootstrap'</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">paired_rank</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">observable</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">maximize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="s1">'bonferroni'</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'bootstrap'</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
 
 <a href="#trade_study.paired_rank" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -3169,6 +4262,22 @@ jointly at <code>confidence</code>; with <code>adjust=None</code> they hold one 
           </tr>
           <tr class="doc-section-item">
             <td>
+                <code>bounds</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lowest and highest possible score, as in :func:<code>paired_difference</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
                 <code>confidence</code>
             </td>
             <td>
@@ -3285,131 +4394,137 @@ jointly at <code>confidence</code>; with <code>adjust=None</code> they hold one 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/trade_study/paired.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-118">118</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-119">119</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-120">120</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-121">121</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-122">122</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-123">123</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-125">125</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-126">126</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-127">127</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-128">128</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-129">129</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-130">130</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-131">131</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-132">132</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-133">133</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-134">134</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-135">135</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-136">136</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-137">137</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-138">138</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-139">139</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-140">140</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-143">143</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-144">144</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-147">147</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-149">149</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-153">153</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-154">154</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-155">155</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-156">156</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-157">157</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-158">158</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-159">159</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-160">160</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-161">161</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-162">162</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-163">163</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-164">164</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-165">165</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-166">166</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-167">167</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-168">168</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-169">169</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-170">170</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-171">171</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-172">172</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-173">173</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-174">174</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-175">175</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-176">176</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-177">177</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-178">178</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-179">179</a></span>
-<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-180">180</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.paired_rank--source--__codelineno-0-118" name="trade_study.paired_rank--source--__codelineno-0-118"></a><span class="k">def</span><span class="w"> </span><span class="nf">paired_rank</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-119" name="trade_study.paired_rank--source--__codelineno-0-119"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-120" name="trade_study.paired_rank--source--__codelineno-0-120"></a>    <span class="n">observable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-121" name="trade_study.paired_rank--source--__codelineno-0-121"></a>    <span class="n">reference</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-122" name="trade_study.paired_rank--source--__codelineno-0-122"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-123" name="trade_study.paired_rank--source--__codelineno-0-123"></a>    <span class="n">maximize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-124" name="trade_study.paired_rank--source--__codelineno-0-124"></a>    <span class="n">adjust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"bonferroni"</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-125" name="trade_study.paired_rank--source--__codelineno-0-125"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bootstrap"</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-126" name="trade_study.paired_rank--source--__codelineno-0-126"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-127" name="trade_study.paired_rank--source--__codelineno-0-127"></a>    <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-128" name="trade_study.paired_rank--source--__codelineno-0-128"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-129" name="trade_study.paired_rank--source--__codelineno-0-129"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairedDifference</span><span class="p">]:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-130" name="trade_study.paired_rank--source--__codelineno-0-130"></a><span class="w">    </span><span class="sd">"""Compare every design with a reference design, best first.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-131" name="trade_study.paired_rank--source--__codelineno-0-131"></a>
-<a id="trade_study.paired_rank--source--__codelineno-0-132" name="trade_study.paired_rank--source--__codelineno-0-132"></a><span class="sd">    Each entry is the paired difference ``design - reference``. With</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-133" name="trade_study.paired_rank--source--__codelineno-0-133"></a><span class="sd">    ``adjust="bonferroni"`` each interval uses confidence</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-134" name="trade_study.paired_rank--source--__codelineno-0-134"></a><span class="sd">    ``1 - (1 - confidence) / m`` for ``m`` comparisons, so all intervals hold</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-135" name="trade_study.paired_rank--source--__codelineno-0-135"></a><span class="sd">    jointly at ``confidence``; with ``adjust=None`` they hold one at a time.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-136" name="trade_study.paired_rank--source--__codelineno-0-136"></a>
-<a id="trade_study.paired_rank--source--__codelineno-0-137" name="trade_study.paired_rank--source--__codelineno-0-137"></a><span class="sd">    Args:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-138" name="trade_study.paired_rank--source--__codelineno-0-138"></a><span class="sd">        results: Per-replicate results; every row needs ``metadata["rep"]``.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-139" name="trade_study.paired_rank--source--__codelineno-0-139"></a><span class="sd">        observable: Name of the observable to compare.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-140" name="trade_study.paired_rank--source--__codelineno-0-140"></a><span class="sd">        reference: Reference design (config subset or design-point index).</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-141" name="trade_study.paired_rank--source--__codelineno-0-141"></a><span class="sd">        maximize: Whether larger values are better (sets the ordering).</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-142" name="trade_study.paired_rank--source--__codelineno-0-142"></a><span class="sd">        adjust: ``"bonferroni"`` or ``None``.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-143" name="trade_study.paired_rank--source--__codelineno-0-143"></a><span class="sd">        method: Interval method, as in :func:`paired_difference`.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-144" name="trade_study.paired_rank--source--__codelineno-0-144"></a><span class="sd">        confidence: Joint (adjusted) or per-comparison confidence level.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-145" name="trade_study.paired_rank--source--__codelineno-0-145"></a><span class="sd">        n_boot: Bootstrap resamples.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-146" name="trade_study.paired_rank--source--__codelineno-0-146"></a><span class="sd">        seed: Bootstrap seed.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-147" name="trade_study.paired_rank--source--__codelineno-0-147"></a>
-<a id="trade_study.paired_rank--source--__codelineno-0-148" name="trade_study.paired_rank--source--__codelineno-0-148"></a><span class="sd">    Returns:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-149" name="trade_study.paired_rank--source--__codelineno-0-149"></a><span class="sd">        One paired difference per non-reference design, ordered from the</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-150" name="trade_study.paired_rank--source--__codelineno-0-150"></a><span class="sd">        most improved on the reference to the least.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-151" name="trade_study.paired_rank--source--__codelineno-0-151"></a>
-<a id="trade_study.paired_rank--source--__codelineno-0-152" name="trade_study.paired_rank--source--__codelineno-0-152"></a><span class="sd">    Raises:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-153" name="trade_study.paired_rank--source--__codelineno-0-153"></a><span class="sd">        ValueError: If ``adjust`` is unknown.</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-154" name="trade_study.paired_rank--source--__codelineno-0-154"></a><span class="sd">    """</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-155" name="trade_study.paired_rank--source--__codelineno-0-155"></a>    <span class="k">if</span> <span class="n">adjust</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"bonferroni"</span><span class="p">,</span> <span class="kc">None</span><span class="p">}:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-156" name="trade_study.paired_rank--source--__codelineno-0-156"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"adjust must be 'bonferroni' or None, got </span><span class="si">{</span><span class="n">adjust</span><span class="si">!r}</span><span class="s2">"</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-157" name="trade_study.paired_rank--source--__codelineno-0-157"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-158" name="trade_study.paired_rank--source--__codelineno-0-158"></a>    <span class="n">_rows</span><span class="p">,</span> <span class="n">reference_config</span> <span class="o">=</span> <span class="n">_select</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-159" name="trade_study.paired_rank--source--__codelineno-0-159"></a>    <span class="n">others</span> <span class="o">=</span> <span class="p">[</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-160" name="trade_study.paired_rank--source--__codelineno-0-160"></a>        <span class="n">config</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-161" name="trade_study.paired_rank--source--__codelineno-0-161"></a>        <span class="k">for</span> <span class="n">config</span> <span class="ow">in</span> <span class="n">_design_configs</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-162" name="trade_study.paired_rank--source--__codelineno-0-162"></a>        <span class="k">if</span> <span class="n">_key</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="o">!=</span> <span class="n">_key</span><span class="p">(</span><span class="n">reference_config</span><span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-163" name="trade_study.paired_rank--source--__codelineno-0-163"></a>    <span class="p">]</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-164" name="trade_study.paired_rank--source--__codelineno-0-164"></a>    <span class="n">level</span> <span class="o">=</span> <span class="n">confidence</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-165" name="trade_study.paired_rank--source--__codelineno-0-165"></a>    <span class="k">if</span> <span class="n">adjust</span> <span class="o">==</span> <span class="s2">"bonferroni"</span> <span class="ow">and</span> <span class="n">others</span><span class="p">:</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-166" name="trade_study.paired_rank--source--__codelineno-0-166"></a>        <span class="n">level</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">confidence</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-167" name="trade_study.paired_rank--source--__codelineno-0-167"></a>    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-168" name="trade_study.paired_rank--source--__codelineno-0-168"></a>        <span class="n">paired_difference</span><span class="p">(</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-169" name="trade_study.paired_rank--source--__codelineno-0-169"></a>            <span class="n">results</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-170" name="trade_study.paired_rank--source--__codelineno-0-170"></a>            <span class="n">config</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-171" name="trade_study.paired_rank--source--__codelineno-0-171"></a>            <span class="n">reference_config</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-172" name="trade_study.paired_rank--source--__codelineno-0-172"></a>            <span class="n">observable</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-173" name="trade_study.paired_rank--source--__codelineno-0-173"></a>            <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-174" name="trade_study.paired_rank--source--__codelineno-0-174"></a>            <span class="n">confidence</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-175" name="trade_study.paired_rank--source--__codelineno-0-175"></a>            <span class="n">n_boot</span><span class="o">=</span><span class="n">n_boot</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-176" name="trade_study.paired_rank--source--__codelineno-0-176"></a>            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-177" name="trade_study.paired_rank--source--__codelineno-0-177"></a>        <span class="p">)</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-178" name="trade_study.paired_rank--source--__codelineno-0-178"></a>        <span class="k">for</span> <span class="n">config</span> <span class="ow">in</span> <span class="n">others</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-179" name="trade_study.paired_rank--source--__codelineno-0-179"></a>    <span class="p">]</span>
-<a id="trade_study.paired_rank--source--__codelineno-0-180" name="trade_study.paired_rank--source--__codelineno-0-180"></a>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ranked</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="o">-</span><span class="n">d</span><span class="o">.</span><span class="n">mean</span> <span class="k">if</span> <span class="n">maximize</span> <span class="k">else</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-314">314</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-315">315</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-316">316</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-317">317</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-318">318</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-319">319</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-320">320</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-321">321</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-322">322</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-323">323</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-324">324</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-325">325</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-326">326</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-327">327</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-328">328</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-329">329</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-330">330</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-331">331</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-332">332</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-333">333</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-334">334</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-335">335</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-336">336</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-337">337</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-338">338</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-339">339</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-354">354</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-355">355</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-356">356</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-357">357</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-358">358</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-359">359</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-360">360</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-361">361</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-362">362</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-363">363</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-364">364</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-365">365</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-366">366</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-367">367</a></span>
+<span class="normal"><a href="#trade_study.paired_rank--source--__codelineno-0-368">368</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.paired_rank--source--__codelineno-0-303" name="trade_study.paired_rank--source--__codelineno-0-303"></a><span class="k">def</span><span class="w"> </span><span class="nf">paired_rank</span><span class="p">(</span>  <span class="c1"># ruff: ignore[too-many-arguments]</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-304" name="trade_study.paired_rank--source--__codelineno-0-304"></a>    <span class="n">results</span><span class="p">:</span> <span class="n">ResultsTable</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-305" name="trade_study.paired_rank--source--__codelineno-0-305"></a>    <span class="n">observable</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-306" name="trade_study.paired_rank--source--__codelineno-0-306"></a>    <span class="n">reference</span><span class="p">:</span> <span class="n">Design</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-307" name="trade_study.paired_rank--source--__codelineno-0-307"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-308" name="trade_study.paired_rank--source--__codelineno-0-308"></a>    <span class="n">maximize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-309" name="trade_study.paired_rank--source--__codelineno-0-309"></a>    <span class="n">adjust</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"bonferroni"</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-310" name="trade_study.paired_rank--source--__codelineno-0-310"></a>    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"bootstrap"</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-311" name="trade_study.paired_rank--source--__codelineno-0-311"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-312" name="trade_study.paired_rank--source--__codelineno-0-312"></a>    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-313" name="trade_study.paired_rank--source--__codelineno-0-313"></a>    <span class="n">n_boot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-314" name="trade_study.paired_rank--source--__codelineno-0-314"></a>    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-315" name="trade_study.paired_rank--source--__codelineno-0-315"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairedDifference</span><span class="p">]:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-316" name="trade_study.paired_rank--source--__codelineno-0-316"></a><span class="w">    </span><span class="sd">"""Compare every design with a reference design, best first.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-317" name="trade_study.paired_rank--source--__codelineno-0-317"></a>
+<a id="trade_study.paired_rank--source--__codelineno-0-318" name="trade_study.paired_rank--source--__codelineno-0-318"></a><span class="sd">    Each entry is the paired difference ``design - reference``. With</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-319" name="trade_study.paired_rank--source--__codelineno-0-319"></a><span class="sd">    ``adjust="bonferroni"`` each interval uses confidence</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-320" name="trade_study.paired_rank--source--__codelineno-0-320"></a><span class="sd">    ``1 - (1 - confidence) / m`` for ``m`` comparisons, so all intervals hold</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-321" name="trade_study.paired_rank--source--__codelineno-0-321"></a><span class="sd">    jointly at ``confidence``; with ``adjust=None`` they hold one at a time.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-322" name="trade_study.paired_rank--source--__codelineno-0-322"></a>
+<a id="trade_study.paired_rank--source--__codelineno-0-323" name="trade_study.paired_rank--source--__codelineno-0-323"></a><span class="sd">    Args:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-324" name="trade_study.paired_rank--source--__codelineno-0-324"></a><span class="sd">        results: Per-replicate results; every row needs ``metadata["rep"]``.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-325" name="trade_study.paired_rank--source--__codelineno-0-325"></a><span class="sd">        observable: Name of the observable to compare.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-326" name="trade_study.paired_rank--source--__codelineno-0-326"></a><span class="sd">        reference: Reference design (config subset or design-point index).</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-327" name="trade_study.paired_rank--source--__codelineno-0-327"></a><span class="sd">        maximize: Whether larger values are better (sets the ordering).</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-328" name="trade_study.paired_rank--source--__codelineno-0-328"></a><span class="sd">        adjust: ``"bonferroni"`` or ``None``.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-329" name="trade_study.paired_rank--source--__codelineno-0-329"></a><span class="sd">        method: Interval method, as in :func:`paired_difference`.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-330" name="trade_study.paired_rank--source--__codelineno-0-330"></a><span class="sd">        bounds: Lowest and highest possible score, as in :func:`paired_difference`.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-331" name="trade_study.paired_rank--source--__codelineno-0-331"></a><span class="sd">        confidence: Joint (adjusted) or per-comparison confidence level.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-332" name="trade_study.paired_rank--source--__codelineno-0-332"></a><span class="sd">        n_boot: Bootstrap resamples.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-333" name="trade_study.paired_rank--source--__codelineno-0-333"></a><span class="sd">        seed: Bootstrap seed.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-334" name="trade_study.paired_rank--source--__codelineno-0-334"></a>
+<a id="trade_study.paired_rank--source--__codelineno-0-335" name="trade_study.paired_rank--source--__codelineno-0-335"></a><span class="sd">    Returns:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-336" name="trade_study.paired_rank--source--__codelineno-0-336"></a><span class="sd">        One paired difference per non-reference design, ordered from the</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-337" name="trade_study.paired_rank--source--__codelineno-0-337"></a><span class="sd">        most improved on the reference to the least.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-338" name="trade_study.paired_rank--source--__codelineno-0-338"></a>
+<a id="trade_study.paired_rank--source--__codelineno-0-339" name="trade_study.paired_rank--source--__codelineno-0-339"></a><span class="sd">    Raises:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-340" name="trade_study.paired_rank--source--__codelineno-0-340"></a><span class="sd">        ValueError: If ``adjust`` is unknown.</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-341" name="trade_study.paired_rank--source--__codelineno-0-341"></a><span class="sd">    """</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-342" name="trade_study.paired_rank--source--__codelineno-0-342"></a>    <span class="k">if</span> <span class="n">adjust</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"bonferroni"</span><span class="p">,</span> <span class="kc">None</span><span class="p">}:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-343" name="trade_study.paired_rank--source--__codelineno-0-343"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"adjust must be 'bonferroni' or None, got </span><span class="si">{</span><span class="n">adjust</span><span class="si">!r}</span><span class="s2">"</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-344" name="trade_study.paired_rank--source--__codelineno-0-344"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-345" name="trade_study.paired_rank--source--__codelineno-0-345"></a>    <span class="n">_rows</span><span class="p">,</span> <span class="n">reference_config</span> <span class="o">=</span> <span class="n">_select</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-346" name="trade_study.paired_rank--source--__codelineno-0-346"></a>    <span class="n">others</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-347" name="trade_study.paired_rank--source--__codelineno-0-347"></a>        <span class="n">config</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-348" name="trade_study.paired_rank--source--__codelineno-0-348"></a>        <span class="k">for</span> <span class="n">config</span> <span class="ow">in</span> <span class="n">_design_configs</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-349" name="trade_study.paired_rank--source--__codelineno-0-349"></a>        <span class="k">if</span> <span class="n">_key</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="o">!=</span> <span class="n">_key</span><span class="p">(</span><span class="n">reference_config</span><span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-350" name="trade_study.paired_rank--source--__codelineno-0-350"></a>    <span class="p">]</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-351" name="trade_study.paired_rank--source--__codelineno-0-351"></a>    <span class="n">level</span> <span class="o">=</span> <span class="n">confidence</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-352" name="trade_study.paired_rank--source--__codelineno-0-352"></a>    <span class="k">if</span> <span class="n">adjust</span> <span class="o">==</span> <span class="s2">"bonferroni"</span> <span class="ow">and</span> <span class="n">others</span><span class="p">:</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-353" name="trade_study.paired_rank--source--__codelineno-0-353"></a>        <span class="n">level</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">confidence</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-354" name="trade_study.paired_rank--source--__codelineno-0-354"></a>    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-355" name="trade_study.paired_rank--source--__codelineno-0-355"></a>        <span class="n">paired_difference</span><span class="p">(</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-356" name="trade_study.paired_rank--source--__codelineno-0-356"></a>            <span class="n">results</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-357" name="trade_study.paired_rank--source--__codelineno-0-357"></a>            <span class="n">config</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-358" name="trade_study.paired_rank--source--__codelineno-0-358"></a>            <span class="n">reference_config</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-359" name="trade_study.paired_rank--source--__codelineno-0-359"></a>            <span class="n">observable</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-360" name="trade_study.paired_rank--source--__codelineno-0-360"></a>            <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-361" name="trade_study.paired_rank--source--__codelineno-0-361"></a>            <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-362" name="trade_study.paired_rank--source--__codelineno-0-362"></a>            <span class="n">confidence</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-363" name="trade_study.paired_rank--source--__codelineno-0-363"></a>            <span class="n">n_boot</span><span class="o">=</span><span class="n">n_boot</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-364" name="trade_study.paired_rank--source--__codelineno-0-364"></a>            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-365" name="trade_study.paired_rank--source--__codelineno-0-365"></a>        <span class="p">)</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-366" name="trade_study.paired_rank--source--__codelineno-0-366"></a>        <span class="k">for</span> <span class="n">config</span> <span class="ow">in</span> <span class="n">others</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-367" name="trade_study.paired_rank--source--__codelineno-0-367"></a>    <span class="p">]</span>
+<a id="trade_study.paired_rank--source--__codelineno-0-368" name="trade_study.paired_rank--source--__codelineno-0-368"></a>    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ranked</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="o">-</span><span class="n">d</span><span class="o">.</span><span class="n">mean</span> <span class="k">if</span> <span class="n">maximize</span> <span class="k">else</span> <span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
