@@ -1853,6 +1853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dominance-at-different-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dominance at different weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#which-bounds-to-use" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1879,6 +1890,17 @@
     <span class="md-ellipsis">
       
         certify_regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.certify_absolute_dominance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        certify_absolute_dominance
       
     </span>
   </a>
@@ -2602,6 +2624,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dominance-at-different-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dominance at different weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#which-bounds-to-use" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2628,6 +2661,17 @@
     <span class="md-ellipsis">
       
         certify_regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade_study.certify_absolute_dominance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        certify_absolute_dominance
       
     </span>
   </a>
@@ -2782,6 +2826,16 @@ has no cell, so nothing is certified about it unless it is near-optimal.</p>
 <p>Alternatives that are known to be infeasible are left out: <code>certify_regions</code> uses those of
 <code>preference_regions</code>, and <code>certify_choice</code> takes a mask <code>feasible</code>. The mask must not depend
 on the results.</p>
+<h2 id="dominance-at-different-weights">Dominance at different weights<a class="headerlink" href="#dominance-at-different-weights" title="Permanent link">&para;</a></h2>
+<p><code>dominates</code> of a certificate compares two alternatives at the same weight. If two people
+weigh the objectives differently, this does not say that the choice of one is better for
+them than the other alternative is for somebody else. <code>certify_absolute_dominance</code> does:
+entry <code>[i, j]</code> is true if the largest loss of <code>i</code> in the region is certified to be below
+the smallest loss of <code>j</code>. It corresponds to <code>absolute_dominates</code> of
+<a href="../regions/"><code>preference_regions</code></a> for known scores.</p>
+<p>This needs intervals for the mean of each alternative, from <code>ContrastBounds.from_intervals</code>
+or from <a href="../targeted/">individual sampling</a>. Bounds on paired differences are refused: they
+say nothing about one alternative at one weight and the other at another weight.</p>
 <h2 id="which-bounds-to-use">Which bounds to use<a class="headerlink" href="#which-bounds-to-use" title="Permanent link">&para;</a></h2>
 <p>The table compares two methods of <code>contrast_bounds</code> for five alternatives with normal
 scores, three objectives and 150 shared replicates, in 300 studies. The noise has standard
@@ -3119,21 +3173,7 @@ ones. The mask must not depend on the results.</p>
 <span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-334">334</a></span>
 <span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-335">335</a></span>
 <span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-336">336</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-337">337</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-338">338</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-339">339</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-340">340</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-341">341</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-342">342</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-343">343</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-344">344</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-345">345</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-346">346</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-347">347</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-348">348</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-349">349</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-350">350</a></span>
-<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-351">351</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.certify_choice--source--__codelineno-0-286" name="trade_study.certify_choice--source--__codelineno-0-286"></a><span class="k">def</span><span class="w"> </span><span class="nf">certify_choice</span><span class="p">(</span>
+<span class="normal"><a href="#trade_study.certify_choice--source--__codelineno-0-337">337</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.certify_choice--source--__codelineno-0-286" name="trade_study.certify_choice--source--__codelineno-0-286"></a><span class="k">def</span><span class="w"> </span><span class="nf">certify_choice</span><span class="p">(</span>
 <a id="trade_study.certify_choice--source--__codelineno-0-287" name="trade_study.certify_choice--source--__codelineno-0-287"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ContrastBounds</span><span class="p">,</span>
 <a id="trade_study.certify_choice--source--__codelineno-0-288" name="trade_study.certify_choice--source--__codelineno-0-288"></a>    <span class="n">observables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
 <a id="trade_study.certify_choice--source--__codelineno-0-289" name="trade_study.certify_choice--source--__codelineno-0-289"></a>    <span class="n">alternative</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -3176,29 +3216,15 @@ ones. The mask must not depend on the results.</p>
 <a id="trade_study.certify_choice--source--__codelineno-0-326" name="trade_study.certify_choice--source--__codelineno-0-326"></a><span class="sd">        (0.5, True)</span>
 <a id="trade_study.certify_choice--source--__codelineno-0-327" name="trade_study.certify_choice--source--__codelineno-0-327"></a><span class="sd">    """</span>
 <a id="trade_study.certify_choice--source--__codelineno-0-328" name="trade_study.certify_choice--source--__codelineno-0-328"></a>    <span class="n">signs</span> <span class="o">=</span> <span class="n">_signs</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">observables</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-329" name="trade_study.certify_choice--source--__codelineno-0-329"></a>    <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">signs</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-330" name="trade_study.certify_choice--source--__codelineno-0-330"></a>    <span class="n">domain</span> <span class="o">=</span> <span class="n">WeightDomain</span><span class="o">.</span><span class="n">simplex</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">if</span> <span class="n">domain</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">domain</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-331" name="trade_study.certify_choice--source--__codelineno-0-331"></a>    <span class="k">if</span> <span class="n">domain</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">k</span><span class="p">:</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-332" name="trade_study.certify_choice--source--__codelineno-0-332"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Weight domain columns must match the observables"</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-333" name="trade_study.certify_choice--source--__codelineno-0-333"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-334" name="trade_study.certify_choice--source--__codelineno-0-334"></a>    <span class="n">vertices</span> <span class="o">=</span> <span class="n">_vertices</span><span class="p">(</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-335" name="trade_study.certify_choice--source--__codelineno-0-335"></a>        <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">domain</span><span class="o">.</span><span class="n">matrix</span><span class="p">]),</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-336" name="trade_study.certify_choice--source--__codelineno-0-336"></a>        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">domain</span><span class="o">.</span><span class="n">rhs</span><span class="p">]),</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-337" name="trade_study.certify_choice--source--__codelineno-0-337"></a>    <span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-338" name="trade_study.certify_choice--source--__codelineno-0-338"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">vertices</span><span class="p">):</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-339" name="trade_study.certify_choice--source--__codelineno-0-339"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"Weight domain is empty"</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-340" name="trade_study.certify_choice--source--__codelineno-0-340"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-341" name="trade_study.certify_choice--source--__codelineno-0-341"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">n_alternatives</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-342" name="trade_study.certify_choice--source--__codelineno-0-342"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">feasible</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">feasible</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-343" name="trade_study.certify_choice--source--__codelineno-0-343"></a>    <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n</span><span class="p">,)</span> <span class="ow">or</span> <span class="n">mask</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-344" name="trade_study.certify_choice--source--__codelineno-0-344"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"feasible must be a boolean array with one entry per alternative"</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-345" name="trade_study.certify_choice--source--__codelineno-0-345"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-346" name="trade_study.certify_choice--source--__codelineno-0-346"></a>    <span class="n">index</span> <span class="o">=</span> <span class="n">operator</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-347" name="trade_study.certify_choice--source--__codelineno-0-347"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">mask</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-348" name="trade_study.certify_choice--source--__codelineno-0-348"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"alternative must be the index of a feasible one below </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-349" name="trade_study.certify_choice--source--__codelineno-0-349"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-350" name="trade_study.certify_choice--source--__codelineno-0-350"></a>    <span class="n">_check_epsilon</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span>
-<a id="trade_study.certify_choice--source--__codelineno-0-351" name="trade_study.certify_choice--source--__codelineno-0-351"></a>    <span class="k">return</span> <span class="n">_certificate</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">signs</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-329" name="trade_study.certify_choice--source--__codelineno-0-329"></a>    <span class="n">vertices</span> <span class="o">=</span> <span class="n">_domain_vertices</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">signs</span><span class="p">))</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-330" name="trade_study.certify_choice--source--__codelineno-0-330"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">n_alternatives</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-331" name="trade_study.certify_choice--source--__codelineno-0-331"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">_feasible_mask</span><span class="p">(</span><span class="n">feasible</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-332" name="trade_study.certify_choice--source--__codelineno-0-332"></a>    <span class="n">index</span> <span class="o">=</span> <span class="n">operator</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-333" name="trade_study.certify_choice--source--__codelineno-0-333"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">mask</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-334" name="trade_study.certify_choice--source--__codelineno-0-334"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"alternative must be the index of a feasible one below </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-335" name="trade_study.certify_choice--source--__codelineno-0-335"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-336" name="trade_study.certify_choice--source--__codelineno-0-336"></a>    <span class="n">_check_epsilon</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span>
+<a id="trade_study.certify_choice--source--__codelineno-0-337" name="trade_study.certify_choice--source--__codelineno-0-337"></a>    <span class="k">return</span> <span class="n">_certificate</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">signs</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -3382,7 +3408,21 @@ invalid.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/trade_study/certificates.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-354">354</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-340">340</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-341">341</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-342">342</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-343">343</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-344">344</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-345">345</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-346">346</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-347">347</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-348">348</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-349">349</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-350">350</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-351">351</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-352">352</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-353">353</a></span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-354">354</a></span>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-355">355</a></span>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-356">356</a></span>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-357">357</a></span>
@@ -3409,62 +3449,372 @@ invalid.</p>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-378">378</a></span>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-379">379</a></span>
 <span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-380">380</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-381">381</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-382">382</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-383">383</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-384">384</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-385">385</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-386">386</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-387">387</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-388">388</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-389">389</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-390">390</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-391">391</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-392">392</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-393">393</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-394">394</a></span>
-<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-395">395</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.certify_regions--source--__codelineno-0-354" name="trade_study.certify_regions--source--__codelineno-0-354"></a><span class="k">def</span><span class="w"> </span><span class="nf">certify_regions</span><span class="p">(</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-355" name="trade_study.certify_regions--source--__codelineno-0-355"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ContrastBounds</span><span class="p">,</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-356" name="trade_study.certify_regions--source--__codelineno-0-356"></a>    <span class="n">observables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-357" name="trade_study.certify_regions--source--__codelineno-0-357"></a>    <span class="n">regions</span><span class="p">:</span> <span class="n">PreferenceRegions</span><span class="p">,</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-358" name="trade_study.certify_regions--source--__codelineno-0-358"></a>    <span class="o">*</span><span class="p">,</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-359" name="trade_study.certify_regions--source--__codelineno-0-359"></a>    <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-360" name="trade_study.certify_regions--source--__codelineno-0-360"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegionCertificates</span><span class="p">:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-361" name="trade_study.certify_regions--source--__codelineno-0-361"></a><span class="w">    </span><span class="sd">"""Certify the alternative of each cell of a preference partition.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-362" name="trade_study.certify_regions--source--__codelineno-0-362"></a>
-<a id="trade_study.certify_regions--source--__codelineno-0-363" name="trade_study.certify_regions--source--__codelineno-0-363"></a><span class="sd">    The partition may come from the same results, for example from the mean scores.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-364" name="trade_study.certify_regions--source--__codelineno-0-364"></a><span class="sd">    Alternatives that it excludes as infeasible are not compared. A Pareto-optimal</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-365" name="trade_study.certify_regions--source--__codelineno-0-365"></a><span class="sd">    alternative that no weighting selects has no cell, so nothing is certified about it</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-366" name="trade_study.certify_regions--source--__codelineno-0-366"></a><span class="sd">    unless it is near-optimal.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-367" name="trade_study.certify_regions--source--__codelineno-0-367"></a>
-<a id="trade_study.certify_regions--source--__codelineno-0-368" name="trade_study.certify_regions--source--__codelineno-0-368"></a><span class="sd">    Args:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-369" name="trade_study.certify_regions--source--__codelineno-0-369"></a><span class="sd">        bounds: Bounds on the differences between the alternatives.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-370" name="trade_study.certify_regions--source--__codelineno-0-370"></a><span class="sd">        observables: Objectives with directions, as for ``regions``.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-371" name="trade_study.certify_regions--source--__codelineno-0-371"></a><span class="sd">        regions: Partition by :func:`~trade_study.preference_regions`, with the</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-372" name="trade_study.certify_regions--source--__codelineno-0-372"></a><span class="sd">            alternatives in the same order as in ``bounds``.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-373" name="trade_study.certify_regions--source--__codelineno-0-373"></a><span class="sd">        epsilon: Tolerated regret. Default: ``regions.epsilon``.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-374" name="trade_study.certify_regions--source--__codelineno-0-374"></a>
-<a id="trade_study.certify_regions--source--__codelineno-0-375" name="trade_study.certify_regions--source--__codelineno-0-375"></a><span class="sd">    Returns:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-376" name="trade_study.certify_regions--source--__codelineno-0-376"></a><span class="sd">        A certificate for each cell, and the alternatives that are certified to be</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-377" name="trade_study.certify_regions--source--__codelineno-0-377"></a><span class="sd">        near-optimal somewhere.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-378" name="trade_study.certify_regions--source--__codelineno-0-378"></a>
-<a id="trade_study.certify_regions--source--__codelineno-0-379" name="trade_study.certify_regions--source--__codelineno-0-379"></a><span class="sd">    Raises:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-380" name="trade_study.certify_regions--source--__codelineno-0-380"></a><span class="sd">        ValueError: If the objectives or alternatives do not match, or ``epsilon`` is</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-381" name="trade_study.certify_regions--source--__codelineno-0-381"></a><span class="sd">            invalid.</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-382" name="trade_study.certify_regions--source--__codelineno-0-382"></a><span class="sd">    """</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-383" name="trade_study.certify_regions--source--__codelineno-0-383"></a>    <span class="n">signs</span> <span class="o">=</span> <span class="n">_signs</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">observables</span><span class="p">)</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-384" name="trade_study.certify_regions--source--__codelineno-0-384"></a>    <span class="k">if</span> <span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">observables</span><span class="p">]</span> <span class="o">!=</span> <span class="n">regions</span><span class="o">.</span><span class="n">observable_names</span><span class="p">:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-385" name="trade_study.certify_regions--source--__codelineno-0-385"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"regions must have the same observables in the same order"</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-386" name="trade_study.certify_regions--source--__codelineno-0-386"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-387" name="trade_study.certify_regions--source--__codelineno-0-387"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">n_alternatives</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-388" name="trade_study.certify_regions--source--__codelineno-0-388"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">regions</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-389" name="trade_study.certify_regions--source--__codelineno-0-389"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"regions have </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">regions</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span><span class="si">}</span><span class="s2"> alternatives, and bounds have </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-390" name="trade_study.certify_regions--source--__codelineno-0-390"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-391" name="trade_study.certify_regions--source--__codelineno-0-391"></a>    <span class="n">epsilon</span> <span class="o">=</span> <span class="n">regions</span><span class="o">.</span><span class="n">epsilon</span> <span class="k">if</span> <span class="n">epsilon</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">epsilon</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-392" name="trade_study.certify_regions--source--__codelineno-0-392"></a>    <span class="n">_check_epsilon</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-393" name="trade_study.certify_regions--source--__codelineno-0-393"></a>    <span class="k">return</span> <span class="n">_certify_cells</span><span class="p">(</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-394" name="trade_study.certify_regions--source--__codelineno-0-394"></a>        <span class="n">bounds</span><span class="p">,</span> <span class="n">signs</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">cells</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">eligible</span>
-<a id="trade_study.certify_regions--source--__codelineno-0-395" name="trade_study.certify_regions--source--__codelineno-0-395"></a>    <span class="p">)</span>
+<span class="normal"><a href="#trade_study.certify_regions--source--__codelineno-0-381">381</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.certify_regions--source--__codelineno-0-340" name="trade_study.certify_regions--source--__codelineno-0-340"></a><span class="k">def</span><span class="w"> </span><span class="nf">certify_regions</span><span class="p">(</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-341" name="trade_study.certify_regions--source--__codelineno-0-341"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ContrastBounds</span><span class="p">,</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-342" name="trade_study.certify_regions--source--__codelineno-0-342"></a>    <span class="n">observables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-343" name="trade_study.certify_regions--source--__codelineno-0-343"></a>    <span class="n">regions</span><span class="p">:</span> <span class="n">PreferenceRegions</span><span class="p">,</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-344" name="trade_study.certify_regions--source--__codelineno-0-344"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-345" name="trade_study.certify_regions--source--__codelineno-0-345"></a>    <span class="n">epsilon</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-346" name="trade_study.certify_regions--source--__codelineno-0-346"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegionCertificates</span><span class="p">:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-347" name="trade_study.certify_regions--source--__codelineno-0-347"></a><span class="w">    </span><span class="sd">"""Certify the alternative of each cell of a preference partition.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-348" name="trade_study.certify_regions--source--__codelineno-0-348"></a>
+<a id="trade_study.certify_regions--source--__codelineno-0-349" name="trade_study.certify_regions--source--__codelineno-0-349"></a><span class="sd">    The partition may come from the same results, for example from the mean scores.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-350" name="trade_study.certify_regions--source--__codelineno-0-350"></a><span class="sd">    Alternatives that it excludes as infeasible are not compared. A Pareto-optimal</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-351" name="trade_study.certify_regions--source--__codelineno-0-351"></a><span class="sd">    alternative that no weighting selects has no cell, so nothing is certified about it</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-352" name="trade_study.certify_regions--source--__codelineno-0-352"></a><span class="sd">    unless it is near-optimal.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-353" name="trade_study.certify_regions--source--__codelineno-0-353"></a>
+<a id="trade_study.certify_regions--source--__codelineno-0-354" name="trade_study.certify_regions--source--__codelineno-0-354"></a><span class="sd">    Args:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-355" name="trade_study.certify_regions--source--__codelineno-0-355"></a><span class="sd">        bounds: Bounds on the differences between the alternatives.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-356" name="trade_study.certify_regions--source--__codelineno-0-356"></a><span class="sd">        observables: Objectives with directions, as for ``regions``.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-357" name="trade_study.certify_regions--source--__codelineno-0-357"></a><span class="sd">        regions: Partition by :func:`~trade_study.preference_regions`, with the</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-358" name="trade_study.certify_regions--source--__codelineno-0-358"></a><span class="sd">            alternatives in the same order as in ``bounds``.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-359" name="trade_study.certify_regions--source--__codelineno-0-359"></a><span class="sd">        epsilon: Tolerated regret. Default: ``regions.epsilon``.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-360" name="trade_study.certify_regions--source--__codelineno-0-360"></a>
+<a id="trade_study.certify_regions--source--__codelineno-0-361" name="trade_study.certify_regions--source--__codelineno-0-361"></a><span class="sd">    Returns:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-362" name="trade_study.certify_regions--source--__codelineno-0-362"></a><span class="sd">        A certificate for each cell, and the alternatives that are certified to be</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-363" name="trade_study.certify_regions--source--__codelineno-0-363"></a><span class="sd">        near-optimal somewhere.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-364" name="trade_study.certify_regions--source--__codelineno-0-364"></a>
+<a id="trade_study.certify_regions--source--__codelineno-0-365" name="trade_study.certify_regions--source--__codelineno-0-365"></a><span class="sd">    Raises:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-366" name="trade_study.certify_regions--source--__codelineno-0-366"></a><span class="sd">        ValueError: If the objectives or alternatives do not match, or ``epsilon`` is</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-367" name="trade_study.certify_regions--source--__codelineno-0-367"></a><span class="sd">            invalid.</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-368" name="trade_study.certify_regions--source--__codelineno-0-368"></a><span class="sd">    """</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-369" name="trade_study.certify_regions--source--__codelineno-0-369"></a>    <span class="n">signs</span> <span class="o">=</span> <span class="n">_signs</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-370" name="trade_study.certify_regions--source--__codelineno-0-370"></a>    <span class="k">if</span> <span class="p">[</span><span class="n">o</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">observables</span><span class="p">]</span> <span class="o">!=</span> <span class="n">regions</span><span class="o">.</span><span class="n">observable_names</span><span class="p">:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-371" name="trade_study.certify_regions--source--__codelineno-0-371"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"regions must have the same observables in the same order"</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-372" name="trade_study.certify_regions--source--__codelineno-0-372"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-373" name="trade_study.certify_regions--source--__codelineno-0-373"></a>    <span class="n">n</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">n_alternatives</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-374" name="trade_study.certify_regions--source--__codelineno-0-374"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">regions</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-375" name="trade_study.certify_regions--source--__codelineno-0-375"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"regions have </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">regions</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span><span class="si">}</span><span class="s2"> alternatives, and bounds have </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-376" name="trade_study.certify_regions--source--__codelineno-0-376"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-377" name="trade_study.certify_regions--source--__codelineno-0-377"></a>    <span class="n">epsilon</span> <span class="o">=</span> <span class="n">regions</span><span class="o">.</span><span class="n">epsilon</span> <span class="k">if</span> <span class="n">epsilon</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">epsilon</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-378" name="trade_study.certify_regions--source--__codelineno-0-378"></a>    <span class="n">_check_epsilon</span><span class="p">(</span><span class="n">epsilon</span><span class="p">)</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-379" name="trade_study.certify_regions--source--__codelineno-0-379"></a>    <span class="k">return</span> <span class="n">_certify_cells</span><span class="p">(</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-380" name="trade_study.certify_regions--source--__codelineno-0-380"></a>        <span class="n">bounds</span><span class="p">,</span> <span class="n">signs</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">cells</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">domain</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">regions</span><span class="o">.</span><span class="n">eligible</span>
+<a id="trade_study.certify_regions--source--__codelineno-0-381" name="trade_study.certify_regions--source--__codelineno-0-381"></a>    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="trade_study.certify_absolute_dominance" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trade_study</span><span class="o">.</span><span class="n">certify_absolute_dominance</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">observables</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feasible</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#trade_study.certify_absolute_dominance" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents first">
+
+        <p>Find alternatives that are better than others even at different weights.</p>
+<p>Alternative <code>i</code> dominates <code>j</code> absolutely if its largest weighted loss in the
+domain is below the smallest of <code>j</code>. This is stronger than <code>dominates</code> of a
+certificate, which compares both at the same weight.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>bounds</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.ContrastBounds(n_alternatives, observables, confidence, anytime, method, _intervals=None, _pairs=dict(), _contrasts=None)
+
+  
+      dataclass
+   (trade_study.certificates.ContrastBounds)" href="#trade_study.ContrastBounds">ContrastBounds</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounds from :meth:<code>ContrastBounds.from_intervals</code>, or from
+individual sampling with :func:<code>~trade_study.run_until_certified</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>observables</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="trade_study.Observable(name, direction, weight=1.0)
+
+  
+      dataclass
+   (trade_study.protocols.Observable)" href="../protocols/#trade_study.Observable">Observable</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Objectives with directions, in the order of the columns of
+<code>domain</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>domain</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="trade_study.WeightDomain(matrix, rhs)
+
+  
+      dataclass
+   (trade_study.regions.WeightDomain)" href="../regions/#trade_study.WeightDomain">WeightDomain</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Region of the weights; all nonnegative weights with sum one by default.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>feasible</code>
+            </td>
+            <td>
+                  <code><span title="numpy.typing.ArrayLike">ArrayLike</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional boolean mask of the alternatives to compare. It must not
+depend on the results.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.bool_">bool_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Matrix whose entry <code>[i, j]</code> is true if this is certified. All entries hold</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.bool_">bool_</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>together, at the confidence of <code>bounds</code> and for every choice of the domain.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>bounds</code> holds only differences between alternatives, the
+objectives do not match, or the domain or mask is invalid.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">trade_study</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Observable</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"cost"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">... </span>    <span class="n">Observable</span><span class="p">(</span><span class="s2">"delay"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">MINIMIZE</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">scores</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]]</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">known</span> <span class="o">=</span> <span class="n">ContrastBounds</span><span class="o">.</span><span class="n">from_intervals</span><span class="p">(</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span>    <span class="n">scores</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="p">[</span><span class="s2">"cost"</span><span class="p">,</span> <span class="s2">"delay"</span><span class="p">],</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">1.0</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">... </span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">certify_absolute_dominance</span><span class="p">(</span><span class="n">known</span><span class="p">,</span> <span class="n">obs</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="go">[[False, True, False], [False, False, False], [False, False, False]]</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/trade_study/certificates.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-425">425</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-426">426</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-427">427</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-428">428</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-429">429</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-430">430</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-431">431</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-432">432</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-433">433</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-434">434</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-435">435</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-436">436</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-451">451</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-452">452</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-453">453</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-471">471</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-472">472</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-473">473</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-474">474</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-475">475</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-476">476</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-477">477</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-478">478</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-479">479</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-480">480</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-481">481</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-482">482</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-483">483</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-484">484</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-485">485</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-486">486</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-487">487</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-488">488</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-489">489</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-490">490</a></span>
+<span class="normal"><a href="#trade_study.certify_absolute_dominance--source--__codelineno-0-491">491</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="trade_study.certify_absolute_dominance--source--__codelineno-0-425" name="trade_study.certify_absolute_dominance--source--__codelineno-0-425"></a><span class="k">def</span><span class="w"> </span><span class="nf">certify_absolute_dominance</span><span class="p">(</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-426" name="trade_study.certify_absolute_dominance--source--__codelineno-0-426"></a>    <span class="n">bounds</span><span class="p">:</span> <span class="n">ContrastBounds</span><span class="p">,</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-427" name="trade_study.certify_absolute_dominance--source--__codelineno-0-427"></a>    <span class="n">observables</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Observable</span><span class="p">],</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-428" name="trade_study.certify_absolute_dominance--source--__codelineno-0-428"></a>    <span class="o">*</span><span class="p">,</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-429" name="trade_study.certify_absolute_dominance--source--__codelineno-0-429"></a>    <span class="n">domain</span><span class="p">:</span> <span class="n">WeightDomain</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-430" name="trade_study.certify_absolute_dominance--source--__codelineno-0-430"></a>    <span class="n">feasible</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-431" name="trade_study.certify_absolute_dominance--source--__codelineno-0-431"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-432" name="trade_study.certify_absolute_dominance--source--__codelineno-0-432"></a><span class="w">    </span><span class="sd">"""Find alternatives that are better than others even at different weights.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-433" name="trade_study.certify_absolute_dominance--source--__codelineno-0-433"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-434" name="trade_study.certify_absolute_dominance--source--__codelineno-0-434"></a><span class="sd">    Alternative ``i`` dominates ``j`` absolutely if its largest weighted loss in the</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-435" name="trade_study.certify_absolute_dominance--source--__codelineno-0-435"></a><span class="sd">    domain is below the smallest of ``j``. This is stronger than ``dominates`` of a</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-436" name="trade_study.certify_absolute_dominance--source--__codelineno-0-436"></a><span class="sd">    certificate, which compares both at the same weight.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-437" name="trade_study.certify_absolute_dominance--source--__codelineno-0-437"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-438" name="trade_study.certify_absolute_dominance--source--__codelineno-0-438"></a><span class="sd">    Args:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-439" name="trade_study.certify_absolute_dominance--source--__codelineno-0-439"></a><span class="sd">        bounds: Bounds from :meth:`ContrastBounds.from_intervals`, or from</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-440" name="trade_study.certify_absolute_dominance--source--__codelineno-0-440"></a><span class="sd">            individual sampling with :func:`~trade_study.run_until_certified`.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-441" name="trade_study.certify_absolute_dominance--source--__codelineno-0-441"></a><span class="sd">        observables: Objectives with directions, in the order of the columns of</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-442" name="trade_study.certify_absolute_dominance--source--__codelineno-0-442"></a><span class="sd">            ``domain``.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-443" name="trade_study.certify_absolute_dominance--source--__codelineno-0-443"></a><span class="sd">        domain: Region of the weights; all nonnegative weights with sum one by default.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-444" name="trade_study.certify_absolute_dominance--source--__codelineno-0-444"></a><span class="sd">        feasible: Optional boolean mask of the alternatives to compare. It must not</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-445" name="trade_study.certify_absolute_dominance--source--__codelineno-0-445"></a><span class="sd">            depend on the results.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-446" name="trade_study.certify_absolute_dominance--source--__codelineno-0-446"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-447" name="trade_study.certify_absolute_dominance--source--__codelineno-0-447"></a><span class="sd">    Returns:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-448" name="trade_study.certify_absolute_dominance--source--__codelineno-0-448"></a><span class="sd">        Matrix whose entry ``[i, j]`` is true if this is certified. All entries hold</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-449" name="trade_study.certify_absolute_dominance--source--__codelineno-0-449"></a><span class="sd">        together, at the confidence of ``bounds`` and for every choice of the domain.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-450" name="trade_study.certify_absolute_dominance--source--__codelineno-0-450"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-451" name="trade_study.certify_absolute_dominance--source--__codelineno-0-451"></a><span class="sd">    Raises:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-452" name="trade_study.certify_absolute_dominance--source--__codelineno-0-452"></a><span class="sd">        ValueError: If ``bounds`` holds only differences between alternatives, the</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-453" name="trade_study.certify_absolute_dominance--source--__codelineno-0-453"></a><span class="sd">            objectives do not match, or the domain or mask is invalid.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-454" name="trade_study.certify_absolute_dominance--source--__codelineno-0-454"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-455" name="trade_study.certify_absolute_dominance--source--__codelineno-0-455"></a><span class="sd">    Examples:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-456" name="trade_study.certify_absolute_dominance--source--__codelineno-0-456"></a><span class="sd">        &gt;&gt;&gt; from trade_study import Direction, Observable</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-457" name="trade_study.certify_absolute_dominance--source--__codelineno-0-457"></a><span class="sd">        &gt;&gt;&gt; obs = [</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-458" name="trade_study.certify_absolute_dominance--source--__codelineno-0-458"></a><span class="sd">        ...     Observable("cost", Direction.MINIMIZE),</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-459" name="trade_study.certify_absolute_dominance--source--__codelineno-0-459"></a><span class="sd">        ...     Observable("delay", Direction.MINIMIZE),</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-460" name="trade_study.certify_absolute_dominance--source--__codelineno-0-460"></a><span class="sd">        ... ]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-461" name="trade_study.certify_absolute_dominance--source--__codelineno-0-461"></a><span class="sd">        &gt;&gt;&gt; scores = [[1.0, 2.0], [3.0, 2.5], [1.5, 4.0]]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-462" name="trade_study.certify_absolute_dominance--source--__codelineno-0-462"></a><span class="sd">        &gt;&gt;&gt; known = ContrastBounds.from_intervals(</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-463" name="trade_study.certify_absolute_dominance--source--__codelineno-0-463"></a><span class="sd">        ...     scores, scores, ["cost", "delay"], confidence=1.0</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-464" name="trade_study.certify_absolute_dominance--source--__codelineno-0-464"></a><span class="sd">        ... )</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-465" name="trade_study.certify_absolute_dominance--source--__codelineno-0-465"></a><span class="sd">        &gt;&gt;&gt; certify_absolute_dominance(known, obs).tolist()</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-466" name="trade_study.certify_absolute_dominance--source--__codelineno-0-466"></a><span class="sd">        [[False, True, False], [False, False, False], [False, False, False]]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-467" name="trade_study.certify_absolute_dominance--source--__codelineno-0-467"></a><span class="sd">    """</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-468" name="trade_study.certify_absolute_dominance--source--__codelineno-0-468"></a>    <span class="n">signs</span> <span class="o">=</span> <span class="n">_signs</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">observables</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-469" name="trade_study.certify_absolute_dominance--source--__codelineno-0-469"></a>    <span class="k">if</span> <span class="n">bounds</span><span class="o">.</span><span class="n">_intervals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># ruff: ignore[private-member-access]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-470" name="trade_study.certify_absolute_dominance--source--__codelineno-0-470"></a>        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-471" name="trade_study.certify_absolute_dominance--source--__codelineno-0-471"></a>            <span class="s2">"Absolute dominance compares alternatives at different weights, and bounds "</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-472" name="trade_study.certify_absolute_dominance--source--__codelineno-0-472"></a>            <span class="s2">"on their differences do not limit that. Use intervals for the mean of "</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-473" name="trade_study.certify_absolute_dominance--source--__codelineno-0-473"></a>            <span class="s2">"each alternative, as in ContrastBounds.from_intervals"</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-474" name="trade_study.certify_absolute_dominance--source--__codelineno-0-474"></a>        <span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-475" name="trade_study.certify_absolute_dominance--source--__codelineno-0-475"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-476" name="trade_study.certify_absolute_dominance--source--__codelineno-0-476"></a>    <span class="n">vertices</span> <span class="o">=</span> <span class="n">_domain_vertices</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">signs</span><span class="p">))</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-477" name="trade_study.certify_absolute_dominance--source--__codelineno-0-477"></a>    <span class="n">mask</span> <span class="o">=</span> <span class="n">_feasible_mask</span><span class="p">(</span><span class="n">feasible</span><span class="p">,</span> <span class="n">bounds</span><span class="o">.</span><span class="n">n_alternatives</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-478" name="trade_study.certify_absolute_dominance--source--__codelineno-0-478"></a>    <span class="n">losses</span> <span class="o">=</span> <span class="n">bounds</span><span class="o">.</span><span class="n">_intervals</span> <span class="o">*</span> <span class="n">signs</span>  <span class="c1"># ruff: ignore[private-member-access]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-479" name="trade_study.certify_absolute_dominance--source--__codelineno-0-479"></a>    <span class="n">used</span> <span class="o">=</span> <span class="n">vertices</span> <span class="o">!=</span> <span class="mi">0</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-480" name="trade_study.certify_absolute_dominance--source--__codelineno-0-480"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-481" name="trade_study.certify_absolute_dominance--source--__codelineno-0-481"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">weighted</span><span class="p">(</span><span class="n">ends</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-482" name="trade_study.certify_absolute_dominance--source--__codelineno-0-482"></a>        <span class="c1"># An objective without weight may have an infinite bound.</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-483" name="trade_study.certify_absolute_dominance--source--__codelineno-0-483"></a>        <span class="n">terms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">used</span><span class="p">,</span> <span class="n">ends</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">used</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-484" name="trade_study.certify_absolute_dominance--source--__codelineno-0-484"></a>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">terms</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-485" name="trade_study.certify_absolute_dominance--source--__codelineno-0-485"></a>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-486" name="trade_study.certify_absolute_dominance--source--__codelineno-0-486"></a>    <span class="n">worst</span> <span class="o">=</span> <span class="n">weighted</span><span class="p">(</span><span class="n">losses</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-487" name="trade_study.certify_absolute_dominance--source--__codelineno-0-487"></a>    <span class="n">best</span> <span class="o">=</span> <span class="n">weighted</span><span class="p">(</span><span class="n">losses</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-488" name="trade_study.certify_absolute_dominance--source--__codelineno-0-488"></a>    <span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">losses</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">losses</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-489" name="trade_study.certify_absolute_dominance--source--__codelineno-0-489"></a>    <span class="n">slack</span> <span class="o">=</span> <span class="n">_SLACK</span> <span class="o">*</span> <span class="p">(</span><span class="n">sizes</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">sizes</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-490" name="trade_study.certify_absolute_dominance--source--__codelineno-0-490"></a>    <span class="n">dominates</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">bool_</span><span class="p">]</span> <span class="o">=</span> <span class="n">worst</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">slack</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span>
+<a id="trade_study.certify_absolute_dominance--source--__codelineno-0-491" name="trade_study.certify_absolute_dominance--source--__codelineno-0-491"></a>    <span class="k">return</span> <span class="n">dominates</span> <span class="o">&amp;</span> <span class="n">mask</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">mask</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
