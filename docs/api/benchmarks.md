@@ -41,6 +41,30 @@ With `paired=False` every row is independent and has its own `rep` label, so
 [paired comparisons](paired.md) refuse the table instead of pairing unrelated
 rows.
 
+## Deciding from a cheaper source
+
+`add_cheap_source` gives a problem a second source of scores, such as a coarse
+simulator: cheaper, biased, and with noise that is correlated with that of the
+reference.
+
+```python
+from trade_study import add_cheap_source
+
+sources = add_cheap_source(problem, bias=0.6, seed=4, source_correlation=0.9)
+answer = sources.truth(epsilon=0.1)
+tables = sources.sample(20, seed=5, extra_cheap=200)
+spent = sum(sources.costs[name] * len(t.scores) for name, t in tables.items())
+```
+
+- `bias` is the largest difference in bias between two alternatives on any objective.
+  The same bias for all alternatives changes no decision. An array sets each bias.
+- `answer.adequate_probability` is the share of weights at which the alternative that
+  the cheap source prefers is within `epsilon` of the best in the reference, and
+  `answer.worst_regret` is the largest loss from choosing by the cheap source. Both
+  compare true means, so they say what a method could find out with unlimited samples.
+- Rows of both tables with the same `design_point` and `rep` share their random inputs.
+  `extra_cheap` adds rows to the cheap table only.
+
 ## Comparing sampling schedules
 
 `paired_schedules` simulates one set of trajectories and observes them under each
@@ -71,16 +95,22 @@ observed value.
 
 These fixtures are synthetic and Gaussian. Good performance on them does not show
 that a method suits a real simulator with skewed, heavy-tailed or
-input-dependent noise. Two-source problems and published reference instances are
-planned in [issue 280](https://github.com/jcm-sci/trade-study/issues/280).
+input-dependent noise. Published reference instances are planned in
+[issue 280](https://github.com/jcm-sci/trade-study/issues/280).
 
 ::: trade_study.gaussian_selection
 
 ::: trade_study.tied_selection
 
+::: trade_study.add_cheap_source
+
 ::: trade_study.SelectionFixture
 
 ::: trade_study.SelectionTruth
+
+::: trade_study.TwoSourceFixture
+
+::: trade_study.TwoSourceTruth
 
 ::: trade_study.paired_schedules
 
