@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- Add `confidence_sequence`, intervals for means that hold at every sample size at once:
+  `"betting"` and `"stitched"` for bounded values, `"gaussian"` for normal values with an
+  unknown variance. `ReplicationPolicy(interval="betting")` and `"stitched"` use them in
+  `run_sequential`, so a study can be monitored at any time and extended. The default,
+  `"hoeffding"`, and its results are unchanged (#276).
+
 ## [0.10.0] - 2026-12-31
 
 - Accept member `weights` in `score` (CRPS, energy and coverage) and in

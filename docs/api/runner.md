@@ -95,8 +95,25 @@ still satisfy those assumptions. Bounds must be known before inspecting data,
 not estimated from the observed minimum and maximum. Out-of-bounds/non-finite
 scores are errors. The bounds are conservative and may spend the entire budget
 on small gaps, even for a deterministic simulator with broad score bounds.
-For context on time-uniform inference and sharper approaches, see
-[Kuchibhotla and Zheng (2021)](https://proceedings.mlr.press/v139/kuchibhotla21a.html).
+
+### Which looks an interval covers
+
+`ReplicationPolicy(interval=...)` selects the method:
+
+| `interval` | Holds at | Error for each interval |
+| --- | --- | --- |
+| `"hoeffding"` (default), adaptive | Every sample size up to `max_reps`. Not beyond it. | alpha/(D*M*H) |
+| `"hoeffding"`, `allocation="fixed"` | The sample size `max_reps` only. | alpha/(D*M) |
+| `"betting"`, `"stitched"` | Every sample size, also beyond `max_reps`. | alpha/(D*M) |
+
+With the last two, you can look at the scores of a fixed plan before it is complete, and
+extend a study with more replicates of the same designs, scores and bounds: use
+[`confidence_sequence`](sequences.md) on all replicates of a design in order, with
+confidence `1 - alpha/(D*M)`. `"betting"` is usually much narrower than the default,
+because it adapts to the variance; see the [comparison](sequences.md#width). A narrower
+interval also retires designs earlier, so `allocations` change with the method. The
+recorded contract has the method `time_uniform_betting` or `time_uniform_stitched` and no
+number of looks (`max_looks_per_stream` is null).
 
 `SequentialResult.results` preserves raw scores and design-point/replicate ids;
 `summary` contains design means and exportable allocation/stopping metadata.
@@ -112,8 +129,8 @@ Set `ReplicationPolicy(..., allocation="fixed")` to collect exactly `max_reps`
 for **every** design, even when an early winner or infeasible design is apparent.
 The total budget must cover the entire plan before any simulator call. Feasibility
 is assessed only after completion, stopping reasons are `fixed_plan_complete`,
-and no winner is automatically selected. This mode uses the same bounded-mean
-Hoeffding method with one final look: replace H by 1 in the radius above.
+and no winner is automatically selected. With the default interval this
+mode uses the same Hoeffding method with one final look: replace H by 1 in the radius above.
 It does not repeatedly inspect fixed-sample Wilson/Clopper–Pearson intervals.
 `allocation="adaptive"` preserves the existing default behavior.
 
@@ -131,7 +148,7 @@ primitive-JSON `replication_contract` with `schema_version=1`:
 | Allocation, bounds, objectives, constraints, confidence | The actual used policy; constraint requests use the joint policy intervals. |
 | Planned minimum, exact fixed-plan count or null, maximum and actual replicates | Counts of simulator/scorer evaluations, not individual observations inside one evaluation. |
 | Total budget and actual evaluations | All completed evaluations across the declared design family. |
-| Look horizon, multiplicity and per-look error | The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon. |
+| Look horizon, multiplicity and per-look error | The prespecified inference family; adaptive mode includes even unvisited sample counts through the horizon. The horizon is null for a time-uniform interval. |
 | Interval half-widths | Observed interval precision in raw score units, not gate power. |
 | Gate power / gate false-failure rate | Explicitly `not_assessed`, with null values. Interval coverage does not estimate either quantity. |
 | Decision status | `unresolved` for an exhausted adaptive budget/horizon, `resolved` for the existing retirement rules, or `not_assessed` for a fixed plan. This does not certify a statistical gate. |
@@ -158,10 +175,8 @@ separate obligations.
 
 [Howard et al. (2021)](https://arxiv.org/abs/1810.08240) and the authors'
 [confseq implementations](https://github.com/gostevehoward/confseq) describe
-mixture, stitching and betting alternatives for tighter or unbounded-horizon
-inference. They need separate domain/tuning/numerical qualification; the current
-known finite horizon and generic bounded scores do not require replacing this
-NumPy-only baseline or introducing a compiled dependency.
+these and further boundaries. Here they are written in NumPy, without a compiled
+dependency.
 
 ### Aborted-run artifacts
 

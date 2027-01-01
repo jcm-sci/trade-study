@@ -5,12 +5,13 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from numbers import Integral
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
 from .protocols import Direction, ResultsTable
 from .runner import _generate_accepts_rep, _run_single
+from .sequences import _interval_stream
 
 if TYPE_CHECKING:
     from typing import Literal
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
     from .protocols import Constraint, Observable, Scorer, Simulator, TrialResult
+    from .sequences import SequenceMethod, _IntervalStream
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,9 @@ class ReplicationPolicy:
             exactly max_reps for every design before any inference look.
         replicate_unit: Independent simulator/scorer evaluations, or independent
             cluster scores. Cluster members are not additional replicates.
+        interval: ``"hoeffding"`` covers the planned looks, up to ``max_reps``.
+            ``"betting"`` and ``"stitched"`` cover every sample size, also beyond
+            ``max_reps``; see :func:`trade_study.confidence_sequence`.
     """
 
     score_bounds: dict[str, tuple[float, float]]
@@ -48,6 +53,7 @@ class ReplicationPolicy:
     replicate_unit: Literal["independent_replicate", "independent_cluster"] = (
         "independent_replicate"
     )
+    interval: Literal["hoeffding", "betting", "stitched"] = "hoeffding"
 
 
 @dataclass(frozen=True)
@@ -190,12 +196,22 @@ class _FailureCapture:
 
 
 @dataclass
+class _ScoreStream:
+    """Time-uniform interval for one score of one design."""
+
+    stream: _IntervalStream
+    count: int = 0
+    interval: tuple[float, float] = (-np.inf, np.inf)
+
+
+@dataclass
 class _Allocation:
     trials: list[list[TrialResult]]
     reasons: list[str]
     feasibility: list[str]
     evaluations: int = 0
     failure_capture: _FailureCapture | None = None
+    streams: list[list[_ScoreStream]] = field(default_factory=list)
 
     @property
     def counts(self) -> NDArray[np.int64]:
@@ -227,6 +243,9 @@ def _validate(
         not np.isfinite(v) or v < 0 for v in policy.equivalence.values()
     ):
         msg = "equivalence requires nonnegative finite tolerances for known observables"
+        raise ValueError(msg)
+    if policy.interval not in {"hoeffding", "betting", "stitched"}:
+        msg = "interval must be 'hoeffding', 'betting' or 'stitched'"
         raise ValueError(msg)
     _validate_constraints(constraints, names, policy.confidence)
 
@@ -286,12 +305,19 @@ def _snapshot_policy(policy: ReplicationPolicy) -> ReplicationPolicy:
 
 
 def _looks(policy: ReplicationPolicy) -> int:
-    """Return the prespecified number of inference looks per score stream."""
-    return 1 if policy.allocation == "fixed" else policy.max_reps
+    """Return the number of looks per score stream that share the error.
+
+    Returns:
+        One for a method that covers every sample size at once.
+    """
+    once = policy.allocation == "fixed" or policy.interval != "hoeffding"
+    return 1 if once else policy.max_reps
 
 
 def _interval_method(policy: ReplicationPolicy) -> str:
     """Return the method name for the actually used look family."""
+    if policy.interval != "hoeffding":
+        return f"time_uniform_{policy.interval}"
     return (
         "fixed_replicates_hoeffding_union_bound"
         if policy.allocation == "fixed"
@@ -381,6 +407,8 @@ def _validate_trial_scores(trial: TrialResult, policy: ReplicationPolicy) -> Non
 def _intervals(
     allocation: _Allocation, observables: list[Observable], policy: ReplicationPolicy
 ) -> NDArray[np.float64]:
+    if policy.interval != "hoeffding":
+        return _time_uniform_intervals(allocation, observables, policy)
     means = np.array([
         [np.mean([t.scores[o.name] for t in rows]) for o in observables]
         for rows in allocation.trials
@@ -398,6 +426,37 @@ def _intervals(
         ],
         axis=2,
     )
+
+
+def _time_uniform_intervals(
+    allocation: _Allocation, observables: list[Observable], policy: ReplicationPolicy
+) -> NDArray[np.float64]:
+    """Update the confidence sequences with the replicates since the last call.
+
+    Returns:
+        Bounds by design and observable.
+    """
+    if not allocation.streams:
+        error = (1.0 - policy.confidence) / (len(allocation.trials) * len(observables))
+        allocation.streams = [
+            [
+                _ScoreStream(
+                    _interval_stream(
+                        cast("SequenceMethod", policy.interval),
+                        policy.score_bounds[item.name],
+                        error,
+                    )
+                )
+                for item in observables
+            ]
+            for _ in allocation.trials
+        ]
+    for trials, streams in zip(allocation.trials, allocation.streams, strict=True):
+        for item, score in zip(observables, streams, strict=True):
+            for trial in trials[score.count :]:
+                score.interval = score.stream.add(float(trial.scores[item.name]))
+            score.count = len(trials)
+    return np.array([[s.interval for s in streams] for streams in allocation.streams])
 
 
 def _feasibility(
@@ -614,7 +673,9 @@ def _contract_metadata(
         "stopping_reason": allocation.reasons[index],
         "replicate_unit": policy.replicate_unit,
         "estimand": "mean_score_per_declared_replicate",
-        "confidence_scope": "joint_design_observable_look_family",
+        "confidence_scope": "joint_design_observable_look_family"
+        if policy.interval == "hoeffding"
+        else "joint_design_observable_all_sample_sizes",
         "confidence": policy.confidence,
         "interval_method": _interval_method(policy),
         "objectives": [
@@ -636,7 +697,9 @@ def _contract_metadata(
         "constraint_interval_policy": "joint_policy_intervals",
         "n_designs": len(allocation.trials),
         "n_observables": len(names),
-        "max_looks_per_stream": _looks(policy),
+        "max_looks_per_stream": _looks(policy)
+        if policy.interval == "hoeffding"
+        else None,
         "multiplicity": multiplicity,
         "per_look_error": (1.0 - policy.confidence) / multiplicity,
         "interval_half_widths": {
@@ -738,7 +801,9 @@ def run_sequential(
         design and known almost-sure score bounds. Dependence across designs
         through common random numbers is allowed. Adaptive intervals use Hoeffding
         bounds and a union bound over all designs, observables and sample sizes
-        through max_reps, permitting data-dependent allocation and stopping.
+        through max_reps, permitting data-dependent allocation and stopping. With
+        ``interval="betting"`` or ``"stitched"`` they are confidence sequences, which
+        cover every sample size, with a union bound over designs and observables.
         Fixed mode collects every planned replicate and uses one final look;
         those intervals supply no interim-look guarantee. Independent clusters
         can supply one score per replicate, without counting members separately.
