@@ -28,6 +28,11 @@ difference = paired_difference(
 `bounds` are the lowest and highest possible score of a design. `paired_rank()` takes the
 same arguments.
 
+These methods use the replicates in the order of `rep`. If you extend a study, give new
+replicates higher numbers. With parallel runs, look at the results only when no lower
+number is missing. Otherwise a later look is not a continuation of an earlier one, and the
+bounds miss too often. Use integers, because text sorts `"10"` before `"2"`.
+
 `paired_contrast()` compares two designs on several observables. Its bounds also hold for
 every weighted sum of the differences at once, so you can choose the weights after looking
 at the results:
@@ -46,9 +51,17 @@ weight for an observable to be maximized.
 | `"gaussian"` | One interval for each observable | Normal differences |
 | `"betting"`, `"stitched"` | One interval for each observable | Scores within `bounds` |
 
+An observable whose difference is the same in every replicate, such as a fixed cost, has
+infinite bounds with the methods for normal differences: normal values are never constant.
+Leave it out and add its known difference to the bounds yourself. If an observable is
+constant only in the first replicates, the ellipsoid has no bounds until it varies. Its
+bounds can therefore become wider than at an earlier look. Differences that are mostly
+zero are far from normal, so use bounds for them if you can.
+
 The methods with one interval for each observable divide the error among them. They are
-narrower for single observables. The ellipsoid is narrower for weighted sums of
-differences with little or negative correlation. Half of the average interval width with
+narrower for single observables, and for weightings that are dominated by one. The
+ellipsoid is narrower if the weighted sum varies less than its parts, as for sums of
+independent differences, or for the difference of two that are positively correlated. Half of the average interval width with
 95% confidence, for differences with variance one and the given correlation (200 simulated
 runs). Each cell has the width for one observable and for the mean of all:
 

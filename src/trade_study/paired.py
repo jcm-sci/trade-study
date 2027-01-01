@@ -16,7 +16,12 @@ from typing import TYPE_CHECKING, Any, Literal, cast, get_args
 
 import numpy as np
 
-from .sequences import SequenceMethod, _weighted_interval, confidence_sequence
+from .sequences import (
+    SequenceMethod,
+    _first_informative,
+    _weighted_interval,
+    confidence_sequence,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -27,7 +32,7 @@ if TYPE_CHECKING:
 
 Design = Mapping[str, Any] | int
 METHODS = ("bootstrap", "t", *get_args(SequenceMethod))
-ContrastMethod = Literal["ellipsoid", "betting", "stitched", "gaussian"]
+_ContrastMethod = Literal["ellipsoid", "betting", "stitched", "gaussian"]
 
 
 @dataclass(frozen=True)
@@ -83,7 +88,8 @@ def paired_difference(  # ruff: ignore[too-many-arguments]
             number of replicates that was fixed before the study. ``"betting"``,
             ``"stitched"`` and ``"gaussian"`` hold at every number of replicates at
             once, so the study may be monitored and extended. See
-            :func:`~trade_study.confidence_sequence`.
+            :func:`~trade_study.confidence_sequence`. Replicates are used in the
+            order of ``rep``, so new ones need higher numbers.
         bounds: Lowest and highest possible score of a design, for ``"betting"`` and
             ``"stitched"`` only.
         confidence: Two-sided confidence level.
@@ -131,7 +137,7 @@ def paired_difference(  # ruff: ignore[too-many-arguments]
     )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class PairedContrast:
     """Mean differences ``a - b`` of several observables with a joint region.
 
@@ -157,8 +163,9 @@ class PairedContrast:
     upper: NDArray[np.float64]
     n_pairs: int
     confidence: float
-    method: ContrastMethod
-    _differences: NDArray[np.float64] = field(repr=False, compare=False)
+    method: _ContrastMethod
+    _differences: NDArray[np.float64] = field(repr=False)
+    _first: int = field(repr=False)
 
     def weighted(
         self, weights: Mapping[str, float] | Sequence[float] | NDArray[np.float64]
@@ -191,7 +198,9 @@ class PairedContrast:
         if not used.any():
             return 0.0, 0.0
         if self.method == "ellipsoid":
-            return _weighted_interval(self._differences, vector, 1.0 - self.confidence)
+            return _weighted_interval(
+                self._differences, vector, 1.0 - self.confidence, first=self._first
+            )
         # An unused observable may have infinite bounds.
         ends = np.stack([self.lower, self.upper])[:, used] * vector[used]
         return float(ends.min(axis=0).sum()), float(ends.max(axis=0).sum())
@@ -203,7 +212,7 @@ def paired_contrast(
     design_b: Design,
     observables: Sequence[str] | None = None,
     *,
-    method: ContrastMethod = "ellipsoid",
+    method: _ContrastMethod = "ellipsoid",
     bounds: Mapping[str, tuple[float, float]] | None = None,
     confidence: float = 0.95,
 ) -> PairedContrast:
@@ -211,7 +220,8 @@ def paired_contrast(
 
     The result bounds the mean difference ``a - b`` of every observable and of every
     weighted sum of them, at every number of replicates at once. A study may therefore
-    be monitored and extended, and the weights may depend on the results.
+    be monitored and extended, and the weights may depend on the results. Replicates are
+    used in the order of ``rep``, so new ones need higher numbers.
 
     Args:
         results: Per-replicate results; every row needs ``metadata["rep"]``.
@@ -228,7 +238,8 @@ def paired_contrast(
 
     Returns:
         The mean differences and their region. Replicates with a non-finite value are
-        dropped for all observables.
+        dropped for all observables. An observable with a constant difference has
+        infinite bounds, because normal values are never constant.
 
     Raises:
         ValueError: If an argument is invalid, the designs' replicate sets differ, or
@@ -241,26 +252,29 @@ def paired_contrast(
         ``"gaussian"`` for one observable.
     """
     names = tuple(results.observable_names if observables is None else observables)
-    if not names or len(set(names)) != len(names):
-        msg = "observables must be different names"
+    if isinstance(observables, str) or not names or len(set(names)) != len(names):
+        msg = "observables must be a list of different names"
         raise ValueError(msg)
-    if method not in get_args(ContrastMethod):
-        msg = f"method must be one of {get_args(ContrastMethod)}, got {method!r}"
+    if method not in get_args(_ContrastMethod):
+        msg = f"method must be one of {get_args(_ContrastMethod)}, got {method!r}"
         raise ValueError(msg)
     if not 0 < confidence < 1:
         msg = "confidence must be strictly between zero and one"
         raise ValueError(msg)
-    if bounds is not None and bounds.keys() != set(names):
-        msg = f"bounds must have the keys {names}"
+    if bounds is not None and not (
+        isinstance(bounds, Mapping) and bounds.keys() == set(names)
+    ):
+        msg = f"bounds must be a mapping with the keys {names}"
         raise ValueError(msg)
     config_a, config_b, scores_a, scores_b = _pairs(results, design_a, design_b, names)
     differences = scores_a - scores_b
+    first = _first_informative(differences) if method == "ellipsoid" else 1
     if method == "ellipsoid":
         if bounds is not None:
             msg = "the ellipsoid method has no bounds"
             raise ValueError(msg)
         intervals = [
-            _weighted_interval(differences, unit, 1.0 - confidence)
+            _weighted_interval(differences, unit, 1.0 - confidence, first=first)
             for unit in np.eye(len(names))
         ]
     else:
@@ -278,6 +292,7 @@ def paired_contrast(
         confidence=confidence,
         method=method,
         _differences=differences,
+        _first=first,
     )
 
 
@@ -475,11 +490,22 @@ def _sequence_intervals(
     """Return the last interval of each column of a confidence sequence.
 
     Raises:
-        ValueError: If a score is outside its bounds.
+        ValueError: If the bounds are invalid, or a score is outside them.
     """
     limits = None
     if bounds is not None:
-        low, high = np.asarray(bounds, dtype=float).T
+        if method == "gaussian":
+            msg = "the gaussian method has no bounds"
+            raise ValueError(msg)
+        pairs = np.asarray(bounds, dtype=float)
+        if (
+            pairs.shape not in {(2,), (scores_a.shape[1], 2)}
+            or not np.all(np.isfinite(pairs))
+            or np.any(pairs[..., 0] > pairs[..., 1])
+        ):
+            msg = "bounds must be finite pairs (lowest, highest)"
+            raise ValueError(msg)
+        low, high = pairs.T
         scores = np.stack([scores_a, scores_b])
         if np.any(scores < low) or np.any(scores > high):
             msg = "scores must be within the bounds"

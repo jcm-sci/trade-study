@@ -21,6 +21,8 @@ SequenceMethod = Literal["betting", "stitched", "gaussian"]
 _GRID = np.linspace(0.0, 1.0, 1001)
 # Largest share of the capital that one bet can lose.
 _MAX_LOSS = 0.5
+# Relative differences below this can come from rounding.
+_ROUNDING = 1e-12
 
 
 @dataclass(frozen=True)
@@ -272,45 +274,85 @@ class _Gaussian(_Nested):
     on any weighting of the quantities needs only the weighted values and ``k``.
     """
 
-    def __init__(
-        self, error: float, *, dimension: int = 1, smallest: float = 0.0
-    ) -> None:
+    def __init__(self, error: float, *, dimension: int = 1, first: int = 1) -> None:
         super().__init__(-np.inf, np.inf)
-        self._error, self._dimension, self._smallest = error, dimension, smallest
-        self._count, self._mean, self._squares = 0, 0.0, 0.0
+        self._error, self._dimension, self._first = error, dimension, first
+        self._count, self._mean, self._squares, self._size = 0, 0.0, 0.0, 0.0
 
-    def add(self, value: float) -> tuple[float, float]:
+    def add(self, value: float, size: float = 0.0) -> tuple[float, float]:
+        """Take one more value, which may be a sum of terms of the given size.
+
+        Returns:
+            The interval.
+        """
         self._count += 1
         n = self._count
         step = value - self._mean
         self._mean += step / n
         self._squares += step * (value - self._mean)
+        self._size = max(self._size, size, abs(value))
         # Equal values, such as rounded ones, say nothing about the variance.
-        if self._squares <= self._smallest:
+        if n < self._first or np.sqrt(self._squares) <= _ROUNDING * self._size:
             return self._interval
         # The Bayes factor is below 1/error for all means in the interval.
-        limit = ((n + 1) ** self._dimension / self._error**2) ** (1.0 / n)
-        if limit >= n + 1:
+        growth = np.log(n + 1)
+        log_limit = (self._dimension * growth - 2.0 * np.log(self._error)) / n
+        if log_limit >= growth:
             return self._interval
+        limit = np.exp(log_limit)
         u = (limit - 1.0) / (1.0 - limit / (n + 1))
         radius = np.sqrt(u * self._squares / n)
         return self._narrow(float(self._mean - radius), float(self._mean + radius))
 
 
+def _first_informative(values: NDArray[np.float64]) -> int:
+    """Find the first row after which every column has varied, and every sum of them.
+
+    Before it, some weighting of the columns is constant. Weightings close to it would
+    have very narrow intervals, although nothing is known about them.
+
+    Returns:
+        The number of rows at which the rank of the centered values is the final one.
+    """
+    deviations = np.abs(values - values[0]).max(axis=0)
+    varied = deviations > _ROUNDING * np.abs(values).max(axis=0)
+    scaled = (values - values[0])[:, varied] / deviations[varied]
+
+    def rank(rows: int) -> int:
+        part = scaled[:rows] - scaled[:rows].mean(axis=0)
+        return int(np.linalg.matrix_rank(part, rtol=1e-9))
+
+    low, high = 1, len(values)
+    final = rank(high)
+    while low < high:
+        middle = (low + high) // 2
+        if rank(middle) < final:
+            low = middle + 1
+        else:
+            high = middle
+    return high
+
+
 def _weighted_interval(
-    values: NDArray[np.float64], weights: NDArray[np.float64], error: float
+    values: NDArray[np.float64],
+    weights: NDArray[np.float64],
+    error: float,
+    *,
+    first: int,
 ) -> tuple[float, float]:
     """Project the ellipsoid for the means of normal columns on one weighting.
 
-    The bounds hold for all weightings and sample sizes at once.
+    The bounds hold for all weightings and sample sizes at once. Rows before ``first``
+    give no bound of their own, which cannot add an error.
 
     Returns:
         Bounds of the weighted sum of the means after the last row.
     """
-    # Rounding of the sums must not look like a very small variance.
-    size = float(np.max(np.abs(values) @ np.abs(weights)))
-    stream = _Gaussian(error, dimension=values.shape[1], smallest=(1e-12 * size) ** 2)
-    interval = (-np.inf, np.inf)
-    for value in values @ weights:
-        interval = stream.add(float(value))
-    return interval
+    scale = float(np.abs(weights).max())
+    unit = weights / scale
+    stream = _Gaussian(error, dimension=values.shape[1], first=first)
+    lower, upper = -np.inf, np.inf
+    sizes = np.abs(values) @ np.abs(unit)
+    for value, size in zip(values @ unit, sizes, strict=True):
+        lower, upper = stream.add(float(value), float(size))
+    return lower * scale, upper * scale

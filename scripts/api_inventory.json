@@ -889,6 +889,33 @@
       "kind": "record/class"
     },
     {
+      "import": "trade_study.PairedContrast",
+      "definition": "trade_study.paired.PairedContrast",
+      "fields": [
+        "confidence",
+        "design_a",
+        "design_b",
+        "lower",
+        "mean",
+        "method",
+        "n_pairs",
+        "observables",
+        "upper"
+      ],
+      "owned_methods": [
+        "weighted"
+      ],
+      "reference": "api/paired/index.html#trade_study.PairedContrast",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.PairedDifference",
       "definition": "trade_study.paired.PairedDifference",
       "fields": [
@@ -2461,6 +2488,21 @@
         "tests/test_trials.py"
       ],
       "scope": "stats",
+      "kind": "function or declaration"
+    },
+    {
+      "import": "trade_study.paired_contrast",
+      "definition": "trade_study.paired.paired_contrast",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_contrast",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "core",
       "kind": "function or declaration"
     },
     {
@@ -4532,6 +4574,33 @@
       "kind": "function or declaration"
     },
     {
+      "import": "trade_study.paired.PairedContrast",
+      "definition": "trade_study.paired.PairedContrast",
+      "fields": [
+        "confidence",
+        "design_a",
+        "design_b",
+        "lower",
+        "mean",
+        "method",
+        "n_pairs",
+        "observables",
+        "upper"
+      ],
+      "owned_methods": [
+        "weighted"
+      ],
+      "reference": "api/paired/index.html#trade_study.PairedContrast",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "record/class"
+    },
+    {
       "import": "trade_study.paired.PairedDifference",
       "definition": "trade_study.paired.PairedDifference",
       "fields": [
@@ -4555,6 +4624,21 @@
       ],
       "scope": "core bootstrap; stats for t intervals",
       "kind": "record/class"
+    },
+    {
+      "import": "trade_study.paired.paired_contrast",
+      "definition": "trade_study.paired.paired_contrast",
+      "fields": [],
+      "owned_methods": [],
+      "reference": "api/paired/index.html#trade_study.paired_contrast",
+      "workflows": [
+        "docs/api/paired.md"
+      ],
+      "executed_by": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "core",
+      "kind": "function or declaration"
     },
     {
       "import": "trade_study.paired.paired_difference",

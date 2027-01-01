@@ -1079,6 +1079,26 @@
         "tests/test_sequences.py"
       ],
       "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/paired.md",
+      "block": 0,
+      "sha256": "8eb257b5c4b95cd63566951013f12106b69b1ba0fd3783ef94d19e315a238ae0",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
+    },
+    {
+      "path": "docs/api/paired.md",
+      "block": 1,
+      "sha256": "1d269cc93412fe22c2906f7b5312e7cc9cbad61736db728f170ed0d5d642cfd6",
+      "classification": "contextual_fragment",
+      "consumers": [
+        "tests/test_paired_sequences.py"
+      ],
+      "scope": "Contextual recipe; setup is supplied by the linked full workflow or semantic tests. Not a standalone executable block."
     }
   ]
 }

@@ -10,6 +10,7 @@ import pytest
 from trade_study import confidence_sequence, paired_contrast, paired_difference
 from trade_study.paired import paired_rank
 from trade_study.protocols import ResultsTable
+from trade_study.sequences import _weighted_interval  # ruff: ignore[import-private-name]
 
 NAMES = ("loss", "cost", "time")
 
@@ -117,25 +118,59 @@ def test_ellipsoid_for_one_observable_is_the_gaussian_method() -> None:
 @pytest.mark.parametrize("paired", [True, False])
 @pytest.mark.parametrize("method", ["ellipsoid", "gaussian", "betting"])
 def test_error_over_all_weightings_and_looks(method: Any, *, paired: bool) -> None:
-    """The worst weighting at the worst time misses in at most a fifth of the runs."""
+    """The last bounds are the intersection over all looks, so they show every miss."""
     rng = np.random.default_rng(5)
-    weightings = np.vstack([np.eye(2), rng.dirichlet([1, 1], size=2), [1, -1]])
-    runs, looks, misses = 40, (4, 8, 20, 50), 0
+    weightings = np.vstack([np.eye(2), rng.dirichlet([1, 1], size=3), [1, -1]])
+    runs, misses = 150, 0
     bounds = {"loss": (0, 1), "cost": (0, 1)} if method == "betting" else None
     for _ in range(runs):
         noise = rng.random((3, 50, 2)) if bounds else rng.normal(size=(3, 50, 2))
         b = (noise[0] + noise[2]) / 2
         a = (noise[1] + (noise[2] if paired else noise[2][::-1])) / 2
-        intervals = np.array([
-            paired_contrast(
-                _table(a[:n], b[:n]), 0, 1, method=method, bounds=bounds, confidence=0.8
-            ).weighted(weights)
-            for n in looks
-            for weights in weightings
-        ])
+        contrast = paired_contrast(
+            _table(a, b), 0, 1, method=method, bounds=bounds, confidence=0.7
+        )
+        intervals = np.array([contrast.weighted(weights) for weights in weightings])
         misses += bool(np.any((intervals[:, 0] > 0) | (intervals[:, 1] < 0)))
-    # Three standard errors above the nominal error.
-    assert misses / runs <= 0.2 + 3 * np.sqrt(0.16 / runs)
+    # Two standard errors above the nominal error.
+    assert misses / runs <= 0.3 + 2 * np.sqrt(0.21 / runs)
+
+
+def test_rarely_changing_observable_gives_no_false_certainty() -> None:
+    """Weightings close to a constant one had a very narrow interval for ever."""
+    loss = np.random.default_rng(0).normal(size=60)
+    cost = np.concatenate([np.zeros(20), np.tile([1.0, 0.0, 0.0, 0.0], 10)])
+    a = np.column_stack([loss, cost])
+    contrast = paired_contrast(_table(a, np.zeros_like(a)), 0, 1)
+    exact, near = contrast.weighted([0, 1]), contrast.weighted([0.001, 1])
+    np.testing.assert_allclose(near, exact, atol=0.01)
+    start = paired_contrast(_table(a[:20], np.zeros((20, 2))), 0, 1)
+    assert start.weighted([0, 1]) == (-np.inf, np.inf)
+
+
+def test_constant_difference_with_rounding() -> None:
+    """Rounding is not a variance, and both normal methods agree on it."""
+    b = np.random.default_rng(1).random((40, 1))
+    table = _table(b + 0.1, b)
+    single = paired_difference(table, 0, 1, "loss", method="gaussian")
+    joint = paired_contrast(table, 0, 1)
+    assert (single.lower, single.upper) == (-np.inf, np.inf)
+    assert joint.weighted([1]) == (-np.inf, np.inf)
+
+
+@pytest.mark.parametrize("scale", [1e-170, 1e170])
+def test_scale_of_the_weights(scale: float) -> None:
+    """Very small and very large weights do not overflow."""
+    contrast = paired_contrast(_table(*_normal(13)), 0, 1)
+    scaled = np.array(contrast.weighted([scale, scale, 0])) / scale
+    np.testing.assert_allclose(scaled, contrast.weighted([1, 1, 0]))
+
+
+def test_many_observables() -> None:
+    """The limit of the Bayes factor is a large power."""
+    a = np.random.default_rng(2).normal(size=(400, 120))
+    interval = _weighted_interval(a, np.eye(120)[0], 0.05, first=1)
+    assert interval[0] < 0 < interval[1]
 
 
 def test_weights_by_name_or_order() -> None:
@@ -188,7 +223,13 @@ def test_missing_values_are_dropped_for_all_observables() -> None:
     ("options", "message"),
     [
         ({"method": "t"}, "method must be one of"),
-        ({"bounds": {"loss": (0, 1)}}, "bounds must have the keys"),
+        ({"bounds": {"loss": (0, 1)}}, "bounds must be a mapping"),
+        ({"bounds": (0, 1)}, "bounds must be a mapping"),
+        (
+            {"method": "betting", "bounds": {"loss": (1, 0), "cost": (0, 1)}},
+            "bounds must be finite pairs",
+        ),
+        ({"observables": "loss"}, "list of different names"),
         ({"bounds": {"loss": (-9, 9), "cost": (-9, 9)}}, "has no bounds"),
         ({"method": "betting"}, "needs finite bounds"),
         (
@@ -222,3 +263,18 @@ def test_methods_for_a_fixed_number_of_replicates_have_no_bounds() -> None:
     table = _table(*_normal(12, k=1))
     with pytest.raises(ValueError, match="bootstrap method has no bounds"):
         paired_difference(table, 0, 1, "loss", bounds=(0, 1))
+
+
+@pytest.mark.parametrize(
+    ("method", "bounds", "message"),
+    [
+        ("betting", (1, 0), "finite pairs"),
+        ("betting", 3, "finite pairs"),
+        ("gaussian", (0, 1), "gaussian method has no bounds"),
+    ],
+)
+def test_invalid_bounds_of_a_difference(method: str, bounds: Any, message: str) -> None:
+    """The message names the problem of the bounds."""
+    table = _table(*_normal(14, k=1))
+    with pytest.raises(ValueError, match=message):
+        paired_difference(table, 0, 1, "loss", method=method, bounds=bounds)
