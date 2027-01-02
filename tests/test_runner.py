@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import sqlite3
+import threading
+import time
+import warnings
+from contextlib import closing
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
+from joblib import Parallel, delayed, parallel_backend
 
 from trade_study.design import Factor, FactorType
 from trade_study.protocols import (
@@ -36,6 +43,60 @@ class _ToySimulator:
         Returns:
             Tuple of (config, config).
         """
+        return config, config
+
+
+class _WaitingSimulator(_ToySimulator):
+    """Simulator whose trial waits until a file exists."""
+
+    def generate(self, config: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Wait for the file ``wait_for``, if the configuration has one.
+
+        Returns:
+            Tuple of (config, config).
+
+        Raises:
+            TimeoutError: The file does not exist after 30 seconds.
+        """
+        deadline = time.monotonic() + 30
+        while config["wait_for"] and not Path(config["wait_for"]).exists():
+            if time.monotonic() > deadline:
+                message = "the callback did not run during the run"
+                raise TimeoutError(message)
+            time.sleep(0.01)
+        return config, config
+
+
+class _SleepingSimulator(_ToySimulator):
+    """Simulator whose trials take a given time."""
+
+    def generate(self, config: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Wait for ``seconds``.
+
+        Returns:
+            Tuple of (config, config).
+        """
+        time.sleep(config["seconds"])
+        return config, config
+
+
+class _FailingOnceSimulator(_ToySimulator):
+    """Simulator that fails the first time it runs a trial."""
+
+    def generate(self, config: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Fail unless the file ``marker`` exists.
+
+        Returns:
+            Tuple of (config, config).
+
+        Raises:
+            RuntimeError: The trial runs for the first time.
+        """
+        marker = Path(config["marker"])
+        if not marker.exists():
+            marker.touch()
+            message = "first attempt"
+            raise RuntimeError(message)
         return config, config
 
 
@@ -213,6 +274,156 @@ def test_run_grid_parallel_same_configs(
     serial = run_grid(world, scorer, grid, observables, n_jobs=1)
     parallel = run_grid(world, scorer, grid, observables, n_jobs=2)
     assert serial.configs == parallel.configs
+
+
+def test_parallel_callback_follows_the_run(
+    scorer: _ToyScorer, observables: list[Observable], tmp_path: Path
+) -> None:
+    """The callback does not wait for the end of a run with several workers."""
+    release = tmp_path / "release"
+    grid = [{"alpha": 0.1, "beta": 0.2, "wait_for": ""} for _ in range(3)]
+    grid.append({"alpha": 0.1, "beta": 0.2, "wait_for": str(release)})
+    seen: list[int] = []
+
+    def callback(index: int, total: int, result: TrialResult) -> None:
+        assert total == 4
+        assert result.metadata["design_point"] == index
+        seen.append(index)
+        if index == 0:
+            release.touch()
+
+    run_grid(
+        _WaitingSimulator(), scorer, grid, observables, n_jobs=2, callback=callback
+    )
+
+    assert seen == [0, 1, 2, 3]
+
+
+def test_failing_parallel_callback_stops_the_run(
+    world: _ToySimulator,
+    scorer: _ToyScorer,
+    grid: list[dict[str, Any]],
+    observables: list[Observable],
+) -> None:
+    """An error in the callback is raised, and a new run works."""
+
+    def callback(index: int, _total: int, _result: TrialResult) -> None:
+        message = f"stop at {index}"
+        raise RuntimeError(message)
+
+    with pytest.raises(RuntimeError, match="stop at 0"):
+        run_grid(world, scorer, grid, observables, n_jobs=2, callback=callback)
+    result = run_grid(world, scorer, grid, observables, n_jobs=2)
+    assert len(result.configs) == len(grid)
+
+
+@pytest.mark.parametrize("backend", ["loky", "threading"])
+def test_parallel_callback_may_use_joblib(
+    backend: str, scorer: _ToyScorer, observables: list[Observable]
+) -> None:
+    """A callback that starts other parallel work does not block the run."""
+    grid = [{"alpha": 0.01 * i, "beta": 0.2, "seconds": 0.05} for i in range(12)]
+    seen: list[list[int]] = []
+
+    def callback(_index: int, _total: int, _result: TrialResult) -> None:
+        seen.append(Parallel(n_jobs=3)(delayed(abs)(-i) for i in range(4)))
+        nested = run_grid(_ToySimulator(), scorer, grid[:2], observables, n_jobs=2)
+        assert len(nested.configs) == 2
+
+    def run() -> None:
+        with parallel_backend(backend):
+            run_grid(
+                _SleepingSimulator(),
+                scorer,
+                grid,
+                observables,
+                n_jobs=2,
+                callback=callback,
+            )
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    thread.join(60)
+
+    assert not thread.is_alive()
+    assert seen == [[0, 1, 2, 3]] * 12
+
+
+def test_failing_parallel_callback_cancels_trials(
+    scorer: _ToyScorer, observables: list[Observable], tmp_path: Path
+) -> None:
+    """Trials do not go on while the caller handles the error."""
+    path = tmp_path / "stopped.sqlite"
+    grid = [{"alpha": 0.01 * i, "seconds": 0.05} for i in range(30)]
+
+    def callback(_index: int, _total: int, _result: TrialResult) -> None:
+        message = "stop"
+        raise RuntimeError(message)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        with pytest.raises(RuntimeError, match="stop") as stopped:
+            run_grid(
+                _SleepingSimulator(),
+                scorer,
+                grid,
+                observables,
+                n_jobs=2,
+                callback=callback,
+                checkpoint_path=path,
+            )
+    assert stopped.value is not None
+    time.sleep(1.5)
+    with closing(sqlite3.connect(path)) as connection:
+        (count,) = connection.execute("SELECT COUNT(*) FROM trials").fetchone()
+
+    assert count < 15
+
+
+@pytest.mark.parametrize("backend", ["loky", "threading"])
+def test_parallel_workers_retry_failed_trials(
+    backend: str, scorer: _ToyScorer, observables: list[Observable], tmp_path: Path
+) -> None:
+    """``max_retries`` reaches the workers."""
+    grid = [{"alpha": 0.1 * i, "marker": str(tmp_path / f"{i}")} for i in range(4)]
+
+    with parallel_backend(backend):
+        results = run_grid(
+            _FailingOnceSimulator(),
+            scorer,
+            grid,
+            observables,
+            n_jobs=2,
+            max_retries=1,
+        )
+
+    assert len(results.configs) == 4
+
+
+@pytest.mark.parametrize("backend", ["threading", "multiprocessing"])
+def test_parallel_backends_give_the_same_results(
+    backend: str,
+    world: _ToySimulator,
+    scorer: _ToyScorer,
+    grid: list[dict[str, Any]],
+    observables: list[Observable],
+) -> None:
+    """A backend that cannot give results one by one is supported."""
+    seen: list[int] = []
+    with parallel_backend(backend):
+        result = run_grid(
+            world,
+            scorer,
+            grid,
+            observables,
+            n_jobs=2,
+            callback=lambda index, _total, _result: seen.append(index),
+        )
+
+    assert seen == list(range(len(grid)))
+    np.testing.assert_allclose(
+        result.scores, run_grid(world, scorer, grid, observables).scores
+    )
 
 
 def test_run_grid_parallel_shape(
