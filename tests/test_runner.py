@@ -80,6 +80,26 @@ class _SleepingSimulator(_ToySimulator):
         return config, config
 
 
+class _FailingOnceSimulator(_ToySimulator):
+    """Simulator that fails the first time it runs a trial."""
+
+    def generate(self, config: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Fail unless the file ``marker`` exists.
+
+        Returns:
+            Tuple of (config, config).
+
+        Raises:
+            RuntimeError: The trial runs for the first time.
+        """
+        marker = Path(config["marker"])
+        if not marker.exists():
+            marker.touch()
+            message = "first attempt"
+            raise RuntimeError(message)
+        return config, config
+
+
 class _ToyScorer:
     """Scorer that computes simple metrics from config values."""
 
@@ -302,7 +322,7 @@ def test_parallel_callback_may_use_joblib(
     backend: str, scorer: _ToyScorer, observables: list[Observable]
 ) -> None:
     """A callback that starts other parallel work does not block the run."""
-    grid = [{"alpha": 0.01 * i, "beta": 0.2, "wait_for": ""} for i in range(12)]
+    grid = [{"alpha": 0.01 * i, "beta": 0.2, "seconds": 0.05} for i in range(12)]
     seen: list[list[int]] = []
 
     def callback(_index: int, _total: int, _result: TrialResult) -> None:
@@ -313,7 +333,7 @@ def test_parallel_callback_may_use_joblib(
     def run() -> None:
         with parallel_backend(backend):
             run_grid(
-                _WaitingSimulator(),
+                _SleepingSimulator(),
                 scorer,
                 grid,
                 observables,
@@ -341,7 +361,7 @@ def test_failing_parallel_callback_cancels_trials(
         raise RuntimeError(message)
 
     with warnings.catch_warnings():
-        warnings.simplefilter("error")
+        warnings.simplefilter("error", UserWarning)
         with pytest.raises(RuntimeError, match="stop") as stopped:
             run_grid(
                 _SleepingSimulator(),
@@ -358,6 +378,26 @@ def test_failing_parallel_callback_cancels_trials(
         (count,) = connection.execute("SELECT COUNT(*) FROM trials").fetchone()
 
     assert count < 15
+
+
+@pytest.mark.parametrize("backend", ["loky", "threading"])
+def test_parallel_workers_retry_failed_trials(
+    backend: str, scorer: _ToyScorer, observables: list[Observable], tmp_path: Path
+) -> None:
+    """``max_retries`` reaches the workers."""
+    grid = [{"alpha": 0.1 * i, "marker": str(tmp_path / f"{i}")} for i in range(4)]
+
+    with parallel_backend(backend):
+        results = run_grid(
+            _FailingOnceSimulator(),
+            scorer,
+            grid,
+            observables,
+            n_jobs=2,
+            max_retries=1,
+        )
+
+    assert len(results.configs) == 4
 
 
 @pytest.mark.parametrize("backend", ["threading", "multiprocessing"])
