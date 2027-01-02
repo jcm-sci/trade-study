@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import inspect
 import time
+import warnings
 from contextlib import closing
 from copy import deepcopy
 from functools import partial
@@ -172,16 +173,29 @@ def _run_parallel(
 ) -> Generator[TrialResult]:
     """Run tasks with several workers.
 
+    Joblib sends short tasks in groups and returns a group when it is complete.
+
     Yields:
-        The results in task order, each when it and all earlier ones are complete.
+        The results in task order.
     """
-    from joblib import Parallel, delayed  # type: ignore[import-untyped]
+    from joblib import Parallel, delayed, parallel_config  # type: ignore[import-untyped]
 
     try:
         parallel = Parallel(n_jobs=n_jobs, return_as="generator")
     except ValueError:  # Some backends give all results at the end.
         parallel = Parallel(n_jobs=n_jobs)
-    yield from parallel(delayed(run)(task) for task in tasks)
+    results = parallel(delayed(run)(task) for task in tasks)
+    try:
+        for result in results:
+            # Joblib can wait forever if the caller starts other workers now.
+            with parallel_config(backend="sequential"):
+                yield result
+    finally:
+        if hasattr(results, "close"):
+            with warnings.catch_warnings():
+                # Joblib reports the cancelled tasks with advice on its own use.
+                warnings.simplefilter("ignore", UserWarning)
+                results.close()
 
 
 def run_grid(  # ruff: ignore[too-many-arguments]
@@ -209,11 +223,11 @@ def run_grid(  # ruff: ignore[too-many-arguments]
         grid: List of config dicts to evaluate.
         observables: Observable definitions (for column ordering).
         annotations: Optional external annotations (costs, etc.).
-        n_jobs: Number of parallel workers (-1 for all CPUs). Workers receive
-            copies of ``world`` and ``scorer``. Arrays of 1 MB or more are
-            shared and read-only, so keep large data in arrays. Short trials
-            are sent in groups that share one copy, so a trial must not depend
-            on state that another trial changes.
+        n_jobs: Number of parallel workers (-1 for all CPUs). Worker
+            processes receive copies of ``world`` and ``scorer``. Arrays of 1 MB
+            or more are shared and read-only, so keep large data in arrays.
+            Short trials are sent in groups that share one copy, so a trial must
+            not depend on state that another trial changes.
         n_reps: Number of times to evaluate each design point.
             When greater than 1 and ``world.generate`` accepts a ``rep``
             keyword argument, each replicate is called with its 0-indexed
@@ -228,8 +242,10 @@ def run_grid(  # ruff: ignore[too-many-arguments]
             with ``(trial_index, total_trials, trial_result)``, where
             ``total_trials`` is ``n_reps * len(grid)``.
             Recovered rows also invoke it, in original task order. With
-            several workers, it is invoked during the run too, as soon as the
-            trial and all earlier trials are complete. An exception in the
+            several workers, it is invoked during the run too, once the trial,
+            the other trials of its group and all earlier trials are complete.
+            Joblib calls in such a callback use one worker, unless they name a
+            backend, which can make the run wait forever. An exception in the
             callback stops the run.
         checkpoint_path: Optional SQLite ledger. Each completed evaluation
             is committed before callbacks and retained across interruptions.
