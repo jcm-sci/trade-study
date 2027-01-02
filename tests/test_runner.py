@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import time
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
+from joblib import parallel_backend
 
 from trade_study.design import Factor, FactorType
 from trade_study.protocols import (
@@ -36,6 +39,27 @@ class _ToySimulator:
         Returns:
             Tuple of (config, config).
         """
+        return config, config
+
+
+class _WaitingSimulator(_ToySimulator):
+    """Simulator whose trial waits until a file exists."""
+
+    def generate(self, config: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Wait for the file ``wait_for``, if the configuration has one.
+
+        Returns:
+            Tuple of (config, config).
+
+        Raises:
+            TimeoutError: The file does not exist after 30 seconds.
+        """
+        deadline = time.monotonic() + 30
+        while config["wait_for"] and not Path(config["wait_for"]).exists():
+            if time.monotonic() > deadline:
+                message = "the callback did not run during the run"
+                raise TimeoutError(message)
+            time.sleep(0.01)
         return config, config
 
 
@@ -213,6 +237,73 @@ def test_run_grid_parallel_same_configs(
     serial = run_grid(world, scorer, grid, observables, n_jobs=1)
     parallel = run_grid(world, scorer, grid, observables, n_jobs=2)
     assert serial.configs == parallel.configs
+
+
+def test_parallel_callback_follows_the_run(
+    scorer: _ToyScorer, observables: list[Observable], tmp_path: Path
+) -> None:
+    """The callback does not wait for the end of a run with several workers."""
+    release = tmp_path / "release"
+    grid = [{"alpha": 0.1, "beta": 0.2, "wait_for": ""} for _ in range(3)]
+    grid.append({"alpha": 0.1, "beta": 0.2, "wait_for": str(release)})
+    seen: list[int] = []
+
+    def callback(index: int, total: int, result: TrialResult) -> None:
+        assert total == 4
+        assert result.metadata["design_point"] == index
+        seen.append(index)
+        if index == 0:
+            release.touch()
+
+    run_grid(
+        _WaitingSimulator(), scorer, grid, observables, n_jobs=2, callback=callback
+    )
+
+    assert seen == [0, 1, 2, 3]
+
+
+def test_failing_parallel_callback_stops_the_run(
+    world: _ToySimulator,
+    scorer: _ToyScorer,
+    grid: list[dict[str, Any]],
+    observables: list[Observable],
+) -> None:
+    """An error in the callback is raised, and a new run works."""
+
+    def callback(index: int, _total: int, _result: TrialResult) -> None:
+        message = f"stop at {index}"
+        raise RuntimeError(message)
+
+    with pytest.raises(RuntimeError, match="stop at 0"):
+        run_grid(world, scorer, grid, observables, n_jobs=2, callback=callback)
+    result = run_grid(world, scorer, grid, observables, n_jobs=2)
+    assert len(result.configs) == len(grid)
+
+
+@pytest.mark.parametrize("backend", ["threading", "multiprocessing"])
+def test_parallel_backends_give_the_same_results(
+    backend: str,
+    world: _ToySimulator,
+    scorer: _ToyScorer,
+    grid: list[dict[str, Any]],
+    observables: list[Observable],
+) -> None:
+    """A backend that cannot give results one by one is supported."""
+    seen: list[int] = []
+    with parallel_backend(backend):
+        result = run_grid(
+            world,
+            scorer,
+            grid,
+            observables,
+            n_jobs=2,
+            callback=lambda index, _total, _result: seen.append(index),
+        )
+
+    assert seen == list(range(len(grid)))
+    np.testing.assert_allclose(
+        result.scores, run_grid(world, scorer, grid, observables).scores
+    )
 
 
 def test_run_grid_parallel_shape(

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import inspect
 import time
+from contextlib import closing
 from copy import deepcopy
+from functools import partial
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -27,7 +29,7 @@ from .protocols import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Generator, Sequence
 
     from .cache import EvaluationCache, _BoundCache
     from .design import Factor
@@ -165,6 +167,23 @@ def _run_grid_task(
     raise RuntimeError(msg)
 
 
+def _run_parallel(
+    n_jobs: int, tasks: list[_GridTask], run: Callable[[_GridTask], TrialResult]
+) -> Generator[TrialResult]:
+    """Run tasks with several workers.
+
+    Yields:
+        The results in task order, each when it and all earlier ones are complete.
+    """
+    from joblib import Parallel, delayed  # type: ignore[import-untyped]
+
+    try:
+        parallel = Parallel(n_jobs=n_jobs, return_as="generator")
+    except ValueError:  # Some backends give all results at the end.
+        parallel = Parallel(n_jobs=n_jobs)
+    yield from parallel(delayed(run)(task) for task in tasks)
+
+
 def run_grid(  # ruff: ignore[too-many-arguments]
     world: Simulator,
     scorer: Scorer,
@@ -190,7 +209,11 @@ def run_grid(  # ruff: ignore[too-many-arguments]
         grid: List of config dicts to evaluate.
         observables: Observable definitions (for column ordering).
         annotations: Optional external annotations (costs, etc.).
-        n_jobs: Number of parallel workers (-1 for all CPUs).
+        n_jobs: Number of parallel workers (-1 for all CPUs). Workers receive
+            copies of ``world`` and ``scorer``. Arrays of 1 MB or more are
+            shared and read-only, so keep large data in arrays. Short trials
+            are sent in groups that share one copy, so a trial must not depend
+            on state that another trial changes.
         n_reps: Number of times to evaluate each design point.
             When greater than 1 and ``world.generate`` accepts a ``rep``
             keyword argument, each replicate is called with its 0-indexed
@@ -204,7 +227,10 @@ def run_grid(  # ruff: ignore[too-many-arguments]
         callback: Optional progress callback invoked after each trial
             with ``(trial_index, total_trials, trial_result)``, where
             ``total_trials`` is ``n_reps * len(grid)``.
-            Recovered rows also invoke it, in original task order.
+            Recovered rows also invoke it, in original task order. With
+            several workers, it is invoked during the run too, as soon as the
+            trial and all earlier trials are complete. An exception in the
+            callback stops the run.
         checkpoint_path: Optional SQLite ledger. Each completed evaluation
             is committed before callbacks and retained across interruptions.
             Reopening skips completed tasks with the same definition.
@@ -272,8 +298,8 @@ def run_grid(  # ruff: ignore[too-many-arguments]
     ][part::parts]
     total = len(tasks)
 
+    results: list[TrialResult] = []
     if n_jobs == 1:
-        results: list[TrialResult] = []
         for i, task in enumerate(tasks):
             r = _run_grid_task(
                 world,
@@ -288,23 +314,25 @@ def run_grid(  # ruff: ignore[too-many-arguments]
             if callback is not None:
                 callback(i, total, r)
     else:
-        from joblib import Parallel, delayed  # type: ignore[import-untyped]
-
-        results = Parallel(n_jobs=n_jobs)(
-            delayed(_run_grid_task)(
+        completed = _run_parallel(
+            n_jobs,
+            tasks,
+            partial(
+                _run_grid_task,
                 world,
                 scorer,
-                task,
                 supports_rep=supports_rep,
                 ledger=ledger,
                 max_retries=max_retries,
                 cache=bound_cache,
-            )
-            for task in tasks
+            ),
         )
-        if callback is not None:
-            for i, r in enumerate(results):
-                callback(i, total, r)
+        # Closing stops the remaining trials if the callback fails.
+        with closing(completed):
+            for i, r in enumerate(completed):
+                results.append(r)
+                if callback is not None:
+                    callback(i, total, r)
 
     obs_names = [o.name for o in observables]
     score_matrix = np.array(

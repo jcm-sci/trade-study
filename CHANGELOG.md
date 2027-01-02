@@ -30,6 +30,9 @@ All notable changes to this project will be documented in this file.
   cluster job, and `merge_grid_checkpoints` joins the checkpoints of the parts. The
   result equals that of the undivided run if randomness depends only on the configuration
   and `rep` (#174).
+- `run_grid(..., n_jobs>1)` invokes `callback` during the run, when a trial and all
+  earlier ones are complete. It was invoked after the last trial only. An exception in
+  the callback now also stops a run with several workers (#306).
 - Add `add_cheap_source`, which gives a benchmark problem a second, cheaper source of scores
   with a controlled bias and correlated noise. Its truth is the set of weights at which
   choosing by the cheap source is good enough, and the largest regret of doing so (#280).
